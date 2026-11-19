@@ -285,4 +285,4 @@ A post office is a building and can be attacked like one. When it is destroyed o
 - Every master whose home office it was gets the nearest office instead, and a pigeon to say so. Parcels on the way to
   them go there too.
 
-{{< alert context="warning" text="Not built yet. The coach timetable, the office levels, the coach speed, the double km off the road, the 10 kg limit, the 60/40 split, the seal strength and the day of being struck off are all placeholders. The seal needs [item enchantments](/docs/server/item-enchantments/) first." />}}
+{{< alert context="warning" text="Not built yet. The coach timetable, the office levels, the coach speed, the double km off the road, the 10 kg limit, the 60/40 split, the seal strength and the day of being struck off are all placeholders. The seal needs [item enchantments](/docs/server/gameplay/item-enchantments/) first." />}}

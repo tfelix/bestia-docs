@@ -13,7 +13,7 @@ and the client. The companion app, the docs and the metrics are optional.
 
 Everything runs on your own machine. The servers start in their `dev` profile by default, which carries public,
 committed secrets and makes every new account a game master. That is fine on a developer machine and never meant for
-a server reachable by others: see [Releases and Deployment](/docs/server/releases/) for that.
+a server reachable by others: see [Releases and Deployment](/docs/server/services/releases/) for that.
 
 # What runs where
 
@@ -94,7 +94,7 @@ The world is always the same one. `worldgen.seed` in `zone-server/src/main/resou
 development, so every developer gets the same planet, and the world's centre, where a new Master appears, is dry
 land. A generated world is stored in the zone's database and survives a restart. When a change to the generator
 means this build would make a different world, the zone throws the old one away and generates the new one at the
-next boot on its own (`worldgen.on-mismatch: REGENERATE`). See [World Generation](/docs/server/world-generation/) for
+next boot on its own (`worldgen.on-mismatch: REGENERATE`). See [World Generation](/docs/server/world/world-generation/) for
 the pipeline itself.
 
 # 2. Start the login-server
@@ -107,7 +107,7 @@ The login-server owns the accounts and their passkeys and hands the client a tok
 
 It starts its own MariaDB, applies the Flyway migrations and serves on `http://localhost:8080`. In the `dev`
 profile every account created here is a `SUPER_GM`, so the GM commands in the chat work for you from the start (see
-[Chat Commands](/docs/server/chat-commands/)).
+[Chat Commands](/docs/server/gameplay/chat-commands/)).
 
 # 3. Start the api-server
 
@@ -154,7 +154,7 @@ configure.
 
 The client remembers the session, so later runs sign in without the browser. **Sign out** in the main menu forgets
 it. How the passkey, the tokens and the zone's check fit together is described on
-[Authentication](/docs/server/authentication/).
+[Authentication](/docs/server/services/authentication/).
 
 The client has development scenes too: `bestia-client/src/Dev/` holds harnesses that run without a server, to look
 at the terrain shader, the sky, the water or an effect in isolation. See the [Client docs](/docs/client/overview)
@@ -174,7 +174,7 @@ npm run dev
 Open `http://localhost:5173` and sign in with the same passkey as in the game. The dev server forwards `/api/v1/auth`
 to the login-server and `/v1/companion` to the api-server. Notifications need a browser that allows them. What the
 app is for is on [Companion App](/docs/mechanics/companion-app/); how it is served on
-[API Server](/docs/server/api-server/).
+[API Server](/docs/server/services/api-server/).
 
 # 6. These docs (optional)
 
@@ -198,7 +198,7 @@ docker compose -f zone-server/compose.yaml --profile observability up -d prometh
 ```
 
 Grafana is on `http://localhost:3000` and opens on the overview dashboard. What is measured is described on
-[Metrics and Logs](/docs/server/observability/).
+[Metrics and Logs](/docs/server/services/observability/).
 
 # Ports
 
@@ -235,7 +235,7 @@ says which to run for which change.
 The protocol between client and servers lives in `bnet-messages/` as protobuf files. After editing a `.proto` file,
 run `gen-protobuf.bat` in `bnet-messages/` to regenerate the client's C# classes, commit them with the change, and
 build the client again. The servers pick the change up on their next build. See
-[Networking](/docs/server/networking/) for how a message travels.
+[Networking](/docs/server/architecture/networking/) for how a message travels.
 
 ## Starting over
 

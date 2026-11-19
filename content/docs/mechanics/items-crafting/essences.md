@@ -293,6 +293,6 @@ Boss essences follow their own rules:
 
 # The Essence of Every Species
 
-Each normal species has one essence, set in `data/bestias.yaml`. The list follows the [Bestia List](/docs/mechanics/bestias/bestia-list/).
+Each normal species has one essence, set in `data/bestias.yaml`. The list follows the [Bestia List](/docs/mechanics/bestias/bestia-database/).
 
 {{< essencelist >}}

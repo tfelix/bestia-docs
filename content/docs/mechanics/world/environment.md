@@ -14,7 +14,7 @@ Bestia Masters enter the current world from another, not further specified, dime
 
 Each Bestia species has its own comfort window of tolerable temperature, taken from the biomes it lives in. A Bestia
 Master always has the window -6 °C to 34 °C. `Vitality`, `Willpower`, skills and status effects widen the window. How
-the window works and what happens outside of it is described in [Weather and Bestia](/docs/mechanics/weather-and-bestia/).
+the window works and what happens outside of it is described in [Weather and Bestia](/docs/mechanics/bestias/weather-and-bestia/).
 
 For items and structures this calculation is a bit different. Usually these items have some threshold above or below which they will start to malfunction (or perhaps even catch fire!).
 
@@ -22,7 +22,7 @@ For items and structures this calculation is a bit different. Usually these item
 
 The weather system in Bestia plays a crucial role. It also affects visibility as well as the behavior of NPCs and mobs. Depending on the weather, the NPCs and the player character will need improved shelter or equipment to avoid a loss of stamina.
 
-The weather also influences the temperature, which will in turn decide if and how much stamina an entity regenerates or loses. See [Weather and Bestia](/docs/mechanics/weather-and-bestia/).
+The weather also influences the temperature, which will in turn decide if and how much stamina an entity regenerates or loses. See [Weather and Bestia](/docs/mechanics/bestias/weather-and-bestia/).
 
 The weather will also play a role in which crops and plants grow. If the player decides to plant salad in the desert, this won't work quite well.
 
@@ -30,7 +30,7 @@ The weather will also play a role in which crops and plants grow. If the player 
 
 A rain effect, controllable in strength, should overlay the entire viewport. The rain's blowing direction should correlate
 with the wind direction (which will be more or less random). During rain the ground will show a wet effect and view distance is
-reduced. It also reduces the effectiveness of fires and might extinguish them. Fire attacks and earth attacks will only deal `50%` damage while ice or wind attacks deal `150%` damage in a wet environment. These environmental modifiers feed into the `ELEMENT_MOD` term of the [damage calculation](/docs/server/battle/#physical-attacks).
+reduced. It also reduces the effectiveness of fires and might extinguish them. Fire attacks and earth attacks will only deal `50%` damage while ice or wind attacks deal `150%` damage in a wet environment. These environmental modifiers feed into the `ELEMENT_MOD` term of the [damage calculation](/docs/server/gameplay/battle/#physical-attacks).
 
 ## Fog
 

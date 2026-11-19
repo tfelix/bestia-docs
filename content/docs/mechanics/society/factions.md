@@ -437,7 +437,7 @@ Eternity has no rank-1 verb of its own: sealing is the ritual Dispel, open to ev
 
 The rank-4 skills need the Order's [citadel](#the-citadel) standing. While it stands in ruins, nobody of the Order can cast them.
 
-The skills are also on the [Attack List](/docs/mechanics/combat/attack-list/).
+The skills are also on the [Attack List](/docs/mechanics/combat/attack-database/).
 
 # War Zones
 
@@ -447,7 +447,7 @@ A Master who is not sworn gets no special protection in a war zone. Whoever harm
 
 # Switching an Order
 
-Leaving an Order is possible, deliberate, and expensive. It is done through the rite [Banished from the Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), which a Master performs **on themselves**. Nobody can force another player out of their Order.
+Leaving an Order is possible, deliberate, and expensive. It is done through the rite [Banished from the Citadel](/docs/mechanics/combat/attack-database/#banished-from-the-citadel), which a Master performs **on themselves**. Nobody can force another player out of their Order.
 
 The rite is a scroll, the **Citadel Banishment Scroll**. Reading it is the rite. It works at once and needs no ritual charge. It requires:
 
@@ -476,7 +476,7 @@ Some of what an Order achieves should outlast the world it achieved it in, perma
 
 **Founding advantage** — the winning Order begins the next world with a temple already partly raised at a site of its choice. Powerful, but a one-shot head start that does not stack.
 
-**Treasury carryover** — a share of the Order's treasury survives the reset, which makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/economy/) this recirculates money instead of minting it.
+**Treasury carryover** — a share of the Order's treasury survives the reset, which makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/settlements/economy/) this recirculates money instead of minting it.
 
 **World imprint** — the winning Order names the next world, or a monument, ruin or landmark of its own is placed into the generated terrain. No mechanical power, permanent presence, and nearly free, since the world is generated anyway.
 

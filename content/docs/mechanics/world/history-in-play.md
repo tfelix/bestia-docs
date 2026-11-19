@@ -237,7 +237,7 @@ The ruling houses. For the families of ordinary townsfolk, see [Towns and Famili
   rubbing of the founder's tomb). The family's standing rises; they reward the player and remember them. _Today:_
   lineage claims.
 - **Old feuds, today's prices.** Towns of peoples that warred share bad blood. Helping one town lowers
-  [honor](/docs/server/honor/) a little in the other. Towns joined by marriage share good gossip. History decides
+  [honor](/docs/server/gameplay/honor/) a little in the other. Towns joined by marriage share good gossip. History decides
   where reputation travels. _Today:_ hostility, wars, marriages.
 - **The traitor's gate.** Where a general opened the gates in a siege, a postern still exists in the wall, and the
   traitor's kin know where. Shunned by the town, they sell cheap and tell secrets. _Add:_ a postern on the walls.
@@ -305,7 +305,7 @@ The ruling houses. For the families of ordinary townsfolk, see [Towns and Famili
 - **Retake a fort.** Old forts on saddles between peoples make strong
   [guild strongholds](/docs/mechanics/society/party-guild/#guild-strongholds). _Today:_ `FORT`.
 - **The old roads.** Peoples that traded built roads. Old waystones still stand. Restoring them adds
-  [travel](/docs/server/long-distance-travel/) speed, and the old routes count as route knowledge once learned.
+  [travel](/docs/server/npcs/long-distance-travel/) speed, and the old routes count as route knowledge once learned.
   _Add:_ the road network between towns that traded.
 - **Old maps.** Maps found in monasteries and ruins show the land as it was in a given year, in the style of their
   people. Laid over today's map, the towns that are gone show where ruins lie. _Today:_ sites and years.
@@ -358,7 +358,7 @@ The history ends at year 1000. It does not have to.
 - **A living chronicle.** Player deeds append events: the first kill of a world boss, a seal broken, an artifact
   returned, a house claimed, a forgotten god revived, a settlement founded on a ruin, a guild war. They use the same
   record types and the same open-thread rules. _Add:_ the stored chronicle.
-- **Townsfolk retell it.** New events reach the townsfolk through the [rumour ledger](/docs/server/dialog/#recent-events-the-rumour-ledger)
+- **Townsfolk retell it.** New events reach the townsfolk through the [rumour ledger](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger)
   first, then as firsthand memory. Players hear their own deeds told back to them, with the same hearsay and legend
   framing as the old history.
 - **Monuments to players.** A town saved from a boss raises a statue with the player's name. A battlefield of a guild
@@ -458,7 +458,7 @@ Each story, a **situation**, must:
 2. **Offer a concrete contribution** through the existing [NPC commissions](/docs/mechanics/world/questing/#npc-commissions):
    bring 40 stone to the road crew, escort the cart, clear the camp.
 3. **Grow when ignored and shrink when worked on.** A situation has a pressure value. Every few Bestia days it moves.
-4. **End in the chronicle.** The end is an event, posted to the [rumour ledger](/docs/server/dialog/#recent-events-the-rumour-ledger)
+4. **End in the chronicle.** The end is an event, posted to the [rumour ledger](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger)
    and retold by townsfolk. Who helped is named.
 5. **Have a root in the history.** The bandits are someone's descendants; the bridge replaces one the flood took.
 
@@ -483,7 +483,7 @@ Building is the friendliest kind of situation: everyone can help, and the result
 | Situation      | What happens                                                         | Contribution                                  | When it is done                                                                             |
 | -------------- | -------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | A bridge       | A construction site at a river crossing. It grows with each delivery | Timber, stone, iron, escorting the crew       | The road is shorter. The bridge carries the builder's name and the names of the top helpers |
-| A road         | A road crew works on a stretch between two towns                     | Gravel, stone, clearing bestias near the crew | Faster [travel](/docs/server/long-distance-travel/) on that stretch                         |
+| A road         | A road crew works on a stretch between two towns                     | Gravel, stone, clearing bestias near the crew | Faster [travel](/docs/server/npcs/long-distance-travel/) on that stretch                         |
 | A wall or ward | A town raises a wall or a ward against the blight                    | Stone, mana crystals, guarding the masons     | Fewer raids; the blight stops at the ward                                                   |
 | A temple       | A town rebuilds its patron's temple                                  | Materials, offerings                          | A stronger blessing in that town                                                            |
 | A lighthouse   | A harbour relights the old lighthouse                                | Oil, glass, repair work                       | Safer coast at night                                                                        |
@@ -524,12 +524,12 @@ part of the world players meet most often, so they should carry the most clues.
 ## What the towns have today
 
 - **Households.** Every household has a head, a spouse, children, apprentices, servants and elders, with ages, wealth
-  and a business. See [Townsfolk](/docs/server/townsfolk/) and [Who is speaking](/docs/server/dialog/#who-is-speaking).
+  and a business. See [Townsfolk](/docs/server/settlements/settlement-simulation/) and [Who is speaking](/docs/server/npcs/dialog/#who-is-speaking).
 - **A gossip graph.** Households are linked as a small world: mostly to neighbours, with a few jumps across town.
 - **Memories by lifetime.** A household knows what its oldest member lived through, plus about 40 years of what their
   parents told them.
 - **Lineage claims.** A household may claim descent from a nearby ruling house. Nothing checks the claim. See
-  [Old houses](/docs/server/dialog/#hearsay-legends-and-old-houses).
+  [Old houses](/docs/server/npcs/dialog/#hearsay-legends-and-old-houses).
 
 What is missing:
 
@@ -563,7 +563,7 @@ townsperson is renamed. A notable line also decides whether the lineage claim of
 | A source for each memory     | "My grandmother saw the flood of 912." The grandmother lives two houses down and knows how high the water stood                                               | Warning     |
 | Masters and apprentices      | "Trained by Oswin, who learned from the smith who forged the Ashford blade." The chain is a maker's mark and a recipe hint                                    | Edge        |
 | Tamer families               | A family has bred one line of a species for generations. They sell a hatchling with known IVs, or know where the wild line lives                              | Edge, Where |
-| Deaths with a family         | A killed townsperson's widow or apprentice takes over the business. The family remembers who did it, in gossip and [honor](/docs/server/honor/)               | Warning     |
+| Deaths with a family         | A killed townsperson's widow or apprentice takes over the business. The family remembers who did it, in gossip and [honor](/docs/server/gameplay/honor/)               | Warning     |
 | Feuds                        | Two families fight over a mill or a marriage. This is a [present-day situation](#trouble): the player picks a side, prices and dialog follow                  | Key         |
 | Weddings and funerals        | Small town events between the [feasts](#customs-and-festivals). A gift is remembered                                                                          | Key         |
 | Family trees in the Annals   | "You met 4 of the 7 living Ashfords." Each member is a lead                                                                                                   | Proof       |

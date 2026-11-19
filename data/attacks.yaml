@@ -1,4 +1,4 @@
-# Every attack on the Attack List page. The page renders from this file, and the Bestia Blueprint
+# Every attack on the Attack Database page. The page renders from this file, and the Bestia Blueprint
 # Calculator loads it as JSON: a species can only learn attacks listed here.
 #
 # archetype and element tell the calculator what kind of attack this is, see

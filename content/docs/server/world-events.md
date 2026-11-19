@@ -330,7 +330,7 @@ The species are `event-only`: no den places them, and the compendium leaves them
 war, a battle, a siege, a sack, a conquest, a revolt, a feud, a vengeance sworn, a betrayal or a plundered artifact.
 
 - **Target.** Of those in the province, a town fits when fewer than 3 masters stand within 1 km and its treasury is at
-  least its reference: a [treasury](/docs/server/economy/#treasuries) players have not emptied. The richest one
+  least its reference: a [treasury](/docs/server/settlements/economy/#treasuries) players have not emptied. The richest one
   draws the band.
 - **Camp.** The highest dry ground 1.5 km out, of 16 bearings, outside any town and nearer this town than any other.
   The band first robs the road: the nearest road within 600 m of the midway point. Towns hear `ROAD_ROBBED`.

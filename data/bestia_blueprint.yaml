@@ -180,7 +180,7 @@ learnset:
 #   heal      Heal: (lv + INT)/8 · (4 + 8·skillLv)·coef on itself
 #   buff      the bestia deals `effect` more damage for `duration` seconds
 #   debuff    the player deals `effect` less damage for `duration` seconds
-#   utility   no damage; each utility attack names its own script on the Attack List
+#   utility   no damage; each utility attack names its own script on the Attack Database
 # mana is base + perSkillLevel·skillLv.
 archetypes:
   - id: strike

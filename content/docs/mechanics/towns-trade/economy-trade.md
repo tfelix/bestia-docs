@@ -24,7 +24,7 @@ that works out below `1` still costs `1`.
 To give a fresh world something to trade with, **half of all the coin the world's gold can ever make is already minted
 and in NPC hands** the day it opens. The other half is still in the ground, and the only way it becomes money is a
 player digging it up. How that number is worked out — from the gold the world generator actually places, and from how
-many players the world is meant to hold — is on the [Money Supply](/docs/server/money-supply/) page.
+many players the world is meant to hold — is on the [Money Supply](/docs/server/settlements/money-supply/) page.
 
 Every day that NPC wealth is **redistributed across the settlements, weighted by population**, so a city receives a
 larger share than a hamlet. This one mechanic deliberately ignores real-world economic logic; it exists so that coin
@@ -36,7 +36,7 @@ rebuilding what a player knocks down — is covered under [Settlements & Townsfo
 
 That NPC gold is a **closed pool**, not a second faucet: whenever an NPC pays a player — a quest reward, a purchase, a
 world-event payout — the gold must have been earned by some other NPC first. The server-side
-[World Treasury Director](/docs/server/economy/) owns that pool, budgets every NPC payout against it, and adjusts what
+[World Treasury Director](/docs/server/settlements/economy/) owns that pool, budgets every NPC payout against it, and adjusts what
 NPCs pay and charge as the pool drifts from its 10% target. It is the reason no NPC in the world can conjure money, and
 the reason prices need no manual intervention to stay sane.
 

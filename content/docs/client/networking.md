@@ -1,17 +1,23 @@
 ---
 weight: 100
 title: Networking
-description: How the client talks to login-server and zone-server — the Envelope wire format, BnetSocket, message wrappers, and the auth handshake.
+description: How the client talks to the login-server, the zone-server and the api-server — the Envelope wire format, BnetSocket, message wrappers, the passkey sign-in and the socket handshake.
 ---
 
-The client speaks to two backend services. Both use the same protobuf message contracts defined
-in `bnet-messages` — see the [server architecture docs](/docs/server/architecture) for the
-authoritative wire-format description. This page covers the client side of that same protocol.
+The client speaks to three backend services. The game itself runs over one TCP socket to the zone, in the
+protobuf message contracts defined in `bnet-messages` — see the server's
+[Networking](/docs/server/architecture/networking/) page for the authoritative wire-format description. This page
+covers the client side of that protocol, and the two HTTP services beside it.
 
-| Service        | Protocol                                     | Purpose                                                                |
-| -------------- | -------------------------------------------- | ---------------------------------------------------------------------- |
-| `login-server` | HTTPS REST                                   | Exchanges credentials for a signed JWT. Contacted once per session.    |
-| `zone-server`  | Raw TCP, length-prefixed protobuf `Envelope` | The actual game: entities, movement, combat, inventory, chat, terrain. |
+| Service        | Protocol                                     | Purpose                                                                                                               |
+| -------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `login-server` | HTTPS REST, plus the system browser          | Signs in with a passkey and hands out the zone token. Later starts trade a stored refresh token for a new one.        |
+| `zone-server`  | Raw TCP, length-prefixed protobuf `Envelope` | The actual game: entities, movement, combat, inventory, chat, terrain.                                                |
+| `api-server`   | HTTP                                         | Map tiles and guild emblems, sent with the ticket the zone hands out in `AuthenticationSuccess` (`Authorization: Ticket …`). |
+
+All three addresses come from `ClientSettings` (`Settings/client_settings.gd`): the shipped defaults in
+`Settings/default_settings.tres` point at a local dev stack, `release_settings.tres` at the public servers, and
+a player's own `user://settings.json` overrides either. `SettingsManager.get_instance()` loads them.
 
 # The Wire Format
 
@@ -57,7 +63,7 @@ Godot's `_Process(double delta)` drains that queue **on the main thread** once p
 ```
 
 Entity state arrives as one `StateBatchSMSG` per server tick (see
-[server Networking](/docs/server/networking#entity-state-one-batch-per-client-per-tick)).
+[server Networking](/docs/server/architecture/networking/#entity-state-one-batch-per-client-per-tick)).
 `Entity.StateBatchMessages.Unpack` turns it back into the usual wrappers, in order: each component
 wrapper's `FromProto(entityId, proto)` takes the id from the batch's `EntityUpdate`, because the
 component message no longer carries it. `BnetSocket.LastServerTick` keeps the newest tick. So the
@@ -160,32 +166,56 @@ func _on_bnet_socket_message_received(message: Object) -> void:
 the same `MessageReceived` signal independently for `ChunkData`/`ChunkManifest`/`ChunkPatch`
 messages — `ConnectionManager` explicitly ignores those to avoid double-handling.
 
-## Login → JWT → socket auth handshake
+## Sign-in → JWT → socket auth handshake
 
-Authentication is a two-phase handshake, both phases owned by `ConnectionManager`:
+Signing in has two halves: getting a zone token from `login-server`, then presenting it on the socket. The
+first half lives in C# under `src/Auth/`, the second in `ConnectionManager`.
 
 ```mermaid
 sequenceDiagram
-  participant C as Client (ConnectionManager)
+  participant C as Client (ConnectionManager + PasskeyLoginService)
+  participant B as System browser
   participant L as login-server
   participant Z as zone-server (BnetSocket)
 
-  C->>L: POST /api/v1/auth/static (credentials)
-  L-->>C: 200 { token: JWT }
+  alt first start, or the stored session is gone
+    C->>L: POST /api/v1/auth/game/start (loopback redirect, PKCE challenge)
+    L-->>C: login URL
+    C->>B: open the login URL
+    B->>L: passkey ceremony
+    L-->>B: redirect to http://127.0.0.1:port/callback with a one-time code
+    B->>C: code (LoopbackCallbackServer)
+    C->>L: POST /api/v1/auth/game/exchange (code, PKCE verifier)
+  else stored session
+    C->>L: POST /api/v1/auth/game/refresh (refresh token)
+  end
+  L-->>C: zone token, refresh token
   C->>Z: TCP connect
   Z-->>C: ConnectionStatusChanged(Connected)
   C->>Z: Authentication(token, clientVersion, protocolVersion)
-  Z-->>C: AuthenticationSuccess
+  Z-->>C: AuthenticationSuccess (with an HTTP ticket)
   Note over C: scene transition to Master Select unblocks here
 ```
 
-1. **REST login**: `login()` POSTs credentials to `SettingsManager.login_server_url +
-"/api/v1/auth/static"` via a child `HTTPRequest` node. On success it stores the returned JWT
-   and starts a **blocking** scene transition to Master Select (see
-   [Scenes & Menus](/docs/client/scenes-and-menus)) while calling `_socket.ConnectToServer()`.
-2. **Socket auth**: once `BnetSocket` reports `Connected`, `ConnectionManager` sends an
-   `Authentication(token, clientVersion)` CMSG as the _first_ message on the socket. The C# wrapper
-   adds the protocol version itself (`ProtocolVersion.Current`):
+1. **Getting a token.** The main menu's **Sign in** calls `ConnectionManager.resume_session()` when
+   `has_stored_session()` says a refresh token is stored, and `login_with_passkey()` otherwise.
+   `PasskeyLoginService` (`src/Auth/PasskeyLoginService.cs`) does the rest:
+   - **Passkey:** it binds `LoopbackCallbackServer` to a free port on `127.0.0.1`, opens a login session with a
+     PKCE challenge (`Pkce.cs`), hands the returned URL to the system browser and waits. The WebAuthn
+     ceremony, and creating an account, happen entirely in the browser; the game has no passkey code of its own.
+     The redirect brings back a one-time code, which `AuthApiClient.ExchangeAsync` trades for tokens.
+   - **Resume:** one `AuthApiClient.RefreshAsync` call with the refresh token `RefreshTokenStore` keeps in
+     `user://session.dat`. No browser, no listener. If the server refuses the token, the menu falls back to
+     the passkey path on its own (`session_resume_unavailable`).
+
+   Both paths end in `LoginSucceeded(token)`, and **Sign out** (`sign_out()`) revokes the refresh token on the
+   server and deletes the file.
+2. **Connecting.** `_accept_login_token()` keeps the JWT, starts a **blocking** scene transition to Master
+   Select (see [Scenes & Menus](/docs/client/scenes-and-menus)), points `BnetSocket` at the configured host and
+   port and calls `_socket.ConnectToServer()`.
+3. **Socket auth.** Once `BnetSocket` reports `Connected`, `ConnectionManager` sends an
+   `Authentication(token, clientVersion)` CMSG as the _first_ message on the socket. The C# wrapper adds the
+   protocol version itself (`ProtocolVersion.Current`):
 
    ```gdscript
    if status == 1: # Connected
@@ -197,10 +227,13 @@ sequenceDiagram
 
    The connection state machine (`DISCONNECTED` → `CONNECTED_NOT_AUTHED` → `CONNECTED_AUTHED`)
    only reaches "ready to send" once `zone-server` replies `AuthenticationSuccess` — that's also
-   the signal `SceneManager` waits for before it finishes swapping into Master Select.
+   the signal `SceneManager` waits for before it finishes swapping into Master Select. The HTTP ticket in that
+   reply is what the map and the emblem cache send to the api-server (`ConnectionManager.http_ticket()`); it
+   lives exactly as long as the connection.
 
-zone-server independently re-validates the JWT's signature — see the server docs' login↔zone
-handoff section. The client never re-derives trust locally; it just carries the token across.
+zone-server validates the JWT's signature on its own — see
+[Authentication](/docs/server/services/authentication/). The client never re-derives trust locally; it just
+carries the token across.
 
 ## Disconnects
 
@@ -225,13 +258,13 @@ if status == 0: # Disconnected
 The `_intentional_disconnect` flag distinguishes a deliberate client-side logout from an
 unexpected server-side drop — only the latter shows the ConnectionLost screen. Confirming that
 screen sends the player back to the main menu, which re-runs the whole handshake on the next
-"Play" press.
+**Sign in** press.
 
 Once authenticated, `ConnectionManager` sends a `Ping` every 10 s (`PingTimer`) and stops on
 disconnect. The zone closes a connection that sends nothing for 30 s with
 `Disconnected("IDLE_TIMEOUT")`, so the ping is what keeps an idle player connected. The time from
 `Ping` to `Pong` is kept in `ConnectionManager.rtt_ms` (-1 before the first pong). The server side
-of this is in [server Networking](/docs/server/networking#liveness-and-backpressure).
+of this is in [server Networking](/docs/server/architecture/networking/#liveness-and-backpressure).
 
 The client itself does not detect a dead server faster than TCP does: it notices a lost
 connection when the stream errors or closes.

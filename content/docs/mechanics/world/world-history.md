@@ -4,7 +4,7 @@ weight: 1050
 description: The thousand years before play begins - peoples, wars, families, gods, world bosses and relics - and what each of them leaves in the world for players to find.
 ---
 
-{{< alert context="warning" text="**Partly built.** The history and what the world keeps of it run today. Quests from the history and books are design. The server side is on [History Generation](/docs/server/history-generation/)." />}}
+{{< alert context="warning" text="**Partly built.** The history and what the world keeps of it run today. Quests from the history and books are design. The server side is on [History Generation](/docs/server/world/history-generation/)." />}}
 
 Every world gets a thousand years of history before the first player arrives. The world generator plays it out on the
 land it just made: peoples settle, grow, fight, pray, and fall. When play begins, the history is over, but everything
@@ -108,7 +108,7 @@ A battlefield does not refill. What is picked up or dug up is gone until the nex
 
 At night, from 22:00 to 4:00, the dead rise on every battlefield. When the day comes they fade out. Their level
 follows the region, so a battlefield in quiet farmland holds weak spirits, and one in the deep wild holds the
-[Fallen Knight](/docs/mechanics/bestias/bestia-list/) and worse. A field where more fell sends a bigger pack: two,
+[Fallen Knight](/docs/mechanics/bestias/bestia-database/) and worse. A field where more fell sends a bigger pack: two,
 and one more for every 500 dead, up to six.
 
 Four species rise on battlefields and nowhere else:
@@ -248,7 +248,7 @@ raise wards against it or are abandoned to it. Seers walk out to the Wounds and 
 
 Townsfolk know the history of their own town and of the places around it. Famous events are known everywhere. Older
 events are known by fewer people, often only by the oldest household in town. See
-[Dialog](/docs/server/dialog/) for how a person's knowledge is chosen.
+[Dialog](/docs/server/npcs/dialog/) for how a person's knowledge is chosen.
 
 ## Hearsay and Legends
 

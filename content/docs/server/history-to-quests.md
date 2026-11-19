@@ -24,7 +24,7 @@ systems work one after the other:
 # 1. The History
 
 The world generator plays out a thousand years on the places where towns can stand
-([History Generation](/docs/server/history-generation/)). The result is the **chronicle**: a list of events with
+([History Generation](/docs/server/world/history-generation/)). The result is the **chronicle**: a list of events with
 the peoples, towns, people, gods, artifacts and world bosses they happened to. It is a set of facts, not prose.
 The same seed always gives the same history.
 
@@ -47,14 +47,14 @@ The history is not only told. It leaves things a player can walk to
 | Treasure caches         | Buried at history sites; a site with an artifact holds a splendid one              |
 | Relics                  | A dug artifact is an item named from the chronicle, with its own history           |
 | Forts, mines, shrines   | Monasteries, lighthouses, cave hoards and Wounds are placed the same way           |
-| What people say         | [Townsfolk](/docs/server/dialog/) tell the events of their town, legends and rumours |
+| What people say         | [Townsfolk](/docs/server/npcs/dialog/) tell the events of their town, legends and rumours |
 
 A townsperson who tells an event of the chronicle teaches it. The game keeps what each player has learned in the
 **fact store**, so a quest can ask for it later.
 
 # 3. Quests
 
-The **quest core** ([Quests](/docs/server/quests/)) only keeps records: a quest, its steps, who took it, how far
+The **quest core** ([Quests](/docs/server/gameplay/quests/)) only keeps records: a quest, its steps, who took it, how far
 each player is. It does not know where a quest comes from. Two sources make quests: players, on the blackboard,
 and the world, through the [Quest Manager](/docs/server/quest-manager/).
 

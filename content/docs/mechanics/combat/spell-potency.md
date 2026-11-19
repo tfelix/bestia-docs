@@ -176,7 +176,7 @@ resistance. [Immunities](/docs/mechanics/combat/status-effects/#immunities) stay
 
 ## Concealment and Detection
 
-HIDDEN, CLOAKED and [Suppress Aura](/docs/mechanics/combat/attack-list/#suppress-aura) take the Potency of the one who
+HIDDEN, CLOAKED and [Suppress Aura](/docs/mechanics/combat/attack-database/#suppress-aura) take the Potency of the one who
 hid. A detecting skill finds a concealed target only within part of its range:
 
 ```text

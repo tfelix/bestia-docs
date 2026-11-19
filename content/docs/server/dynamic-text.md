@@ -7,7 +7,7 @@ description: "Design for text that is written per world - LLM prose for quests, 
 {{< alert context="info" text="**Built** for quest texts and epitaphs, in English and German. The text job is off by default. Books and the other kinds of lore text are not built." />}}
 
 Most text in Bestia is a **template**: the server sends a key and typed arguments, and the client builds the
-sentence in its own language (see [Saying it in another language](/docs/server/dialog/#saying-it-in-another-language)).
+sentence in its own language (see [Saying it in another language](/docs/server/npcs/dialog/#saying-it-in-another-language)).
 Text that is written for one world cannot work this way. The legend of a blade, an epitaph or a book does not exist
 in the client's translation files.
 
@@ -45,7 +45,7 @@ A body is prose with the same `{placeholders}` as a template.
 - A value that changes at runtime, or that the client names itself, stays a placeholder: an amount, an item, a
   species, a player.
 - A name from the chronicle is written into the body. Each language has its own form of the name, see
-  [Names in Other Languages](/docs/server/name-generation/#names-in-other-languages).
+  [Names in Other Languages](/docs/server/world/name-generation/#names-in-other-languages).
 
 A text can be written before the game knows a name in it. Then the brief lists the placeholder and says what it
 stands for: `{town}`, the name of the town the news must be carried to. The writer is told to put it where the
@@ -77,7 +77,7 @@ The zone keeps the bodies in a table of the world. It is wiped with the world.
 GET /v1/companion/texts/{textId}/{locale}
 ```
 
-The [api-server](/docs/server/api-server/) serves the body. It asks the zone over the bus, keeps the answer, and
+The [api-server](/docs/server/services/api-server/) serves the body. It asks the zone over the bus, keeps the answer, and
 tells the caller to keep it too. This is the same pattern as guild emblems.
 
 - When the language is missing, the English body is sent. The `Content-Language` header names the language of

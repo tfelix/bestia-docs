@@ -1,4 +1,4 @@
-# Every bestia species of the game, the source of the Bestia List page and of zone-server's mob YAMLs.
+# Every bestia species of the game, the source of the Bestia Database page and of zone-server's mob YAMLs.
 # tools/bestia_export.py runs the Bestia Blueprint Calculator on each row and writes the mob YAML.
 #
 # tier, role, element, kind and size are the calculator's inputs, see data/bestia_blueprint.yaml. element

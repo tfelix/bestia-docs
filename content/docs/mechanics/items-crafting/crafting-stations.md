@@ -129,7 +129,7 @@ The worker is picked in the queue panel: the master or one of their Bestias. A B
 station, and it strays no further than 2 m from it. Its own AI walks it back after a fight or a meal. It stays until
 another worker is picked.
 
-[Bestia Orders](/docs/mechanics/bestias/bestia-orders/#craft) (planned) add a third choice, **any free crafter**: the
+[Bestia AI](/docs/mechanics/bestias/bestia-ai/#craft) (planned) add a third choice, **any free crafter**: the
 first idle Bestia whose job is Craft takes the station over. They also let a station pay its ingredients from a camp
 chest next to it, which is how the Companion App queues work while you are away.
 
