@@ -171,7 +171,7 @@ Masters and their Bestias get stamina back by themselves **only while they rest*
 - Rest brings stamina back to **30%** of the maximum at most. Food fills it further.
 - Rest gives half of the rate below.
 - Rest gives nothing while the body is **Worn out**, or while the weather is too cold or too hot for it, see
-  [Weather and Bestia](/docs/mechanics/weather-and-bestia/).
+  [Weather and Bestia](/docs/mechanics/bestias/weather-and-bestia/).
 
 Wild creatures recover at the full rate, at any time.
 
@@ -182,7 +182,7 @@ FinalSTAR = floor(STAR * (1 + STARMod * 0.01))
 ```
 
 `STARMod` is a percentage bonus contributed by gear, buffs, and passive skills. For a bestia, the weather it likes or
-dislikes also adds to it, see [Weather and Bestia](/docs/mechanics/weather-and-bestia/#weather-likes-and-dislikes).
+dislikes also adds to it, see [Weather and Bestia](/docs/mechanics/bestias/weather-and-bestia/#weather-likes-and-dislikes).
 
 ## Hit Rate - HIT
 
@@ -204,7 +204,7 @@ FLEE = floor((100 + BaseLv + AGI + Floor(WIL ÷ 5) + FleeModSum) * FleeModPerc)
 
 ## Critical Hit - CRIT
 
-The Critical Hit rating, which increases damage by (40 + CRIT)%. Offensive attacks do not take CRIT into account except for a few exceptions. Critical Hit also ignores Flee rate and both kinds of defense, [hard](/docs/server/battle/#physical-attacks) and soft. Critical Hit Rate is doubled when wielding a Katar type weapon. Critical Hit rate is reduced based on the enemy's Critical Hit Shield.
+The Critical Hit rating, which increases damage by (40 + CRIT)%. Offensive attacks do not take CRIT into account except for a few exceptions. Critical Hit also ignores Flee rate and both kinds of defense, [hard](/docs/server/gameplay/battle/#physical-attacks) and soft. Critical Hit Rate is doubled when wielding a Katar type weapon. Critical Hit rate is reduced based on the enemy's Critical Hit Shield.
 
 ```text
 CRIT = WIL ÷ 3 + Bonus
@@ -214,7 +214,7 @@ CRIT = WIL ÷ 3 + Bonus
 
 ## Soft Defense - SDEF
 
-Soft defense, also known as "VIT" defense, reduces incoming physical damage directly, on top of the [hard defense](/docs/server/battle/#physical-attacks) granted by armor and other equipment. It uses the player formula of Ragnarok Online (pre-renewal): half of VIT, plus a random part that is rolled for every hit.
+Soft defense, also known as "VIT" defense, reduces incoming physical damage directly, on top of the [hard defense](/docs/server/gameplay/battle/#physical-attacks) granted by armor and other equipment. It uses the player formula of Ragnarok Online (pre-renewal): half of VIT, plus a random part that is rolled for every hit.
 
 ```text
 SoftDEF = floor(VIT / 2) + rnd(0 … floor(VIT × (VIT − 15) / 150))

@@ -6,7 +6,7 @@ description: "Design of the QuestManager - how the zone plans quests from the wo
 
 {{< alert context="info" text="**Built.** All steps of the [build order](#build-order) are built. What is still missing is listed on [From History to Quests](/docs/server/history-to-quests/#what-is-built)." />}}
 
-The [quest core](/docs/server/quests/) keeps quests, but only players make them, on the
+The [quest core](/docs/server/gameplay/quests/) keeps quests, but only players make them, on the
 [blackboard](/docs/mechanics/towns-trade/blackboard/). The **QuestManager** is the part that lets the world make
 quests. It has three goals:
 
@@ -29,7 +29,7 @@ These rules were decided before the design. Everything below follows from them.
 | Text before play    | All text is planned at world creation. See [Dynamic Text](/docs/server/dynamic-text/)                          |
 | Unique means a race | Everyone may try for a unique prize. The first one takes it; the others get a follow-up                        |
 | Endings are real    | An ending writes a world fact, changes the thing itself and changes how people see the player                  |
-| Nothing is minted   | Coins come from money a town really has, see [Money Supply](/docs/server/money-supply/)                        |
+| Nothing is minted   | Coins come from money a town really has, see [Money Supply](/docs/server/settlements/money-supply/)                        |
 
 # Overview
 
@@ -53,10 +53,10 @@ how urgent it is.
 
 | Source   | What it reads                                                             | When                                       | Quests                             |
 | -------- | ------------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------- |
-| Threads  | The [open threads](/docs/server/history-generation/) of the chronicle     | At world creation, and when a thread opens | Unique and personal history quests |
-| Shortage | The settlement ledger of the [economy](/docs/server/economy/)             | Each director run                          | Local shared deliveries            |
+| Threads  | The [open threads](/docs/server/world/history-generation/) of the chronicle     | At world creation, and when a thread opens | Unique and personal history quests |
+| Shortage | The settlement ledger of the [economy](/docs/server/settlements/economy/)             | Each director run                          | Local shared deliveries            |
 | Damage   | The destroyed buildings of a town                                         | Each director run                          | Local shared repairs               |
-| Rumours  | The [rumour ledger](/docs/server/dialog/#recent-events-the-rumour-ledger) | Each director run                          | Carry news to the next town        |
+| Rumours  | The [rumour ledger](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger) | Each director run                          | Carry news to the next town        |
 
 A seed from the live world is dropped when its cause is gone: the stock recovered, somebody repaired the building.
 
@@ -179,7 +179,7 @@ The **director** runs off the tick, every five minutes and once at start. It dec
 
 ## News that stopped on the way
 
-A [rumour](/docs/server/dialog/#recent-events-the-rumour-ledger) reaches the towns inside its reach and goes no
+A [rumour](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger) reaches the towns inside its reach and goes no
 further by itself. This quest moves it on.
 
 - **Cause.** A town talks of big news, a slain boss or a fallen town, and a standing town within 40 km has not
@@ -209,7 +209,7 @@ unique prize is one quest and a race.
 
 | Giver       | How it offers                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Townsfolk   | A new topic in the [conversation](/docs/server/dialog/) with an action option to accept. Built. A player the town gives the cold shoulder never sees it       |
+| Townsfolk   | A new topic in the [conversation](/docs/server/npcs/dialog/) with an action option to accept. Built. A player the town gives the cold shoulder never sees it       |
 | Found thing | A **carrier**: a prop or an item with a text, such as an epitaph or a letter. Reading it teaches a fact and puts the lead into the quest log                  |
 | Blackboard  | A town's request in the same list as the player postings, shown first. Built for shortages and repairs                                                        |
 
@@ -287,7 +287,7 @@ An ending runs a small closed set of effects:
 | World fact   | Appends an event to the living chronicle and posts a rumour          |
 | Move thing   | Puts the object where the ending says: the relic into the temple     |
 | Repair thing | Restores the damaged building                                        |
-| Standing     | Changes [honor](/docs/server/honor/) and the regard of the household |
+| Standing     | Changes [honor](/docs/server/gameplay/honor/) and the regard of the household |
 | Reward       | Pays coins, items, facts and experience                              |
 
 A new world fact is also a new seed. So the ending of one quest is the start of the next one.
@@ -337,7 +337,7 @@ This is the first quest shape to be built. A genesis world has about 13 lost art
 
 # Open for a Cluster
 
-Today there is one zone. The [cluster path](/docs/server/cluster-path/) is not part of this work, but the design
+Today there is one zone. The [cluster path](/docs/server/architecture/cluster-path/) is not part of this work, but the design
 keeps to these rules so it does not block it:
 
 - All truth is in database rows of the world. What a zone holds in memory is a cache for the masters it plays.

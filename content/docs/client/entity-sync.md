@@ -57,7 +57,7 @@ at most 24 tiles at a time, because the server cuts a path at the first step it 
 The pilot sends the next leg while the current one is still walked: when the remaining steps drop
 to one round trip (`ConnectionManager.rtt_ms`, from the ping) times the speed, plus two. The leg
 starts next to the walk's last tile and goes out with `append = true`, so the server adds it to
-the walk under way (see [server Networking](/docs/server/networking#movement-requests)). The entity
+the walk under way (see [server Networking](/docs/server/architecture/networking/#movement-requests)). The entity
 therefore walks on without stopping. If the server refuses the leg, the walk ends and the pilot
 sends a fresh one from where the entity stands.
 

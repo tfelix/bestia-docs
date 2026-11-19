@@ -11,7 +11,7 @@ clickable node.
 
 # MouseManager
 
-`src/Manager/mouse_manager.gd` is an autoload holding `current_state: MouseState`. Clickable things report discrete events —
+`src/Game/Mouse/mouse_manager.gd` is a node in `Game/Game.tscn`, reached with `MouseManager.get_instance()`, holding `current_state: MouseState`. Clickable things report discrete events —
 `object_clicked`, `on_object_hover`, `on_ground_input_event` — and any code that needs "what's
 under the mouse right now" can call `get_floor_hit_at_mouse()` (a raycast filtered to the
 `"floor"` group). It also owns entity selection (`select_entity`, `entity_selected` signal) and
@@ -55,7 +55,7 @@ sequenceDiagram
    (`bestia_visual.gd`):
    ```gdscript
    func _on_area_3d_input_event(_camera, event, event_position, _normal, _shape_idx) -> void:
-       MouseManager.object_clicked(self, event, event_position)
+       MouseManager.get_instance().object_clicked(self, event, event_position)
    ```
 2. **Dispatch**: `MouseManager.object_clicked()` forwards to the active state's
    `handle_object_clicked`.
@@ -76,7 +76,7 @@ default state, ending in `ConnectionManager.activate_skill()` /`ActivateSkillCMS
 
 # MouseMarker
 
-`src/Game/MouseMarker/mouse_marker.gd` is the always-visible ground-tile cursor, snapped to the 1m tile under the mouse. Only shown in the
+`src/Game/Mouse/mouse_marker.gd` is the always-visible ground-tile cursor, snapped to the 1m tile under the mouse. Only shown in the
 default mouse state — targeting states replace it with their own indicator
 (`AOECastIndicator`/`EntitySnapIndicator`, see [World & Terrain](/docs/client/world-terrain) for
 how the underlying floor raycast works and [UI Overview](/docs/client/ui-overview) for VFX like

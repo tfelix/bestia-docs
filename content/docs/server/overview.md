@@ -1,7 +1,7 @@
 ---
 weight: 10
 title: Overview
-description: Technical map of Bestia's server side — independent Kotlin/Spring Boot services, how they split responsibilities, and where every subsystem lives.
+description: Technical map of Bestia's server side — independent Kotlin/Spring Boot services, how they split responsibilities, the modules of the monorepo, and where every subsystem is documented.
 ---
 
 The server side of Bestia is **not** Godot — Godot only exists on the client
@@ -12,8 +12,8 @@ JVM services with no shared database:
   touches game state.
 - **`zone-server`** — the actual game: a Netty TCP socket, a hand-rolled ECS running a fixed-tick
   simulation loop, world generation/streaming, AI, combat, inventory, party and chat. It runs no web server.
-- **`api-server`** — the world's HTTP face: the [API Server](/docs/server/api-server) behind the companion app,
-  and the game client's map. It asks the zone for everything over a message bus in the zone's Valkey.
+- **`api-server`** — the world's HTTP face: the [API Server](/docs/server/services/api-server/) behind the companion
+  app, and the game client's map. It asks the zone for everything over a message bus in the zone's Valkey.
 
 ```mermaid
 graph LR
@@ -39,20 +39,23 @@ graph LR
 Trust between login and zone is carried in a signed JWT. There is no shared database and no service
 discovery between `login-server` and `zone-server`. The one message between them goes from login to zone,
 over the zone's Valkey, to kick an account. The API Server sends GM actions to the login server over the same
-Valkey. See [Authentication](/docs/server/authentication) for the full handoff, the GM actions and the kick.
+Valkey. See [Authentication](/docs/server/services/authentication) for the full handoff, the GM actions and the kick.
+
+To run all of this on your own machine, follow the [Quickstart](/docs/quickstart/).
 
 # Tech stack
 
-| Concern                       | Technology                                                                                                                         |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Language / runtime            | Kotlin on the JVM, both servers are Spring Boot applications                                                                       |
-| Client transport              | Raw TCP (Netty), length-prefixed [Protocol Buffers](/docs/server/networking)                                                       |
-| Login transport               | HTTPS REST + JSON                                                                                                                  |
-| Persistence                   | MariaDB via JPA; the zone has no migrations yet (`ddl-auto: update`), tests run on in-memory H2                                    |
-| Game loop                     | Custom [ECS](/docs/server/ecs), single dedicated tick thread, default 20 Hz                                                        |
-| Metrics                       | Micrometer, scraped as Prometheus text from a loopback port — see [Metrics and Logs](/docs/server/observability)                   |
-| World generation              | Standalone `worldgen` Gradle module, invoked at boot — see [World Generation](/docs/server/world-generation)                       |
-| Wire protocol source of truth | `bnet-messages`, a Gradle module generating both the Kotlin (server) and C# (client) protobuf classes from the same `.proto` files |
+| Concern                       | Technology                                                                                                                                   |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Language / runtime            | Kotlin on the JVM, all three servers are Spring Boot applications                                                                            |
+| Client transport              | Raw TCP (Netty), length-prefixed [Protocol Buffers](/docs/server/architecture/networking/)                                                   |
+| Login and API transport       | HTTPS REST + JSON; the companion app also gets a WebSocket                                                                                   |
+| Bus between the servers       | Valkey streams and channels, owned by the zone (`bus` module)                                                                                |
+| Persistence                   | MariaDB via JPA, one database per server; the zone has no migrations yet (`ddl-auto: update`) — see [Persistence](/docs/server/architecture/persistence/) |
+| Game loop                     | Custom [ECS](/docs/server/architecture/ecs/), single dedicated tick thread, default 20 Hz                                                    |
+| Metrics                       | Micrometer, scraped as Prometheus text from a loopback port — see [Metrics and Logs](/docs/server/services/observability/)                   |
+| World generation              | Standalone `worldgen` Gradle module, invoked at boot — see [World Generation](/docs/server/world/world-generation/)                          |
+| Wire protocol source of truth | `bnet-messages`, a Gradle module generating both the Kotlin (server) and C# (client) protobuf classes from the same `.proto` files           |
 
 This corrects an older version of these docs, which described an Akka actor-cluster with a
 Cassandra/MariaDB backend. That design was abandoned; nothing in the current codebase uses Akka,
@@ -60,58 +63,87 @@ Cassandra, or a graph database.
 
 # Repository layout
 
-The server code lives in the `bestia-behemoth` monorepo (Gradle multi-module,
-`settings.gradle`), alongside the client:
+The server code lives in the `bestia-behemoth` monorepo (Gradle multi-module, `settings.gradle`),
+alongside the client:
 
-| Module          | Role                                                                                                             |
-| --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `zone-server`   | The game server: sockets, ECS, AI, combat, world                                                                 |
-| `login-server`  | Stateless REST auth service                                                                                      |
-| `bnet-messages` | Protobuf message contracts — the wire format shared by client and server                                         |
-| `shared`        | A handful of Kotlin types shared by the servers (`Role`, `Authority`, `KickReason`) — **not** a shared database  |
-| `worldgen`      | Standalone terrain/world generation pipeline, consumed by `zone-server` at boot                                  |
-| `api-server`   | REST and WebSocket for the companion app, and the game client's map — see [API Server](/docs/server/api-server) |
-| `bus`           | The contract and Valkey transport between zone, api-server and login-server                                     |
-| `companion-app` | The companion web app (SvelteKit PWA) — see [Companion App](/docs/mechanics/companion-app/)                      |
-| `bestia-client` | The Godot (C#/GDScript) game client — see the [client docs](/docs/client/overview)                               |
+| Module          | Role                                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `zone-server`   | The game server: sockets, ECS, AI, combat, world                                                                             |
+| `login-server`  | REST auth with passkeys — see [Authentication](/docs/server/services/authentication/)                                       |
+| `api-server`    | REST and WebSocket for the companion app, and the game client's map — see [API Server](/docs/server/services/api-server/)   |
+| `bus`           | The contract and Valkey transport between zone, api-server and login-server                                                  |
+| `bnet-messages` | Protobuf message contracts — the wire format shared by client and server                                                     |
+| `shared`        | A handful of Kotlin types shared by the servers (`Role`, `Authority`, `KickReason`) — **not** a shared database              |
+| `worldgen`      | Standalone terrain/world generation pipeline, consumed by `zone-server` at boot                                              |
+| `companion-app` | The companion web app (SvelteKit PWA, npm; not a Gradle subproject) — see [Companion App](/docs/mechanics/companion-app/)    |
+| `bestia-client` | The Godot (C#/GDScript) game client (separate build, not a Gradle subproject) — see the [client docs](/docs/client/overview) |
 
-# Subsystems
+# The sections
 
-| Page                                              | Covers                                                                                                 |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| [Architecture](/docs/server/architecture)         | Module layout, the boot sequence, and how the pieces below fit together                                |
-| [Networking](/docs/server/networking)             | The Netty pipeline, the `Envelope` protobuf wire format, and inbound/outbound message dispatch         |
-| [Authentication](/docs/server/authentication)     | `login-server`'s two login paths, JWT issuance, and the zone-side handoff                              |
-| [Entity Component System](/docs/server/ecs)       | The hand-rolled ECS: `World`, component stores, the parallel-wave scheduler, and area-of-interest sync |
-| [Metrics and Logs](/docs/server/observability)    | What the zone measures about itself, where to scrape it, and how to add a meter                        |
-| [Artificial Intelligence](/docs/server/ai)        | The live Utility AI → GOAP → Behavior Tree pipeline that drives NPCs                                   |
-| [Battle System](/docs/server/battle)              | Attack resolution, damage calculators, status effects, and the skill/status scripting hooks            |
-| [Questing](/docs/server/quests)                   | Runtime quest records, kill tracking and the blackboard — **partly built**, generated quests are design   |
-| [Economy Simulation](/docs/server/economy)        | Design document for an NPC-side economy — **not implemented** yet                                      |
-| [Townsfolk & Settlement Simulation](/docs/server/townsfolk) | Design document for inhabited settlements: occupations, daily schedules and a damageable economy — **not implemented** yet |
-| [World Generation](/docs/server/world-generation) | The `worldgen` pipeline (tectonics through settlements) and chunk streaming to clients                 |
-| [Scripting](/docs/server/scripting)               | The real skill/status-effect/equipment script registries                                               |
+**[Architecture](/docs/server/architecture/)** — how the zone-server runs.
 
-A few smaller systems exist and work but don't have their own page yet: **party**, **guild** and **chat**
-(`zone-server/.../party/`, `.../guild/`, `.../chat/`) follow the same CMSG/handler pattern as everything else
-(the rules they enforce are on [Parties & Guilds](/docs/mechanics/society/party-guild)), and
-**items/inventory/equipment/loot** (`.../item/`) back the battle and economy pages without a
-dedicated write-up.
+- [Boot Sequence & Code Layout](/docs/server/architecture/code-layout/): the ordered boot runners, and the slices and tiers the code is cut into
+- [Persistence](/docs/server/architecture/persistence/): the three databases, and how the zone writes without blocking the tick
+- [Threads and the Tick](/docs/server/architecture/threading/): the tick thread that owns the world, the inbox, leases and the DB executor
+- [Entity Component System](/docs/server/architecture/ecs/): `World`, component stores, the wave scheduler and area of interest
+- [Networking](/docs/server/architecture/networking/): the Netty pipeline, the `Envelope` wire format and message dispatch
+- [Scripting](/docs/server/architecture/scripting/): the script registries behind skills, status effects, items and equipment
+- [Path to a Cluster](/docs/server/architecture/cluster-path/) and [Spatial Cells](/docs/server/architecture/spatial-cells/): how the zone could grow past one process — design only
+
+**[Services & Operations](/docs/server/services/)** — everything around the zone.
+
+- [Authentication](/docs/server/services/authentication/): passkeys, tokens, the zone's own check, bans and kicks
+- [API Server](/docs/server/services/api-server/): the companion app's REST API and WebSocket, push notifications and the map
+- [Metrics and Logs](/docs/server/services/observability/): what the zone measures about itself and how to add a meter
+- [Releases and Deployment](/docs/server/services/releases/): cutting a release and running it on one host
+
+**[World](/docs/server/world/)** — the terrain and its story.
+
+- [World Generation](/docs/server/world/world-generation/): the worldgen pipeline from plate tectonics through settlements
+- [Chunk Storage & Streaming](/docs/server/world/chunk-storage/): what is stored and what is regenerated, and how a chunk reaches the client
+- [Chunk Caching](/docs/server/world/chunk-caching/): the hot and encoded chunk caches
+- [Structure Collision](/docs/server/world/structure-collision/): how player-built structures block movement, sight and water
+- [History Generation](/docs/server/world/history-generation/) and [Name Generation](/docs/server/world/name-generation/): the thousand years before play, and the names of everything in it
+
+**[Gameplay Systems](/docs/server/gameplay/)** — rules the zone enforces.
+
+- [Battle System](/docs/server/gameplay/battle/), [Item Stats](/docs/server/gameplay/item-stats/), [Item Enchantments](/docs/server/gameplay/item-enchantments/), [Honor](/docs/server/gameplay/honor/), [Questing](/docs/server/gameplay/quests/) and [Chat Commands](/docs/server/gameplay/chat-commands/)
+
+**[NPCs & AI](/docs/server/npcs/)** — who lives in the world, and how they think.
+
+- [Artificial Intelligence](/docs/server/npcs/ai/): the GOAP and behaviour-tree pipeline behind every creature
+- [Long-Distance Travel](/docs/server/npcs/long-distance-travel/): journeys of masters, bestias and NPCs across the world
+- [Townsfolk AI](/docs/server/npcs/townsfolk-ai/): occupations, daily schedules, homes and workplaces
+- [Dialog & NPC Conversation](/docs/server/npcs/dialog/): stateless conversations, what a person knows, rumours
+
+**[Settlements & Economy](/docs/server/settlements/)** — the towns as a simulation.
+
+- [Settlement Simulation](/docs/server/settlements/settlement-simulation/): the simulation tiers, the ledger and its invariants
+- [Economy Simulation](/docs/server/settlements/economy/) and [Money Supply](/docs/server/settlements/money-supply/): treasuries, the NPC gold pool and how much gold a world holds
+
+# Not documented yet
+
+These systems exist and work but have no server page of their own. Most follow the same CMSG/handler pattern
+as everything else, and the rules they enforce are on the matching [Design Guidelines](/docs/mechanics/) page:
+
+- party, guild and chat (`party/`, `guild/`, `chat/`)
+- items, inventory, equipment and loot (`item/`)
+- crafting and work EXP (`crafting/`, `workexp/`), fishing (`fishing/`)
+- capture and breeding of bestias (`capture/`, `breeding/`)
+- movement and route planning (`movement/`, `navigation/`, `travel/`)
+- spawning of wild creatures, dens and world bosses (`spawn/`, `worldboss/`)
+- weather and world time on the server (`weather/`, `world/`)
+- the map, charts and the notebook (`cartography/`, `notebook/`, `poi/`)
+- mail, trade, stalls and auctions (`postal/`, `trade/`, `auction/`)
 
 # Known gaps
 
 Worth knowing before you go looking for something that isn't there:
 
-- **Quests, NPCs and the economy don't exist in code.** The design docs are kept because the design
-  work is good, but there is no quest, no shop, no currency and no town inhabitant in `zone-server`
-  today — settlements are generated in full and stand empty.
 - `AuthenticationSuccess.permissions` is defined in the protobuf schema but never populated — there's
   an explicit `TODO` for it in `ClientMessageHandler`.
-- Account ban status (`AccountStatus`, `bannedUntil` on `login-server`) is modeled but never checked
-  during login.
+- Login and zone share one HMAC secret for the login token. It is meant to become an asymmetric key pair
+  (the login-server signs, the zones only verify) before production.
 - A **destroyed building never comes back**: no building kind has a regrowth time, so its divergence
   row is terminal and the loss survives every future boot. Tracked in
-  [Townsfolk](/docs/server/townsfolk/#known-blockers).
-- Both servers' JWT secrets (and login-server's Ethereum RPC/contract config) are still the
-  development placeholder values in `application.yml` — not a concern for local dev, but not
-  something to carry into a real deployment unexamined.
+  [Settlement Simulation](/docs/server/settlements/settlement-simulation/#known-blockers).

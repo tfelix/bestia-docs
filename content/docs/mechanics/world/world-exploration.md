@@ -10,7 +10,7 @@ charting new territory is how players uncover unique resources, stumble on new i
 behind how those items came to be. Over time the entire world is meant to be mapped collectively by the playerbase, and
 anyone can check that collective progress by viewing the shared world map online.
 
-{{< alert context="info" text="This page covers the player-facing exploration and mapping loop. For how the underlying terrain, biomes and navigation graph are generated in the first place, see the server-side [World Generation](/docs/server/world-generation) page." />}}
+{{< alert context="info" text="This page covers the player-facing exploration and mapping loop. For how the underlying terrain, biomes and navigation graph are generated in the first place, see the server-side [World Generation](/docs/server/world/world-generation/) page." />}}
 
 A charted map isn't just a picture of the world — it unlocks concrete gameplay:
 

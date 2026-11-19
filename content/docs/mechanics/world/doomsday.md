@@ -23,7 +23,7 @@ Orders benefit**. Every Order has a reason to stay engaged through the endgame. 
 
 This cycle is what keeps the world fresh. Whether it is lost or saved, every world ends, and a new one is generated
 with new biomes, new landscapes and a new history. A full cycle takes about one to two years of real time. For the
-world generation itself, see the [server documentation](/docs/server/world-generation).
+world generation itself, see the [server documentation](/docs/server/world/world-generation).
 
 A threat does not have to be seen directly. A flood or a blight can change a region far away without most players
 noticing, and still change the world for good. A subtle fear of what is creeping up should always haunt players.

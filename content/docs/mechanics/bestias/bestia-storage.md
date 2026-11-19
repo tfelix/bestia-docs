@@ -80,7 +80,7 @@ carries. When it goes in, **all** its items drop where it stood, the worn gear t
 ## In the Storage
 
 A stored Bestia does not change. Its HP, mana, stamina and status effects stay as they were. Its
-[orders](/docs/mechanics/bestias/bestia-orders/) are cleared.
+[orders](/docs/mechanics/bestias/bestia-ai/) are cleared.
 
 **Release.** A stored Bestia can be released for good, after a confirmation. It does not come back.
 

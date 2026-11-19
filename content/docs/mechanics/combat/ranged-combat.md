@@ -73,7 +73,7 @@ regular arrows and one material. The skill's level decides which they can make.
 
 The chance to poison or stun is rolled against the target's resistance like any other
 [status effect](/docs/mechanics/combat/status-effects/#resist). An element can heal what it cannot hurt: a poison or
-shadow arrow restores an undead target instead, see the [element table](/docs/server/battle/#element-heals).
+shadow arrow restores an undead target instead, see the [element table](/docs/server/gameplay/battle/#element-heals).
 Boulderkin and Crag Rams drop the Earth Crystal. The [Item Database](/docs/mechanics/items-crafting/item-database/?category=ammo) lists
 every kind of ammunition.
 

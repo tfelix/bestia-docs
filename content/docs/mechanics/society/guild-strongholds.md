@@ -63,7 +63,7 @@ A sleeping seed is ordinary ground. Anybody may dig or build there. When it spro
 ## Names
 
 Every seed has a name of its own, as Ragnarok Online's castles do. The world's
-[name generator](/docs/server/name-generation/) makes it in the language of the people who live nearest. A
+[name generator](/docs/server/world/name-generation/) makes it in the language of the people who live nearest. A
 Stronghold keeps its seed's name, whoever holds it.
 
 ## The Legend of the Golden Stone
@@ -131,7 +131,7 @@ A guild may found a Stronghold only while it holds none. Every further Stronghol
 1. A member whose rank may use guild skills stands on the core of a discovered, awake seed that no guild holds and
    clicks the sprout.
 2. They confirm, and plant an **Empyrite site**. They pay `10,000` coins from their own purse, which go back to the
-   [world reserve](/docs/server/money-supply/). The server sets the price; it may rise later.
+   [world reserve](/docs/server/settlements/money-supply/). The server sets the price; it may rise later.
 3. Members work on the site for **30 min** in total. Anybody of the guild may help.
 4. When the work is done, the Empyrite stands. The grounds are the guild's.
 
@@ -188,7 +188,7 @@ defend them all.
 # Investment
 
 Any member can invest **coins** at the Empyrite. Invested coins go back to the
-[world reserve](/docs/server/money-supply/). The Stronghold has three **tracks**, and each has levels `0` to `10`:
+[world reserve](/docs/server/settlements/money-supply/). The Stronghold has three **tracks**, and each has levels `0` to `10`:
 
 | Track       | Each level gives                                                          |
 | ----------- | ------------------------------------------------------------------------- |

@@ -66,7 +66,7 @@ The contents are rolled when the cache is dug, not when the world is generated.
 | --------------- | ----------------------------------------------------------------------------------- |
 | Coins           | Gold coins. See [Coins](#coins).                                                    |
 | Raw valuables   | Rough gems, rough rubies, gold ore and similar stackable goods                      |
-| Gear            | Equipment with [random stats](/docs/server/item-stats/), at the level of the region |
+| Gear            | Equipment with [random stats](/docs/server/gameplay/item-stats/), at the level of the region |
 | Relic           | Only at a site where the chronicle buried one                                       |
 
 ## The Top Item
@@ -79,7 +79,7 @@ A cache with a relic always gives the relic. Its top slot is an extra roll on to
 
 ## Coins
 
-The world has a fixed coin supply (see [Money Supply](/docs/server/money-supply/)). A cache does not print new coin:
+The world has a fixed coin supply (see [Money Supply](/docs/server/settlements/money-supply/)). A cache does not print new coin:
 its coins are withdrawn from the world reserve when it is dug. When the reserve runs low, caches give less coin.
 
 | Tier     | Coins          |

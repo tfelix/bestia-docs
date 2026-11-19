@@ -91,7 +91,7 @@ Old portals stand in the wild. Once they are marked, a guild in the big city can
 - **What changes.** The portal is on the map for everybody. An NPC in the big city sends a player to a marked
   portal for a fee. The player picks the portal on the map. The fee goes to the town's treasury.
 - **Missing.** Portals as places of the world. The travel NPC and its map picker. A link to
-  [long-distance travel](/docs/server/long-distance-travel/), so the two do not make each other pointless.
+  [long-distance travel](/docs/server/npcs/long-distance-travel/), so the two do not make each other pointless.
 - **Open.** Is travel one way only? Can a portal be lost again?
 
 ## Help on the fields
