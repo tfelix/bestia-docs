@@ -88,7 +88,7 @@ General guidelines when Bestia are learning attacks from level ups:
 - **From Lv. 1–100**, a Bestia should learn **about 20** attacks.
 - Around **15 attacks** are learned between **Lv. 1–70**, and the last 5 (the most powerful ones) **between Lv. 71–100**.
 
-An overview of the attacks themselves lives on the [Attack List](/docs/mechanics/combat/attack-list) page.
+An overview of the attacks themselves lives on the [Attack Database](/docs/mechanics/combat/attack-database) page.
 
 # Breeding
 
@@ -127,7 +127,7 @@ The owner opens the farm, picks the two parents and puts in one
 Carpentry Lv. 1 from a reed stalk, a soft fur and a feather.
 
 1. **Travel.** The parents walk to the farm on their own, from wherever they are, like a Bestia
-   [sent somewhere](/docs/server/long-distance-travel/). Nothing is used up yet.
+   [sent somewhere](/docs/server/npcs/long-distance-travel/). Nothing is used up yet.
 2. **Breeding.** When both have arrived, the bundle is used up and the timer starts. The parents stay near the farm. They
    can still be attacked.
 3. **Egg.** When the timer ends, the farm holds an egg. It holds it until the owner takes it out. While an egg waits, no
@@ -322,7 +322,7 @@ A master who owned bestias before the compendium existed finds those species alr
   dragged to turn it. Only the game client shows it; the companion app shows the portrait alone.
 - **Name, kind and description.** The translated text from the mob YAML, see
   [Where the text lives](/docs/mechanics/bestias/bestia-design/#where-the-text-lives).
-- **Habitat.** The [biomes](/docs/server/world-generation/#biomes) the species spawns in. An empty habitat means
+- **Habitat.** The [biomes](/docs/server/world/world-generation/#biomes) the species spawns in. An empty habitat means
   anywhere on land.
 - **Drops.** The items the species can drop, each with its chance per kill. Only a seen
   species shows them.

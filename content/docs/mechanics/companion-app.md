@@ -11,7 +11,7 @@ you are sitting in front of the game.
 The **companion app** is a thin link back into a world you are currently absent from. It is not a second
 way to play **Bestia**. It is a way to stay in correspondence with the place while you are somewhere else.
 
-{{< alert context="warning" text="This page is a design document, and version 1 builds only part of it: signing in, your Masters and Bestia and their bags, the [Charthouse](#the-charthouse) map, live events and notifications, [standing orders](#standing-orders) for your Bestia, party and guild [chat](#keeping-in-touch), and each Master's guild. The rest waits for the game systems it needs. How it runs is on the [API Server](/docs/server/api-server/) page." />}}
+{{< alert context="warning" text="This page is a design document, and version 1 builds only part of it: signing in, your Masters and Bestia and their bags, the [Charthouse](#the-charthouse) map, live events and notifications, [standing orders](#standing-orders) for your Bestia, party and guild [chat](#keeping-in-touch), and each Master's guild. The rest waits for the game systems it needs. How it runs is on the [API Server](/docs/server/services/api-server/) page." />}}
 
 {{< alert context="info" text="**Conventions used on this page.** Unless stated otherwise, every duration is **real time**, and every amount is in whole **gold**, as on the [Economy & Trade](/docs/mechanics/towns-trade/economy-trade/) page." />}}
 
@@ -240,10 +240,10 @@ often can be kept as a **route** by name - "Ironhill → Ashford" unless you cal
 again, either way, with one tap. The map shows each Bestia's way ahead in its colour, the same as in the game.
 A Bestia learns the roads as it goes: it walks to a fallen bridge nobody of yours has seen, and only then
 goes round, and what it saw is known to all your Bestia. If it finds no way on, the app tells you where it
-stopped. See [Long-Distance Travel](/docs/server/long-distance-travel/). Postal runs, deposits and breeding
+stopped. See [Long-Distance Travel](/docs/server/npcs/long-distance-travel/). Postal runs, deposits and breeding
 wait for the systems they belong to.
 
-A later version replaces the stance with full [Bestia Orders](/docs/mechanics/bestias/bestia-orders/): a job such as
+A later version replaces the stance with full [Bestia AI](/docs/mechanics/bestias/bestia-ai/): a job such as
 guard, gather, craft or mine, the places it needs, how careful the Bestia is and how it looks after itself. The app is
 where you set them while you are away, and its Workshop lets a Bestia craft from a station's queue.
 
@@ -376,13 +376,13 @@ The rule underneath all of them: **the app never grants a power that exists only
 Honest about where this stands:
 
 - **Most of it waits for the game.** Version 1 is a web app (`companion-app/`) on the
-  [API Server](/docs/server/api-server/): sign-in, Masters, Bestia, bags, the map, live events, stance orders,
+  [API Server](/docs/server/services/api-server/): sign-in, Masters, Bestia, bags, the map, live events, stance orders,
   party and guild chat, each Master's guild, and the Bestia Compendium. Whispers do not reach the app yet.
   Most of what the rest of this page reads — post, auctions, quests, guilds, covenants, the whole economy — is
   designed but not implemented in the game.
 - **Notifications have a budget, and a small one.** Version 1 wakes you for three things only: your home town
   falling, a Bestia killed while you are away, and a construction finished. Each can be turned off, quiet hours
-  are your own, and no account gets more than six an hour. [Bestia Orders](/docs/mechanics/bestias/bestia-orders/#in-the-companion-app)
+  are your own, and no account gets more than six an hour. [Bestia AI](/docs/mechanics/bestias/bestia-ai/#in-the-companion-app)
   add four more: a Bestia fell, stopped working, is under attack, or a station finished its queue.
 - **Ranging needs a native app.** A web app cannot follow a phone's position with the screen off, so ranging
   comes with a native shell around the same app, not before it.

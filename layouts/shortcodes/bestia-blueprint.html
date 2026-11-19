@@ -119,7 +119,7 @@
         <div><label class="form-label small" for="bp-kind">Kind</label><select class="form-select form-select-sm" id="bp-kind" data-field="kind">{{ range $d.kinds }}<option value="{{ .id }}" title="{{ .summary }}">{{ .id }}</option>{{ end }}</select></div>
         <div class="bp-wide"><label class="form-label small" for="bp-description">Description <span class="text-body-secondary" id="bp-description-count"></span></label><textarea class="form-control form-control-sm" id="bp-description" data-field="description" rows="3" maxlength="300">Burrow Boars root up whole fields overnight and sleep through the day in their burrows. Tanners prize their thick hides. They hate the wind, and a gust will send one bolting.</textarea></div>
         <div class="bp-wide">
-          <div class="form-label small mb-1" id="bp-habitat-label">Habitat <span class="text-body-secondary">(one or more; hover a biome to see what it is, or read <a href="/docs/server/world-generation/#biomes">Biomes</a>)</span></div>
+          <div class="form-label small mb-1" id="bp-habitat-label">Habitat <span class="text-body-secondary">(one or more; hover a biome to see what it is, or read <a href="/docs/server/world/world-generation/#biomes">Biomes</a>)</span></div>
           <div class="bp-chips" role="group" aria-labelledby="bp-habitat-label">
             {{- range $group := $habitatGroups }}
             <div class="bp-chip-group">

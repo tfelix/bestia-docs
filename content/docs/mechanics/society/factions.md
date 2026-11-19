@@ -211,7 +211,7 @@ Some of what an Order accomplishes should outlast the world it accomplished it i
 
 **Founding advantage** — the winning Order begins the next world with its citadel already partially raised at a site of its choosing, saving weeks of collective investment. Powerful, but it is a one-shot head start that does not stack.
 
-**Treasury carryover** — a percentage of the Order's treasury survives the reset rather than being wiped, which is what makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/economy/) this recirculates money rather than minting it.
+**Treasury carryover** — a percentage of the Order's treasury survives the reset rather than being wiped, which is what makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/settlements/economy/) this recirculates money rather than minting it.
 
 **World imprint** — the winning Order names the next world, or has a monument, ruin, or landmark of its own placed into the procedurally generated terrain. Zero mechanical power, permanent presence, and nearly free given that the world is generated anyway.
 
@@ -225,7 +225,7 @@ Each Order maintains its own skill tree, parallel to and independent of the play
 
 # Switching an Order
 
-Leaving an Order is possible, deliberate, and expensive. It is done through the ritual [Banished from the Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), which a Master performs **on themselves** — nobody can be forced out of their Order by another player.
+Leaving an Order is possible, deliberate, and expensive. It is done through the ritual [Banished from the Citadel](/docs/mechanics/combat/attack-database/#banished-from-the-citadel), which a Master performs **on themselves** — nobody can be forced out of their Order by another player.
 
 The ritual requires:
 

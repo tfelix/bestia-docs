@@ -136,7 +136,7 @@ the damage instead.
 
 A species learns **about 20 skills from Lv 1 to 100**, 15 of them by Lv 70, as [Bestias](/docs/mechanics/bestias/bestia/#attacks)
 asks. Each of the 20 slots has a fixed learn level, and the role fills each slot with an **archetype**. The slot
-then takes an attack of that archetype from the [Attack List](/docs/mechanics/combat/attack-list/):
+then takes an attack of that archetype from the [Attack Database](/docs/mechanics/combat/attack-database/):
 
 | Slot        |   1 |   2 |   3 |   4 |   5 |   6 |   7 |   8 |   9 |  10 |
 | :---------- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
@@ -151,12 +151,12 @@ then takes an attack of that archetype from the [Attack List](/docs/mechanics/co
 - **Which attack:** the strongest one the slot's level can already learn. An attack that deals damage must have the
   species element or NORMAL, and one of the species element comes first. A species has exactly one element. Each
   attack is used once.
-- **Only listed attacks:** a slot the Attack List has no attack for stays empty. To fill it, add an attack to the
-  Attack List; the calculator reads it live.
+- **Only listed attacks:** a slot the Attack Database has no attack for stays empty. To fill it, add an attack to the
+  Attack Database; the calculator reads it live.
 
 ### Utility skills and the size of a learnset
 
-A bestia is also caught for what it does outside a fight. **Utility** skills on the Attack List gather items, keep
+A bestia is also caught for what it does outside a fight. **Utility** skills on the Attack Database gather items, keep
 a master warm, read tracks or just make a noise. No role picks them. A species takes one or two in place of attack
 slots, at the slot's learn level, chosen to fit what it is: a yak sheds wool, a fox sniffs trails.
 
@@ -165,7 +165,7 @@ about 18 to 22 skills. A utility skill is never one of the active attacks and th
 
 ### What an attack does beyond its damage
 
-An attack on the [Attack List](/docs/mechanics/combat/attack-list) is its archetype's damage formula plus a **mechanics**
+An attack on the [Attack Database](/docs/mechanics/combat/attack-database) is its archetype's damage formula plus a **mechanics**
 block for what makes it more than a number:
 
 - **Blows**: several hits per cast, each with the full coefficient. A row with more blows sets a lower coefficient.
@@ -260,7 +260,7 @@ fight shows that.
 **The fight is simulated** in steps of 50 ms, with expected values instead of dice: every swing deals its average
 damage times its hit chance. The bestia heals below 50 % HP, keeps its buff and debuff up, and otherwise casts the
 hardest-hitting attack that is ready. Hit chance, crits, attack speed and defence are the server's formulas, see
-[Battle System](/docs/server/battle/).
+[Battle System](/docs/server/gameplay/battle/).
 
 **Threat** compares the result with a normal bestia of the same level, the way the D&D 5e monster rules average a
 defensive and an offensive rating:
@@ -359,7 +359,7 @@ Three rules come before the numbers:
 - **Loot must make sense.** A wolf drops fur and fangs, not iron ore, see [Resources](/docs/mechanics/items-crafting/natural-resources/).
 - **Rare drops are rare.** A very rare drop with a huge value hides inside an average. Check the single item too: one
   drop worth more than 100 times the loot budget is a jackpot, and players will farm that bestia and nothing else.
-- **Loot is money.** Players sell loot to NPCs, and NPC purses are finite, see [Money Supply](/docs/server/money-supply/).
+- **Loot is money.** Players sell loot to NPCs, and NPC purses are finite, see [Money Supply](/docs/server/settlements/money-supply/).
   Monster loot is still an unbounded faucet of items, so the budget stays modest.
 
 # 9. The compendium entry
@@ -373,7 +373,7 @@ The compendium is where a player keeps what they have learned.
 | Name        | `Burrow Boar`                                                                  |
 | Kind        | What the species is, from the list below. Two bestias only breed within a kind |
 | Description | 1 to 3 sentences, at most 300 characters                                       |
-| Habitat     | [Biomes](/docs/server/world-generation/#biomes) and a temperature range        |
+| Habitat     | [Biomes](/docs/server/world/world-generation/#biomes) and a temperature range        |
 | Activity    | Day, night or any                                                              |
 | Temperament | What its AI profile does: passive, fights back, attacks on sight               |
 

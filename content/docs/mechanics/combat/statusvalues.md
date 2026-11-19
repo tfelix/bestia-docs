@@ -159,7 +159,7 @@ FinalSTAR = floor(STAR * (1 + STARMod * 0.01))
 ```
 
 `STARMod` is a percentage bonus contributed by gear, buffs, and passive skills. For a bestia, the weather it likes or
-dislikes also adds to it, see [Weather and Bestia](/docs/mechanics/weather-and-bestia/#weather-likes-and-dislikes).
+dislikes also adds to it, see [Weather and Bestia](/docs/mechanics/bestias/weather-and-bestia/#weather-likes-and-dislikes).
 
 ## Hit Rate - HIT
 
@@ -181,7 +181,7 @@ FLEE = floor((100 + BaseLv + AGI + Floor(WIL ÷ 5) + FleeModSum) * FleeModPerc)
 
 ## Critical Hit - CRIT
 
-The Critical Hit rating, which increases damage by (40 + CRIT)%. Offensive attacks do not take CRIT into account except for a few exceptions. Critical Hit also ignores Flee rate but not [Hard Defense](/docs/server/battle#what-actually-deals-damage-today). Critical Hit Rate is doubled when wielding a Katar type weapon. Critical Hit rate is reduced based on the enemy's Critical Hit Shield.
+The Critical Hit rating, which increases damage by (40 + CRIT)%. Offensive attacks do not take CRIT into account except for a few exceptions. Critical Hit also ignores Flee rate but not [Hard Defense](/docs/server/gameplay/battle/#what-actually-deals-damage-today). Critical Hit Rate is doubled when wielding a Katar type weapon. Critical Hit rate is reduced based on the enemy's Critical Hit Shield.
 
 ```text
 CRIT = WIL ÷ 3 + Bonus
@@ -191,7 +191,7 @@ CRIT = WIL ÷ 3 + Bonus
 
 ## Soft Defense - SDEF
 
-Soft defense, also known as "VIT" defense, reduces incoming physical damage directly, on top of the [hard defense](/docs/server/battle#what-actually-deals-damage-today) granted by armor and other equipment. It uses the player formula of Ragnarok Online (pre-renewal): half of VIT, plus a random part that is rolled for every hit.
+Soft defense, also known as "VIT" defense, reduces incoming physical damage directly, on top of the [hard defense](/docs/server/gameplay/battle/#what-actually-deals-damage-today) granted by armor and other equipment. It uses the player formula of Ragnarok Online (pre-renewal): half of VIT, plus a random part that is rolled for every hit.
 
 ```text
 SoftDEF = floor(VIT / 2) + rnd(0 … floor(VIT × (VIT − 15) / 150))

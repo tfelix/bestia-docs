@@ -48,7 +48,7 @@ For more details on professions, refer to the [Craftsman Tree](/docs/mechanics/m
 
 The game features a cutting-edge, powerful AI that brings the world and its inhabitants to life. NPCs follow daily routines and pursue their own goals, allowing players to observe patterns and interact with them. NPCs react to player actions and can travel long distances, making them unavailable for periods. This dynamic behavior enhances the game's immersion and realism.
 
-For more details on the underlying AI architecture, refer to the [Artificial Intelligence](/docs/server/ai) section.
+For more details on the underlying AI architecture, refer to the [Artificial Intelligence](/docs/server/npcs/ai/) section.
 
 # Rich and Immersive History
 

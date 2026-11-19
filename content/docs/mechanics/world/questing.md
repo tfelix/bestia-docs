@@ -16,7 +16,7 @@ in the world, and you complete it by acting in the world. Your [quest log](/docs
 only remembers what you agreed to. This keeps questing aligned with the
 [consistent fantasy simulation](/docs/mechanics/overview/#consistent-fantasy-simulation) principle.
 
-{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are being built on the bestia-behemoth branches `quest/01..07`. Not built yet: Transport, Bounty and Escort commissions, collateral, experience from commissions, NPC commissions and world events. Each section below says what is built. The server side is on the [Questing](/docs/server/quests/) server page." />}}
+{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are being built on the bestia-behemoth branches `quest/01..07`. Not built yet: Transport, Bounty and Escort commissions, collateral, experience from commissions, NPC commissions and world events. Each section below says what is built. The server side is on the [Questing](/docs/server/gameplay/quests/) server page." />}}
 
 # Player Commissions
 
@@ -51,7 +51,7 @@ the system: **every commission a player sees on a board is already paid for.**
 
 The fee is paid in gold and rounded up to the next whole gold, like every fee on the
 [economy page](/docs/mechanics/towns-trade/economy-trade/). It goes to the
-[world reserve](/docs/server/money-supply/#nothing-is-burned), the same as
+[world reserve](/docs/server/settlements/money-supply/#nothing-is-burned), the same as
 [auction listing fees](/docs/mechanics/towns-trade/economy-trade/#how-auctions-work). **The fee is never refunded**: not
 when the issuer withdraws, not when the commission expires, and not when nobody delivers. The board did its work by
 showing the commission.
@@ -62,7 +62,7 @@ serious order, but papering the boards with dozens of trivial ones has a running
 {{< alert context="warning" text="The three durations and their fees are **server settings and first drafts for balancing**." />}}
 
 The issuer chooses the coins per unit freely. The reward is **gold only**; items as a reward are not built. A
-server-wide bound on rewards, watched by the [World Treasury Director](/docs/server/economy/), is not built either.
+server-wide bound on rewards, watched by the [World Treasury Director](/docs/server/settlements/economy/), is not built either.
 
 ## Objective Types
 
@@ -288,7 +288,7 @@ escort, a village that wants a guardian Bestia dealt with. These will be quest r
 funded from the NPC side rather than from a player's purse, and they are the reason a quiet corner of the world still has
 something to do in it.
 
-{{< alert context="warning" text="**Concept pending.** How far NPC-generated quests go — how many there are, whether they chain into longer stories, how much of the [automatic generation](/docs/server/quests/#automatic-quest-generation) the world leans on — is deliberately still open. What is settled: they are contracts like any other, their difficulty is derived the same way, and their rewards are paid from the NPC gold pool under the [World Treasury Director](/docs/server/economy/) rather than minted." />}}
+{{< alert context="warning" text="**Concept pending.** How far NPC-generated quests go — how many there are, whether they chain into longer stories, how much of the [automatic generation](/docs/server/gameplay/quests/#automatic-quest-generation) the world leans on — is deliberately still open. What is settled: they are contracts like any other, their difficulty is derived the same way, and their rewards are paid from the NPC gold pool under the [World Treasury Director](/docs/server/settlements/economy/) rather than minted." />}}
 
 The world's history is meant to be one source of these quests: heirlooms that descendants want back, offerings and
 deeds for the gods, and once-per-world quests such as returning a unique artifact to its temple. See
@@ -331,7 +331,7 @@ to be paid.
 ## Funding and Repeat Events
 
 World-event rewards come from a **treasury pool** — a settlement's, a faction's or the world's — never from a single
-issuer. That pool is real gold that NPCs earned, tracked by the [World Treasury Director](/docs/server/economy/), so a
+issuer. That pool is real gold that NPCs earned, tracked by the [World Treasury Director](/docs/server/settlements/economy/), so a
 world event **recirculates** money rather than minting it.
 
 Which also means a treasury can be farmed, if opening rifts and then being paid to close them is profitable enough to
@@ -366,7 +366,7 @@ player behaviour rather than a hardcoded cooldown.
 # How Completion Is Verified
 
 Player commissions, NPC commissions and world events all run on the same machinery, which fits the event-based
-[server architecture](/docs/server/architecture/):
+[server architecture](/docs/server/architecture/ecs/):
 
 1. A quest is a small **state machine**: `Open → Closing → Completed | Expired | Withdrawn`.
 2. Its objectives come from a small set of kinds with parameters — "hand in _N_ of an item", "kill _N_ of a species in
@@ -378,5 +378,5 @@ Player commissions, NPC commissions and world events all run on the same machine
 4. World events will reuse the same records; only the **funding source** (a treasury pool) and the **many-contributor
    scoring** differ from a commission.
 
-How the server stores and tracks quests, and how it tells the clients, is on the [Questing](/docs/server/quests/)
+How the server stores and tracks quests, and how it tells the clients, is on the [Questing](/docs/server/gameplay/quests/)
 server page.

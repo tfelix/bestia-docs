@@ -1,0 +1,32 @@
+---
+title: Attack Database
+aliases: ["/docs/mechanics/combat/attack-list/"]
+weight: 9000
+description: Those who master the tools of survival will thrive in a dangerous world. A list of all available attacks.
+---
+
+Here find an overview of the available attacks Bestias can learn. A Bestia will only learn a certain subset of those attacks. Finding out which Bestia will learn which attack is part of the fun for the players to explore.
+
+For a better overview the attacks have a page of their own. For general information check out the dedicated section about [attacks and skill](/docs/mechanics/bestias/bestia/#attacks).
+
+{{< alert context="info" text="The list here might not be always up to date. Add a missing attack to `data/attacks.yaml`: this page and the [Bestia Blueprint Calculator](/docs/mechanics/bestias/bestia-design/#bestia-blueprint-calculator) both read that file." />}}
+
+# Attack Database
+
+{{< attacklist >}}
+
+# Contributing
+
+If you want to generate attack icons try to mimic the current style. Please use the following prompt for [ChatGPT](https://chatgpt.com/):
+
+> Can you generate a 128x128 pixel icon to be used in a game. It is a MMORPG and the art style should be clean and pixel art like, primary with a bright, easy to recognize color scheme.
+> The icon should fit nicely in this 128x128 space, so don't leave whitespace at the corners. The perspective is directly looking on to it. It should be a flat 2D icon. Leave the background white.
+> The icon is an illustration of an attack skill. No text! But as inspiration for you the description of the attack reads:
+>
+> [NAME OF THE ATTACK]
+>
+> [DESCRIPTION OF THE ATTACK]
+>
+> Only the icon, dont write text.
+
+{{< alert context="info" text="The AI will most likely not stick to the 128x128px limitation. But this is okay as long as the resulting icon is square we can manually resize it. A higher resolution might not be that bad in the end." />}}

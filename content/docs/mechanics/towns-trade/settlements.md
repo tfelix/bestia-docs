@@ -13,7 +13,7 @@ field those goods grow in.
 
 Players can found towns of their own. Those are covered under [Player Settlements](/docs/mechanics/towns-trade/player-settlements/).
 
-{{< alert context="warning" text="This page is a design document. Settlements are generated today, but nothing lives in them yet — see the server-side [Townsfolk & Settlement Simulation](/docs/server/townsfolk/) page for the implementation plan and its current state." />}}
+{{< alert context="warning" text="This page is a design document. Settlements are generated today, but nothing lives in them yet — see the server-side [Townsfolk & Settlement Simulation](/docs/server/settlements/settlement-simulation/) page for the implementation plan and its current state." />}}
 
 {{< alert context="info" text="**Conventions used on this page.** Times of day and durations refer to **in-game** [Bestia time](/docs/mechanics/world/environment/#in-game-time), where one day lasts eight real hours. Prices are in whole **gold**, as everywhere else." />}}
 
@@ -190,7 +190,7 @@ ought to hold. Sell it a mountain of loot and it will pay well for the first loa
 next, and be ready for you again in a week or two. It is not a bottomless purse and it is not a
 purse you can permanently empty.
 
-{{< alert context="info" text="Where a settlement's coin comes from in the first place, and why NPCs can never conjure it, is covered under [Currency](/docs/mechanics/towns-trade/economy-trade/#currency) and the [World Treasury Director](/docs/server/economy/)." />}}
+{{< alert context="info" text="Where a settlement's coin comes from in the first place, and why NPCs can never conjure it, is covered under [Currency](/docs/mechanics/towns-trade/economy-trade/#currency) and the [World Treasury Director](/docs/server/settlements/economy/)." />}}
 
 # The Roads Between Them
 
@@ -220,5 +220,5 @@ Honest about what this does not do, at least at first:
   you cannot follow.
 - **Ore deposits cannot be exhausted yet.** Fields and forests can. Mines are still a fixture of
   the landscape rather than a thing you can use up — which also means the gold that backs the
-  world's [money supply](/docs/server/money-supply/) is not minable yet either. Both change
+  world's [money supply](/docs/server/settlements/money-supply/) is not minable yet either. Both change
   together or neither does.

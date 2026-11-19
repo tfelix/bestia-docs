@@ -465,7 +465,7 @@ graph TD
 
 Anyone with a [pickaxe](/docs/mechanics/items-crafting/items/#weapon-type) can mine, but an untrained miner only gets resources up to
 level 10. Level 1 lets you craft a pickaxe and build a Mining Shaft from a {{< item "mining_shaft_kit" "kit" >}}. Bestias can work the shaft while you are
-away. A shaft reaches 40 m deeper per level, see [Mine](/docs/mechanics/bestias/bestia-orders/#mine).
+away. A shaft reaches 40 m deeper per level, see [Mine](/docs/mechanics/bestias/bestia-ai/#mine).
 
 To mine by hand, hold a pickaxe and click the rock within `4m`. A channel starts, like
 [digging for treasure](/docs/mechanics/world/treasure-caches/#digging): moving or taking damage stops it. When it ends,
@@ -519,10 +519,10 @@ Same rule as [Forge Weapon](/docs/mechanics/master/craftsman-tree/#skill-forge-w
     description="A Miner learns to follow a vein instead of hacking at it, and the rock gives up more for every swing." >}}
 
 Each iron or gem block the master mines has a chance to drop one more piece. It counts for the pickaxe, for
-[Blasting](#skill-blasting), and for the ore the master's Bestias dig at their [Mining Shaft](/docs/mechanics/bestias/bestia-orders/#mine).
+[Blasting](#skill-blasting), and for the ore the master's Bestias dig at their [Mining Shaft](/docs/mechanics/bestias/bestia-ai/#mine).
 
 Gold ore never drops more. The world's coin supply is sized by how much gold its rock holds, see
-[Money Supply](/docs/server/money-supply/), and a second piece would mint coins the world was not built for.
+[Money Supply](/docs/server/settlements/money-supply/), and a second piece would mint coins the world was not built for.
 
 | Lv. | Second Piece Chance |
 | --- | ------------------- |

@@ -169,7 +169,7 @@ The upgrade chances can be increased by leveling up the relevant [Master Skill](
 
 # Armor Refinement
 
-A refined armor grants increased **[hard defense](/docs/server/battle#what-actually-deals-damage-today)**. Each refinement level adds 10 defense points. All defense points from equipment, refinement, buffs and skills are summed up and then converted into a hard-defense percentage:
+A refined armor grants increased **[hard defense](/docs/server/gameplay/battle/#what-actually-deals-damage-today)**. Each refinement level adds 10 defense points. All defense points from equipment, refinement, buffs and skills are summed up and then converted into a hard-defense percentage:
 
 ```kotlin
 val dp = defensePoints
@@ -334,7 +334,7 @@ parcel. Give an enchanted sword to a friend, and the enchantment goes with it.
 
 | Enchantment                                                 | Bound by                                                                   | What it does                                                                 | Lasts           | Dispellable                        |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------- | ---------------------------------- |
-| Endow Fire, Ice, Wind, Earth                                | The Sage's [Endow](/docs/mechanics/master/basics/#skill-endow-fire) skills | The weapon strikes with the element while somebody wields it                 | 60 to 180 s     | Only on the ground                 |
+| Endow Fire, Ice, Wind, Earth                                | The Sage's [Endow](/docs/mechanics/master/scholar-tree/#skill-endow) skills | The weapon strikes with the element while somebody wields it                 | 60 to 180 s     | Only on the ground                 |
 | [Postal Seal](/docs/mechanics/towns-trade/postal/#the-seal) | The post office                                                            | The parcel cannot be opened. When it falls to the ground, it sends itself on | Until delivered | Only on the ground, strength `350` |
 | [Spell Binding](/docs/mechanics/master/scholar-tree/#skill-spell-binding) | The Sage's Spell Binding skill                          | Casts a bound attack once when its trigger happens, then it is spent         | Until it fires  | Only on the ground                 |
 

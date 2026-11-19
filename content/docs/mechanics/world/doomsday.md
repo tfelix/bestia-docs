@@ -8,7 +8,7 @@ Every world incarnation faces an inevitable existential threat. Both the _nature
 
 This cycle of destruction is what makes the world dynamically generated. While the overarching goal is to either **prevent or accelerate the world’s end**, complete destruction remains a rare occurrence, happening no more than once every one to two years (real time). When a new world is born, it is procedurally generated to feature diverse biomes, unique landscapes, and a fresh history that integrates seamlessly with the game’s lore. This system ensures a rich, evolving world — especially in the early stages, when player populations may be lower.
 
-For the details of world generation, see the [server documentation](/docs/server/world-generation).
+For the details of world generation, see the [server documentation](/docs/server/world/world-generation/).
 
 A threat does not necessarily have to be perceived directly. A meteor, or severe flooding, can take place far away, changing parts of the world without much of the player community noticing but permanently shaping and changing the world. A subtle fear of this event creeping up should always haunt players.
 
