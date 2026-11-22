@@ -286,6 +286,10 @@ without an elemental weapon still needs the same six swings, but a player with o
 **Size** is SMALL, MEDIUM or BIG. The server stores it but does not apply the Ragnarok Online size table yet: that
 table weighs a weapon type against a size, and weapons have no type yet.
 
+**Players see size and weight.** The compendium entry of a seen species shows its size and body weight, such as
+"Medium · 60 kg", in the game and in the companion app. The weight is the row's own, or else 15 kg small, 60 kg
+medium and 250 kg big, doubled for a boss.
+
 **Defences beyond attributes** are design intent for now:
 
 - **Hard DEF and MDEF** come only from equipment, so every mob has 0. A shelled or armoured species should note a
@@ -465,7 +469,7 @@ Still open:
 - **Hard DEF, hard MDEF and status immunities** for mobs have no field. Note them in the blueprint's defence notes.
 - **Mob HP stays a number in the YAML** rather than the HP formula. That is on purpose: this method solves HP to the
   fight it wants.
-- **Activity and temperament are not shown in the compendium yet.** It shows name, kind, habitat and description.
+- **Activity and temperament are not shown in the compendium yet.** It shows name, kind, size, weight, habitat and description.
 - **The client does not grey out armor a bestia cannot wear yet.** Both lists are in its bestia and item DBs, ready
   for a bestia equip window. Until then the server refuses it with a message.
 
