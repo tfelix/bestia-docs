@@ -1,6 +1,8 @@
 <!-- bestialist.html: every species of data/bestias.yaml, one table per level band, bosses, world bosses and event bestia apart -->
 {{- $all := site.Data.bestias -}}
 {{- $attacks := site.Data.attacks -}}
+{{- /* Body weight in kg for a row that names none, doubled for a boss: tools/bestia_export.py's WEIGHT_BY_SIZE. */ -}}
+{{- $weightBySize := dict "SMALL" 15 "MEDIUM" 60 "BIG" 250 -}}
 {{- /* A species sits in the band of the middle of its level range, the level its numbers are fitted for. */ -}}
 {{- $low := slice -}}
 {{- $mid := slice -}}
@@ -37,7 +39,7 @@
 <div class="table-responsive mb-4">
   <table class="table table-sm align-middle">
     <thead>
-      <tr><th>#</th><th>Bestia</th><th>Lv</th><th>Tier</th><th>Kind</th><th>Element</th><th>Size</th><th>Habitat</th><th>Utility skills</th><th>Loot</th></tr>
+      <tr><th>#</th><th>Bestia</th><th>Lv</th><th>Tier</th><th>Kind</th><th>Element</th><th>Size</th><th>Weight</th><th>Habitat</th><th>Utility skills</th><th>Loot</th></tr>
     </thead>
     <tbody>
       {{- range sort .rows "reference" }}{{ with .species }}
@@ -49,6 +51,7 @@
         <td>{{ .kind | lower | title }}</td>
         <td>{{ .element | lower | title }}</td>
         <td>{{ .size | lower | title }}</td>
+        <td class="text-nowrap">{{ .weight | default (mul (index $weightBySize .size) (cond (eq .tier "boss") 2 1)) }} kg</td>
         <td><small>{{ if .habitat }}{{ delimit (apply .habitat "lower" ".") ", " | replaceRE "_" " " }}{{ else if .corruptedOnly }}corrupted land{{ else }}events only{{ end }}</small></td>
         <td><small>
           {{- $skills := slice -}}
