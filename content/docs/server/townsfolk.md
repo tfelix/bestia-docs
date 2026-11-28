@@ -7,7 +7,7 @@ description: "Design document for inhabited settlements — the three simulation
 {{< alert context="warning" text="Partly implemented. `zone-server` runs townsfolk with occupations, shifts and homes, the settlement ledger (stock, price and treasury) and NPC shops. Treasuries draw their income from the world reserve, see [Money Supply](/docs/server/money-supply/). Other parts of this page are still design." />}}
 
 Settlements are generated in full — streets, districts, buildings with door bearings, a roster of
-thirty-one trades per town derived from population and terrain. The generator also produces a
+thirty-three trades per town derived from population and terrain. The generator also produces a
 household graph and a population summary designed to be re-inflated into agents at runtime. The zone
 server now does that: `Households.one` turns a household back into its members for townsfolk, their
 conversation and what they know.
@@ -153,21 +153,30 @@ runner asserts the inputs and output match**. It does not reuse the recipe type,
    output.
 
 A checked correspondence, not a shared type. What matters is that a player crafting an ingot and a
-town smelting one use the same materials in the same proportion.
+town smelting one use the same materials in the same proportion. The check itself is not built yet:
+today the per-units in `economy.yml` follow the recipes by hand (the carpenter's half a log per plank is
+the PLANK recipe's one log for two planks).
 
-## What can be bound today
+## What is bound
 
-Of the thirty-one trades: five can produce an item that already exists, three are retail, eight are
-pure services, and **fifteen are blocked on a missing item**.
+Of the thirty-three trades: six produce, two are retail, nine are pure services, and **sixteen are
+blocked on a good that is not priced yet**.
 
-The first three items to add are `grain`, `flour` and `bread`, because they build
-farm → mill → bakery → household and that chain exercises every mechanism at once: multiple stages,
-capacity damage at the farm end, a consumption sink at the household end, and spoilage on the
-perishable. Bread is a usable item, so it is worth a player buying.
+Two chains are bound. **Farm → mill → bakery → household** came first, because it exercises every
+mechanism at once: multiple stages, capacity damage at the farm end, a consumption sink at the
+household end, and spoilage on the perishable.
 
-In value order after that: `log`, `charcoal` — which closes the one complete recipe chain the game
-already has, whose `coal` input nothing currently produces — then `raw_fish`, `wool`/`cloth`,
-`hide`/`leather`, `ale`, `cut_stone`. Twelve new items bind roughly fourteen more trades.
+**Timber** is the second. The woodcutter fells logs; the carpenter saws them into planks and the
+charcoal burner chars them; the blacksmith forges nails from imported iron and burns charcoal in the
+forge. Residents use a few planks and nails for upkeep and charcoal as fuel. No settlement smelts
+iron, so ingots arrive from the outside world, like the repair kits. Felled woods reach the woodcutter
+the way burnt fields reach the farm.
+
+Where a player recipe makes a commodity from other commodities, the inputs are priced at about
+**1.8 times the output**: a log costs about as much as two PLANK recipes make of it. Crafting a priced
+good is then a way to make material, not money (I21).
+
+In value order after that: `raw_fish`, `wool`/`cloth`, `hide`/`leather`, `ale`, `cut_stone`.
 
 ## Currency
 
@@ -210,9 +219,13 @@ settlements.
 - **Burnt ground.** The scorch registry's scarred columns are "a handful in ordinary play, zero most
   of the time", and each scar's visible mask already has regrowth applied. Arable area is derivable
   from the food capacity and cereal share the generator wrote onto the settlement.
-- **Felled and collected props.** The finding that makes this affordable: a prop's durable identity
-  **already encodes its position**. The identity packs a lattice cell, and the cell size is known per
-  kind, so the divergence table is a sparse, positioned damage set with no schema change at all.
+- **Felled woods.** The finding that makes this affordable: a prop's durable identity **already
+  encodes its position**. The identity packs a lattice cell, and the cell size is known per kind, so
+  the divergence table is a sparse, positioned damage set with no schema change at all. A young tree
+  counts as the share of a grown one it still lacks. The woods a town works are the trees it fells in
+  one regrowth cycle, capped by the trees the generator counted in its catchment — the same reading
+  as the farmland, where a town works as much of its land as it eats. Collected props such as herbs
+  have no channel, because no trade takes one as an input.
 - **Destroyed workplaces.** Same decode, tested against the footprint, matched to trades by building
   function. Deliberately coarse — losing one of five craft buildings takes a fifth off every craft
   trade, because working out *which* one was the mill would mean a second copy of the generator's
@@ -299,7 +312,7 @@ than the reserve holds. See [Money Supply](/docs/server/money-supply/#the-three-
 | #   | Invariant                                                                                          |
 | --- | ---------------------------------------------------------------------------------------------------- |
 | I13 | The commodity input→output graph is acyclic. A cycle makes zero an absorbing state                   |
-| I21 | **Every buy-craft-sell loop is loss-making at the price-bound extremes** — output at 4×, inputs at 0.5×, divided by the recipe's success chance |
+| I21 | **Every buy-craft-sell loop is loss-making inside one town** — reference prices, the shop's spread on each leg, and the output charged by the recipe's success chance |
 | I22 | Every trade in the catalogue is staffed or explicitly unstaffed with a reason                        |
 | I14 | `step(step(x, a), b) == step(x, a + b)` — what makes lazy catch-up and the global tick the same thing |
 | I15 | A single step is clamped to thirty game-days                                                         |
@@ -307,8 +320,10 @@ than the reserve holds. See [Money Supply](/docs/server/money-supply/#the-three-
 {{< /table >}}
 
 **I21 is the one to write first.** It is the single check that stops the crafting tree being a gold
-printer, and the game already ships a live example: an ingot recipe at a 40% success chance whose
-inputs an NPC would sell and whose output an NPC would buy.
+printer. It compares prices **inside one town**, not across the 0.5× to 4× band: buying where a good
+is cheap and selling where it is dear is hauling, which is intended play, and settling unit by unit
+against the live price closes the gap by itself. Measured across the band, every recipe worth crafting
+would be a printer, and no recipe could have both ends priced.
 
 ## Behaviour
 
@@ -320,12 +335,13 @@ inputs an NPC would sell and whose output an NPC would buy.
 | I17 | **A settlement driven empty and then left alone returns to within 5% in sixty game-days**      |
 | I18 | A player standing in a town, not trading, changes nothing                                      |
 | I19 | Damage is monotone — more destruction never raises a capacity                                  |
-| I20 | Per-channel loss ceilings: burnt ground may take at most 60% of capacity, destroyed workplaces 80% |
+| I20 | Per-channel loss ceilings: burnt ground and felled woods may each take at most 60% of capacity, destroyed workplaces 80% |
 
 {{< /table >}}
 
 I17 is the no-dead-world proof. I20 is better than a floor on overall health because it is
-per-channel and explicable to a player: a perfect siege leaves a town wretched, not dead.
+per-channel and explicable to a player: a perfect siege leaves a town wretched, not dead. The felling
+ceiling matters most, because a wood cut to the last tree never grows back.
 
 ## Degradation, and why recovery is unconditional
 
@@ -639,6 +655,6 @@ Two of these are live bugs in shipped code and must be fixed before any of this 
    persistent unconditionally, and the mob persister matches anything with a creature visual and no
    account — so a city's worth of townsfolk would be written to the database and rehydrated at boot
    as ownerless mobs, growing every restart. A separate spawner, sharing the component set.
-5. **Fifteen of the thirty-one trades cannot produce anything** until their output item exists.
+5. **Sixteen of the thirty-three trades cannot produce anything** until their goods are priced.
 6. **Ore deposits cannot be exhausted** — no prop and no identity; carved voxels are saved, a deposit is not.
 7. **Monster loot is an unbounded item faucet**, and the economy is only as bounded as its faucets.
