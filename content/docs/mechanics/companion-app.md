@@ -5,7 +5,7 @@ description: "How a logged-off Master keeps up their correspondence, runs their 
 ---
 
 You close the client and the world carries on. Eggs hatch, crafts finish, auctions close, shops restock,
-and your Order's Covenant runs its month down. None of it waits for you, and none of it is visible unless
+and your Order's Covenant runs its week down. None of it waits for you, and none of it is visible unless
 you are sitting in front of the game.
 
 The **companion app** is a thin link back into a world you are currently absent from. It is not a second
@@ -184,10 +184,9 @@ slightly, along the ground it covers.
 Slightly is the point. One member's walk to work moves nothing worth measuring. Ten members covering their
 ordinary week move a region — and a rival Order ranges the same region back the other way.
 
-It fits the scoring the [Covenants](/docs/mechanics/society/factions/#seasonal-covenants) already use. A Covenant is
-counted in **region-days**: presence, sustained over time. That is exactly what a month of commuting
-produces. The Circle's Covenant is weighted by how contested a region is, so the best place to walk is the
-one a rival Order is walking too.
+A [Covenant](/docs/mechanics/society/factions/#the-covenant) counts [deeds](/docs/mechanics/society/factions/#deeds),
+and ranging is not one of them yet. If it becomes one, it should count like the Circle's Temper: most where a rival
+Order is walking too.
 
 And it gives the Orders something they badly need — a way for the two thirds of the membership who are at
 work to still be doing their Order's work.
@@ -298,13 +297,14 @@ hours a day you are not playing.
 
 # The Covenant Watch
 
-An Order's [Seasonal Covenant](/docs/mechanics/society/factions/#seasonal-covenants) runs for one real month, and is
-already described as a public quota "shown to everyone as a progress bar". The world's own fate is already
-described as "one gauge, publicly readable, showing where the world currently stands against its predicted
-hour". Both were specified on the [Factions](/docs/mechanics/society/factions/) page long before anybody thought
-about phones. The watch is where they live.
+An Order's [Covenant](/docs/mechanics/society/factions/#the-covenant) is checked every
+[week](/docs/mechanics/society/factions/#covenant-week) of 7 real days, and its quota is public, shown to everyone as
+a progress bar. The world's own fate is one public gauge, showing where the world stands against its predicted hour.
+Both come from the [Factions](/docs/mechanics/society/factions/) page. The watch is where they live.
 
-- Your Order's Covenant bar for the season now running, and what it managed last season.
+- Your Order's Covenant bar for the week now running: its deeds so far against its quota, and the days left.
+- How it did last week (missed, met or exceeded), which Order led, and whom the Circle opposes this week after
+  [The Reading](/docs/mechanics/society/factions/#the-reading).
 - The world gauge `T` — how far this world has run against its predetermined life span. It is the single
   number all three Orders are ultimately scored on.
 - The current [Doomsday](/docs/mechanics/world/doomsday/) stage, from Omens through to Cataclysm. A doomsday takes
@@ -312,8 +312,8 @@ about phones. The watch is where they live.
 - Regional influence — but only for regions where your Order keeps a temple, or where you have charted the
   ground yourself.
 
-If you [range](#ranging), your own month of walking is counted here too, against the same bar as everybody
-else's.
+Your own deeds of the week are shown beside the bar. [Ranging](#ranging) does not count for it yet, see
+[Mana Work](#mana-work).
 
 Reading the world gauge accurately is [a Circle speciality](/docs/mechanics/society/factions/#the-order-of-the-circle),
 so the instrument that does it is Circle-made. The other two Orders can buy one, and the Circle decides what
