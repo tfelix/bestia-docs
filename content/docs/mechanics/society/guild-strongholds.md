@@ -307,7 +307,7 @@ more influence in its region than any shrine. The leader attunes it for coins; c
 A member of another Order thinks twice before serving in a guild whose Empyrite is attuned against them.
 
 Guild members never harm each other, in a [war zone](/docs/mechanics/society/pvp/#war-zone) or not. Each member's
-deeds count for their own Order's [Covenant](/docs/mechanics/society/factions/#seasonal-covenants), never for the
+deeds count for their own Order's [Covenant](/docs/mechanics/society/factions/#the-covenant), never for the
 guild's.
 
 ## Cults and Towns
