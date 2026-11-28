@@ -63,8 +63,6 @@ The local loss falls on the witness first and reaches the settlement later, as d
 Guild structures, such as a Stronghold's Empyrite or a War Banner, can only be damaged by guilds with Official Guild
 Approval, and doing so costs no honor. See [Guild Strongholds](/docs/mechanics/society/guild-strongholds/#who-may-attack).
 
-Until the [Orders](/docs/mechanics/society/factions) are part of the game, every Master counts as unsworn, so every other player is in a non-opposing faction.
-
 Abandoning a commission means dropping an assigned contract, letting it expire without a serious attempt, or dumping the cargo — not merely failing at it. The local honor loss falls on the **broker NPC** who held the contract, and brokers talk to each other like every other witness, so a player who makes a habit of it finds the boards of a whole town closed to them. The forfeited [collateral](/docs/mechanics/world/questing/#collateral) is a separate, purely financial consequence on top.
 
 If no negative honor is received for a full [real-time](/docs/mechanics/world/environment/#in-game-time) day, the accumulated negative honor decays by 1 point per real-time day. The time a Master is offline counts too. Positive honor can be earned on top of that.
@@ -149,13 +147,24 @@ The numbers come from [Fixed Potency](/docs/mechanics/combat/spell-potency/#fixe
 
 # War Zone
 
-The system continuously counts kills of enemy [faction](/docs/mechanics/society/factions) players within an area. Once these kills exceed a threshold in a short period, a war zone is automatically declared around that area (note that killing players from another faction does not necessarily reduce honor, but it also does not increase it). This war zone usually has a radius of 1 km, and inside it the following effects occur:
+A war zone is where the [Orders](/docs/mechanics/society/factions/) fight openly. It is a circle with a radius of **1 km**, shown on everybody's map. Two things open one:
 
-- Damaging or destroying buildings has no honor penalty.
-- Killing players or their bestias of opposing factions has no honor penalty, regardless of level difference.
-- Killing NPCs has no penalty.
+- **A contested site.** Two opposing Orders do [deeds](/docs/mechanics/society/factions/#deeds) at the same rift, temple or temple site within 30 minutes. The zone opens around that site.
+- **Rival kills.** Members of opposing Orders kill each other often in one area within a short time. The zone opens around that area.
 
-War Zones can never appear within a Protected Zone.
+The zone closes **30 minutes** after the last deed of an opposing Order or the last rival kill in it.
+
+Which Orders oppose each other is set on the Factions page: Chaos and Eternity always, and the Circle opposes the leader of the week, see [The Reading](/docs/mechanics/society/factions/#the-reading). Guild mates never count as rivals.
+
+Inside a war zone, a sworn member pays **no honor** for these acts against an opposing Order:
+
+- Killing one of its members or their bestias, whatever the level difference.
+- Damaging or destroying one of its buildings, like a temple.
+- Killing one of its NPCs, like a temple priest.
+
+Everything else follows the normal rules. A Master who is not sworn gets no special protection. Whoever harms them, and whatever they harm, counts as anywhere else.
+
+War zones never appear in a [Protected Zone](#protected-zones).
 
 # Shrines of Judgement
 
