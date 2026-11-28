@@ -6,6 +6,7 @@
 # has one; a mob YAML's learnset refers to it by skill.
 # bestia: false marks an attack a bestia cannot learn.
 # Master skills stay on the Master page, never here: a Master levels a skill up, a bestia does not.
+# Order rank skills are the exception: an Order rank unlocks them, they have no levels and no mana cost yet.
 
 - id: minor_heal
   name: Minor Heal
@@ -72,7 +73,129 @@
   mana: 150
   bestia: false
   description: |
-    A powerful ritual which severs your ties to your [Order](/docs/mechanics/society/factions/#switching-an-order) and leaves you unsworn. It can only be performed on yourself, and only while you wear a [Sigil of Redemption](/docs/mechanics/items-crafting/item-database/?id=sigil_of_redemption), which the rite consumes. Gives a debuff which reduces your status values to `50%` for `Lv/2` (rounded up) days.
+    A powerful ritual which severs your ties to your [Order](/docs/mechanics/society/factions/#switching-an-order) and leaves you unsworn. It can only be performed on yourself, and only while you wear a [Sigil of Redemption](/docs/mechanics/items-crafting/item-database/?id=sigil_of_redemption), which the rite consumes. Its scroll is only found as a drop. Your Order rank drops to zero, and a debuff reduces your status values to `50%` for `Lv/2` (rounded up) Bestia days, also while you are offline.
+
+# Order rank skills, see /docs/mechanics/society/factions/#order-rank
+
+- id: read_the_flux
+  name: Read the Flux
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 1, every Order. At a temple or citadel: shows the province's mana, where the band is and which way your Order pushes.
+
+- id: temple_road
+  name: Temple Road
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 2, every Order. Recalls you to the nearest temple of your Order. Long cooldown.
+
+- id: rally
+  name: Rally
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 3, every Order. Marks a place on the map of every member of your Order for one hour.
+
+- id: world_gauge
+  name: World Gauge
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 4, every Order. At your Order's citadel: shows how far the world has run against its life span, the doomsday's pace and all three Covenant bars.
+
+- id: kindle
+  name: Kindle
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 1, Chaos. A ritual at a rift gate: feeds mana into the rift and brings its collapse closer. Fails while the rift is tempered.
+
+- id: flux_rite
+  name: Flux Rite
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 2, Chaos. A ritual at a temple: raises the province's mana.
+
+- id: scent_the_wound
+  name: Scent the Wound
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 3, Chaos. Shows the seal stones and rift knots in the province.
+
+- id: unbind
+  name: Unbind
+  level: 40
+  archetype: strike
+  bestia: false
+  description: |
+    Order rank 4, Chaos. A strong blow against seal stones and mana stores. Needs the citadel standing.
+
+- id: quiet_rite
+  name: Quiet Rite
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 2, Eternity. A ritual at a temple: lowers the province's mana.
+
+- id: vigil
+  name: Vigil
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 3, Eternity. At a temple: shows the open rifts and the kindling in the province.
+
+- id: bulwark
+  name: Bulwark
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 4, Eternity. At a rift gate: makes the seal window longer. Needs the citadel standing.
+
+- id: temper
+  name: Temper
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 1, Circle. A ritual at a rift gate: puts the rift into stasis for 8 real hours. Its stage and collapse timer stop, and Seal and Kindle fail. A rival's Dispel can lift it.
+
+- id: measure
+  name: Measure
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 2, Circle. Reads the exact mana on the spot.
+
+- id: counterweight
+  name: Counterweight
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 3, Circle. A ritual at a temple: moves the province's mana toward the band.
+
+- id: true_hour
+  name: True Hour
+  level: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 4, Circle. The World Gauge anywhere, without a citadel.
 
 # Physical
 - id: headbutt
