@@ -291,7 +291,7 @@ Empyrite.
 
 # Orders and Cults
 
-{{< alert context="info" text="The [Orders](/docs/mechanics/society/factions/) are not part of the game yet, and the first world does not know them. A Stronghold works fully without them. This section is a layer for later." />}}
+{{< alert context="info" text="The [Orders](/docs/mechanics/society/factions/) exist from the first world on, but this layer is for later: shrines and attunement come after the Order [temples](/docs/mechanics/society/factions/#citadels-and-temples). A Stronghold works fully without them." />}}
 
 ## Shrines
 

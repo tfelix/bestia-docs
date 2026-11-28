@@ -20,7 +20,8 @@ to what already stands there. So the open world does not fill up with forges and
 Every new kind of structure is a town structure unless it is added to the wild list.
 
 The [city sign](/docs/mechanics/towns-trade/player-settlements/#founding) has rules of its own: it founds the
-settlement.
+settlement. So has an Order's temple [Cornerstone](/docs/mechanics/society/factions/#raising-a-temple): it stands in
+the wild, one per Order in a province, never in a start province and away from towns and other temples.
 
 # Building in a Settlement
 

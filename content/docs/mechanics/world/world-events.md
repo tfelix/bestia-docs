@@ -153,13 +153,14 @@ At most one rift is open in a province at a time, and none ever forms in a start
 
 The same rift means something different to each Order:
 
-- **Eternity** wants it sealed. A knot drained in time counts for them as much as a sealed rift.
-- **Chaos** wants it fed. A feeding ritual at the gate adds mana and moves it to its next stage.
-- **The Circle** wants it held. A stasis ritual freezes the stage and stops the waves, but only as long as the Circle
-  keeps it up. When they stop, the clock runs again.
+- **Eternity** wants it sealed.
+- **Chaos** wants it fed. A Kindle ritual at the gate adds mana and brings the collapse closer.
+- **The Circle** wants it held. A Temper ritual puts the rift into stasis: its stage and collapse timer stop, and
+  nobody can seal or kindle it while the stasis holds.
 
-How a rift ends moves the Orders' influence in its province, see [Factions](/docs/mechanics/society/factions/).
-Feeding, stasis and the influence wait for the factions. Today anyone can seal a rift.
+Each of these is a deed for the Order and moves its influence in the province, see
+[Seal, Kindle and Temper](/docs/mechanics/society/factions/#seal-kindle-and-temper). Kindle, Temper and the deeds wait
+for the factions. Today anyone can seal a rift.
 
 # Other World Events
 
