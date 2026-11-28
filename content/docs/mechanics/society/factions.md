@@ -4,9 +4,13 @@ title: Factions
 description: "In the crucible of rivalry, the true shape of a faction is forged—not by its victories, but by the bonds its members choose to honor.<br>— Seraphine, Keeper of the Citadel"
 ---
 
-In each Bestia world incarnation there are three **Orders** a Bestia Master can be sworn to. Each holds a different conviction about what the mana flux means and what should be done about it, and each is scored against goals that follow from that conviction.
+In each Bestia world incarnation there are three **Orders** a Bestia Master can be sworn to. Each holds a different conviction about what the mana flux means and what should be done about it. Each is scored against goals that follow from that conviction.
 
-The Orders exist to give player conflict a shape. Players can generally fight each other at any time, but the rivalries that matter are the ones between Orders, and most faction mechanics reward collective effort rather than individual heroics — a ritual that needs six casters, a seal line that needs holding for a week, a region that needs watching.
+The Orders give player conflict a shape. Players can fight each other at any time, but the rivalries that matter are the ones between Orders. Most faction mechanics reward collective effort, not single heroes: a ritual that needs six casters, a rift that needs holding for hours, a temple that needs a whole Order to build it.
+
+The Orders exist from the first world on.
+
+{{< alert context="warning" text="**Designed, not built.** The numbers on this page are first values. The server can change them." />}}
 
 {{< table >}}
 
@@ -20,121 +24,250 @@ The Orders exist to give player conflict a shape. Players can generally fight ea
 
 # The Order of Chaos
 
-Chaos does not see itself as the villain, and its members would object to the word. Their reading of the world is simply that the mana flux is not an affliction but a transition — every world drowns in mana eventually, and the ones that fight it merely die slowly and badly instead of quickly and well. What comes after the burning is not nothing. It is the next world, and whatever the Order carries into it.
+Chaos does not see itself as the villain, and its members would object to the word. To them the mana flux is not an affliction but a transition. Every world drowns in mana in the end. The ones that fight it only die slowly and badly instead of quickly and well. What comes after the burning is not nothing. It is the next world, and whatever the Order carries into it.
 
-In practice Chaos amasses mana, opens and feeds rifts, and drives regions past the thresholds where the world's own systems start to fail. They are the proactive Order: the one that creates events rather than answering them, and the one whose work is most visible on the map.
+In practice Chaos amasses mana, **kindles** rifts and breaks the stores that hold mana back. Chaos is the proactive Order: it creates events instead of answering them, and its work is the most visible on the map.
 
 # The Order of Eternity
 
-Eternity is the preserving Order. They understand the mana flux and its rifts as the thing destabilising the world, and they intend to hold the line — not to abolish mana, which they know is impossible and would kill the world as surely as drowning it, but to **contain and control** it. A sealed rift, a warded settlement, a region whose density has been walked back down: these are their victories.
+Eternity is the preserving Order. To them the mana flux and its rifts destabilise the world, and they mean to hold the line. They do not want to abolish mana. They know that is impossible and would kill the world as surely as drowning it. They want to **contain and control** it. A **sealed** rift, a warded settlement, a province whose mana has been walked back down: these are their victories.
 
-Their work is not purely reactive. Eternity builds ward networks ahead of the threat rather than behind it, scries for Chaos ritual sites and raids them before the ritual completes, and maintains the seal lines that keep a doomsday in its early stages. Their signature research is in dispelling, suppression, and the rituals that make a region inhospitable to rifts.
+Their work is not only reactive. Eternity builds wards ahead of the threat, scouts for Chaos rituals and raids them before they finish. Their research is in dispelling, suppression, and the rituals that make a province hostile to rifts.
 
 # The Order of the Circle
 
-The Circle believes both of its rivals are right about the mechanism and wrong about the conclusion. The cycle of flux and collapse is not an enemy to be defeated or a friend to be hurried — it is the shape of the world, and it has a proper hour. A world torn down early wastes everything built in it. A world propped up past its time rots.
+The Circle believes both rivals are right about the mechanism and wrong about the conclusion. The cycle of flux and collapse is not an enemy to defeat or a friend to hurry. It is the shape of the world, and it has a proper hour. A world torn down early wastes everything built in it. A world propped up past its time rots.
 
-So the Circle keeps the clock. They are the Order of instruments and measurement: the devices that read a region's mana density, the observatories that track a doomsday's true schedule, the charts that say how far ahead or behind the world is running. Only knowledge can lead to balance.
+So the Circle keeps the clock. It is the Order of instruments and measurement: it reads a province's mana, tracks the doomsday's true schedule and knows how far ahead or behind the world is running. Its signature ritual **tempers** a rift: it holds the rift still, so that neither rival can push it.
 
-The Circle is the smallest and most demanding Order, and it is designed that way. Its allegiance flips: in the first half of a world it works with Eternity to prevent a premature end, and in the second half it works with Chaos to prevent the world from overrunning its hour. It is the swing vote, and it is what stops the other two from settling into a permanent grudge.
+The Circle is the smallest and most demanding Order, and that is by design. Its stance changes each week with [The Reading](#the-reading): it opposes whichever of Chaos and Eternity is ahead. It is the swing vote, and it stops the other two from settling into a permanent grudge.
+
+# Joining an Order
+
+## Envoys
+
+Each Order has **Envoys**. All three Envoys stand together in every start town and in every generated settlement of tier town or larger. They explain their Order and start the oath quest.
+
+An Envoy refuses a Master who is still [unsworn](#switching-an-order) after leaving an Order.
+
+## The Novitiate
+
+A Master swears to an Order through a quest line, the **Novitiate**. It starts at an Envoy and needs **level 40**. It has four steps:
+
+| Step       | What the Master does                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Creed      | Hears the Order's conviction and decides to go on                                                                              |
+| Proof      | Does a task in the Order's spirit: brings something, defeats something or examines something                                   |
+| Pilgrimage | Speaks with the priest of one of the Order's [temples](#citadels-and-temples), or with the Envoy while the Order has no temple |
+| Oath       | Decides to swear. Now the Master is a member                                                                                   |
+
+The proof is different for each Order. A Master runs the Novitiate of one Order at a time.
+
+## The Badge
+
+A sworn Master carries the Order's badge on the name tag. Everybody sees it, friend or rival. Their Bestia carry it too.
+
+# Seal, Kindle and Temper
+
+Each Order has one verb for a [rift](/docs/mechanics/world/world-events/#rifts). The three verbs meet at the same gate.
+
+**Eternity seals.** Sealing is the ritual [Dispel](/docs/mechanics/master/scholar-tree/#skill-dispel) in the seal window after the anchor falls. Anyone may seal a rift. Only a sworn Eternity caster earns a deed for it. The seal stone that is left behind earns a second deed.
+
+**Chaos kindles.** **Kindle** is a Chaos [rank skill](#order-rank), cast at the rift gate with the charge of a [ritual](/docs/mechanics/combat/spell-potency/#rituals). It feeds mana into the rift and brings its collapse closer. Chaos earns a deed for each Kindle and a bonus when the rift collapses. Chaos kindles during the seal window to push the rift on while Eternity tries to seal it. That window is where the two Orders meet.
+
+**The Circle tempers.** **Temper** is a Circle rank skill, also cast at the gate with the charge of a ritual. It puts the rift into **stasis**:
+
+- The rift's stage and its collapse timer stop.
+- Seal and Kindle fail while the stasis holds.
+- The stasis lasts **8 real hours** and can be renewed.
+- A rival's Dispel can lift it.
+- A tempered rift that reaches its end dissolves quietly. It does not spill.
+
+The Circle earns a deed for every hour the stasis holds, and more when rivals did deeds in the same province that week.
+
+# Deeds
+
+Every Order keeps one **ledger of deeds**. A deed is an act that serves the Order's conviction. The [Covenant](#the-covenant), [influence](#sphere-of-influence), [war zones](#war-zones) and [rank](#order-rank) all read from this ledger.
+
+A deed counts in three places at once:
+
+- For the whole Order's Covenant, wherever in the world it happened.
+- For the Order's influence in the province where it happened.
+- For the rank of the Master who did it.
+
+| Deed              | Order    | When it counts                                                                    |
+| ----------------- | -------- | --------------------------------------------------------------------------------- |
+| Rift sealed       | Eternity | A Dispel seals a rift in its seal window                                          |
+| Seal stone raised | Eternity | A sealed rift leaves its seal stone                                               |
+| Rift kindled      | Chaos    | A Kindle feeds a rift; a bonus when the rift collapses                            |
+| Store broken      | Chaos    | A seal stone or another mana store is broken                                      |
+| Rift tempered     | Circle   | Every hour a Temper holds                                                         |
+| Temple rite       | all      | A rite at a temple moves the province's mana the Order's way                      |
+| Temple built      | all      | A temple of the Order is finished                                                 |
+| Temple razed      | all      | A temple of a rival Order is destroyed                                            |
+| Temple standing   | all      | Once a week, for every temple of the Order that still stands                      |
+| Rival slain       | all      | A member of an opposing Order is killed in a war zone; capped per victim per day  |
+
+Each deed has a weight. The weights are server settings. The Circle has no deeds for sealing or kindling: it scores with Temper and its temple rite.
+
+# Sphere of Influence
+
+The world is divided into **provinces**: the land around each town or city, and stretches of wild land between them, named after their town or a landmark. Province borders are fixed when the world is made, and everyone can see them on the map. In this section a region means a province. Each province tracks a separate **influence** score for every Order. A region's dominant Order is the one with the highest score there. The combined influence an Order holds across all regions is its **sphere of influence**.
+
+Influence comes from the [deeds](#deeds) done in the province: a temple rite at a temple there, a rift sealed, kindled or tempered there, a rival slain in a [war zone](/docs/mechanics/society/pvp/#war-zone) there, a temple that stands there.
+
+Influence decays. At the end of every [Covenant week](#covenant-week) each province keeps `80%` of its influence. A sphere of influence has to be defended all the time, not won once.
+
+**Influence buys present power, not persistent power.** Dominating a region gives the Ascendancy buff described below. It does _not_ turn into [Advantage Points](#earning-advantage-points). The day-to-day reward stays apart from the cross-world reward, so a dominant Order cannot carry its lead into the next world.
+
+## Ascendancy
+
+Members receive a small **Ascendancy** buff while inside a region their Order dominates. It is minor on purpose: enough that the three Orders drift into their own territory during ordinary play, not enough to decide a fight.
+
+Ascendancy grants **+3%** of the Order's signature strength (see [Signature Strengths](#signature-strengths)).
+
+If an Order meets or exceeds its [Covenant](#the-covenant), its Ascendancy is **global** for the whole next week. Members carry it everywhere, deep inside rival territory too. This is the immediate reward for a Covenant, and in practice it is often worth more than the Advantage Points that come with it.
 
 # Citadels and Temples
-
-Each Order maintains **exactly one citadel** and as many temples as its members care to build. Both are places where the Order researches and performs its rituals, and where members access their Order's services and global buffs.
-
-A citadel is a major, expensive, collective build project, and erecting one grants a **large permanent influence bonus** in its region — enough to make the choice of site a strategic decision in its own right. A citadel can be besieged and damaged like any other structure; while it is in ruins its influence contribution is lost until it is rebuilt.
-
-Temples are cheap by comparison and contribute modest influence, which makes them the practical tool for contesting a region an Order does not yet hold.
 
 <figure class="figure d-block my-4">
   <a href="/images/artwork/three-orders.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/three-orders.jpg" alt="Concept art: the three Orders under the storming Rift" loading="lazy"></a>
   <figcaption class="figure-caption">The three Orders under the storming Rift</figcaption>
 </figure>
 
-A [Guild Stronghold](/docs/mechanics/society/guild-strongholds/#orders-and-cults) can hold a shrine of each of its members' Orders, and a guild may attune its Empyrite to one Order, so that the whole Stronghold counts as a temple of it.
+Players build the temples and the citadel of their Order. A temple is a long and costly project for a whole Order. It can be fortified, and it can be destroyed.
 
-# Sphere of Influence
+## Raising a Temple
 
-The world is divided into **provinces**: the land around each town or city, and stretches of wild land between them, named after their town or a landmark. Province borders are fixed when the world is made and everyone can see them on the map. In this section a region means a province. Each province tracks a separate **influence** score for every Order. A region's dominant Order is the one with the highest score there, and the combined influence an Order holds across all regions is its **sphere of influence**.
+A temple starts with a **Cornerstone**, a [wild structure](/docs/mechanics/towns-trade/where-to-build/#wild-and-town-structures) a member places. The Cornerstone is free to place, but it follows rules:
 
-Members raise their Order's influence in a region by acting in line with its conviction:
+- One temple per Order in each province.
+- Never in a start province.
+- A minimum distance from towns and from other temples.
 
-- Performing rituals at a temple or citadel located in that region.
-- Bending the region's [mana density](/docs/mechanics/world/environment/#mana-concentration) toward their goal — **Chaos** by opening and feeding mana rifts, **Eternity** by sealing them, and **the Circle** by holding the density inside a stable target band.
-- Winning fights against opposing Orders inside a [war zone](/docs/mechanics/society/pvp) within that region.
-- Completing faction quests and drawing faction-friendly Bestia into the region.
+The ghost turns red where a rule is broken, as for every [kit](/docs/mechanics/towns-trade/where-to-build/#before-the-click).
 
-Influence decays slowly if it is not maintained, so a sphere of influence has to be defended continuously rather than won once.
+A temple needs materials in **three phases**. Each phase has its own list. Work on the building can only go as far as the delivered phases allow. Each phase opens a shared quest to bring the materials. Members take it at the Cornerstone or from an Envoy. Only members of the Order can deliver. Every hand-over pays experience and [rank](#order-rank) points.
 
-Crucially, **influence buys present power, not persistent power.** Dominating a region grants regional bonuses, special resource generation, friendly Bestia, cheaper rituals, and the Ascendancy buff described below. It does _not_ directly convert into [Advantage Points](#earning-advantage-points). Keeping the day-to-day reward separate from the cross-world reward is what stops a dominant Order from compounding its lead into the next world.
+When a Cornerstone is placed, and with each phase, the townsfolk nearby talk about it: a temple is rising. Rivals hear it too.
 
-## Ascendancy
+A site where nobody works for a long time crumbles away.
 
-Members receive a small **Ascendancy** buff while inside a region their Order dominates. It is deliberately minor — enough that the three Orders naturally drift into their own territory during ordinary play, not enough to decide a fight.
+## What a Temple Gives
 
-Ascendancy grants **+3%** of the Order's signature strength (see [Faction Advantages](#faction-advantages) for what each Order's signature is).
+- Influence in its province, as a weekly deed.
+- The place for the oath and for leaving: its priest takes the pilgrimage step of the [Novitiate](#the-novitiate).
+- A ritual circle that is not used up.
+- The reading rank skills, like Read the Flux and Vigil.
+- The temple rites: Flux Rite, Quiet Rite and Counterweight.
+- A recall point for Temple Road.
+- A one-hour **Blessing** for members who pray there: a small buff of the Order's [signature strength](#signature-strengths).
 
-If an Order meets its [Seasonal Covenant](#seasonal-covenants), its Ascendancy becomes **global** for the whole of the following season — members carry it everywhere, including deep inside rival territory. This is the immediate, felt reward for hitting a Covenant, and it is usually worth more in practice than the Advantage Points that come with it.
+## Fortify and Destroy
 
-# Faction Goals
+Members can donate coins to a finished temple. The coins raise its defense.
 
-Every Order pursues the same currency across a world's lifetime: **Advantage Points**, which carry over into the next world incarnation and convert into lasting buffs (see [Faction Advantages](#faction-advantages)).
+A temple has HP and defense like any other structure. A temple of an opposing Order is a target. An attack on it opens a [war zone](#war-zones). Whoever razes a temple earns a deed for their own Order. The temple's Order loses its influence from it, and the townsfolk talk about it.
 
-Points come from two places: a **Seasonal Covenant** that resolves every real-world month, and a **world-end tally** that resolves once, when the world's fate is finally decided. The Covenant is the rhythm players actually live in; the tally is the climax they are building toward.
+## The Citadel
 
-## The Foothold Season
+Each Order can raise **one citadel**. It can only be started when the Order has **3 finished temples** standing in the world. It is built like a temple, with longer material lists.
 
-The first **real-time month** of a new world is the **Foothold** — a grace period in which influence accrues normally but no Covenant is scored. Orders spend it re-establishing themselves: siting and raising a citadel, founding temples, mapping the new world's regions and biomes.
+A standing citadel gives:
 
-Covenants begin with the **second** season and run every month thereafter until the world ends.
+- A large influence bonus in its province. The choice of site is a strategic decision in its own right.
+- The World Gauge rank skill.
+- The Order's rank-4 skills: they need the citadel standing.
+- The Order's weekly temple deeds count **double**.
 
-## Seasonal Covenants
+A citadel can be besieged and destroyed like a temple. While it is in ruins, all of this is lost until it is rebuilt.
 
-One Bestia season is one real-time month, or 84 [Bestia days](/docs/mechanics/world/environment/#in-game-time). At the start of each season every Order is set a **Covenant** — a public quota on its own axis, shown to everyone as a progress bar. Each Order is measured only against its own axis, so all three can succeed or fail in the same season; the competition between them happens in the world state they share, not in the scoring formula.
+## Guild Strongholds
+
+A [Guild Stronghold](/docs/mechanics/society/guild-strongholds/#orders-and-cults) may later hold shrines of its members' Orders, and a guild may attune its Empyrite to one Order. That layer comes after the temples.
+
+# The Covenant
+
+Every Order is set a **Covenant**: a public quota on its own deeds, shown to everyone as a progress bar. Each Order is measured only against its own quota, so all three can succeed or fail in the same week. The competition between them happens in the world they share, not in the scoring formula.
 
 {{< table >}}
 
-| Order    | Covenant        | Measured by                                                                                                                  |
-| -------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Chaos    | **The Flux**    | Net mana density raised across the world, rifts opened and held open, doomsday stages advanced                               |
-| Eternity | **The Vigil**   | Rifts sealed, region-days free of active catastrophe, settlements held above a health threshold, doomsday stages pushed back |
-| Circle   | **Equilibrium** | Region-days spent inside the target mana band, **weighted by how contested the region is**                                   |
+| Order    | Covenant        | Main deeds                                                                        |
+| -------- | --------------- | --------------------------------------------------------------------------------- |
+| Chaos    | **The Flux**    | Rifts kindled, stores broken, Flux Rites                                          |
+| Eternity | **The Vigil**   | Rifts sealed, seal stones raised, Quiet Rites                                     |
+| Circle   | **Equilibrium** | Hours of Temper, **weighted by how contested the province is**, and Counterweight |
 
 {{< /table >}}
 
-That weighting on the Circle's Covenant is the point of the whole design. A balance goal scored on quiet regions would pay the Circle to sit still and hope for a stalemate — a goal you win by things not happening, which is no fun to play. Weighting by contest inverts it: the Circle earns most where Chaos and Eternity are both pushing hardest, so its optimal play is to walk into the hottest war zone in the world and hold it steady.
+The weighting on the Circle's deeds is the point of the whole design. A balance goal scored on quiet provinces would pay the Circle to sit still and hope for a stalemate. That is a goal you win by things not happening, and it is no fun to play. Weighting by contest inverts it: the Circle earns most where Chaos and Eternity push hardest. So its best play is to walk into the hottest rift in the world and hold it still.
 
-Advantage Points are awarded at the end of each season by how the Order did against its bar:
+## Covenant Week
+
+The Covenant is checked every **7 real days**, which is 21 [Bestia days](/docs/mechanics/world/environment/#in-game-time). At the end of a week:
+
+1. Each Order's **score** is the sum of its weighted deeds that week.
+2. The score is compared with the Order's [quota](#self-tuning-quota). The result gives Advantage Points:
 
 {{< table >}}
 
-| Covenant result | Advantage Points |
-| --------------- | :--------------: |
-| Missed          |        1         |
-| Met             |        2         |
-| Exceeded        |        3         |
+| Covenant result | Score              | Advantage Points |
+| --------------- | ------------------ | :--------------: |
+| Missed          | below the quota    |        1         |
+| Met             | at least the quota |        2         |
+| Exceeded        | at least `130%`    |        3         |
 
 {{< /table >}}
 
-### Covenant Scaling
+3. The Order with the highest score compared to its quota is the **leader** of the week.
+4. An Order that met or exceeded its Covenant gets global [Ascendancy](#ascendancy) for the next week.
+5. Influence in every province decays to `80%`.
 
-Covenant quotas scale with the Order's membership, and slightly faster than membership itself:
+## The Reading
+
+Each week the Circle takes a side. For the next Covenant week it **opposes the leader** of Chaos and Eternity: whichever of the two scored higher against its quota. The other one is neither friend nor foe to the Circle for that week. Chaos and Eternity always oppose each other.
+
+Who opposes whom decides the [war zone](/docs/mechanics/society/pvp/#war-zone) rules and which kills count as rival kills.
+
+## The Foothold
+
+The first **2 Covenant weeks** of a new world are the **Foothold**. Deeds and influence count as usual, but no Covenant is scored. Orders spend the time re-establishing themselves: placing Cornerstones, mapping the new world's provinces, swearing in new members. The Foothold also gives the [self-tuning quota](#self-tuning-quota) its first weeks of data.
+
+## Self-Tuning Quota
+
+The quota tunes itself. It grows with the Order's active members, and slightly faster than membership itself:
 
 ```text
-quota = base_quota * (members / average_members) ^ 1.4
+quota = baseline * active_members * (active_members / average_active_members) ^ 0.4
 ```
 
-The exponent above `1.0` means a large Order has to achieve _more per head_ than a small one. An Order holding half the server's population faces a bar roughly `18%` harder per member than an even split, while an Order at half the average size finds it about `24%` easier.
+- `baseline` is the Order's own score per active member, averaged over its last 3 scored weeks, times `1.1`. An Order has to beat its own average a little.
+- `average_active_members` is the average over all three Orders.
+- The quota has a floor, and it can change by at most `25%` from one week to the next. So an Order cannot lower its quota by doing nothing for a while.
+- The server can set a fixed quota for an Order instead. This switches the self-tuning off.
 
-The effect is that the underdog is always the mechanically attractive Order to join, and population balance corrects itself without any hard cap on recruitment.
+The exponent means a large Order has to achieve _more per head_ than a small one. An Order with half the server's population faces a bar about `18%` harder per member than an even split. An Order at half the average size finds it about `24%` easier.
+
+So the underdog is always the attractive Order to join, and population balance corrects itself without a hard cap on recruitment.
+
+# Advantage Points
+
+Every Order pursues the same currency across a world's life: **Advantage Points**. They carry over into the next world and turn into a lasting buff (see [Faction Advantages](#faction-advantages)).
 
 ## Earning Advantage Points
 
-When the world's fate is finally decided, a **world-end tally** is calculated. Let `T` be the percentage of the world's predetermined life span at which the world actually ended — or, where a doomsday was held off and the world outlived its estimate, the point it eventually reached. The life span is fixed when the world is generated (see [Doomsday](/docs/mechanics/world/doomsday)).
+Points come from two places:
 
-`T` cannot go past `150`: a world that is still standing at one and a half times its life span is [saved](/docs/mechanics/world/doomsday/#saved-the-calling), and a new world begins.
+- The **Covenant**, every week after the Foothold: 1, 2 or 3 points.
+- The **world-end tally**, once, when the world's fate is decided.
 
-{{< alert context="info" text="**To be revisited with the faction implementation.** The Order goals and these curves may change then." />}}
+The Covenant is the rhythm players actually live in. The tally is the climax they build toward.
+
+## The World-End Tally
+
+Let `T` be the percentage of the world's predetermined life span at which the world actually ended. If a doomsday was held off and the world outlived its estimate, `T` is the point it reached. The life span is fixed when the world is generated (see [Doomsday](/docs/mechanics/world/doomsday)).
+
+`T` cannot go past `150`: a world that still stands at one and a half times its life span is [saved](/docs/mechanics/world/doomsday/#saved-the-calling), and a new world begins.
 
 All three Orders are scored from that single number, on three different curves:
 
@@ -150,26 +283,39 @@ All three Orders are scored from that single number, on three different curves:
 
 A world destroyed at `80%` of its life span pays Chaos `20`, Eternity `0`, and the Circle `0`. A world that ends at `104%` pays Chaos `0`, Eternity `4`, and the Circle `40`.
 
-The Circle's ceiling is higher than the other two because its window is far narrower: Chaos scores its maximum for _any_ `T` at or below 60 and Eternity for _any_ `T` at or above 140, while the Circle scores nothing outside the band from 80 to 120 and has to land near the exact day to be paid well. Precision is the Circle's whole discipline, and this is where it is rewarded.
+The Circle's ceiling is higher because its window is far narrower. Chaos scores its maximum for _any_ `T` at or below 60, and Eternity for _any_ `T` at or above 140. The Circle scores nothing outside the band from 80 to 120 and has to land near the exact day to be paid well. Precision is the Circle's whole discipline, and this is where it is rewarded.
 
-Because a single measured number drives all three curves, the state of the race is trivially legible: one gauge, publicly readable, showing where the world currently stands against its predicted hour. Fittingly, reading it accurately is a Circle speciality.
+One measured number drives all three curves, so the state of the race is easy to read: one gauge, public, showing where the world stands against its predicted hour. Reading it accurately is a Circle speciality.
 
 ### The Neglect Clause
 
-A world that simply falls over while nobody was paying attention should reward nobody. An Order collects the world-end tally **only if it met or exceeded its Covenant in at least two of the final three seasons**.
+A world that simply falls over while nobody was paying attention should reward nobody. An Order collects the world-end tally **only if it met or exceeded its Covenant in at least 2 of the last 3 Covenant weeks**.
 
-If no Order qualifies, the world is judged to have died of neglect and no tally is paid at all. Advantage Points already banked from earlier Covenants are always kept — the clause withholds the climax, it does not confiscate the season's work.
+If no Order qualifies, the world died of neglect and no tally is paid at all. Advantage Points already banked from Covenants are always kept. The clause withholds the climax; it does not take away the weeks of work.
 
-This gives every Order a shared stake in staying engaged right through the endgame, including the ones whose preferred ending is already out of reach.
+So every Order has a stake in staying engaged right through the endgame, also the ones whose preferred ending is already out of reach.
+
+## The Winner
+
+At the world's end each Order's total is its banked Covenant points plus its tally. Then the [catch-up floor](#faction-advantages) applies. The Order with the highest total wins the world.
+
+If two Orders have the same total, these decide, in this order:
+
+1. The higher world-end tally.
+2. More Covenant weeks met or exceeded.
+3. Fewer members.
+4. A draw from the world's seed.
+
+The world remembers its winner and all three totals. The next world reads them.
 
 # Faction Advantages
 
-When a new world is created, the Advantage Points an Order banked in the previous incarnation become a buff for that Order's members for the entire duration of the new world.
+When a new world is created, the Advantage Points an Order earned in the previous world become a buff for that Order's members for the whole new world.
 
-The buff **approaches 20% and never reaches it**, with each additional point worth less than the last:
+The buff **approaches 20% and never reaches it**. Each extra point is worth less than the last:
 
 ```text
-bonus_percent = 20 * (1 - exp(-AP / 60))
+bonus_percent = 20 * (1 - exp(-AP / 240))
 ```
 
 There is no hard cutoff. An Order that runs away with a world still gains, but the gain flattens out long before it becomes decisive:
@@ -178,24 +324,24 @@ There is no hard cutoff. An Order that runs away with a world still gains, but t
 
 | Advantage Points | Bonus | Gain over previous row |
 | ---------------- | ----- | ---------------------- |
-| 20               | 5.7%  | —                      |
-| 40               | 9.7%  | +4.0                   |
-| 60               | 12.6% | +2.9                   |
-| 80               | 14.7% | +2.1                   |
-| 100              | 16.2% | +1.5                   |
-| 150              | 18.4% | +2.2 (over 50 points)  |
-| 200              | 19.3% | +0.9 (over 50 points)  |
-| 300              | 19.9% | +0.6 (over 100 points) |
+| 80               | 5.7%  | —                      |
+| 160              | 9.7%  | +4.0                   |
+| 240              | 12.6% | +2.9                   |
+| 320              | 14.7% | +2.1                   |
+| 400              | 16.2% | +1.5                   |
+| 600              | 18.4% | +2.2 (over 200 points) |
+| 800              | 19.3% | +0.9 (over 200 points) |
+| 1200             | 19.9% | +0.6 (over 400 points) |
 
 {{< /table >}}
 
-A realistic world produces somewhere between `20` and `90` Advantage Points for an Order, which puts the practical spread at roughly `6%` to `16%` — a meaningful edge, never a decisive one.
+A realistic world gives an Order between about `80` and `360` Advantage Points. That puts the practical spread at roughly `6%` to `16%`: a meaningful edge, never a decisive one.
 
-A **catch-up floor** applies on top: the lowest-scoring Order always banks at least **40%** of the highest-scoring Order's total. Combined with the curve above, this keeps the gap between the best and worst world a faction can have from compounding across incarnations.
+A **catch-up floor** applies on top: the lowest-scoring Order always banks at least **40%** of the highest-scoring Order's total. Together with the curve, this keeps the gap between a faction's best and worst world from growing across incarnations.
 
 ## Signature Strengths
 
-Each Order's buff expresses its identity, and the three are balanced against each other as offense, endurance and tempo rather than as power against convenience:
+Each Order's buff expresses its identity. The three are balanced against each other as offense, endurance and tempo:
 
 {{< table >}}
 
@@ -210,41 +356,83 @@ Each Order's buff expresses its identity, and the three are balanced against eac
 
 {{< alert context="warning" text="**Needs tuning.** Cooldown recovery tends to outperform raw damage or health at equal percentages in ability-driven combat. The Circle's ceiling may need to sit below the other two, or split across two weaker effects, once combat numbers exist to test against." />}}
 
-# Persistent Achievements
+# Order Rank
 
-Some of what an Order accomplishes should outlast the world it accomplished it in — permanently, not for one incarnation. The danger is obvious: anything permanent that grants raw power compounds forever and eventually decides worlds before they start. So persistent rewards buy **breadth, access and prestige**, never stats.
+A member has an **Order rank** from 1 to 5. It comes from the Master's own deed points: every [deed](#deeds) a Master does, and every material they hand over for a temple, adds to them. The thresholds are server settings.
 
-{{< alert context="info" text="These are proposals. The first two are the recommended pair — one mechanical, one material — and the rest are cheap to add alongside them." />}}
+The rank is **permanent**. It stays from world to world. It drops back to zero when the Master [leaves the Order](#switching-an-order).
 
-**Order Tree breadth** _(recommended)_ — a world victory permanently unlocks additional nodes on the [Order Skill Tree](#the-order-skill-tree). The _points_ available to spend reset with every world, so a long-established Order has more ways to build, not more power in absolute terms. Veterans get options; newcomers are not outgunned.
+Each rank unlocks **rank skills**. They come on top of the [Master skill trees](/docs/mechanics/master/basics/#skill-trees) and cost no skill points. No spell, class or craft is locked behind an Order. What the Orders give is rituals, temple services, buffs and their own knowledge.
 
-**The Reliquary** _(recommended)_ — the victorious Order carries one artifact out of the dying world and into the next, housed in its new citadel. Relics accumulate as a visible hall, but only a small fixed number can be **attuned** at once, so the collection grows without the power ever doing so. Each relic grants a distinctive ritual or an otherwise-unobtainable recipe rather than a stat line. These Order relics are not the [relics](/docs/mechanics/world/treasure-caches/#relics) players dig up from a world's history, which are gear.
+| Skill           | Order    | Rank | Where             | Effect                                                                       |
+| --------------- | -------- | :--: | ----------------- | ---------------------------------------------------------------------------- |
+| Read the Flux   | all      |  1   | temple, citadel   | Shows the province's mana, where the band is and which way your Order pushes |
+| Temple Road     | all      |  2   | anywhere          | Recalls you to the nearest temple of your Order. Long cooldown               |
+| Rally           | all      |  3   | anywhere          | Marks a place on every member's map for one hour                             |
+| World Gauge     | all      |  4   | citadel           | Shows `T`, the doomsday's pace and all three Covenant bars                   |
+| Kindle          | Chaos    |  1   | rift gate, ritual | Feeds a rift, see [Seal, Kindle and Temper](#seal-kindle-and-temper)         |
+| Flux Rite       | Chaos    |  2   | temple, ritual    | Raises the province's mana                                                   |
+| Scent the Wound | Chaos    |  3   | anywhere          | Shows seal stones and rift knots in the province                             |
+| Unbind          | Chaos    |  4   | anywhere          | A strong blow against seal stones and mana stores                            |
+| Quiet Rite      | Eternity |  2   | temple, ritual    | Lowers the province's mana                                                   |
+| Vigil           | Eternity |  3   | temple            | Shows open rifts and kindling in the province                                |
+| Bulwark         | Eternity |  4   | rift gate         | Makes the seal window longer                                                 |
+| Temper          | Circle   |  1   | rift gate, ritual | Puts a rift into stasis                                                      |
+| Measure         | Circle   |  2   | anywhere          | Reads the exact mana on the spot                                             |
+| Counterweight   | Circle   |  3   | temple, ritual    | Moves the province's mana toward the band                                    |
+| True Hour       | Circle   |  4   | anywhere          | The World Gauge without a citadel                                            |
 
-**Founding advantage** — the winning Order begins the next world with its citadel already partially raised at a site of its choosing, saving weeks of collective investment. Powerful, but it is a one-shot head start that does not stack.
+Eternity has no rank-1 verb of its own: sealing is the ritual Dispel, open to everybody.
 
-**Treasury carryover** — a percentage of the Order's treasury survives the reset rather than being wiped, which is what makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/economy/) this recirculates money rather than minting it.
+The skills are also on the [Attack List](/docs/mechanics/combat/attack-list/).
 
-**World imprint** — the winning Order names the next world, or has a monument, ruin, or landmark of its own placed into the procedurally generated terrain. Zero mechanical power, permanent presence, and nearly free given that the world is generated anyway.
+# War Zones
 
-**Chronicles** — titles, banners, and citadel architecture tiers recording which Orders won which worlds. Purely cosmetic, and the least likely thing to ever need rebalancing.
+Where the Orders clash, the world opens a **war zone**: a circle of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
 
-# The Order Skill Tree
-
-Each Order maintains its own skill tree, parallel to and independent of the player's [Master skill trees](/docs/mechanics/master/basics). Progression in one does not consume progression in the other, so a player's Order never constrains their class build — and no spell, class or craft is gated behind faction membership. What the Orders grant is rituals, temple services, global buffs, and access to their own research.
-
-{{< alert context="warning" text="**Concept pending.** The Order skill trees are not yet designed. What is settled: they are a separate progression track from the Master trees, their spendable points reset each world, and their available nodes can be permanently widened by [persistent achievements](#persistent-achievements)." />}}
+A Master who is not sworn gets no special protection in a war zone. Whoever harms them follows the normal honor rules.
 
 # Switching an Order
 
-Leaving an Order is possible, deliberate, and expensive. It is done through the ritual [Banished from the Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), which a Master performs **on themselves** — nobody can be forced out of their Order by another player.
+Leaving an Order is possible, deliberate, and expensive. It is done through the ritual [Banished from the Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), which a Master performs **on themselves**. Nobody can force another player out of their Order.
 
 The ritual requires:
 
 - A {{< item "sigil_of_redemption" >}}, worn by the Master performing the rite and **consumed** by it. The Sigil is a very costly and rare item.
-- The scroll itself, which must be found as a drop. It cannot be memorized.
+- The scroll of the rite. It is only found as a drop and cannot be memorized.
 
-On completion the Master's ties are severed and they become **unsworn**, carrying a debuff that reduces all status values to `50%` for `Lv/2` (rounded up) [Bestia days](/docs/mechanics/world/environment/#in-game-time), based on the Master's level. **A level 74 Master carries this debuff for 37 Bestia days.** While unsworn, a Master receives no Ascendancy, no Faction Advantage buff, and no access to any Order's temple services.
+On completion the Master's ties are cut and they become **unsworn**:
 
-Once the debuff expires the Master may petition any Order, including the one they left.
+- Their [Order rank](#order-rank) drops to zero.
+- A debuff reduces all status values to `50%` for `Lv/2` (rounded up) [Bestia days](/docs/mechanics/world/environment/#in-game-time). One Bestia day is 8 real hours, and the time also counts while the Master is offline. **A level 74 Master carries this debuff for 37 Bestia days, about 12 real days.**
+- While unsworn, a Master gets no Ascendancy, no Faction Advantage buff, and no temple services.
 
-The consequences are severe by design. Order allegiance is meant to be a genuine commitment that shapes a player's world, not a loadout to be swapped when the standings shift.
+Once the debuff ends, the Master may start the [Novitiate](#the-novitiate) of any Order again, also the one they left.
+
+The consequences are severe by design. Order allegiance is meant to be a real commitment that shapes a player's world, not a loadout to swap when the standings shift.
+
+# Persistent Achievements
+
+{{< alert context="info" text="**Postponed.** Persistent achievements need a general achievement system first. The proposals below stay for later." />}}
+
+Some of what an Order achieves should outlast the world it achieved it in, permanently. The danger is obvious: anything permanent that grants raw power grows forever and in the end decides worlds before they start. So persistent rewards buy **breadth, access and prestige**, never stats.
+
+**Rank breadth** _(recommended)_ — a world victory permanently unlocks extra [rank skills](#order-rank) for the Order. A long-established Order has more ways to play, not more power. Veterans get options; newcomers are not outgunned.
+
+**The Reliquary** _(recommended)_ — the victorious Order carries one artifact out of the dying world and into the next, housed in its new citadel. Relics accumulate as a visible hall, but only a small fixed number can be **attuned** at once. The collection grows; the power does not. Each relic grants a distinctive ritual or a recipe found nowhere else, not a stat line. These Order relics are not the [relics](/docs/mechanics/world/treasure-caches/#relics) players dig up from a world's history, which are gear.
+
+**Founding advantage** — the winning Order begins the next world with a temple already partly raised at a site of its choice. Powerful, but a one-shot head start that does not stack.
+
+**Treasury carryover** — a share of the Order's treasury survives the reset, which makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/economy/) this recirculates money instead of minting it.
+
+**World imprint** — the winning Order names the next world, or a monument, ruin or landmark of its own is placed into the generated terrain. No mechanical power, permanent presence, and nearly free, since the world is generated anyway.
+
+**Chronicles** — titles, banners and citadel architecture tiers that record which Orders won which worlds. Purely cosmetic, and the least likely thing to ever need rebalancing.
+
+# Open Questions
+
+- The world-end tally pays at most `40` or `50`. A world of one to two years banks about 50 to 300 Covenant points. The tally may need to grow so that the climax still matters.
+- Vouching: a sworn member speaks for a newcomer, who then skips the proof step of the Novitiate. Left out for now.
+- Envoys stand in every larger town. Whether a town's [patron god](/docs/mechanics/world/pantheon/) should decide which Envoys stand there is open.
+- What counts as an active member for the quota.
+- The rank thresholds, the temple distances and the material lists.
