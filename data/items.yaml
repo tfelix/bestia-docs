@@ -60,11 +60,11 @@
   armor_type: Light
   stats: {AGI: 2}
   durability: 120
+  value: 3
   description: |
     A sturdy pair of leather shoes.
 
     Light enough to keep you nimble on your feet.
-  value: 3
 - id: boots
   name: Boots
   game_id: 5
@@ -78,11 +78,11 @@
   armor_type: Medium
   stats: {VIT: 2}
   durability: 260
+  value: 6
   description: |
     A pair of heavy iron-shod boots.
 
     Their weight is a burden, but lends surprising resilience.
-  value: 6
 - id: mana_crystal
   name: Mana Crystal
   game_id: 6
@@ -91,9 +91,9 @@
   weight: 0.3
   item_level: 5
   material: Crystal
+  value: 4
   description: |
     A shard of raw mana crystal, cool to the touch and faintly lit from within.
-  value: 4
 - id: aetherite_shard
   name: Aetherite Shard
   game_id: 7
@@ -102,9 +102,9 @@
   weight: 0.4
   item_level: 10
   material: Crystal
+  value: 6
   description: |
     A splinter of aetherite, prised from corrupted rock. It hums faintly against the palm.
-  value: 6
 - id: iron_ore
   name: Iron Ore
   game_id: 8
@@ -126,11 +126,11 @@
   weight: 2.5
   item_level: 20
   material: Metal
+  value: 52
   description: |
     A bar of refined iron, still warm from the furnace.
 
     The starting point of every forged weapon and every plate of armour.
-  value: 52
 - id: coal
   name: Coal
   game_id: 10
@@ -163,9 +163,9 @@
   weight: 0.05
   item_level: 30
   material: Crystal
+  value: 23
   description: |
     A bead of condensed void, cold in a way that has nothing to do with temperature.
-  value: 23
 - id: mana_dust
   name: Mana Dust
   game_id: 13
@@ -200,9 +200,9 @@
   weight: 0.01
   item_level: 15
   material: Paper
+  value: 29
   description: |
     A smith's drawing of a blade, annotated in a hand that assumed the reader already knew how.
-  value: 29
 - id: armor_blueprint
   name: Armor Blueprint
   game_id: 16
@@ -211,22 +211,22 @@
   weight: 0.01
   item_level: 15
   material: Paper
+  value: 31
   description: |
     A smith's drawing of a breastplate, with the hard part - the fitting - left as an exercise.
-  value: 31
 - id: hearty_stew
   name: Hearty Stew
   game_id: 17
   type: Usable
   categories: [consumable]
   weight: 0.6
-  item_level: 5
+  item_level: 1
   material: Food
+  value: 7
   description: |
     A bowl of thick stew made from whatever was to hand, still steaming from the fire.
 
     Restores health and stamina both, which no potion does.
-  value: 7
 - id: iron_sword
   name: Iron Sword
   game_id: 18
@@ -240,11 +240,11 @@
   weapon_type: Sword
   stats: {STR: 4, DEX: 1}
   durability: 200
+  value: 230
   description: |
     A straight iron blade, plain and heavier than it looks.
 
     Nothing about it is clever. It does not need to be.
-  value: 230
 - id: iron_cuirass
   name: Iron Cuirass
   game_id: 19
@@ -258,11 +258,11 @@
   armor_type: Heavy
   stats: {VIT: 5, AGI: -2}
   durability: 300
+  value: 295
   description: |
     A breastplate beaten out of four ingots and fitted by eye.
 
     It will stop what it stops.
-  value: 295
 - id: chart
   name: Chart
   game_id: 20
@@ -271,11 +271,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A hand-drawn chart of surveyed land, inked line by careful line.
 
     Shows the ground its maker walked, and can be joined with another chart or copied onto empty paper.
-  value: 3
 - id: chart_blank
   name: Empty Paper
   game_id: 21
@@ -284,11 +284,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     An empty sheet of paper, ruled and ready to be drawn on.
 
     Every try at a survey spends one, and so does copying a chart.
-  value: 3
 - id: treasure_map
   name: Treasure Map
   game_id: 22
@@ -297,11 +297,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A creased, hand-drawn map with a circle inked on it.
 
     Something is buried inside the circle, and whoever digs it up first keeps it.
-  value: 3
 - id: relic_blade
   name: Old Blade
   game_id: 23
@@ -314,11 +314,11 @@
   slot: Weapon
   stats: {STR: 6, DEX: 3}
   durability: 400
+  value: 673
   description: |
     A long blade of dark, pitted steel, its edge still keen.
 
     It is older than the oldest town still standing, and the chronicle knows whose hands it passed through.
-  value: 673
 - id: relic_crown
   name: Old Crown
   game_id: 24
@@ -331,11 +331,11 @@
   slot: Head Upper
   stats: {INT: 4, WIL: 4}
   durability: 400
+  value: 673
   description: |
     A circlet of worked metal, dented where it was taken from a fallen head.
 
     Kings wore it. The chronicle remembers which.
-  value: 673
 - id: relic_ring
   name: Old Signet
   game_id: 25
@@ -348,11 +348,11 @@
   slot: Accessory
   stats: {AGI: 3, DEX: 2}
   durability: 400
+  value: 673
   description: |
     A heavy signet ring, its seal worn smooth by generations of thumbs.
 
     The chronicle remembers whose hand it sealed for.
-  value: 673
 - id: relic_reliquary
   name: Old Reliquary
   game_id: 26
@@ -365,11 +365,11 @@
   slot: Accessory
   stats: {WIL: 5}
   durability: 400
+  value: 673
   description: |
     A small sealed casket on a chain, holding what someone thought holy.
 
     Nobody has opened it, and the chronicle says why it was made.
-  value: 673
 - id: relic_tome
   name: Old Tome
   game_id: 27
@@ -382,11 +382,11 @@
   slot: Shield
   stats: {INT: 6}
   durability: 400
+  value: 673
   description: |
     A thick book bound in boards, its pages brown but still legible.
 
     What is written in it, the chronicle only hints at.
-  value: 673
 - id: relic_banner
   name: Old Banner
   game_id: 28
@@ -399,11 +399,11 @@
   slot: Garment
   stats: {VIT: 4, STR: 2}
   durability: 400
+  value: 673
   description: |
     A faded war banner, its device still clear, worn across the shoulders.
 
     Armies marched under it. The chronicle names the battles.
-  value: 673
 - id: crumbled_treasure_map
   name: Crumbled Treasure Map
   game_id: 29
@@ -412,11 +412,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A treasure map gone brittle and blank.
 
     Somebody has already dug up what it showed.
-  value: 3
 - id: wild_herb
   name: Wild Herb
   game_id: 30
@@ -425,11 +425,11 @@
   weight: 0.05
   item_level: 1
   material: Plant
+  value: 3
   description: |
     A handful of leaves and roots, pulled up at the wayside.
 
     Bitter, and worth something to anyone who brews.
-  value: 3
 - id: bramble_berries
   name: Bramble Berries
   game_id: 31
@@ -438,9 +438,9 @@
   weight: 0.1
   item_level: 1
   material: Plant
+  value: 3
   description: |
     Dark berries picked off a thorny shrub, still cold from the shade.
-  value: 3
 - id: reed_stalk
   name: Reed Stalk
   game_id: 32
@@ -449,11 +449,11 @@
   weight: 0.2
   item_level: 1
   material: Plant
+  value: 3
   description: |
     A cut reed stalk, hollow and stubbornly straight.
 
     Thatch, baskets and arrow shafts all start here.
-  value: 3
 - id: workbench_kit
   name: Workbench Kit
   game_id: 33
@@ -488,11 +488,11 @@
   weight: 15.0
   item_level: 1
   material: Metal
+  value: 177
   description: |
     An anvil horn, a bellows and a ring of hearth stones, roped together.
 
     Set it down and it becomes a forge - once somebody puts the work in.
-  value: 177
 - id: chest_kit
   name: Chest Kit
   game_id: 36
@@ -501,11 +501,11 @@
   weight: 6.0
   item_level: 1
   material: Wood
+  value: 84
   description: |
     Planks, two iron bands and a hasp, waiting to be a chest.
 
     Set it down and it becomes a chest only you can open, though whoever breaks it takes what spills.
-  value: 84
 - id: mining_shaft_kit
   name: Mining Shaft Kit
   game_id: 37
@@ -514,11 +514,11 @@
   weight: 15.0
   item_level: 1
   material: Wood
+  value: 181
   description: |
     Beams for a head frame, a windlass and a coil of rope.
 
     Set it down and it becomes a mining shaft, where your bestias dig the ore below while you are away.
-  value: 181
 - id: campfire_kit
   name: Campfire Kit
   game_id: 38
@@ -527,11 +527,11 @@
   weight: 3.0
   item_level: 1
   material: Wood
+  value: 31
   description: |
     Kindling, a few stones and a lump of resin to get it going.
 
     Set it down to light a campfire that burns half an hour, longer with more wood.
-  value: 31
 - id: breeding_farm_kit
   name: Breeding Farm Kit
   game_id: 39
@@ -592,9 +592,9 @@
   weight: 0.0
   item_level: 1
   material: Metal
+  value: 2
   description: |
     A milled coin of soft gold, worn smooth by hands that were glad of it.
-  value: 2
 - id: grain
   name: Grain
   game_id: 44
@@ -603,9 +603,9 @@
   weight: 0.3
   item_level: 1
   material: Plant
+  value: 3
   description: |
     A sack of threshed grain, still smelling of the field it came out of.
-  value: 3
 - id: flour
   name: Flour
   game_id: 45
@@ -614,9 +614,9 @@
   weight: 0.25
   item_level: 1
   material: Food
+  value: 5
   description: |
     Stone-ground flour, fine enough to take the print of a thumb.
-  value: 5
 - id: bread
   name: Bread
   game_id: 46
@@ -625,11 +625,11 @@
   weight: 0.4
   item_level: 1
   material: Food
+  value: 9
   description: |
     A dark round loaf with a hard crust.
 
     Filling rather than healing, which is what most people actually want from a meal.
-  value: 9
 - id: gold_ore
   name: Gold Ore
   game_id: 47
@@ -677,11 +677,11 @@
   weight: 0.05
   item_level: 1
   material: Cloth
+  value: 3
   description: |
     A rolled strip of clean linen.
 
     Closes a wound a little, and costs little enough to buy by the handful.
-  value: 3
 - id: torch
   name: Torch
   game_id: 51
@@ -693,11 +693,11 @@
   min_level: 1
   slot: Light Source
   durability: 360
+  value: 8
   description: |
     A reed stalk bound with pitch-soaked cloth.
 
     Worn in the light slot, it lights itself when it gets dark and burns for about an hour.
-  value: 8
 - id: salt
   name: Salt
   game_id: 52
@@ -728,28 +728,28 @@
   name: Salted Meat
   game_id: 54
   type: Usable
-  categories: [consumable]
+  categories: [consumable, drop]
   weight: 0.9
   item_level: 1
   material: Food
+  value: 3
   description: |
     A slab of meat packed hard in salt.
 
     Keeps for a season, which is what a traveller is really buying.
-  value: 3
 - id: ale
   name: Ale
   game_id: 55
   type: Usable
-  categories: [consumable]
+  categories: [consumable, drop]
   weight: 0.6
   item_level: 1
   material: Glass
+  value: 3
   description: |
     A jug of thin barley beer.
 
     Safer than most water, and a great deal cheaper than wine.
-  value: 3
 - id: wine
   name: Wine
   game_id: 56
@@ -758,11 +758,11 @@
   weight: 0.9
   item_level: 5
   material: Glass
+  value: 4
   description: |
     A stoppered bottle of dark red wine.
 
     Worth more the further it is carried from the vines that made it.
-  value: 4
 - id: raw_fish
   name: Raw Fish
   game_id: 57
@@ -784,11 +784,11 @@
   weight: 1.5
   item_level: 1
   material: Food
+  value: 3
   description: |
     A hard wheel of cheese off pasture country.
 
     Heavy and slow to spoil, which is more than can be said for the milk.
-  value: 3
 - id: log
   name: Log
   game_id: 59
@@ -810,11 +810,11 @@
   weight: 1.5
   item_level: 5
   material: Wood
+  value: 4
   description: |
     A sawn board, planed on one face.
 
     Every building, cart and workbench starts as a stack of these.
-  value: 4
 - id: hull_timber
   name: Hull Timber
   game_id: 61
@@ -823,11 +823,11 @@
   weight: 7.0
   item_level: 15
   material: Wood
+  value: 8
   description: |
     A long beam of seasoned oak, steamed and bent to a curve.
 
     Shaped for one hull and no other, which is why nobody else wants it.
-  value: 8
 - id: quarried_stone
   name: Quarried Stone
   game_id: 62
@@ -836,11 +836,11 @@
   weight: 8.0
   item_level: 5
   material: Stone
+  value: 4
   description: |
     A rough block of limestone straight off the quarry face.
 
     Undressed, and no use to a wall until it is.
-  value: 4
 - id: cut_stone
   name: Cut Stone
   game_id: 63
@@ -849,11 +849,11 @@
   weight: 7.0
   item_level: 10
   material: Stone
+  value: 5
   description: |
     A block dressed square, its faces worked smooth.
 
     What walls and towers are actually built of.
-  value: 5
 - id: brick
   name: Brick
   game_id: 64
@@ -862,11 +862,11 @@
   weight: 2.5
   item_level: 5
   material: Stone
+  value: 4
   description: |
     A fired clay brick, sanded and slightly uneven.
 
     Cheaper than stone, and worse in a siege.
-  value: 4
 - id: clay_pot
   name: Clay Pot
   game_id: 65
@@ -875,11 +875,11 @@
   weight: 1.2
   item_level: 1
   material: Glass
+  value: 3
   description: |
     A fired storage jar with a narrow neck and two small handles.
 
     Unremarkable, and in every house in the world.
-  value: 3
 - id: raw_hide
   name: Raw Hide
   game_id: 66
@@ -897,13 +897,13 @@
   name: Leather
   game_id: 67
   type: Etc
-  categories: [material]
+  categories: [material, drop]
   weight: 1.2
   item_level: 5
   material: Leather
+  value: 7
   description: |
     A rolled sheet of cured leather, supple and evenly cut.
-  value: 7
 - id: wool
   name: Wool
   game_id: 68
@@ -923,9 +923,9 @@
   weight: 0.4
   item_level: 1
   material: Plant
+  value: 3
   description: |
     A sheaf of retted flax stems, ready for the wheel.
-  value: 3
 - id: cloth
   name: Cloth
   game_id: 70
@@ -934,9 +934,9 @@
   weight: 0.6
   item_level: 5
   material: Cloth
+  value: 8
   description: |
     A bolt of plain woven cloth, sold by the length.
-  value: 8
 - id: dye
   name: Dye
   game_id: 71
@@ -945,11 +945,11 @@
   weight: 0.4
   item_level: 10
   material: Glass
+  value: 11
   description: |
     A stoppered pot of deep colour, ground from roadside plants.
 
     It stains everything except the cloth it was meant for.
-  value: 11
 - id: linen_tunic
   name: Linen Tunic
   game_id: 72
@@ -962,11 +962,11 @@
   slot: Armor
   armor_type: Cloth
   durability: 100
+  value: 4
   description: |
     A plain linen tunic worn with a narrow belt.
 
     Warm, and stops nothing at all.
-  value: 4
 - id: pickaxe
   name: Pickaxe
   game_id: 73
@@ -979,11 +979,11 @@
   slot: Weapon
   weapon_type: Tool
   durability: 180
+  value: 131
   description: |
     A miner's pick, iron-headed on a straight ash haft.
 
     Nothing comes out of rock without one, and no pick comes back out unblunted.
-  value: 131
 - id: hatchet
   name: Hatchet
   game_id: 74
@@ -996,11 +996,11 @@
   slot: Weapon
   weapon_type: Tool
   durability: 150
+  value: 4
   description: |
     A felling axe with a wide iron blade.
 
     Turns standing trees into logs, and blunts itself doing it.
-  value: 4
 - id: nails
   name: Nails
   game_id: 75
@@ -1009,11 +1009,11 @@
   weight: 0.6
   item_level: 5
   material: Metal
+  value: 3
   description: |
     A twist of hand-forged iron nails, no two quite alike.
 
     Dull work to make, and it holds everything else together.
-  value: 3
 - id: rough_gem
   name: Rough Gem
   game_id: 76
@@ -1037,11 +1037,11 @@
   material: Metal
   min_level: 13
   slot: Accessory
+  value: 16
   description: |
     A plain gold band set with a small red stone.
 
     Worked gold that will never be a coin again, and looks the better for it.
-  value: 16
 - id: medicine
   name: Medicine
   game_id: 78
@@ -1050,11 +1050,11 @@
   weight: 0.2
   item_level: 10
   material: Glass
+  value: 6
   description: |
     A small bottle of bitter herbal draught.
 
     Sets a man on his feet again, which is not quite the same as healing him.
-  value: 6
 - id: catalyst
   name: Catalyst
   game_id: 79
@@ -1063,11 +1063,11 @@
   weight: 0.15
   item_level: 25
   material: Crystal
+  value: 16
   description: |
     A shard of violet crystal clasped in brass, lit faintly from within.
 
     Spent by work that would otherwise go wrong.
-  value: 16
 - id: book
   name: Book
   game_id: 80
@@ -1076,11 +1076,11 @@
   weight: 0.8
   item_level: 20
   material: Paper
+  value: 12
   description: |
     A leather-bound volume with brass corners and a clasp.
 
     Somebody's collected notes, bound well enough to outlive them.
-  value: 12
 - id: novice_knife
   name: Novice Knife
   game_id: 81
@@ -1095,11 +1095,11 @@
   attack: 10
   durability: 80
   novice_only: true
+  value: 3
   description: |
     A short blade with a wrapped handle, more tool than weapon.
 
     Someone kept it sharp for years before it was handed on.
-  value: 3
 - id: novice_shirt
   name: Novice Shirt
   game_id: 82
@@ -1115,11 +1115,11 @@
   magic_defense: 3
   durability: 100
   novice_only: true
+  value: 3
   description: |
     Barrel staves strapped over a quilted shirt with two belts and a fistful of nails.
 
     It creaks with every breath, and it will turn a blow that was never going to land well anyway.
-  value: 3
 - id: novice_boots
   name: Novice Boots
   game_id: 83
@@ -1135,11 +1135,11 @@
   magic_defense: 2
   durability: 80
   novice_only: true
+  value: 3
   description: |
     Soft leather boots, worn pale at the toes.
 
     They have walked further than you have.
-  value: 3
 - id: novice_health_potion
   name: Novice Health Potion
   game_id: 84
@@ -1149,11 +1149,11 @@
   item_level: 1
   material: Glass
   novice_only: true
+  value: 3
   description: |
     A thimble-sized vial of pale red liquid, the cork stamped with a beginner's mark.
 
     Heals a little health, and only a novice may drink it.
-  value: 3
 - id: novice_mana_potion
   name: Novice Mana Potion
   game_id: 85
@@ -1163,11 +1163,11 @@
   item_level: 1
   material: Glass
   novice_only: true
+  value: 3
   description: |
     A thimble-sized vial of pale blue liquid, the cork stamped with a beginner's mark.
 
     Restores a little mana, and only a novice may drink it.
-  value: 3
 - id: bestia_trap
   name: Bestia Trap
   game_id: 86
@@ -1195,11 +1195,11 @@
   defense: 5
   magic_defense: 1
   durability: 200
+  value: 8
   description: |
     An iron cap riveted to a mail hood that hangs down to the shoulders.
 
     It hides the hair, which is the least of what it is for.
-  value: 8
 - id: founders_seal
   name: Founder's Seal
   game_id: 88
@@ -1221,11 +1221,11 @@
   weight: 3.0
   item_level: 30
   material: Wood
+  value: 112
   description: |
     A tall oak pole and a banner in the guild's colours, its hem weighted with iron.
 
     Planted in the ground, it marks where Rally to the Banner calls the guild, until enemies cut it down.
-  value: 112
 - id: fly_wing
   name: Fly Wing
   game_id: 90
@@ -1522,11 +1522,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 1
   description: |
     A reed shaft with a fire-hardened point and three goose feathers.
 
     Put it in the quiver and any bow will shoot it.
-  value: 1
 - id: novice_bow
   name: Novice Bow
   game_id: 113
@@ -1544,11 +1544,11 @@
   attack: 7
   durability: 80
   novice_only: true
+  value: 3
   description: |
     A short bow of bent ash, strung with waxed gut.
 
     Needs both hands and arrows in the quiver.
-  value: 3
 - id: novice_helmet
   name: Novice Helmet
   game_id: 114
@@ -1564,11 +1564,11 @@
   magic_defense: 3
   durability: 80
   novice_only: true
+  value: 3
   description: |
     A boiled leather cap, laced under the chin.
 
     It has stopped one falling branch already, and it has the dent to prove it.
-  value: 3
 - id: novice_shield
   name: Novice Shield
   game_id: 115
@@ -1584,11 +1584,11 @@
   magic_defense: 5
   durability: 100
   novice_only: true
+  value: 3
   description: |
     A round of pine planks with an iron boss and a leather grip.
 
     Heavier than it looks, and lighter than what it stops.
-  value: 3
 - id: loose_stone
   name: Loose Stone
   game_id: 116
@@ -1597,11 +1597,11 @@
   weight: 0.4
   item_level: 1
   material: Stone
+  value: 3
   description: |
     A fist-sized stone that fits the hand.
 
     Good for knocking, better for knapping.
-  value: 3
 - id: flint
   name: Flint
   game_id: 117
@@ -1610,11 +1610,11 @@
   weight: 0.3
   item_level: 1
   material: Stone
+  value: 3
   description: |
     A nodule of flint, glassy where it has broken.
 
     Struck right, it leaves an edge sharper than steel.
-  value: 3
 - id: stick
   name: Stick
   game_id: 118
@@ -1623,11 +1623,11 @@
   weight: 0.2
   item_level: 1
   material: Wood
+  value: 3
   description: |
     A dry branch fallen from a tree.
 
     A handle, a kindling, a walking aid.
-  value: 3
 - id: stone_knife
   name: Stone Knife
   game_id: 119
@@ -1641,11 +1641,11 @@
   weapon_type: Dagger
   attack: 7
   durability: 40
+  value: 8
   description: |
     A flake of flint lashed into a split stick.
 
     It cuts until it does not, and then you make another.
-  value: 8
 - id: stone_hatchet
   name: Stone Hatchet
   game_id: 120
@@ -1658,11 +1658,11 @@
   slot: Weapon
   weapon_type: Tool
   durability: 60
+  value: 12
   description: |
     A knapped stone wedged into a stick.
 
     It chops slowly and bruises more than it cuts, but it chops.
-  value: 12
 - id: shovel
   name: Shovel
   game_id: 121
@@ -1674,11 +1674,11 @@
   min_level: 1
   slot: Weapon
   durability: 120
+  value: 15
   description: |
     A wooden spade on a long handle, its blade hardened in the fire.
 
     Whatever somebody buried, this is how it comes back up.
-  value: 15
 - id: mail_sack
   name: Mail Sack
   game_id: 122
@@ -1687,11 +1687,11 @@
   weight: 0.5
   item_level: 1
   material: Cloth
+  value: 3
   description: |
     A canvas sack closed with a postal seal that nobody may break, the courier included.
 
     Bring it to the post office it is addressed to before its deadline.
-  value: 3
 - id: wall_kit
   name: Wall Kit
   game_id: 123
@@ -1700,11 +1700,11 @@
   weight: 4.0
   item_level: 1
   material: Wood
+  value: 3
   description: |
     Planks pegged into a frame two metres wide and three high.
 
     Set it on the ground or on a floor, and it stands as a wall.
-  value: 3
 - id: floor_kit
   name: Floor Kit
   game_id: 124
@@ -1713,11 +1713,11 @@
   weight: 3.0
   item_level: 1
   material: Wood
+  value: 3
   description: |
     Boards laid on two beams, two metres square.
 
     Lay it on the ground, or across the top of walls for the storey above.
-  value: 3
 - id: stairs_kit
   name: Stairs Kit
   game_id: 125
@@ -1726,11 +1726,11 @@
   weight: 3.5
   item_level: 1
   material: Wood
+  value: 3
   description: |
     Six treads on a pair of stringers.
 
     Climbs one storey, three metres, over six paces.
-  value: 3
 - id: post_office_kit
   name: Post Office Kit
   game_id: 126
@@ -1739,11 +1739,11 @@
   weight: 15.0
   item_level: 30
   material: Wood
+  value: 1023
   description: |
     Beams, a counter, sorting shelves and a post horn, lashed onto a sledge.
 
     Set it down inside a town without a post office, and the post will run it once it is built.
-  value: 1023
 - id: bestia_center_kit
   name: Storage Center Kit
   game_id: 628
@@ -1752,11 +1752,24 @@
   weight: 15.0
   item_level: 30
   material: Wood
+  value: 1020
   description: |
     Gates, pens, a feed trough and a keeper's desk, lashed onto a sledge.
 
     Set it down inside a town without a storage center. Masters keep their bestia there once it is built.
+- id: inn_kit
+  name: Inn Kit
+  game_id: 643
+  type: Usable
+  categories: [station]
+  weight: 15.0
+  item_level: 30
+  material: Wood
   value: 1020
+  description: |
+    Beds, a long table, a hearth and a sign with a tankard on it, lashed onto a sledge.
+
+    Set it down inside a town without an inn. Masters make it their save point once it is built.
 - id: auction_house_kit
   name: Auction House Kit
   game_id: 127
@@ -1765,11 +1778,11 @@
   weight: 15.0
   item_level: 50
   material: Wood
+  value: 2046
   description: |
     A hall's worth of beams, a long counter and a ledger chained to it.
 
     Trade Post Owner raises it as an auction house, in a town with a post office.
-  value: 2046
 - id: empty_bottle
   name: Empty Bottle
   game_id: 128
@@ -1942,8 +1955,8 @@
 - id: essence_gem
   name: Essence Gem
   game_id: 141
-  type: Etc
-  categories: [gem]
+  type: Usable
+  categories: [consumable]
   weight: 0.1
   item_level: 1
   material: Crystal
@@ -1960,11 +1973,11 @@
   weight: 0.05
   item_level: 1
   material: Wood
+  value: 3
   description: |
     A sticky lump of tree resin.
 
     It catches fire easily and burns hot.
-  value: 3
 - id: novice_sword
   name: Novice Sword
   game_id: 143
@@ -1979,11 +1992,11 @@
   attack: 12
   durability: 80
   novice_only: true
+  value: 3
   description: |
     A plain short sword with a leather-wrapped grip.
 
     Every new master gets one, and most keep it longer than they admit.
-  value: 3
 - id: novice_rod
   name: Novice Rod
   game_id: 144
@@ -1999,11 +2012,11 @@
   magic_attack: 12
   durability: 80
   novice_only: true
+  value: 3
   description: |
     A short rod of polished willow with a copper cap.
 
     It hits poorly, but mana runs down it like water down a gutter.
-  value: 3
 - id: wooden_club
   name: Wooden Club
   game_id: 145
@@ -2017,8 +2030,8 @@
   weapon_type: Mace
   attack: 18
   durability: 120
-  description: A knotted oak club. Nothing fancy, nothing to break.
   value: 4
+  description: A knotted oak club. Nothing fancy, nothing to break.
 - id: iron_hammer
   name: Iron Hammer
   game_id: 146
@@ -2033,8 +2046,8 @@
   two_handed: true
   attack: 45
   durability: 220
-  description: A long-hafted hammer with an iron head. It needs both hands and a strong back.
   value: 8
+  description: A long-hafted hammer with an iron head. It needs both hands and a strong back.
 - id: iron_axe
   name: Iron Axe
   game_id: 147
@@ -2048,8 +2061,8 @@
   weapon_type: Axe
   attack: 28
   durability: 180
-  description: A bearded axe made for battle rather than for firewood.
   value: 6
+  description: A bearded axe made for battle rather than for firewood.
 - id: iron_greataxe
   name: Iron Greataxe
   game_id: 148
@@ -2064,8 +2077,8 @@
   two_handed: true
   attack: 52
   durability: 220
-  description: A broad two-handed axe. It swings slowly and ends arguments.
   value: 10
+  description: A broad two-handed axe. It swings slowly and ends arguments.
 - id: iron_greatsword
   name: Iron Greatsword
   game_id: 149
@@ -2080,8 +2093,8 @@
   two_handed: true
   attack: 50
   durability: 240
-  description: A blade as long as a man's leg, held in both hands.
   value: 10
+  description: A blade as long as a man's leg, held in both hands.
 - id: iron_spear
   name: Iron Spear
   game_id: 150
@@ -2095,8 +2108,8 @@
   weapon_type: Spear
   attack: 26
   durability: 180
-  description: An ash shaft with a leaf-shaped iron head.
   value: 6
+  description: An ash shaft with a leaf-shaped iron head.
 - id: iron_halberd
   name: Iron Halberd
   game_id: 151
@@ -2111,8 +2124,8 @@
   two_handed: true
   attack: 48
   durability: 220
-  description: An axe blade, a spike and a hook on one long pole.
   value: 10
+  description: An axe blade, a spike and a hook on one long pole.
 - id: oak_staff
   name: Oak Staff
   game_id: 152
@@ -2128,8 +2141,8 @@
   attack: 15
   magic_attack: 30
   durability: 150
-  description: A tall oak staff, worn smooth where the hands go.
   value: 6
+  description: A tall oak staff, worn smooth where the hands go.
 - id: apprentice_tome
   name: Apprentice Tome
   game_id: 153
@@ -2143,8 +2156,8 @@
   weapon_type: Tome
   magic_attack: 15
   durability: 100
-  description: A primer of the first spells, its margins full of someone else's notes.
   value: 4
+  description: A primer of the first spells, its margins full of someone else's notes.
 - id: leather_knuckles
   name: Leather Knuckles
   game_id: 154
@@ -2158,8 +2171,8 @@
   weapon_type: Fist
   attack: 16
   durability: 120
-  description: Stitched leather with iron studs over the knuckles.
   value: 4
+  description: Stitched leather with iron studs over the knuckles.
 - id: leather_whip
   name: Leather Whip
   game_id: 155
@@ -2173,8 +2186,8 @@
   weapon_type: Whip
   attack: 15
   durability: 120
-  description: A braided leather whip, quick and cruel.
   value: 4
+  description: A braided leather whip, quick and cruel.
 - id: wooden_lute
   name: Wooden Lute
   game_id: 156
@@ -2190,8 +2203,8 @@
   attack: 8
   magic_attack: 15
   durability: 100
-  description: A round-bellied lute with gut strings. It needs both hands to play.
   value: 4
+  description: A round-bellied lute with gut strings. It needs both hands to play.
 - id: light_crossbow
   name: Light Crossbow
   game_id: 157
@@ -2208,8 +2221,8 @@
   range: 10
   attack: 20
   durability: 160
-  description: A light crossbow with a goat's-foot lever. Shoots bolts from the quiver.
   value: 6
+  description: A light crossbow with a goat's-foot lever. Shoots bolts from the quiver.
 - id: iron_bolt
   name: Iron Bolt
   game_id: 158
@@ -2220,8 +2233,8 @@
   material: Metal
   ammo_type: Bolt
   attack: 6
-  description: A short, heavy crossbow bolt with an iron head.
   value: 3
+  description: A short, heavy crossbow bolt with an iron head.
 - id: leather_sling
   name: Leather Sling
   game_id: 159
@@ -2237,9 +2250,9 @@
   range: 8
   attack: 4
   durability: 80
+  value: 3
   description: |
     A leather strap with a worn pouch at its middle. Every master can use one, and so can every child.
-  value: 3
 - id: sling_stone
   name: Sling Stone
   game_id: 160
@@ -2250,8 +2263,8 @@
   material: Stone
   ammo_type: Stone
   attack: 2
-  description: A smooth river stone the size of an egg.
   value: 3
+  description: A smooth river stone the size of an egg.
 - id: javelin
   name: Javelin
   game_id: 161
@@ -2264,8 +2277,8 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 24
-  description: A light spear made to be thrown. Each throw spends one.
   value: 6
+  description: A light spear made to be thrown. Each throw spends one.
 - id: iron_kite_shield
   name: Iron Kite Shield
   game_id: 162
@@ -2280,8 +2293,8 @@
   defense: 12
   magic_defense: 4
   durability: 220
-  description: A tall iron-rimmed shield, pointed at the bottom.
   value: 7
+  description: A tall iron-rimmed shield, pointed at the bottom.
 - id: tower_shield
   name: Tower Shield
   game_id: 163
@@ -2296,8 +2309,8 @@
   defense: 20
   magic_defense: 6
   durability: 300
-  description: A door of riveted plate. Only a knight carries one for long.
   value: 12
+  description: A door of riveted plate. Only a knight carries one for long.
 - id: leather_jerkin
   name: Leather Jerkin
   game_id: 164
@@ -2312,8 +2325,8 @@
   defense: 8
   magic_defense: 2
   durability: 160
-  description: Boiled leather over a padded shirt. It creaks.
   value: 4
+  description: Boiled leather over a padded shirt. It creaks.
 - id: chain_mail
   name: Chain Mail
   game_id: 165
@@ -2328,8 +2341,8 @@
   defense: 14
   magic_defense: 3
   durability: 240
-  description: Riveted rings over a gambeson. Heavy, but it moves with you.
   value: 7
+  description: Riveted rings over a gambeson. Heavy, but it moves with you.
 - id: mana_concentrate
   name: Mana Concentrate
   game_id: 166
@@ -2351,9 +2364,9 @@
   weight: 0.8
   item_level: 20
   material: Stone
+  value: 12
   description: |
     A smooth stone carved with a spiral. Set in the middle of a Mana Circle, it gathers what the ring holds.
-  value: 12
 - id: mana_circle_kit
   name: Mana Circle Kit
   game_id: 168
@@ -2375,11 +2388,11 @@
   weight: 1.5
   item_level: 10
   material: Metal
+  value: 6
   description: |
     A brass sighting scope and a folding tripod.
 
     Set up on open ground, it is where Cartography surveys the land around it.
-  value: 6
 - id: ink
   name: Ink
   game_id: 170
@@ -2388,8 +2401,8 @@
   weight: 0.02
   item_level: 1
   material: Glass
-  description: A small bottle of black ink. Every try at a survey spends one.
   value: 8
+  description: A small bottle of black ink. Every try at a survey spends one.
 - id: medicinal_herb
   name: Medicinal Herb
   game_id: 171
@@ -2420,9 +2433,9 @@
   weight: 0.05
   item_level: 60
   material: Plant
+  value: 174
   description: |
     A tough little herb with frost-silvered leaves. It grows in the tundra, the taiga and the high mountains.
-  value: 174
 - id: sun_herb
   name: Sun Herb
   game_id: 174
@@ -2431,9 +2444,9 @@
   weight: 0.05
   item_level: 80
   material: Plant
+  value: 673
   description: |
     A brittle herb dried golden by the sun. It grows in the desert and the badlands.
-  value: 673
 - id: ghost_herb
   name: Ghost Herb
   game_id: 175
@@ -2442,9 +2455,9 @@
   weight: 0.05
   item_level: 100
   material: Plant
+  value: 2603
   description: |
     A pale, almost see-through herb. It only grows on blighted ground.
-  value: 2603
 - id: willow_rod
   name: Willow Rod
   game_id: 176
@@ -2457,11 +2470,11 @@
   slot: Weapon
   weapon_type: Tool
   durability: 60
+  value: 12
   description: |
     A bent willow switch with a line of twisted bark.
 
     Good for perch and the odd boot.
-  value: 12
 - id: bamboo_rod
   name: Bamboo Rod
   game_id: 177
@@ -2474,9 +2487,9 @@
   slot: Weapon
   weapon_type: Tool
   durability: 120
+  value: 18
   description: |
     A light, springy rod of jointed cane.
-  value: 18
 - id: ash_rod
   name: Ash Rod
   game_id: 178
@@ -2489,9 +2502,9 @@
   slot: Weapon
   weapon_type: Tool
   durability: 180
+  value: 84
   description: |
     A tapered ash rod with iron guides. It bends a long way before it breaks.
-  value: 84
 - id: steel_rod
   name: Steel Rod
   game_id: 179
@@ -2504,9 +2517,9 @@
   slot: Weapon
   weapon_type: Tool
   durability: 260
+  value: 199
   description: |
     A thin steel rod with a geared reel. Made for things that pull back.
-  value: 199
 - id: perch
   name: Perch
   game_id: 180
@@ -2653,8 +2666,8 @@
 - id: sealed_bottle
   name: Sealed Bottle
   game_id: 193
-  type: Etc
-  categories: [material, fishing]
+  type: Usable
+  categories: [consumable, fishing]
   weight: 0.3
   item_level: 18
   material: Glass
@@ -2691,8 +2704,8 @@
   weight: 0.01
   item_level: 30
   material: Stone
-  description: A small stone carved with a rune of passage. Teleport burns one.
   value: 23
+  description: A small stone carved with a rune of passage. Teleport burns one.
 - id: portal_rune
   name: Portal Rune
   game_id: 197
@@ -2701,8 +2714,8 @@
   weight: 0.02
   item_level: 50
   material: Stone
-  description: A heavy stone carved with a rune that holds a door open. Warp Portal burns one.
   value: 88
+  description: A heavy stone carved with a rune that holds a door open. Warp Portal burns one.
 - id: blank_spell_scroll
   name: Blank Spell Scroll
   game_id: 198
@@ -2711,8 +2724,8 @@
   weight: 0.01
   item_level: 40
   material: Paper
-  description: A sheet of fine vellum, primed to hold a spell. Spell Inscription writes an attack onto it.
   value: 45
+  description: A sheet of fine vellum, primed to hold a spell. Spell Inscription writes an attack onto it.
 - id: spell_scroll
   name: Spell Scroll
   game_id: 199
@@ -2721,11 +2734,11 @@
   weight: 0.01
   item_level: 40
   material: Paper
+  value: 45
   description: |
     A rolled scroll with a spell written across it in a tight hand.
 
     Read from the bag, it casts its attack once without mana, or Spell Training teaches it to a bestia instead.
-  value: 45
 - id: red_mana_crystal
   name: Red Mana Crystal
   game_id: 200
@@ -2753,11 +2766,11 @@
   range: 12
   attack: 22
   durability: 160
+  value: 6
   description: |
     A yew bow with horn tips, made to bring down game.
 
     Needs both hands and arrows in the quiver.
-  value: 6
 - id: blasting_charge
   name: Blasting Charge
   game_id: 202
@@ -2766,8 +2779,8 @@
   weight: 0.2
   item_level: 30
   material: Paper
-  description: A paper cartridge packed with blasting powder. Blasting sets one on the ground to break the rock.
   value: 23
+  description: A paper cartridge packed with blasting powder. Blasting sets one on the ground to break the rock.
 - id: tin_ore
   name: Tin Ore
   game_id: 203
@@ -2789,11 +2802,11 @@
   weight: 2.5
   item_level: 5
   material: Metal
+  value: 32
   description: |
     A soft grey bar of tin.
 
     On its own it is no use for much, but it makes copper behave.
-  value: 32
 - id: copper_ore
   name: Copper Ore
   game_id: 205
@@ -2813,9 +2826,9 @@
   weight: 2.5
   item_level: 10
   material: Metal
+  value: 32
   description: |
     A bar of reddish copper, warm to the touch even when cold.
-  value: 32
 - id: bronze_ingot
   name: Bronze Ingot
   game_id: 207
@@ -2824,11 +2837,11 @@
   weight: 2.6
   item_level: 15
   material: Metal
+  value: 78
   description: |
     Copper and tin run together into a hard, golden-brown bar.
 
     The first metal that holds an edge.
-  value: 78
 - id: steel_ingot
   name: Steel Ingot
   game_id: 208
@@ -2885,11 +2898,11 @@
   weight: 0.6
   item_level: 60
   material: Metal
+  value: 360
   description: |
     A flask of liquid metal that will not hold still.
 
     Artificers use it where a solid would not flow.
-  value: 360
 - id: blackiron_ingot
   name: Blackiron Ingot
   game_id: 213
@@ -2898,11 +2911,11 @@
   weight: 3.2
   item_level: 65
   material: Metal
+  value: 864
   description: |
     Steel quenched in shadow until it turned black all the way through.
 
     It is cold, and it drinks magic.
-  value: 864
 - id: palladium_ore
   name: Palladium Ore
   game_id: 214
@@ -2922,11 +2935,11 @@
   weight: 3.0
   item_level: 70
   material: Metal
+  value: 4804
   description: |
     A bright bar of palladium.
 
     It takes fine detail, which makes it the metal for delicate and costly work.
-  value: 4804
 - id: mithril_ore
   name: Mithril Ore
   game_id: 216
@@ -2946,11 +2959,11 @@
   weight: 1.2
   item_level: 85
   material: Metal
+  value: 12004
   description: |
     A bar of mithril, almost weightless.
 
     Magic runs through it as water runs through a pipe.
-  value: 12004
 - id: adamantium_ore
   name: Adamantium Ore
   game_id: 218
@@ -2970,11 +2983,11 @@
   weight: 4.5
   item_level: 100
   material: Metal
+  value: 19204
   description: |
     A dull black bar, the hardest and heaviest anyone has made.
 
     It shrugs off spells as well as steel.
-  value: 19204
 - id: yew_billet
   name: Yew Billet
   game_id: 220
@@ -2983,11 +2996,11 @@
   weight: 0.9
   item_level: 20
   material: Wood
+  value: 12
   description: |
     A billet of yew, springy and light.
 
     Bows are made from it.
-  value: 12
 - id: ironwood
   name: Ironwood
   game_id: 221
@@ -2996,11 +3009,11 @@
   weight: 3.2
   item_level: 45
   material: Wood
+  value: 63
   description: |
     Dense, dark wood that sinks in water.
 
     It makes staves that do not splinter.
-  value: 63
 - id: heartwood
   name: Heartwood
   game_id: 222
@@ -3009,22 +3022,22 @@
   weight: 1.5
   item_level: 80
   material: Wood
+  value: 673
   description: |
     A piece cut from the living heart of an ancient tree.
 
     It is warm, and it hums when held.
-  value: 673
 - id: rope
   name: Rope
   game_id: 223
   type: Etc
-  categories: [material]
+  categories: [material, drop]
   weight: 0.4
   item_level: 3
   material: Plant
+  value: 8
   description: |
     A coil of twisted fibre cord.
-  value: 8
 - id: hardened_leather
   name: Hardened Leather
   game_id: 224
@@ -3033,11 +3046,11 @@
   weight: 0.9
   item_level: 22
   material: Leather
+  value: 12
   description: |
     Leather boiled in resin until it is stiff as a board.
 
     It keeps its shape and turns a blade.
-  value: 12
 - id: fine_leather
   name: Fine Leather
   game_id: 225
@@ -3046,11 +3059,11 @@
   weight: 0.6
   item_level: 35
   material: Leather
+  value: 10
   description: |
     Thin, supple, evenly tanned leather.
 
     Book covers, gloves and good boots are made from it.
-  value: 10
 - id: drake_hide
   name: Drake Hide
   game_id: 226
@@ -3059,11 +3072,11 @@
   weight: 2.0
   item_level: 55
   material: Leather
+  value: 124
   description: |
     A drake's hide, scaled on the outside and tough as a shield.
 
     Magic slides off it.
-  value: 124
 - id: silk_cloth
   name: Silk Cloth
   game_id: 227
@@ -3072,9 +3085,9 @@
   weight: 0.3
   item_level: 35
   material: Cloth
+  value: 29
   description: |
     A bolt of finely woven silk, so light it drifts.
-  value: 29
 - id: shadowsilk
   name: Shadowsilk
   game_id: 228
@@ -3083,11 +3096,11 @@
   weight: 0.3
   item_level: 60
   material: Cloth
+  value: 62
   description: |
     Silk woven with void, black as a closed eye.
 
     It swallows light and spells alike.
-  value: 62
 - id: starweave
   name: Starweave
   game_id: 229
@@ -3096,11 +3109,11 @@
   weight: 0.3
   item_level: 80
   material: Cloth
+  value: 1835
   description: |
     Silk shot through with condensed mana, glittering faintly.
 
     It feels like standing in the sun.
-  value: 1835
 - id: sand
   name: Sand
   game_id: 230
@@ -3109,9 +3122,9 @@
   weight: 0.3
   item_level: 1
   material: Stone
+  value: 3
   description: |
     A handful of clean, pale sand.
-  value: 3
 - id: glass
   name: Glass
   game_id: 231
@@ -3120,11 +3133,11 @@
   weight: 0.6
   item_level: 8
   material: Glass
+  value: 13
   description: |
     A cooled slab of clear glass.
 
     It wants to be a bottle, a lens or a pane.
-  value: 13
 - id: lens
   name: Lens
   game_id: 232
@@ -3133,11 +3146,11 @@
   weight: 0.15
   item_level: 30
   material: Glass
+  value: 34
   description: |
     A ground and polished glass lens.
 
     A monocle, a lantern or a spyglass starts here.
-  value: 34
 - id: lamp_oil
   name: Lamp Oil
   game_id: 233
@@ -3146,9 +3159,9 @@
   weight: 0.3
   item_level: 5
   material: Glass
+  value: 8
   description: |
     A flask of pressed oil that burns clean and slow.
-  value: 8
 - id: parchment
   name: Parchment
   game_id: 234
@@ -3157,9 +3170,9 @@
   weight: 0.03
   item_level: 5
   material: Paper
+  value: 8
   description: |
     A sheet of pressed reed paper.
-  value: 8
 - id: mana_ink
   name: Mana Ink
   game_id: 235
@@ -3168,11 +3181,11 @@
   weight: 0.15
   item_level: 35
   material: Glass
+  value: 190
   description: |
     A small bottle of dark ink, shimmering with the mana ground into it.
 
     What is written with it glows faintly until it is read.
-  value: 190
 - id: cog
   name: Cog
   game_id: 236
@@ -3181,11 +3194,11 @@
   weight: 0.2
   item_level: 40
   material: Metal
+  value: 47
   description: |
     A small toothed wheel, cut true.
 
     Gearwork is made of them.
-  value: 47
 - id: clockwork_core
   name: Clockwork Core
   game_id: 237
@@ -3194,11 +3207,11 @@
   weight: 0.8
   item_level: 75
   material: Metal
+  value: 960
   description: |
     A sealed movement of gears around a bead of quicksilver and a mana crystal.
 
     It ticks, and nothing winds it.
-  value: 960
 - id: great_fang
   name: Great Fang
   game_id: 238
@@ -3207,9 +3220,9 @@
   weight: 0.25
   item_level: 40
   material: Stone
+  value: 45
   description: |
     A fang as long as a hand, taken from a big predator.
-  value: 45
 - id: storm_feather
   name: Storm Feather
   game_id: 239
@@ -3218,11 +3231,11 @@
   weight: 0.05
   item_level: 65
   material: Paper
+  value: 244
   description: |
     A long flight feather that crackles faintly.
 
     It is lighter than the wind it was born in.
-  value: 244
 - id: wyrm_bone
   name: Wyrm Bone
   game_id: 240
@@ -3231,9 +3244,9 @@
   weight: 4.0
   item_level: 75
   material: Stone
+  value: 480
   description: |
     A bone from a drake, dense as stone and nearly as heavy.
-  value: 480
 - id: obsidian
   name: Obsidian
   game_id: 241
@@ -3253,9 +3266,9 @@
   weight: 3.5
   item_level: 45
   material: Stone
+  value: 63
   description: |
     A dark stone that pulls on iron and hums against the palm.
-  value: 63
 - id: coral
   name: Coral
   game_id: 243
@@ -3264,9 +3277,9 @@
   weight: 0.6
   item_level: 45
   material: Stone
+  value: 63
   description: |
     A branch of pale sea coral, brittle and finely patterned.
-  value: 63
 - id: deathcap
   name: Deathcap
   game_id: 244
@@ -3275,9 +3288,9 @@
   weight: 0.1
   item_level: 15
   material: Plant
+  value: 8
   description: |
     A pale mushroom, sweet-smelling and fatal.
-  value: 8
 - id: thornvine
   name: Thornvine
   game_id: 245
@@ -3286,9 +3299,9 @@
   weight: 0.4
   item_level: 20
   material: Plant
+  value: 12
   description: |
     A tough, supple vine armoured in hooked thorns.
-  value: 12
 - id: glowcap
   name: Glowcap
   game_id: 246
@@ -3297,9 +3310,9 @@
   weight: 0.1
   item_level: 45
   material: Plant
+  value: 63
   description: |
     A cave mushroom that gives off a steady green light.
-  value: 63
 - id: mana_essence
   name: Mana Essence
   game_id: 247
@@ -3334,9 +3347,9 @@
   weight: 0.2
   item_level: 30
   material: Crystal
+  value: 23
   description: |
     A dull red stone, still in the rock it grew in.
-  value: 23
 - id: cut_garnet
   name: Cut Garnet
   game_id: 250
@@ -3345,9 +3358,9 @@
   weight: 0.05
   item_level: 30
   material: Crystal
+  value: 27
   description: |
     A deep red garnet, cut and faceted.
-  value: 27
 - id: rough_sapphire
   name: Rough Sapphire
   game_id: 251
@@ -3356,9 +3369,9 @@
   weight: 0.2
   item_level: 45
   material: Crystal
+  value: 63
   description: |
     A cloudy blue stone, still in the rock it grew in.
-  value: 63
 - id: cut_sapphire
   name: Cut Sapphire
   game_id: 252
@@ -3367,9 +3380,9 @@
   weight: 0.05
   item_level: 45
   material: Crystal
+  value: 76
   description: |
     A clear blue sapphire, cut and faceted.
-  value: 76
 - id: rough_onyx
   name: Rough Onyx
   game_id: 253
@@ -3378,9 +3391,9 @@
   weight: 0.25
   item_level: 65
   material: Crystal
+  value: 244
   description: |
     A black stone with a dull skin.
-  value: 244
 - id: cut_onyx
   name: Cut Onyx
   game_id: 254
@@ -3389,9 +3402,9 @@
   weight: 0.05
   item_level: 65
   material: Crystal
+  value: 293
   description: |
     A polished onyx, black and bottomless.
-  value: 293
 - id: tanning_rack_kit
   name: Tanning Rack Kit
   game_id: 255
@@ -3400,11 +3413,11 @@
   weight: 9.0
   item_level: 1
   material: Wood
+  value: 68
   description: |
     A frame of poles, a scraping beam and a bundle of cord.
 
     Set it down and it becomes a tanning rack - once somebody puts the work in.
-  value: 68
 - id: loom_kit
   name: Loom Kit
   game_id: 256
@@ -3413,11 +3426,11 @@
   weight: 12.0
   item_level: 1
   material: Wood
+  value: 109
   description: |
     A bundle of beams, heddles and a shuttle, packed flat.
 
     Set it down and it becomes a loom - once somebody puts the work in.
-  value: 109
 - id: glass_furnace_kit
   name: Glass Furnace Kit
   game_id: 257
@@ -3426,11 +3439,11 @@
   weight: 15.0
   item_level: 1
   material: Stone
+  value: 194
   description: |
     Firebrick, a clay crucible and a long iron pipe.
 
     Set it down and it becomes a glass furnace - once somebody puts the work in.
-  value: 194
 - id: glassblowing_bench_kit
   name: Glassblowing Bench Kit
   game_id: 258
@@ -3439,11 +3452,11 @@
   weight: 9.0
   item_level: 1
   material: Wood
+  value: 160
   description: |
     A bench, a set of wooden paddles and a blowpipe.
 
     Set it down and it becomes a glassblowing bench - once somebody puts the work in.
-  value: 160
 - id: rough_jade
   name: Rough Jade
   game_id: 259
@@ -3452,9 +3465,9 @@
   weight: 0.2
   item_level: 33
   material: Crystal
+  value: 28
   description: |
     A dull green stone, waxy where it has been broken.
-  value: 28
 - id: cut_jade
   name: Cut Jade
   game_id: 260
@@ -3463,9 +3476,9 @@
   weight: 0.05
   item_level: 33
   material: Crystal
+  value: 34
   description: |
     A smooth, deep green jade, polished until it glows softly.
-  value: 34
 - id: rough_tigers_eye
   name: Rough Tiger's Eye
   game_id: 261
@@ -3474,9 +3487,9 @@
   weight: 0.2
   item_level: 37
   material: Crystal
+  value: 37
   description: |
     A brown stone banded with gold, still in its crust.
-  value: 37
 - id: cut_tigers_eye
   name: Cut Tiger's Eye
   game_id: 262
@@ -3485,9 +3498,9 @@
   weight: 0.05
   item_level: 37
   material: Crystal
+  value: 44
   description: |
     A cut tiger's eye whose bands shift as it turns, like a watching eye.
-  value: 44
 - id: rough_opal
   name: Rough Opal
   game_id: 263
@@ -3496,9 +3509,9 @@
   weight: 0.2
   item_level: 66
   material: Crystal
+  value: 261
   description: |
     A pale, chalky stone with a flash of colour deep inside.
-  value: 261
 - id: cut_opal
   name: Cut Opal
   game_id: 264
@@ -3507,9 +3520,9 @@
   weight: 0.05
   item_level: 66
   material: Crystal
+  value: 313
   description: |
     A cut opal, milky blue, with a slow tide of colour moving in it.
-  value: 313
 - id: mana_paper
   name: Mana Paper
   game_id: 265
@@ -3518,11 +3531,11 @@
   weight: 0.03
   item_level: 60
   material: Paper
+  value: 1809
   description: |
     Parchment soaked in mana concentrate and pressed flat.
 
     Whatever is written on it stays written.
-  value: 1809
 - id: knife
   name: Knife
   game_id: 266
@@ -3536,9 +3549,9 @@
   weapon_type: Dagger
   attack: 13
   durability: 110
+  value: 90
   description: |
     A plain kitchen-and-camp knife with a wooden grip. Every smith's first blade.
-  value: 90
 - id: dagger
   name: Dagger
   game_id: 267
@@ -3552,9 +3565,9 @@
   weapon_type: Dagger
   attack: 23
   durability: 130
+  value: 203
   description: |
     A double-edged dagger with a simple crossguard.
-  value: 203
 - id: combat_knife
   name: Combat Knife
   game_id: 268
@@ -3568,9 +3581,9 @@
   weapon_type: Dagger
   attack: 37
   durability: 150
+  value: 193
   description: |
     A heavy single-edged knife with a clipped point, made for a fight rather than for bread.
-  value: 193
 - id: great_knife
   name: Great Knife
   game_id: 269
@@ -3585,9 +3598,9 @@
   attack: 50
   stats: {STR: 1}
   durability: 180
+  value: 301
   description: |
     A knife grown nearly to a short sword, still worn at the belt.
-  value: 301
 - id: bronze_stiletto
   name: Bronze Stiletto
   game_id: 270
@@ -3602,9 +3615,9 @@
   attack: 57
   stats: {AGI: 2, CRIT: 1}
   durability: 190
+  value: 202
   description: |
     A needle of bronze with no edge at all, only a point.
-  value: 202
 - id: alchemists_lancet
   name: Alchemist's Lancet
   game_id: 271
@@ -3620,9 +3633,9 @@
   magic_attack: 20
   stats: {INT: 2, DEX: 2, RESIST_POISON: 6}
   durability: 210
+  value: 352
   description: |
     A surgeon's lancet with a hollow groove that carries whatever was last poured into it.
-  value: 352
 - id: assassins_dagger
   name: Assassin's Dagger
   game_id: 272
@@ -3637,9 +3650,9 @@
   attack: 84
   stats: {AGI: 3, CRIT: 2}
   durability: 240
+  value: 347
   description: |
     A blackened dagger that does not catch the light, balanced for a hand that never misses twice.
-  value: 347
 - id: gearwork_dirk
   name: Gearwork Dirk
   game_id: 273
@@ -3654,9 +3667,9 @@
   attack: 101
   stats: {DEX: 3, INT: 2}
   durability: 270
+  value: 3226
   description: |
     A dirk whose hilt hides a small spring that snaps the blade forward on the thrust.
-  value: 3226
 - id: nightglass_kris
   name: Nightglass Kris
   game_id: 274
@@ -3671,9 +3684,9 @@
   attack: 122
   stats: {AGI: 4, CRIT: 2}
   durability: 300
+  value: 3517
   description: |
     A wavy blade of dark volcanic glass bound to steel. It is colder than the air around it.
-  value: 3517
 - id: whisper_of_the_veil
   name: Whisper of the Veil
   game_id: 275
@@ -3688,9 +3701,9 @@
   attack: 166
   stats: {AGI: 8, DEX: 6, CRIT: 4}
   durability: 380
+  value: 30252
   description: |
     A thin grey blade that seems to fade at the edges when it moves. Nobody remembers the smith who made it, and nobody it was used on remembers it either.
-  value: 30252
 - id: hand_wraps
   name: Hand Wraps
   game_id: 276
@@ -3704,9 +3717,9 @@
   weapon_type: Fist
   attack: 15
   durability: 110
+  value: 225
   description: |
     Strips of linen wound tight around the knuckles.
-  value: 225
 - id: cestus
   name: Cestus
   game_id: 277
@@ -3720,9 +3733,9 @@
   weapon_type: Fist
   attack: 26
   durability: 130
+  value: 80
   description: |
     Leather thongs with a strip of hard hide over the fist.
-  value: 80
 - id: knuckleduster
   name: Knuckleduster
   game_id: 278
@@ -3736,9 +3749,9 @@
   weapon_type: Fist
   attack: 40
   durability: 150
+  value: 480
   description: |
     A bar of iron with four holes for four fingers.
-  value: 480
 - id: spiked_knuckles
   name: Spiked Knuckles
   game_id: 279
@@ -3753,9 +3766,9 @@
   attack: 55
   stats: {STR: 1}
   durability: 180
+  value: 449
   description: |
     A knuckleduster with a short spike over every knuckle.
-  value: 449
 - id: iron_claw
   name: Iron Claw
   game_id: 280
@@ -3770,9 +3783,9 @@
   attack: 69
   stats: {AGI: 2, CRIT: 1}
   durability: 200
+  value: 170
   description: |
     Three curved blades rising from a leather gauntlet.
-  value: 170
 - id: tigerclaw_katar
   name: Tigerclaw Katar
   game_id: 281
@@ -3787,9 +3800,9 @@
   attack: 87
   stats: {AGI: 3, CRIT: 2}
   durability: 230
+  value: 330
   description: |
     A punching blade with an H-shaped grip, driven straight from the shoulder.
-  value: 330
 - id: brass_gauntlet
   name: Brass Gauntlet
   game_id: 282
@@ -3804,9 +3817,9 @@
   attack: 102
   stats: {STR: 3, VIT: 2}
   durability: 260
+  value: 417
   description: |
     A heavy brass fist, riveted over a padded glove.
-  value: 417
 - id: monks_iron_bands
   name: Monk's Iron Bands
   game_id: 283
@@ -3821,9 +3834,9 @@
   attack: 116
   stats: {AGI: 3, FLEE: 4}
   durability: 280
+  value: 148
   description: |
     Plain iron rings worn on the forearms, worn smooth by a thousand blocks.
-  value: 148
 - id: stonefist_gauntlet
   name: Stonefist Gauntlet
   game_id: 284
@@ -3838,9 +3851,9 @@
   attack: 138
   stats: {STR: 4, VIT: 3}
   durability: 320
+  value: 377
   description: |
     A gauntlet set with knuckles of polished granite.
-  value: 377
 - id: fists_of_the_mountain_king
   name: Fists of the Mountain King
   game_id: 285
@@ -3855,9 +3868,9 @@
   attack: 174
   stats: {STR: 8, VIT: 6, HP_REGEN: 4}
   durability: 380
+  value: 1244
   description: |
     Two gauntlets of grey stone that feel like part of the hand once they are on.
-  value: 1244
 - id: rope_lash
   name: Rope Lash
   game_id: 286
@@ -3871,9 +3884,9 @@
   weapon_type: Whip
   attack: 18
   durability: 120
+  value: 46
   description: |
     A length of knotted rope with a frayed end that cracks surprisingly loud.
-  value: 46
 - id: braided_whip
   name: Braided Whip
   game_id: 287
@@ -3887,9 +3900,9 @@
   weapon_type: Whip
   attack: 32
   durability: 140
+  value: 43
   description: |
     Four strands of leather plaited into a supple lash.
-  value: 43
 - id: thornvine_whip
   name: Thornvine Whip
   game_id: 288
@@ -3904,9 +3917,9 @@
   attack: 48
   stats: {DEX: 2}
   durability: 160
+  value: 72
   description: |
     A dried bramble vine bound to a wooden handle. The thorns did not come off.
-  value: 72
 - id: bullwhip
   name: Bullwhip
   game_id: 289
@@ -3920,9 +3933,9 @@
   weapon_type: Whip
   attack: 64
   durability: 180
+  value: 62
   description: |
     A drover's whip, long enough to reach the far side of the herd.
-  value: 62
 - id: chain_whip
   name: Chain Whip
   game_id: 290
@@ -3937,9 +3950,9 @@
   attack: 80
   stats: {STR: 1, DEX: 1}
   durability: 210
+  value: 316
   description: |
     Short iron links joined end to end with a weighted tip.
-  value: 316
 - id: silken_scourge
   name: Silken Scourge
   game_id: 291
@@ -3955,9 +3968,9 @@
   magic_attack: 28
   stats: {DEX: 3, WIL: 2}
   durability: 230
+  value: 131
   description: |
     Three tails of dyed silk that sing in the air when they move.
-  value: 131
 - id: barbed_lash
   name: Barbed Lash
   game_id: 292
@@ -3972,9 +3985,9 @@
   attack: 116
   stats: {DEX: 3, CRIT: 1}
   durability: 260
+  value: 376
   description: |
     A leather lash with small iron barbs woven into its last span.
-  value: 376
 - id: serpent_chain_whip
   name: Serpent-Chain Whip
   game_id: 293
@@ -3989,9 +4002,9 @@
   attack: 140
   stats: {DEX: 4, AGI: 3, RESIST_POISON: 6}
   durability: 300
+  value: 3159
   description: |
     Scaled steel links that move like a snake and end in a fanged weight.
-  value: 3159
 - id: ribbon_of_the_masque
   name: Ribbon of the Masque
   game_id: 294
@@ -4007,9 +4020,9 @@
   magic_attack: 50
   stats: {DEX: 4, WIL: 4}
   durability: 320
+  value: 6623
   description: |
     A dancer's ribbon of crimson silk, edged with fine wire.
-  value: 6623
 - id: tongue_of_the_tempest
   name: Tongue of the Tempest
   game_id: 295
@@ -4024,9 +4037,9 @@
   attack: 192
   stats: {DEX: 7, AGI: 5, RESIST_WIND: 9}
   durability: 380
+  value: 4222
   description: |
     A long black lash that smells faintly of rain. Its crack arrives a moment before the thunder does.
-  value: 4222
 - id: short_sword
   name: Short Sword
   game_id: 296
@@ -4040,9 +4053,9 @@
   weapon_type: Sword
   attack: 20
   durability: 120
+  value: 374
   description: |
     A short straight blade, the length of a forearm.
-  value: 374
 - id: gladius
   name: Gladius
   game_id: 297
@@ -4056,9 +4069,9 @@
   weapon_type: Sword
   attack: 32
   durability: 140
+  value: 203
   description: |
     A broad, leaf-shaped stabbing sword with a round pommel.
-  value: 203
 - id: arming_sword
   name: Arming Sword
   game_id: 298
@@ -4072,9 +4085,9 @@
   weapon_type: Sword
   attack: 48
   durability: 160
+  value: 436
   description: |
     A plain cruciform sword, the everyday blade of anyone who expects trouble.
-  value: 436
 - id: broadsword
   name: Broadsword
   game_id: 299
@@ -4089,9 +4102,9 @@
   attack: 64
   stats: {STR: 1}
   durability: 180
+  value: 139
   description: |
     A wide, heavy blade for cutting rather than thrusting.
-  value: 139
 - id: merchants_sabre
   name: Merchant's Sabre
   game_id: 300
@@ -4106,9 +4119,9 @@
   attack: 72
   stats: {DEX: 2, AGI: 1}
   durability: 200
+  value: 476
   description: |
     A light curved sabre with a brass guard, carried by caravan masters.
-  value: 476
 - id: steel_longsword
   name: Steel Longsword
   game_id: 301
@@ -4123,9 +4136,9 @@
   attack: 88
   stats: {STR: 3}
   durability: 220
+  value: 303
   description: |
     A long steel blade with a grip long enough for a second hand when it is needed.
-  value: 303
 - id: surveyors_backsword
   name: Surveyor's Backsword
   game_id: 302
@@ -4140,9 +4153,9 @@
   attack: 104
   stats: {VIT: 2, DEX: 2, HIT: 4}
   durability: 240
+  value: 481
   description: |
     A single-edged sword with distance marks etched along its spine.
-  value: 481
 - id: rapier
   name: Rapier
   game_id: 303
@@ -4157,9 +4170,9 @@
   attack: 120
   stats: {DEX: 4, HIT: 5}
   durability: 270
+  value: 3114
   description: |
     A slender thrusting sword with a swept hilt. It rewards precision and punishes everything else.
-  value: 3114
 - id: duskforged_falchion
   name: Duskforged Falchion
   game_id: 304
@@ -4174,9 +4187,9 @@
   attack: 148
   stats: {STR: 4, CRIT: 1}
   durability: 310
+  value: 11640
   description: |
     A heavy cleaver of a sword, quenched at sunset in the old way.
-  value: 11640
 - id: gilded_tongue
   name: Gilded Tongue
   game_id: 305
@@ -4191,9 +4204,9 @@
   attack: 190
   stats: {DEX: 6, AGI: 6, CRIT: 2}
   durability: 370
+  value: 69137
   description: |
     A gold-chased sabre that has settled more arguments than any contract.
-  value: 69137
 - id: hand_axe
   name: Hand Axe
   game_id: 306
@@ -4207,9 +4220,9 @@
   weapon_type: Axe
   attack: 18
   durability: 120
+  value: 282
   description: |
     A small axe for kindling and for anything else that needs splitting.
-  value: 282
 - id: bearded_axe
   name: Bearded Axe
   game_id: 307
@@ -4223,9 +4236,9 @@
   weapon_type: Axe
   attack: 32
   durability: 140
+  value: 200
   description: |
     An axe whose blade hangs low below the haft, good for hooking as well as cutting.
-  value: 200
 - id: broad_axe
   name: Broad Axe
   game_id: 308
@@ -4239,9 +4252,9 @@
   weapon_type: Axe
   attack: 48
   durability: 160
+  value: 193
   description: |
     A wide, flat axe head on a short haft.
-  value: 193
 - id: woodwards_axe
   name: Woodward's Axe
   game_id: 309
@@ -4256,9 +4269,9 @@
   attack: 64
   stats: {STR: 1, AGI: 1}
   durability: 180
+  value: 180
   description: |
     A slender axe with a green-painted haft, light enough to carry all day. Forest wardens wear one at the belt.
-  value: 180
 - id: smiths_hewing_axe
   name: Smith's Hewing Axe
   game_id: 310
@@ -4273,9 +4286,9 @@
   attack: 80
   stats: {STR: 2, DEX: 1}
   durability: 210
+  value: 321
   description: |
     A broad hewing axe with the smith's mark stamped on the cheek. It is a test piece: if it holds an edge through oak, the steel is good.
-  value: 321
 - id: steel_war_axe
   name: Steel War Axe
   game_id: 311
@@ -4290,9 +4303,9 @@
   attack: 100
   stats: {STR: 3, CRIT: 1}
   durability: 240
+  value: 316
   description: |
     A steel axe with a spike on the back, made for war and nothing else.
-  value: 316
 - id: crescent_axe
   name: Crescent Axe
   game_id: 312
@@ -4307,9 +4320,9 @@
   attack: 116
   stats: {STR: 3, AGI: 2}
   durability: 260
+  value: 3123
   description: |
     A half-moon blade that bites deep and pulls free easily.
-  value: 3123
 - id: runed_tomahawk
   name: Runed Tomahawk
   game_id: 313
@@ -4324,9 +4337,9 @@
   attack: 136
   stats: {AGI: 3, DEX: 3}
   durability: 290
+  value: 12976
   description: |
     A light axe with runes cut along the haft by a hand that knew what they meant.
-  value: 12976
 - id: blackiron_cleaver
   name: Blackiron Cleaver
   game_id: 314
@@ -4341,9 +4354,9 @@
   attack: 156
   stats: {STR: 5}
   durability: 320
+  value: 2086
   description: |
     A heavy cleaver of dark iron, folded and folded again until it rings like a bell.
-  value: 2086
 - id: heartwood_cleaver
   name: Heartwood Cleaver
   game_id: 315
@@ -4358,9 +4371,9 @@
   attack: 194
   stats: {STR: 6, AGI: 5, HP_REGEN: 4}
   durability: 380
+  value: 1634
   description: |
     A broad cleaver on a haft of pale heartwood that still puts out the odd leaf. It was cut from the heart of a living tree.
-  value: 1634
 - id: cudgel
   name: Cudgel
   game_id: 316
@@ -4374,9 +4387,9 @@
   weapon_type: Mace
   attack: 18
   durability: 120
+  value: 24
   description: |
     A knotted club of hardwood.
-  value: 24
 - id: flanged_mace
   name: Flanged Mace
   game_id: 317
@@ -4390,9 +4403,9 @@
   weapon_type: Mace
   attack: 32
   durability: 140
+  value: 193
   description: |
     An iron head of six flanges on a wooden haft.
-  value: 193
 - id: spiked_club
   name: Spiked Club
   game_id: 318
@@ -4406,9 +4419,9 @@
   weapon_type: Mace
   attack: 44
   durability: 150
+  value: 36
   description: |
     A heavy club studded with iron nails.
-  value: 36
 - id: morning_star
   name: Morning Star
   game_id: 319
@@ -4423,9 +4436,9 @@
   attack: 64
   stats: {STR: 2}
   durability: 180
+  value: 6296
   description: |
     A spiked iron ball on a short shaft.
-  value: 6296
 - id: pickhead_mace
   name: Pickhead Mace
   game_id: 320
@@ -4440,9 +4453,9 @@
   attack: 76
   stats: {STR: 1, VIT: 1}
   durability: 200
+  value: 283
   description: |
     A miner's mace with a pick on the back for loosening ore and enemies alike.
-  value: 283
 - id: censer_flail
   name: Censer Flail
   game_id: 321
@@ -4458,9 +4471,9 @@
   magic_attack: 30
   stats: {WIL: 3}
   durability: 230
+  value: 210
   description: |
     A swinging censer on a chain. The smoke it trails is holy; the weight is not.
-  value: 210
 - id: alembic_mace
   name: Alembic Mace
   game_id: 322
@@ -4476,9 +4489,9 @@
   magic_attack: 30
   stats: {INT: 3, RESIST_POISON: 6}
   durability: 250
+  value: 203
   description: |
     A mace whose hollow head holds a sealed flask of something better left sealed.
-  value: 203
 - id: orebreaker_mace
   name: Orebreaker Mace
   game_id: 323
@@ -4493,9 +4506,9 @@
   attack: 128
   stats: {STR: 3, VIT: 2}
   durability: 280
+  value: 11680
   description: |
     A squat mace with a blunt, hardened head. It was forged to crack ore that a pick will not, and does not much care what else it cracks.
-  value: 11680
 - id: wardens_holy_mace
   name: Warden's Holy Mace
   game_id: 324
@@ -4511,9 +4524,9 @@
   magic_attack: 40
   stats: {WIL: 4, VIT: 2, RESIST_UNDEAD: 9}
   durability: 320
+  value: 11993
   description: |
     A silvered mace blessed over a grave that never stayed shut.
-  value: 11993
 - id: dawnbringer
   name: Dawnbringer
   game_id: 325
@@ -4529,9 +4542,9 @@
   magic_attack: 80
   stats: {WIL: 7, INT: 4, RESIST_UNDEAD: 15}
   durability: 390
+  value: 43581
   description: |
     A golden mace with a sunburst head. It glows faintly an hour before sunrise, every morning, wherever it is.
-  value: 43581
 - id: wooden_spear
   name: Wooden Spear
   game_id: 326
@@ -4545,9 +4558,9 @@
   weapon_type: Spear
   attack: 16
   durability: 110
+  value: 56
   description: |
     A straight ash pole sharpened at one end.
-  value: 56
 - id: fire_hardened_spear
   name: Fire-Hardened Spear
   game_id: 327
@@ -4561,9 +4574,9 @@
   weapon_type: Spear
   attack: 28
   durability: 130
+  value: 419
   description: |
     A wooden spear whose point was hardened in the coals.
-  value: 419
 - id: short_spear
   name: Short Spear
   game_id: 328
@@ -4577,9 +4590,9 @@
   weapon_type: Spear
   attack: 44
   durability: 150
+  value: 385
   description: |
     An iron spearhead on a shaft as long as a man is tall.
-  value: 385
 - id: boar_spear
   name: Boar Spear
   game_id: 329
@@ -4594,9 +4607,9 @@
   attack: 60
   stats: {STR: 1, DEX: 2}
   durability: 180
+  value: 492
   description: |
     A broad spearhead with lugs behind it, so the boar stays at the far end.
-  value: 492
 - id: cavalry_lance
   name: Cavalry Lance
   game_id: 330
@@ -4611,9 +4624,9 @@
   attack: 76
   stats: {STR: 2}
   durability: 200
+  value: 465
   description: |
     A lance cut down for fighting on foot, still heavy at the point.
-  value: 465
 - id: trident
   name: Trident
   game_id: 331
@@ -4628,9 +4641,9 @@
   attack: 92
   stats: {DEX: 2, RESIST_WATER: 6}
   durability: 230
+  value: 311
   description: |
     Three barbed tines, made for fish and used for everything else.
-  value: 311
 - id: winged_spear
   name: Winged Spear
   game_id: 332
@@ -4645,9 +4658,9 @@
   attack: 108
   stats: {DEX: 2, HIT: 4}
   durability: 250
+  value: 487
   description: |
     A spear with two short wings below its head to stop a charge.
-  value: 487
 - id: prospectors_pike
   name: Prospector's Pike
   game_id: 333
@@ -4662,9 +4675,9 @@
   attack: 124
   stats: {VIT: 3, DEX: 2}
   durability: 270
+  value: 11726
   description: |
     A long pike with a sounding rod hidden in its butt.
-  value: 11726
 - id: hunting_partisan
   name: Hunting Partisan
   game_id: 334
@@ -4679,9 +4692,9 @@
   attack: 148
   stats: {DEX: 4, AGI: 3}
   durability: 310
+  value: 17320
   description: |
     A broad-bladed spear with side lugs, for game that bites back.
-  value: 17320
 - id: lodestar_pike
   name: Lodestar Pike
   game_id: 335
@@ -4696,9 +4709,9 @@
   attack: 192
   stats: {DEX: 6, VIT: 5, HIT: 8}
   durability: 380
+  value: 57628
   description: |
     A long pike with a dark, magnetised iron head. It always turns a little toward the nearest vein of ore.
-  value: 57628
 - id: two_handed_sword
   name: Two-Handed Sword
   game_id: 336
@@ -4713,9 +4726,9 @@
   two_handed: true
   attack: 41
   durability: 140
+  value: 472
   description: |
     A long, plain blade that needs both hands and a lot of room.
-  value: 472
 - id: zweihander
   name: Zweihander
   game_id: 337
@@ -4730,9 +4743,9 @@
   two_handed: true
   attack: 62
   durability: 170
+  value: 591
   description: |
     A huge sword with a leather-wrapped ricasso to grip above the guard.
-  value: 591
 - id: flamberge
   name: Flamberge
   game_id: 338
@@ -4747,9 +4760,9 @@
   two_handed: true
   attack: 83
   durability: 190
+  value: 980
   description: |
     A greatsword with a wavy blade that saws as well as cuts.
-  value: 980
 - id: claymore
   name: Claymore
   game_id: 339
@@ -4765,9 +4778,9 @@
   attack: 104
   stats: {STR: 2}
   durability: 210
+  value: 732
   description: |
     A greatsword with a forward-sloping guard ending in quatrefoils.
-  value: 732
 - id: executioners_sword
   name: Executioner's Sword
   game_id: 340
@@ -4783,9 +4796,9 @@
   attack: 125
   stats: {STR: 3, CRIT: 1}
   durability: 240
+  value: 456
   description: |
     A broad, square-tipped blade with no point at all, balanced for one kind of stroke.
-  value: 456
 - id: steel_greatblade
   name: Steel Greatblade
   game_id: 341
@@ -4801,9 +4814,9 @@
   attack: 145
   stats: {STR: 3, VIT: 1}
   durability: 260
+  value: 628
   description: |
     Good steel, a lot of it, in the shape of a sword.
-  value: 628
 - id: runeblade
   name: Runeblade
   game_id: 342
@@ -4820,9 +4833,9 @@
   magic_attack: 30
   stats: {STR: 3, INT: 2}
   durability: 290
+  value: 23298
   description: |
     A greatsword with runes cut the length of its fuller. They glow when the blade is drawn in anger.
-  value: 23298
 - id: wyrmbone_greatsword
   name: Wyrmbone Greatsword
   game_id: 343
@@ -4838,9 +4851,9 @@
   attack: 187
   stats: {STR: 4, RESIST_FIRE: 6}
   durability: 310
+  value: 3466
   description: |
     A pale greatsword built around a rib from something that breathed fire. It is still warm.
-  value: 3466
 - id: sunderer
   name: Sunderer
   game_id: 344
@@ -4856,9 +4869,9 @@
   attack: 208
   stats: {STR: 5, VIT: 3}
   durability: 330
+  value: 43765
   description: |
     A slab of a sword that splits shields as readily as it splits the men behind them.
-  value: 43765
 - id: oathkeeper
   name: Oathkeeper
   game_id: 345
@@ -4874,9 +4887,9 @@
   attack: 255
   stats: {STR: 8, VIT: 6, MDEF: 4}
   durability: 390
+  value: 43369
   description: |
     A plain knightly greatsword with an oath engraved down the blade. It cannot be drawn against anyone its bearer has sworn to protect, or so the knights say.
-  value: 43369
 - id: woodsplitter
   name: Woodsplitter
   game_id: 346
@@ -4891,9 +4904,9 @@
   two_handed: true
   attack: 36
   durability: 140
+  value: 303
   description: |
     A splitting maul with an axe's edge, for firewood and worse.
-  value: 303
 - id: greataxe
   name: Greataxe
   game_id: 347
@@ -4908,9 +4921,9 @@
   two_handed: true
   attack: 57
   durability: 160
+  value: 451
   description: |
     A broad axe head on a long two-handed haft.
-  value: 451
 - id: woodcutters_greataxe
   name: Woodcutter's Greataxe
   game_id: 348
@@ -4926,9 +4939,9 @@
   attack: 78
   stats: {STR: 1}
   durability: 180
+  value: 456
   description: |
     A long felling axe with a notched, well-used edge. It belonged to a woodcutter who got tired of being robbed.
-  value: 456
 - id: double_bitted_axe
   name: Double-Bitted Axe
   game_id: 349
@@ -4944,9 +4957,9 @@
   attack: 99
   stats: {STR: 2}
   durability: 210
+  value: 588
   description: |
     A greataxe with a blade on either side of the haft, so the backswing is not wasted.
-  value: 588
 - id: bearded_greataxe
   name: Bearded Greataxe
   game_id: 350
@@ -4962,9 +4975,9 @@
   attack: 119
   stats: {STR: 3}
   durability: 230
+  value: 615
   description: |
     A greataxe with a long hooked beard for pulling riders out of saddles.
-  value: 615
 - id: quarry_breaker
   name: Quarry Breaker
   game_id: 351
@@ -4980,9 +4993,9 @@
   attack: 140
   stats: {STR: 2, VIT: 2}
   durability: 260
+  value: 664
   description: |
     A quarryman's axe with a hardened wedge behind the blade.
-  value: 664
 - id: moon_axe
   name: Moon Axe
   game_id: 352
@@ -4998,9 +5011,9 @@
   attack: 161
   stats: {STR: 3, CRIT: 1}
   durability: 280
+  value: 17785
   description: |
     A crescent blade as wide as a man's chest.
-  value: 17785
 - id: ironbark_reaver
   name: Ironbark Reaver
   game_id: 353
@@ -5016,9 +5029,9 @@
   attack: 182
   stats: {STR: 4, AGI: 2}
   durability: 300
+  value: 3136
   description: |
     A heavy reaving axe on a haft of dark ironbark. No blade has ever cut through that wood.
-  value: 3136
 - id: forgemasters_labrys
   name: Forgemaster's Labrys
   game_id: 354
@@ -5034,9 +5047,9 @@
   attack: 203
   stats: {STR: 4, DEX: 3}
   durability: 330
+  value: 57989
   description: |
     A polished double axe etched with its maker's mark. A forgemaster makes one once, to prove they can.
-  value: 57989
 - id: veinsplitter
   name: Veinsplitter
   game_id: 355
@@ -5052,9 +5065,9 @@
   attack: 247
   stats: {STR: 7, VIT: 5}
   durability: 380
+  value: 92191
   description: |
     A narrow-bladed greataxe with a vein of quartz running through the steel. It follows the grain of the stone, and the stone opens.
-  value: 92191
 - id: mallet
   name: Mallet
   game_id: 356
@@ -5069,9 +5082,9 @@
   two_handed: true
   attack: 21
   durability: 120
+  value: 46
   description: |
     A big wooden mallet for driving stakes.
-  value: 46
 - id: stone_maul
   name: Stone Maul
   game_id: 357
@@ -5086,9 +5099,9 @@
   two_handed: true
   attack: 41
   durability: 140
+  value: 182
   description: |
     A river stone lashed to a stout haft.
-  value: 182
 - id: sledgehammer
   name: Sledgehammer
   game_id: 358
@@ -5103,9 +5116,9 @@
   two_handed: true
   attack: 62
   durability: 170
+  value: 609
   description: |
     An iron sledge for breaking rock.
-  value: 609
 - id: war_maul
   name: War Maul
   game_id: 359
@@ -5121,9 +5134,9 @@
   attack: 83
   stats: {STR: 1}
   durability: 190
+  value: 272
   description: |
     A sledgehammer with a flat face and a spiked back.
-  value: 272
 - id: forge_hammer
   name: Forge Hammer
   game_id: 360
@@ -5139,9 +5152,9 @@
   attack: 104
   stats: {STR: 2, DEX: 2}
   durability: 210
+  value: 1308
   description: |
     A smith's great hammer, as at home on an anvil as on a skull.
-  value: 1308
 - id: bronze_headed_maul
   name: Bronze-Headed Maul
   game_id: 361
@@ -5157,9 +5170,9 @@
   attack: 125
   stats: {STR: 2, VIT: 1}
   durability: 240
+  value: 307
   description: |
     A maul with a bronze head that never sparks in the gas-filled deep.
-  value: 307
 - id: pick_hammer
   name: Pick-Hammer
   game_id: 362
@@ -5175,9 +5188,9 @@
   attack: 145
   stats: {STR: 3, HIT: 3}
   durability: 260
+  value: 3267
   description: |
     A hammer on one side and a pick on the other.
-  value: 3267
 - id: earthshaker_maul
   name: Earthshaker Maul
   game_id: 363
@@ -5193,9 +5206,9 @@
   attack: 171
   stats: {STR: 4, VIT: 2}
   durability: 290
+  value: 23213
   description: |
     A massive maul with a head of rough-cast iron the size of a keg. When it strikes the ground, the ground remembers.
-  value: 23213
 - id: templars_warhammer
   name: Templar's Warhammer
   game_id: 364
@@ -5211,9 +5224,9 @@
   attack: 197
   stats: {STR: 4, WIL: 3}
   durability: 320
+  value: 18932
   description: |
     A warhammer with a prayer engraved on every face.
-  value: 18932
 - id: anvilheart
   name: Anvilheart
   game_id: 365
@@ -5229,9 +5242,9 @@
   attack: 255
   stats: {STR: 8, DEX: 6, RESIST_FIRE: 12}
   durability: 390
+  value: 69217
   description: |
     A hammer whose blackened head was once an anvil. It came from a forge that has burned for three hundred years.
-  value: 69217
 - id: billhook
   name: Billhook
   game_id: 366
@@ -5246,9 +5259,9 @@
   two_handed: true
   attack: 41
   durability: 140
+  value: 319
   description: |
     A farmer's hedging blade on a long pole.
-  value: 319
 - id: bardiche
   name: Bardiche
   game_id: 367
@@ -5263,9 +5276,9 @@
   two_handed: true
   attack: 62
   durability: 170
+  value: 275
   description: |
     A long axe blade fixed to its pole at two points.
-  value: 275
 - id: guisarme
   name: Guisarme
   game_id: 368
@@ -5280,9 +5293,9 @@
   two_handed: true
   attack: 83
   durability: 190
+  value: 287
   description: |
     A pole blade with a hook for pulling a rider down.
-  value: 287
 - id: glaive
   name: Glaive
   game_id: 369
@@ -5298,9 +5311,9 @@
   attack: 104
   stats: {STR: 2, AGI: 2}
   durability: 210
+  value: 469
   description: |
     A single-edged blade on a pole, swung in wide arcs.
-  value: 469
 - id: lucerne_hammer
   name: Lucerne Hammer
   game_id: 370
@@ -5316,9 +5329,9 @@
   attack: 125
   stats: {STR: 3}
   durability: 240
+  value: 473
   description: |
     A pronged hammer head with a spike above it, on a long pole.
-  value: 473
 - id: voulge
   name: Voulge
   game_id: 371
@@ -5334,9 +5347,9 @@
   attack: 145
   stats: {STR: 2, VIT: 2}
   durability: 260
+  value: 4172
   description: |
     A heavy cleaver blade lashed to a pole.
-  value: 4172
 - id: bec_de_corbin
   name: Bec de Corbin
   game_id: 372
@@ -5352,9 +5365,9 @@
   attack: 166
   stats: {STR: 3, HIT: 4}
   durability: 290
+  value: 23076
   description: |
     A crow's-beak spike backed by a hammer, for plate armor and what is inside it.
-  value: 23076
 - id: steel_halberd
   name: Steel Halberd
   game_id: 373
@@ -5370,9 +5383,9 @@
   attack: 187
   stats: {STR: 4, VIT: 2}
   durability: 310
+  value: 466
   description: |
     An axe, a spike and a hook on one shaft of good steel.
-  value: 466
 - id: wardens_partisan
   name: Warden's Partisan
   game_id: 374
@@ -5388,9 +5401,9 @@
   attack: 208
   stats: {STR: 4, VIT: 4}
   durability: 330
+  value: 43408
   description: |
     A broad partisan with a tassel in the city's colours below the head. It is the wardens' ceremonial polearm, and not only ceremonial.
-  value: 43408
 - id: skyrender_halberd
   name: Skyrender Halberd
   game_id: 375
@@ -5406,9 +5419,9 @@
   attack: 275
   stats: {STR: 9, VIT: 7, HIT: 8}
   durability: 410
+  value: 43541
   description: |
     A tall halberd whose blade shimmers like a storm cloud. Legend says it was forged to cut a storm in half, and the clouds over its forge never healed.
-  value: 43541
 - id: walking_stick
   name: Walking Stick
   game_id: 376
@@ -5424,9 +5437,9 @@
   attack: 9
   magic_attack: 15
   durability: 110
+  value: 42
   description: |
     A good straight stick. Every journey starts with one.
-  value: 42
 - id: quarterstaff
   name: Quarterstaff
   game_id: 377
@@ -5442,9 +5455,9 @@
   attack: 25
   magic_attack: 10
   durability: 130
+  value: 63
   description: |
     An oak staff as tall as its owner, for fighting rather than for spells.
-  value: 63
 - id: willow_staff
   name: Willow Staff
   game_id: 378
@@ -5461,9 +5474,9 @@
   magic_attack: 47
   stats: {INT: 1}
   durability: 150
+  value: 62
   description: |
     A supple willow staff that bends toward the one who holds it.
-  value: 62
 - id: iron_shod_quarterstaff
   name: Iron-Shod Quarterstaff
   game_id: 379
@@ -5480,9 +5493,9 @@
   magic_attack: 15
   stats: {STR: 1}
   durability: 170
+  value: 255
   description: |
     A quarterstaff with iron caps at both ends.
-  value: 255
 - id: pilgrims_staff
   name: Pilgrim's Staff
   game_id: 380
@@ -5499,9 +5512,9 @@
   magic_attack: 88
   stats: {WIL: 3}
   durability: 200
+  value: 1643
   description: |
     A tall staff hung with shrine tokens, worn thin at the grip. Its pilgrim walked every holy road twice.
-  value: 1643
 - id: brass_conduit_staff
   name: Brass Conduit Staff
   game_id: 381
@@ -5518,9 +5531,9 @@
   magic_attack: 114
   stats: {INT: 2, DEX: 2}
   durability: 230
+  value: 2744
   description: |
     A brass tube full of copper coils. It hums when a spell runs through it.
-  value: 2744
 - id: ironwood_bo
   name: Ironwood Bo
   game_id: 382
@@ -5537,9 +5550,9 @@
   magic_attack: 25
   stats: {STR: 2, AGI: 3}
   durability: 250
+  value: 322
   description: |
     A fighting staff of ironwood, heavy enough to break a sword.
-  value: 322
 - id: sages_rootstaff
   name: Sage's Rootstaff
   game_id: 383
@@ -5556,9 +5569,9 @@
   magic_attack: 156
   stats: {INT: 3, WIL: 3}
   durability: 270
+  value: 241
   description: |
     A staff grown, not carved, from the root of an old tree.
-  value: 241
 - id: staff_of_mending_light
   name: Staff of Mending Light
   game_id: 384
@@ -5575,9 +5588,9 @@
   magic_attack: 187
   stats: {WIL: 5, MANA_REGEN: 4}
   durability: 310
+  value: 4044
   description: |
     A white staff topped with a lantern that never needs oil.
-  value: 4044
 - id: staff_of_the_seventh_ember
   name: Staff of the Seventh Ember
   game_id: 385
@@ -5594,9 +5607,9 @@
   magic_attack: 252
   stats: {INT: 8, WIL: 4, RESIST_FIRE: 12}
   durability: 390
+  value: 3157
   description: |
     A charred black staff with a live ember caged at its tip. Six embers were lit from the first fire, and this staff holds the seventh.
-  value: 3157
 - id: twig_wand
   name: Twig Wand
   game_id: 386
@@ -5611,9 +5624,9 @@
   attack: 2
   magic_attack: 18
   durability: 110
+  value: 69
   description: |
     A twig, trimmed and peeled. It works better than it should.
-  value: 69
 - id: birch_wand
   name: Birch Wand
   game_id: 387
@@ -5628,9 +5641,9 @@
   attack: 4
   magic_attack: 30
   durability: 130
+  value: 264
   description: |
     A pale birch wand with the bark left on the grip.
-  value: 264
 - id: apprentices_wand
   name: Apprentice's Wand
   game_id: 388
@@ -5645,9 +5658,9 @@
   attack: 7
   magic_attack: 46
   durability: 150
+  value: 101
   description: |
     A plain wand of polished ash, scuffed at the tip. Every apprentice is handed one on the first day, and keeps it longer than they admit.
-  value: 101
 - id: bone_wand
   name: Bone Wand
   game_id: 389
@@ -5663,9 +5676,9 @@
   magic_attack: 62
   stats: {INT: 1, RESIST_UNDEAD: 3}
   durability: 180
+  value: 222
   description: |
     A wand carved from a long bone. Nobody asks whose.
-  value: 222
 - id: crystal_tipped_wand
   name: Crystal-Tipped Wand
   game_id: 390
@@ -5681,9 +5694,9 @@
   magic_attack: 78
   stats: {INT: 2}
   durability: 200
+  value: 568
   description: |
     A rowan wand capped with a clear quartz point.
-  value: 568
 - id: tinkers_spark_rod
   name: Tinker's Spark Rod
   game_id: 391
@@ -5699,9 +5712,9 @@
   magic_attack: 94
   stats: {DEX: 2, INT: 2}
   durability: 230
+  value: 772
   description: |
     A copper rod with a ceramic grip that throws sparks when shaken.
-  value: 772
 - id: coral_wand
   name: Coral Wand
   game_id: 392
@@ -5717,9 +5730,9 @@
   magic_attack: 110
   stats: {INT: 2, WIL: 2, RESIST_WATER: 6}
   durability: 250
+  value: 257
   description: |
     A branch of red coral from a reef no ship has found twice.
-  value: 257
 - id: obsidian_wand
   name: Obsidian Wand
   game_id: 393
@@ -5735,9 +5748,9 @@
   magic_attack: 130
   stats: {INT: 4, WIL: 2}
   durability: 280
+  value: 253
   description: |
     A shard of black glass, sharp enough to cut the hand that holds it carelessly.
-  value: 253
 - id: ley_iron_scepter
   name: Ley-Iron Scepter
   game_id: 394
@@ -5753,9 +5766,9 @@
   magic_attack: 154
   stats: {INT: 4, MAX_MANA: 4}
   durability: 320
+  value: 262
   description: |
     A short scepter of dark, faintly glittering iron, drawn from where the ley lines cross. Compasses spin near it.
-  value: 262
 - id: starfall_wand
   name: Starfall Wand
   game_id: 395
@@ -5771,9 +5784,9 @@
   magic_attack: 214
   stats: {INT: 9, WIL: 6, CAST_TIME: 8}
   durability: 410
+  value: 36028
   description: |
     A wand of pitted, silvery stone carved from a fallen star. On clear nights it points to the place in the sky it came from.
-  value: 36028
 - id: primer
   name: Primer
   game_id: 396
@@ -5787,9 +5800,9 @@
   weapon_type: Tome
   magic_attack: 17
   durability: 120
+  value: 284
   description: |
     A thin book of first words and first signs.
-  value: 284
 - id: primer_of_sparks
   name: Primer of Sparks
   game_id: 397
@@ -5803,9 +5816,9 @@
   weapon_type: Tome
   magic_attack: 29
   durability: 140
+  value: 731
   description: |
     A primer whose every page is singed at the edge.
-  value: 731
 - id: hymnal
   name: Hymnal
   game_id: 398
@@ -5820,9 +5833,9 @@
   magic_attack: 38
   stats: {WIL: 1}
   durability: 160
+  value: 9874
   description: |
     A worn book of hymns, its spine cracked open at the favourite ones.
-  value: 9874
 - id: field_herbarium
   name: Field Herbarium
   game_id: 399
@@ -5837,9 +5850,9 @@
   magic_attack: 50
   stats: {INT: 1, HP_REGEN: 2}
   durability: 180
+  value: 293
   description: |
     A fat notebook of pressed leaves and careful notes on what heals and what kills.
-  value: 293
 - id: book_of_psalms
   name: Book of Psalms
   game_id: 400
@@ -5854,9 +5867,9 @@
   magic_attack: 62
   stats: {WIL: 2}
   durability: 210
+  value: 1889
   description: |
     A book of psalms bound in white leather, with a ribbon for every hour of prayer.
-  value: 1889
 - id: grimoire_of_ash
   name: Grimoire of Ash
   game_id: 401
@@ -5871,9 +5884,9 @@
   magic_attack: 74
   stats: {INT: 3}
   durability: 230
+  value: 293
   description: |
     A grimoire with grey, powdery pages. The writing only shows when it is warm.
-  value: 293
 - id: annotated_bestiary
   name: Annotated Bestiary
   game_id: 402
@@ -5888,9 +5901,9 @@
   magic_attack: 86
   stats: {INT: 2, HIT: 3}
   durability: 260
+  value: 8931
   description: |
     A thick, battered book of creature drawings crowded with margin notes. Its author survived every one of them, some only just.
-  value: 8931
 - id: atlas_of_ley_lines
   name: Atlas of Ley Lines
   game_id: 403
@@ -5905,9 +5918,9 @@
   magic_attack: 101
   stats: {INT: 2, WIL: 3, MAX_MANA: 4}
   durability: 290
+  value: 737
   description: |
     A heavy atlas bound in blue leather, its maps traced in faintly glowing lines. The roads it shows are rivers of power instead of stone.
-  value: 737
 - id: liturgy_of_the_lantern
   name: Liturgy of the Lantern
   game_id: 404
@@ -5922,9 +5935,9 @@
   magic_attack: 119
   stats: {WIL: 5, RESIST_SHADOW: 9}
   durability: 320
+  value: 18531
   description: |
     A small, soot-stained book with a lantern stamped on its cover. It holds the rites of the lamplighters, who keep the dark from the door.
-  value: 18531
 - id: codex_of_unwritten_pages
   name: Codex of Unwritten Pages
   game_id: 405
@@ -5939,9 +5952,9 @@
   magic_attack: 149
   stats: {INT: 6, WIL: 6, MANA_REGEN: 6, CAST_TIME: 6}
   durability: 380
+  value: 6765
   description: |
     A thick codex whose every page is blank. Each one fills in when its reader needs it, and it is always the right page.
-  value: 6765
 - id: short_bow
   name: Short Bow
   game_id: 406
@@ -5958,9 +5971,9 @@
   range: 11
   attack: 18
   durability: 120
+  value: 41
   description: |
     A short, simple bow of one piece of wood.
-  value: 41
 - id: yew_shortbow
   name: Yew Shortbow
   game_id: 407
@@ -5977,9 +5990,9 @@
   range: 12
   attack: 31
   durability: 140
+  value: 78
   description: |
     A yew bow cut to be drawn quickly from the saddle.
-  value: 78
 - id: longbow
   name: Longbow
   game_id: 408
@@ -5996,9 +6009,9 @@
   range: 14
   attack: 67
   durability: 180
+  value: 62
   description: |
     A bow as tall as its archer, with the reach to match.
-  value: 62
 - id: recurve_bow
   name: Recurve Bow
   game_id: 409
@@ -6016,9 +6029,9 @@
   attack: 84
   stats: {DEX: 2}
   durability: 210
+  value: 318
   description: |
     A short bow whose tips curve away from the archer, storing more force than its length suggests.
-  value: 318
 - id: horn_bow
   name: Horn Bow
   game_id: 410
@@ -6036,9 +6049,9 @@
   attack: 102
   stats: {DEX: 2, STR: 1}
   durability: 230
+  value: 263
   description: |
     A bow of horn, wood and sinew, glued in layers by a patient bowyer.
-  value: 263
 - id: composite_longbow
   name: Composite Longbow
   game_id: 411
@@ -6056,9 +6069,9 @@
   attack: 119
   stats: {DEX: 3, HIT: 4}
   durability: 260
+  value: 77
   description: |
     A longbow backed with sinew, which keeps its strength in the wet.
-  value: 77
 - id: elmwood_warbow
   name: Elmwood Warbow
   game_id: 412
@@ -6076,9 +6089,9 @@
   attack: 141
   stats: {STR: 2, DEX: 3}
   durability: 290
+  value: 67
   description: |
     A thick-limbed warbow of elm. Few can draw it twice in a row.
-  value: 67
 - id: songstring_bow
   name: Songstring Bow
   game_id: 413
@@ -6096,9 +6109,9 @@
   attack: 163
   stats: {DEX: 4, WIL: 3}
   durability: 320
+  value: 2450
   description: |
     A slender bow strung with fine silver wire. It hums a different note for every arrow.
-  value: 2450
 - id: windrunners_longbow
   name: Windrunner's Longbow
   game_id: 414
@@ -6116,9 +6129,9 @@
   attack: 212
   stats: {DEX: 7, AGI: 5, HIT: 8}
   durability: 380
+  value: 3827
   description: |
     A pale longbow wrapped in grey feathers at the grip. Arrows from it seem to ride the wind rather than fight it.
-  value: 3827
 - id: wooden_crossbow
   name: Wooden Crossbow
   game_id: 415
@@ -6135,9 +6148,9 @@
   range: 9
   attack: 24
   durability: 120
+  value: 70
   description: |
     A wooden crossbow spanned by hand. Slow, but anyone can use it.
-  value: 70
 - id: hunting_crossbow
   name: Hunting Crossbow
   game_id: 416
@@ -6154,9 +6167,9 @@
   range: 10
   attack: 40
   durability: 150
+  value: 96
   description: |
     A light crossbow for birds and small game.
-  value: 96
 - id: stirrup_crossbow
   name: Stirrup Crossbow
   game_id: 417
@@ -6173,9 +6186,9 @@
   range: 10
   attack: 56
   durability: 170
+  value: 37
   description: |
     A crossbow with an iron stirrup to brace it with the foot while spanning.
-  value: 37
 - id: arbalest
   name: Arbalest
   game_id: 418
@@ -6192,9 +6205,9 @@
   range: 11
   attack: 72
   durability: 200
+  value: 38
   description: |
     A heavy crossbow with a steel prod.
-  value: 38
 - id: steel_arbalest
   name: Steel Arbalest
   game_id: 419
@@ -6212,9 +6225,9 @@
   attack: 88
   stats: {DEX: 2, VIT: 1}
   durability: 220
+  value: 611
   description: |
     An all-steel arbalest, heavier than the man who carries it would like.
-  value: 611
 - id: caravan_guard_crossbow
   name: Caravan Guard Crossbow
   game_id: 420
@@ -6232,9 +6245,9 @@
   attack: 104
   stats: {DEX: 2, AGI: 2}
   durability: 240
+  value: 329
   description: |
     A short crossbow that can be spanned and shot from a moving wagon.
-  value: 329
 - id: repeating_crossbow
   name: Repeating Crossbow
   game_id: 421
@@ -6252,9 +6265,9 @@
   attack: 120
   stats: {DEX: 3, AGI: 2}
   durability: 270
+  value: 2362
   description: |
     A crossbow with a magazine on top. Pump the lever and it shoots again.
-  value: 2362
 - id: windlass_arbalest
   name: Windlass Arbalest
   game_id: 422
@@ -6272,9 +6285,9 @@
   attack: 136
   stats: {DEX: 3, STR: 2}
   durability: 290
+  value: 17895
   description: |
     A heavy arbalest with a crank windlass at its butt. It punches through a door.
-  value: 17895
 - id: gearwork_siege_crossbow
   name: Gearwork Siege Crossbow
   game_id: 423
@@ -6292,9 +6305,9 @@
   attack: 156
   stats: {DEX: 4, INT: 2}
   durability: 320
+  value: 59938
   description: |
     A heavy crossbow wrapped in brass gears that span it in a heartbeat. The noise gives away the shooter.
-  value: 59938
 - id: clockwork_arbalest
   name: Clockwork Arbalest
   game_id: 424
@@ -6312,9 +6325,9 @@
   attack: 198
   stats: {DEX: 7, INT: 4, CRIT: 2}
   durability: 390
+  value: 92259
   description: |
     An arbalest with a clock face set into its stock. Its mechanism ticks, and it always shoots on the stroke.
-  value: 92259
 - id: tin_whistle
   name: Tin Whistle
   game_id: 425
@@ -6330,9 +6343,9 @@
   attack: 3
   magic_attack: 15
   durability: 110
+  value: 178
   description: |
     A cheap tin whistle with six holes. Play it well and nobody cares that it was cheap.
-  value: 178
 - id: reed_flute
   name: Reed Flute
   game_id: 426
@@ -6348,9 +6361,9 @@
   attack: 8
   magic_attack: 26
   durability: 130
+  value: 38
   description: |
     A flute cut from a riverside reed.
-  value: 38
 - id: hand_drum
   name: Hand Drum
   game_id: 427
@@ -6366,9 +6379,9 @@
   attack: 14
   magic_attack: 40
   durability: 150
+  value: 85
   description: |
     A small skin drum played with the fingers.
-  value: 85
 - id: travellers_mandolin
   name: Traveller's Mandolin
   game_id: 428
@@ -6385,9 +6398,9 @@
   magic_attack: 55
   stats: {DEX: 2, WIL: 1}
   durability: 180
+  value: 41
   description: |
     A small mandolin, sturdy enough to survive the road.
-  value: 41
 - id: bagpipes
   name: Bagpipes
   game_id: 429
@@ -6404,9 +6417,9 @@
   magic_attack: 69
   stats: {VIT: 2}
   durability: 200
+  value: 55
   description: |
     A leather bag sprouting three drones and a chanter. Loud enough to be heard over a battle, which is what they were made for.
-  value: 55
 - id: fiddle
   name: Fiddle
   game_id: 430
@@ -6423,9 +6436,9 @@
   magic_attack: 84
   stats: {DEX: 3}
   durability: 230
+  value: 259
   description: |
     A dark, scratched fiddle with a fraying bow. It has played at more weddings than it can count.
-  value: 259
 - id: warband_drum
   name: Warband Drum
   game_id: 431
@@ -6442,9 +6455,9 @@
   magic_attack: 98
   stats: {VIT: 2, WIL: 2}
   durability: 250
+  value: 609
   description: |
     A war drum whose beat keeps a column marching long after its legs want to stop.
-  value: 609
 - id: silver_harp
   name: Silver Harp
   game_id: 432
@@ -6461,9 +6474,9 @@
   magic_attack: 116
   stats: {INT: 3, WIL: 3}
   durability: 280
+  value: 14416
   description: |
     A small harp strung with silver wire.
-  value: 14416
 - id: hurdy_gurdy_of_hours
   name: Hurdy-Gurdy of Hours
   game_id: 433
@@ -6480,9 +6493,9 @@
   magic_attack: 138
   stats: {WIL: 4, MANA_REGEN: 4}
   durability: 320
+  value: 5546
   description: |
     A painted hurdy-gurdy with a small clock face on its crank. It plays a tune nobody wrote, slightly different every hour.
-  value: 5546
 - id: lyre_of_the_last_verse
   name: Lyre of the Last Verse
   game_id: 434
@@ -6499,9 +6512,9 @@
   magic_attack: 175
   stats: {WIL: 7, DEX: 5, MANA_REGEN: 6}
   durability: 380
+  value: 2455
   description: |
     A lyre of pale wood with one string more than it should have. It knows one more verse than any song has, and nobody has heard it played to the end.
-  value: 2455
 - id: throwing_knife
   name: Throwing Knife
   game_id: 435
@@ -6514,9 +6527,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 20
+  value: 201
   description: |
     A small, flat knife balanced to turn once in the air. Each throw spends one.
-  value: 201
 - id: darts
   name: Darts
   game_id: 436
@@ -6529,9 +6542,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 31
+  value: 196
   description: |
     Weighted darts with feather flights. Each throw spends one.
-  value: 196
 - id: throwing_axe
   name: Throwing Axe
   game_id: 437
@@ -6544,9 +6557,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 46
+  value: 308
   description: |
     A small axe with a short haft, made to be thrown. Each throw spends one.
-  value: 308
 - id: bolas
   name: Bolas
   game_id: 438
@@ -6559,9 +6572,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 56
+  value: 29
   description: |
     Three weighted cords that wrap around legs. Each throw spends one.
-  value: 29
 - id: weighted_javelin
   name: Weighted Javelin
   game_id: 439
@@ -6574,9 +6587,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 67
+  value: 217
   description: |
     A javelin with a lead weight behind its head. Each throw spends one.
-  value: 217
 - id: star_darts
   name: Star Darts
   game_id: 440
@@ -6589,9 +6602,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 82
+  value: 14692
   description: |
     Four-pointed steel stars. Each throw spends one.
-  value: 14692
 - id: caustic_flask
   name: Caustic Flask
   game_id: 441
@@ -6604,9 +6617,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 92
+  value: 130
   description: |
     A thin glass flask of something that eats through leather. Each throw spends one.
-  value: 130
 - id: steel_chakram
   name: Steel Chakram
   game_id: 442
@@ -6619,9 +6632,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 110
+  value: 481
   description: |
     A flat steel ring with a sharpened outer edge. Each throw spends one.
-  value: 481
 - id: fire_flask
   name: Fire Flask
   game_id: 443
@@ -6634,9 +6647,9 @@
   slot: Weapon
   weapon_type: Thrown
   attack: 125
+  value: 805
   description: |
     A sealed flask that bursts into flame when it shatters. Each throw spends one.
-  value: 805
 - id: philosophers_orb
   name: Philosopher's Orb
   game_id: 444
@@ -6651,9 +6664,9 @@
   attack: 172
   stats: {DEX: 6, INT: 5}
   durability: 380
+  value: 9004
   description: |
     A crystal orb that flies true, strikes, and always finds its way back to the hand that threw it.
-  value: 9004
 - id: shepherds_sling
   name: Shepherd's Sling
   game_id: 445
@@ -6669,9 +6682,9 @@
   range: 8
   attack: 10
   durability: 120
+  value: 50
   description: |
     A shepherd's sling of plaited wool and a leather cradle.
-  value: 50
 - id: braided_sling
   name: Braided Sling
   game_id: 446
@@ -6687,9 +6700,9 @@
   range: 9
   attack: 18
   durability: 140
+  value: 81
   description: |
     A tightly braided sling that does not stretch in the rain.
-  value: 81
 - id: hide_sling
   name: Hide Sling
   game_id: 447
@@ -6705,9 +6718,9 @@
   range: 9
   attack: 26
   durability: 170
+  value: 218
   description: |
     A sling with a broad cradle of rawhide.
-  value: 218
 - id: leaded_sling
   name: Leaded Sling
   game_id: 448
@@ -6724,9 +6737,9 @@
   attack: 34
   stats: {DEX: 1}
   durability: 190
+  value: 62
   description: |
     A sling with lead weights in its cords for a faster swing.
-  value: 62
 - id: forked_slingshot
   name: Forked Slingshot
   game_id: 449
@@ -6743,9 +6756,9 @@
   attack: 42
   stats: {DEX: 2}
   durability: 210
+  value: 268
   description: |
     A forked branch and a strip of elastic gut. Aimed, not swung.
-  value: 268
 - id: balearic_sling
   name: Balearic Sling
   game_id: 450
@@ -6762,9 +6775,9 @@
   attack: 50
   stats: {DEX: 2, HIT: 3}
   durability: 240
+  value: 316
   description: |
     The long sling of the island slingers, who were said to never miss.
-  value: 316
 - id: silk_sling
   name: Silk Sling
   game_id: 451
@@ -6781,9 +6794,9 @@
   attack: 58
   stats: {DEX: 3, AGI: 1}
   durability: 260
+  value: 277
   description: |
     Silk cords and a fine leather cradle, light as nothing.
-  value: 277
 - id: giant_hunters_sling
   name: Giant-Hunter's Sling
   game_id: 452
@@ -6800,9 +6813,9 @@
   attack: 68
   stats: {STR: 2, DEX: 3}
   durability: 290
+  value: 5430
   description: |
     A long, heavy sling for stones the size of a fist.
-  value: 5430
 - id: stormcord_sling
   name: Stormcord Sling
   game_id: 453
@@ -6819,9 +6832,9 @@
   attack: 80
   stats: {DEX: 4, RESIST_WIND: 6}
   durability: 330
+  value: 534
   description: |
     A sling of grey, frayed cords that still crackle faintly. They were braided during a storm.
-  value: 534
 - id: shepherd_kings_sling
   name: Shepherd King's Sling
   game_id: 454
@@ -6838,9 +6851,9 @@
   attack: 94
   stats: {DEX: 6, AGI: 4, CRIT: 2}
   durability: 370
+  value: 3622
   description: |
     A plain, much-mended wool sling. Its shepherd became a king by bringing down a giant.
-  value: 3622
 - id: plain_robe
   name: Plain Robe
   game_id: 455
@@ -6855,9 +6868,9 @@
   defense: 3
   magic_defense: 6
   durability: 120
+  value: 217
   description: |
     A plain robe of undyed wool.
-  value: 217
 - id: woven_robe
   name: Woven Robe
   game_id: 456
@@ -6873,9 +6886,9 @@
   magic_defense: 7
   stats: {INT: 1}
   durability: 140
+  value: 49
   description: |
     A robe woven with a faint pattern of stars.
-  value: 49
 - id: acolytes_cassock
   name: Acolyte's Cassock
   game_id: 457
@@ -6891,9 +6904,9 @@
   magic_defense: 8
   stats: {WIL: 1}
   durability: 170
+  value: 47
   description: |
     The black cassock of a temple acolyte.
-  value: 47
 - id: scholars_habit
   name: Scholar's Habit
   game_id: 458
@@ -6909,9 +6922,9 @@
   magic_defense: 10
   stats: {INT: 2, WIL: 2}
   durability: 190
+  value: 353
   description: |
     A long scholar's gown with deep pockets for books.
-  value: 353
 - id: herbalists_smock
   name: Herbalist's Smock
   game_id: 459
@@ -6927,9 +6940,9 @@
   magic_defense: 11
   stats: {INT: 1, VIT: 1, RESIST_POISON: 6}
   durability: 210
+  value: 150
   description: |
     A stained smock that smells of a dozen herbs, some of them dangerous.
-  value: 150
 - id: embroidered_magister_robe
   name: Embroidered Magister Robe
   game_id: 460
@@ -6945,9 +6958,9 @@
   magic_defense: 13
   stats: {INT: 3, WIL: 3, CAST_TIME: 4}
   durability: 250
+  value: 828
   description: |
     A magister's robe embroidered with runes in silver thread.
-  value: 828
 - id: silkweave_vestment
   name: Silkweave Vestment
   game_id: 461
@@ -6963,9 +6976,9 @@
   magic_defense: 14
   stats: {WIL: 4, MANA_REGEN: 3}
   durability: 290
+  value: 307
   description: |
     A vestment of fine silk that feels cool even in the sun.
-  value: 307
 - id: robe_of_the_ashen_circle
   name: Robe of the Ashen Circle
   game_id: 462
@@ -6981,9 +6994,9 @@
   magic_defense: 16
   stats: {INT: 5, RESIST_FIRE: 9}
   durability: 320
+  value: 11031
   description: |
     The grey robe of a circle of fire-mages. It cannot be burned.
-  value: 11031
 - id: mantle_of_the_starlit_choir
   name: Mantle of the Starlit Choir
   game_id: 463
@@ -6999,9 +7012,9 @@
   magic_defense: 19
   stats: {INT: 8, WIL: 6, MAX_MANA: 6, CAST_TIME: 5}
   durability: 390
+  value: 23206
   description: |
     A deep blue mantle that shows the night sky as it was the night it was woven.
-  value: 23206
 - id: padded_gambeson
   name: Padded Gambeson
   game_id: 464
@@ -7016,9 +7029,9 @@
   defense: 5
   magic_defense: 4
   durability: 120
+  value: 46
   description: |
     A quilted jacket of many layers of linen.
-  value: 46
 - id: hide_vest
   name: Hide Vest
   game_id: 465
@@ -7033,9 +7046,9 @@
   defense: 6
   magic_defense: 5
   durability: 150
+  value: 281
   description: |
     A sleeveless vest of tanned hide, laced at the sides.
-  value: 281
 - id: hunters_leathers
   name: Hunter's Leathers
   game_id: 466
@@ -7051,9 +7064,9 @@
   magic_defense: 6
   stats: {AGI: 2, DEX: 1}
   durability: 170
+  value: 67
   description: |
     Soft leathers dyed in the colours of the forest floor.
-  value: 67
 - id: boiled_leather_cuirass
   name: Boiled Leather Cuirass
   game_id: 467
@@ -7069,9 +7082,9 @@
   magic_defense: 7
   stats: {VIT: 1}
   durability: 200
+  value: 255
   description: |
     Leather boiled in wax and shaped while hot, hard as wood.
-  value: 255
 - id: minstrels_doublet
   name: Minstrel's Doublet
   game_id: 468
@@ -7087,9 +7100,9 @@
   magic_defense: 8
   stats: {DEX: 2, WIL: 2}
   durability: 220
+  value: 73
   description: |
     A slashed doublet in bright colours, with hidden leather beneath.
-  value: 73
 - id: shadowweave_jerkin
   name: Shadowweave Jerkin
   game_id: 469
@@ -7105,9 +7118,9 @@
   magic_defense: 9
   stats: {AGI: 3, FLEE: 5}
   durability: 240
+  value: 2044
   description: |
     A black jerkin that seems to blur at the edges when it moves.
-  value: 2044
 - id: pugilists_wrap_vest
   name: Pugilist's Wrap-Vest
   game_id: 470
@@ -7123,9 +7136,9 @@
   magic_defense: 9
   stats: {STR: 2, AGI: 2}
   durability: 270
+  value: 311
   description: |
     Layered wraps of cloth and leather that leave the arms free.
-  value: 311
 - id: trailwarden_leathers
   name: Trailwarden Leathers
   game_id: 471
@@ -7141,9 +7154,9 @@
   magic_defense: 10
   stats: {DEX: 3, AGI: 3}
   durability: 300
+  value: 9033
   description: |
     Weathered brown leathers, patched at knee and elbow. Trailwardens wear them for a lifetime of walking the borders.
-  value: 9033
 - id: hide_of_the_nightstalker
   name: Hide of the Nightstalker
   game_id: 472
@@ -7159,9 +7172,9 @@
   magic_defense: 13
   stats: {AGI: 8, DEX: 5, FLEE: 10}
   durability: 380
+  value: 8649
   description: |
     A coat of black, short-haired hide from a beast that hunted only in the dark. It still prefers the dark.
-  value: 8649
 - id: ring_mail
   name: Ring Mail
   game_id: 473
@@ -7176,9 +7189,9 @@
   defense: 8
   magic_defense: 4
   durability: 140
+  value: 322
   description: |
     Iron rings sewn onto a leather coat.
-  value: 322
 - id: studded_brigandine
   name: Studded Brigandine
   game_id: 474
@@ -7194,9 +7207,9 @@
   magic_defense: 4
   stats: {VIT: 1}
   durability: 170
+  value: 81
   description: |
     A cloth coat lined with small iron plates and studded with rivets.
-  value: 81
 - id: scale_vest
   name: Scale Vest
   game_id: 475
@@ -7211,9 +7224,9 @@
   defense: 10
   magic_defense: 5
   durability: 190
+  value: 732
   description: |
     Overlapping iron scales on a leather backing.
-  value: 732
 - id: smiths_hauberk
   name: Smith's Hauberk
   game_id: 476
@@ -7229,9 +7242,9 @@
   magic_defense: 5
   stats: {STR: 2, RESIST_FIRE: 6}
   durability: 210
+  value: 740
   description: |
     A short mail shirt with a leather apron over it, scorched in a hundred places.
-  value: 740
 - id: lamellar_coat
   name: Lamellar Coat
   game_id: 477
@@ -7247,9 +7260,9 @@
   magic_defense: 6
   stats: {VIT: 2}
   durability: 240
+  value: 742
   description: |
     Small plates laced together in rows, light for how much it stops.
-  value: 742
 - id: wardens_scale_vest
   name: Warden's Scale Vest
   game_id: 478
@@ -7265,9 +7278,9 @@
   magic_defense: 7
   stats: {VIT: 3, AGI: 2}
   durability: 270
+  value: 4616
   description: |
     Fine scales of blued steel, worn by the forest wardens.
-  value: 4616
 - id: vestments_of_the_dawn
   name: Vestments of the Dawn
   game_id: 479
@@ -7283,9 +7296,9 @@
   magic_defense: 9
   stats: {WIL: 4, RESIST_HOLY: 9}
   durability: 290
+  value: 850
   description: |
     White vestments over a mail shirt, for a priest who expects to be attacked.
-  value: 850
 - id: artificers_brass_harness
   name: Artificer's Brass Harness
   game_id: 480
@@ -7301,9 +7314,9 @@
   magic_defense: 8
   stats: {DEX: 3, INT: 3}
   durability: 320
+  value: 5257
   description: |
     A harness of brass plates with tool loops and a dozen pockets.
-  value: 5257
 - id: deepforged_hauberk
   name: Deepforged Hauberk
   game_id: 481
@@ -7319,9 +7332,9 @@
   magic_defense: 9
   stats: {STR: 6, VIT: 6, RESIST_FIRE: 15}
   durability: 380
+  value: 115378
   description: |
     A dark, heavy hauberk with a faint red glow between its rings. It was forged at the bottom of a mine, on the heat of the earth.
-  value: 115378
 - id: iron_plate_coat
   name: Iron Plate Coat
   game_id: 482
@@ -7336,9 +7349,9 @@
   defense: 11
   magic_defense: 2
   durability: 220
+  value: 344
   description: |
     A coat of iron plates over padding. Heavy, and worth it.
-  value: 344
 - id: splint_mail
   name: Splint Mail
   game_id: 483
@@ -7353,9 +7366,9 @@
   defense: 13
   magic_defense: 3
   durability: 250
+  value: 343
   description: |
     Strips of iron riveted over mail.
-  value: 343
 - id: banded_plate
   name: Banded Plate
   game_id: 484
@@ -7371,9 +7384,9 @@
   magic_defense: 3
   stats: {VIT: 3, AGI: -1}
   durability: 280
+  value: 367
   description: |
     Horizontal bands of steel over a mail shirt.
-  value: 367
 - id: steel_breastplate
   name: Steel Breastplate
   game_id: 485
@@ -7389,9 +7402,9 @@
   magic_defense: 4
   stats: {VIT: 3}
   durability: 310
+  value: 784
   description: |
     A polished steel breastplate with a skirt of tassets.
-  value: 784
 - id: templars_plate
   name: Templar's Plate
   game_id: 486
@@ -7407,9 +7420,9 @@
   magic_defense: 4
   stats: {VIT: 3, WIL: 2}
   durability: 340
+  value: 30461
   description: |
     White-enamelled plate with a red cross on the breast.
-  value: 30461
 - id: bastion_plate
   name: Bastion Plate
   game_id: 487
@@ -7425,9 +7438,9 @@
   magic_defense: 5
   stats: {VIT: 5, MAX_HP: 5, AGI: -2}
   durability: 380
+  value: 28854
   description: |
     Plate thick enough to stand in a gate and hold it.
-  value: 28854
 - id: blackiron_fullplate
   name: Blackiron Fullplate
   game_id: 488
@@ -7443,9 +7456,9 @@
   magic_defense: 5
   stats: {STR: 4, VIT: 5, AGI: -2}
   durability: 400
+  value: 5223
   description: |
     A full harness of black iron. It makes its wearer a wall.
-  value: 5223
 - id: aegis_of_the_unbroken
   name: Aegis of the Unbroken
   game_id: 489
@@ -7461,9 +7474,9 @@
   magic_defense: 6
   stats: {VIT: 10, STR: 4, MAX_HP: 10}
   durability: 450
+  value: 72046
   description: |
     A full harness of battered steel, dented all over and pierced nowhere. Its knight held a bridge alone for a day and a night.
-  value: 72046
 - id: felt_hood
   name: Felt Hood
   game_id: 490
@@ -7478,9 +7491,9 @@
   defense: 1
   magic_defense: 2
   durability: 120
+  value: 203
   description: |
     A simple felt hood that keeps the rain off.
-  value: 203
 - id: straw_hat
   name: Straw Hat
   game_id: 491
@@ -7495,9 +7508,9 @@
   defense: 1
   magic_defense: 2
   durability: 130
+  value: 188
   description: |
     A wide straw hat for long days in the field.
-  value: 188
 - id: wizards_cone_hat
   name: Wizard's Cone Hat
   game_id: 492
@@ -7513,9 +7526,9 @@
   magic_defense: 4
   stats: {INT: 2, MAX_MANA: 3}
   durability: 180
+  value: 78
   description: |
     A tall pointed hat. It is not just for show, though it is also for show.
-  value: 78
 - id: scholars_cap
   name: Scholar's Cap
   game_id: 493
@@ -7531,9 +7544,9 @@
   magic_defense: 4
   stats: {INT: 2}
   durability: 210
+  value: 28
   description: |
     A square black cap worn by those who have read more than they have lived.
-  value: 28
 - id: circlet_of_clarity
   name: Circlet of Clarity
   game_id: 494
@@ -7549,9 +7562,9 @@
   magic_defense: 5
   stats: {INT: 3, WIL: 3}
   durability: 260
+  value: 2530
   description: |
     A thin silver circlet that eases headaches and sharpens thought.
-  value: 2530
 - id: silver_diadem
   name: Silver Diadem
   game_id: 495
@@ -7567,9 +7580,9 @@
   magic_defense: 6
   stats: {WIL: 4, MAX_MANA: 4}
   durability: 300
+  value: 14405
   description: |
     A diadem of silver leaves set with a single pearl.
-  value: 14405
 - id: crown_of_the_eclipse
   name: Crown of the Eclipse
   game_id: 496
@@ -7585,9 +7598,9 @@
   magic_defense: 7
   stats: {INT: 6, WIL: 6, MATK: 4}
   durability: 370
+  value: 46143
   description: |
     A black crown with a ring of gold, the sun swallowed by the moon.
-  value: 46143
 - id: leather_cap
   name: Leather Cap
   game_id: 497
@@ -7603,9 +7616,9 @@
   magic_defense: 2
   stats: {AGI: 1}
   durability: 130
+  value: 54
   description: |
     A close-fitting leather cap.
-  value: 54
 - id: bandana
   name: Bandana
   game_id: 498
@@ -7621,9 +7634,9 @@
   magic_defense: 2
   stats: {AGI: 1, FLEE: 2}
   durability: 150
+  value: 36
   description: |
     A bright cloth tied over the hair.
-  value: 36
 - id: feathered_tricorn
   name: Feathered Tricorn
   game_id: 499
@@ -7639,9 +7652,9 @@
   magic_defense: 3
   stats: {DEX: 2}
   durability: 200
+  value: 36
   description: |
     A three-cornered hat with a long feather, worn at an angle.
-  value: 36
 - id: rangers_hood
   name: Ranger's Hood
   game_id: 500
@@ -7657,9 +7670,9 @@
   magic_defense: 3
   stats: {DEX: 2, AGI: 2, HIT: 3}
   durability: 230
+  value: 47
   description: |
     A hood of green leather that shades the eyes.
-  value: 47
 - id: assassins_cowl
   name: Assassin's Cowl
   game_id: 501
@@ -7675,9 +7688,9 @@
   magic_defense: 3
   stats: {AGI: 3, CRIT: 1}
   durability: 260
+  value: 140
   description: |
     A deep cowl and a mask in one.
-  value: 140
 - id: plumed_bards_cap
   name: Plumed Bard's Cap
   game_id: 502
@@ -7693,9 +7706,9 @@
   magic_defense: 4
   stats: {DEX: 3, WIL: 3}
   durability: 290
+  value: 315
   description: |
     A velvet cap with a plume that bobs when its wearer sings.
-  value: 315
 - id: hood_of_the_silent_hunt
   name: Hood of the Silent Hunt
   game_id: 503
@@ -7711,9 +7724,9 @@
   magic_defense: 4
   stats: {DEX: 4, AGI: 3}
   durability: 320
+  value: 3717
   description: |
     A dark, close-fitting hood with a padded flap over the mouth. It muffles its wearer's breath.
-  value: 3717
 - id: bronze_sallet
   name: Bronze Sallet
   game_id: 504
@@ -7728,9 +7741,9 @@
   defense: 3
   magic_defense: 2
   durability: 160
+  value: 206
   description: |
     A bronze helmet with a long tail over the neck.
-  value: 206
 - id: miners_lamp_helm
   name: Miner's Lamp Helm
   game_id: 505
@@ -7746,9 +7759,9 @@
   magic_defense: 2
   stats: {VIT: 1}
   durability: 180
+  value: 588
   description: |
     An iron helm with a bracket for a lamp on the brow.
-  value: 588
 - id: kettle_hat
   name: Kettle Hat
   game_id: 506
@@ -7764,9 +7777,9 @@
   magic_defense: 2
   stats: {VIT: 1}
   durability: 210
+  value: 485
   description: |
     A wide-brimmed iron hat that keeps arrows and rain off alike.
-  value: 485
 - id: priests_mitre
   name: Priest's Mitre
   game_id: 507
@@ -7782,9 +7795,9 @@
   magic_defense: 4
   stats: {WIL: 4, RESIST_HOLY: 6}
   durability: 240
+  value: 5035
   description: |
     A tall mitre with a steel cap sewn inside it.
-  value: 5035
 - id: horned_helm
   name: Horned Helm
   game_id: 508
@@ -7800,9 +7813,9 @@
   magic_defense: 3
   stats: {STR: 3}
   durability: 270
+  value: 17305
   description: |
     A steel helm with two great horns, more for courage than for use.
-  value: 17305
 - id: gearwrights_helm
   name: Gearwright's Helm
   game_id: 509
@@ -7818,9 +7831,9 @@
   magic_defense: 3
   stats: {DEX: 3, INT: 2}
   durability: 310
+  value: 13845
   description: |
     A helm with flip-down lenses and a dozen tiny tools in the brim.
-  value: 13845
 - id: nasal_helm
   name: Nasal Helm
   game_id: 510
@@ -7835,9 +7848,9 @@
   defense: 5
   magic_defense: 1
   durability: 230
+  value: 483
   description: |
     A conical iron helm with a bar over the nose.
-  value: 483
 - id: great_helm
   name: Great Helm
   game_id: 511
@@ -7853,9 +7866,9 @@
   magic_defense: 1
   stats: {VIT: 2}
   durability: 280
+  value: 156
   description: |
     A flat-topped helm that covers the whole head.
-  value: 156
 - id: bascinet
   name: Bascinet
   game_id: 512
@@ -7871,9 +7884,9 @@
   magic_defense: 2
   stats: {VIT: 2, STR: 1}
   durability: 320
+  value: 502
   description: |
     A pointed helm with a hinged visor.
-  value: 502
 - id: visored_barbute
   name: Visored Barbute
   game_id: 513
@@ -7889,9 +7902,9 @@
   magic_defense: 2
   stats: {STR: 3, VIT: 3}
   durability: 360
+  value: 17330
   description: |
     A close helm with a T-shaped opening and a sliding visor.
-  value: 17330
 - id: crested_warhelm
   name: Crested Warhelm
   game_id: 514
@@ -7907,9 +7920,9 @@
   magic_defense: 2
   stats: {STR: 4, VIT: 4}
   durability: 390
+  value: 43245
   description: |
     A great helm crowned with a steel crest.
-  value: 43245
 - id: warhelm_of_the_iron_tide
   name: Warhelm of the Iron Tide
   game_id: 515
@@ -7925,9 +7938,9 @@
   magic_defense: 2
   stats: {STR: 5, VIT: 6, RESIST_FIRE: 9}
   durability: 440
+  value: 46265
   description: |
     A sea-blackened steel helm with a crest like a breaking wave. Its captain turned back the burning fleet, and it still smells of smoke.
-  value: 46265
 - id: travellers_cloak
   name: Traveller's Cloak
   game_id: 516
@@ -7943,9 +7956,9 @@
   magic_defense: 2
   stats: {RESIST_WATER: 3}
   durability: 130
+  value: 30
   description: |
     A hooded travelling cloak of oiled wool.
-  value: 30
 - id: pilgrims_shawl
   name: Pilgrim's Shawl
   game_id: 517
@@ -7961,9 +7974,9 @@
   magic_defense: 2
   stats: {WIL: 1}
   durability: 170
+  value: 1642
   description: |
     A shawl embroidered with the signs of every shrine its owner visited.
-  value: 1642
 - id: scholars_mantlet
   name: Scholar's Mantlet
   game_id: 518
@@ -7979,9 +7992,9 @@
   magic_defense: 3
   stats: {INT: 2}
   durability: 200
+  value: 286
   description: |
     A short shoulder mantle in the colours of an old academy.
-  value: 286
 - id: mantle_of_embers
   name: Mantle of Embers
   game_id: 519
@@ -7997,9 +8010,9 @@
   magic_defense: 3
   stats: {INT: 3, RESIST_FIRE: 9}
   durability: 270
+  value: 858
   description: |
     A mantle whose hem glows faintly, like the last coals of a fire.
-  value: 858
 - id: shroud_of_the_quiet_grave
   name: Shroud of the Quiet Grave
   game_id: 520
@@ -8015,9 +8028,9 @@
   magic_defense: 4
   stats: {WIL: 4, RESIST_UNDEAD: 9}
   durability: 320
+  value: 8860
   description: |
     A grey shroud the dead do not like to look at.
-  value: 8860
 - id: wool_mantle
   name: Wool Mantle
   game_id: 521
@@ -8033,9 +8046,9 @@
   magic_defense: 1
   stats: {VIT: 1}
   durability: 150
+  value: 58
   description: |
     A thick woollen mantle, warm in the worst weather.
-  value: 58
 - id: oilskin_cape
   name: Oilskin Cape
   game_id: 522
@@ -8051,9 +8064,9 @@
   magic_defense: 2
   stats: {RESIST_WATER: 6}
   durability: 180
+  value: 147
   description: |
     A cape of waxed canvas that sheds the rain.
-  value: 147
 - id: hunters_ghillie
   name: Hunter's Ghillie
   game_id: 523
@@ -8069,9 +8082,9 @@
   magic_defense: 2
   stats: {AGI: 2, FLEE: 3}
   durability: 210
+  value: 66
   description: |
     A cloak hung with strips of cloth and leaves.
-  value: 66
 - id: performers_half_cape
   name: Performer's Half-Cape
   game_id: 524
@@ -8087,9 +8100,9 @@
   magic_defense: 2
   stats: {DEX: 2, WIL: 2}
   durability: 240
+  value: 306
   description: |
     A short cape lined in red silk, made to be swirled.
-  value: 306
 - id: shadowsilk_cape
   name: Shadowsilk Cape
   game_id: 525
@@ -8105,9 +8118,9 @@
   magic_defense: 3
   stats: {AGI: 4, CRIT: 1}
   durability: 300
+  value: 1672
   description: |
     A cape of black silk that hides its wearer in any shadow.
-  value: 1672
 - id: wings_of_the_wandering_wind
   name: Wings of the Wandering Wind
   game_id: 526
@@ -8123,9 +8136,9 @@
   magic_defense: 3
   stats: {AGI: 6, DEX: 4, FLEE: 8, RESIST_WIND: 9}
   durability: 380
+  value: 9116
   description: |
     A feathered cloak that lifts on the slightest breeze, as if it would rather be flying.
-  value: 9116
 - id: fur_lined_mantle
   name: Fur-Lined Mantle
   game_id: 527
@@ -8141,9 +8154,9 @@
   magic_defense: 1
   stats: {VIT: 1, RESIST_WATER: 3}
   durability: 190
+  value: 68
   description: |
     A heavy mantle lined with wolf fur.
-  value: 68
 - id: heralds_tabard
   name: Herald's Tabard
   game_id: 528
@@ -8159,9 +8172,9 @@
   magic_defense: 2
   stats: {VIT: 2, WIL: 1}
   durability: 230
+  value: 127
   description: |
     A tabard bearing a house's colours over a padded lining.
-  value: 127
 - id: foresters_weathercloak
   name: Forester's Weathercloak
   game_id: 529
@@ -8177,9 +8190,9 @@
   magic_defense: 2
   stats: {AGI: 2, VIT: 2}
   durability: 280
+  value: 471
   description: |
     A cloak of thick leather that has seen every season.
-  value: 471
 - id: mail_cape
   name: Mail Cape
   game_id: 530
@@ -8195,9 +8208,9 @@
   magic_defense: 1
   stats: {VIT: 2}
   durability: 310
+  value: 285
   description: |
     A short cape of mail over the shoulders.
-  value: 285
 - id: knights_warcloak
   name: Knight's Warcloak
   game_id: 531
@@ -8213,9 +8226,9 @@
   magic_defense: 1
   stats: {VIT: 4, MAX_HP: 4}
   durability: 380
+  value: 57750
   description: |
     A heavy cloak lined with mail, clasped with the knight's own seal.
-  value: 57750
 - id: rope_sandals
   name: Rope Sandals
   game_id: 532
@@ -8230,9 +8243,9 @@
   defense: 1
   magic_defense: 1
   durability: 120
+  value: 28
   description: |
     Flat sandals of plaited rope, tied at the ankle.
-  value: 28
 - id: felt_slippers
   name: Felt Slippers
   game_id: 533
@@ -8248,9 +8261,9 @@
   magic_defense: 2
   stats: {MANA_REGEN: 1}
   durability: 150
+  value: 23
   description: |
     Soft felt slippers for long nights of study.
-  value: 23
 - id: pilgrims_slippers
   name: Pilgrim's Slippers
   game_id: 534
@@ -8266,9 +8279,9 @@
   magic_defense: 3
   stats: {WIL: 2, MANA_REGEN: 2}
   durability: 210
+  value: 9669
   description: |
     Slippers with soles worn thin by a thousand miles of prayer.
-  value: 9669
 - id: starwalker_slippers
   name: Starwalker Slippers
   game_id: 535
@@ -8284,9 +8297,9 @@
   magic_defense: 4
   stats: {INT: 3, WIL: 2}
   durability: 300
+  value: 12604
   description: |
     Slippers of blue silk embroidered with constellations.
-  value: 12604
 - id: soft_leather_boots
   name: Soft Leather Boots
   game_id: 536
@@ -8302,9 +8315,9 @@
   magic_defense: 1
   stats: {AGI: 1}
   durability: 140
+  value: 48
   description: |
     Ankle boots of soft leather.
-  value: 48
 - id: rangers_moccasins
   name: Ranger's Moccasins
   game_id: 537
@@ -8320,9 +8333,9 @@
   magic_defense: 1
   stats: {AGI: 1, DEX: 1}
   durability: 170
+  value: 51
   description: |
     Moccasins that make no sound on dry leaves.
-  value: 51
 - id: silent_step_boots
   name: Silent-Step Boots
   game_id: 538
@@ -8338,9 +8351,9 @@
   magic_defense: 2
   stats: {AGI: 3, FLEE: 3}
   durability: 220
+  value: 86
   description: |
     Boots with felt soles, made for walking where one should not be.
-  value: 86
 - id: troubadours_buckled_shoes
   name: Troubadour's Buckled Shoes
   game_id: 539
@@ -8356,9 +8369,9 @@
   magic_defense: 2
   stats: {DEX: 2, WIL: 2}
   durability: 250
+  value: 455
   description: |
     Pointed shoes with silver buckles, made for dancing.
-  value: 455
 - id: fighters_foot_wraps
   name: Fighter's Foot Wraps
   game_id: 540
@@ -8374,9 +8387,9 @@
   magic_defense: 2
   stats: {STR: 2, AGI: 2}
   durability: 270
+  value: 337
   description: |
     Wraps of linen and leather that leave the toes free to grip.
-  value: 337
 - id: couriers_boots
   name: Courier's Boots
   game_id: 541
@@ -8392,9 +8405,9 @@
   magic_defense: 3
   stats: {AGI: 4, STAMINA_REGEN: 3}
   durability: 310
+  value: 3612
   description: |
     Light boots worn by the couriers who run the long roads.
-  value: 3612
 - id: boots_of_the_seven_leagues
   name: Boots of the Seven Leagues
   game_id: 542
@@ -8410,9 +8423,9 @@
   magic_defense: 3
   stats: {AGI: 6, STAMINA_REGEN: 4}
   durability: 370
+  value: 4194
   description: |
     Tall, travel-worn boots with seven notches cut into each heel. Every step in them is a little longer than it should be.
-  value: 4194
 - id: hobnailed_boots
   name: Hobnailed Boots
   game_id: 543
@@ -8428,9 +8441,9 @@
   magic_defense: 1
   stats: {VIT: 1, STAMINA_REGEN: 1}
   durability: 170
+  value: 39
   description: |
     Heavy boots with iron nails in the soles for grip on rock.
-  value: 39
 - id: riveted_boots
   name: Riveted Boots
   game_id: 544
@@ -8446,9 +8459,9 @@
   magic_defense: 1
   stats: {VIT: 1}
   durability: 200
+  value: 219
   description: |
     Boots reinforced with riveted iron strips.
-  value: 219
 - id: striders_boots
   name: Strider's Boots
   game_id: 545
@@ -8464,9 +8477,9 @@
   magic_defense: 2
   stats: {AGI: 2, STAMINA_REGEN: 2}
   durability: 260
+  value: 468
   description: |
     Tall boots for long strides through deep forest.
-  value: 468
 - id: forge_soled_boots
   name: Forge-Soled Boots
   game_id: 546
@@ -8482,9 +8495,9 @@
   magic_defense: 2
   stats: {VIT: 2, RESIST_FIRE: 9}
   durability: 290
+  value: 767
   description: |
     Boots with soles thick enough to stand on a cooling slag heap.
-  value: 767
 - id: deepdelvers_boots
   name: Deepdelver's Boots
   game_id: 547
@@ -8500,9 +8513,9 @@
   magic_defense: 2
   stats: {VIT: 3, STR: 2}
   durability: 330
+  value: 5488
   description: |
     Boots made for the deepest shafts, where the floor is never level.
-  value: 5488
 - id: ironshod_greaves
   name: Ironshod Greaves
   game_id: 548
@@ -8518,9 +8531,9 @@
   magic_defense: 1
   stats: {VIT: 1}
   durability: 250
+  value: 466
   description: |
     Iron greaves strapped over leather boots.
-  value: 466
 - id: plated_greaves
   name: Plated Greaves
   game_id: 549
@@ -8536,9 +8549,9 @@
   magic_defense: 1
   stats: {VIT: 2}
   durability: 290
+  value: 332
   description: |
     Steel greaves with articulated plates over the foot.
-  value: 332
 - id: sabatons_of_the_bulwark
   name: Sabatons of the Bulwark
   game_id: 550
@@ -8554,9 +8567,9 @@
   magic_defense: 1
   stats: {VIT: 3}
   durability: 360
+  value: 17329
   description: |
     Armored shoes that root their wearer to the spot.
-  value: 17329
 - id: treads_of_the_last_stand
   name: Treads of the Last Stand
   game_id: 551
@@ -8572,9 +8585,9 @@
   magic_defense: 1
   stats: {VIT: 5, STR: 3, MAX_HP: 4}
   durability: 430
+  value: 28845
   description: |
     Heavy steel sabatons, scarred along the toes. Whoever wears them does not take a step back, and has never been made to.
-  value: 28845
 - id: wicker_buckler
   name: Wicker Buckler
   game_id: 552
@@ -8589,9 +8602,9 @@
   defense: 3
   magic_defense: 3
   durability: 120
+  value: 29
   description: |
     A small round shield of woven wicker.
-  value: 29
 - id: hide_targe
   name: Hide Targe
   game_id: 553
@@ -8607,9 +8620,9 @@
   magic_defense: 4
   stats: {AGI: 1}
   durability: 160
+  value: 232
   description: |
     A round targe of hide stretched over a wooden frame.
-  value: 232
 - id: studded_buckler
   name: Studded Buckler
   game_id: 554
@@ -8625,9 +8638,9 @@
   magic_defense: 5
   stats: {AGI: 1, FLEE: 2}
   durability: 200
+  value: 52
   description: |
     A leather buckler studded with iron.
-  value: 52
 - id: duelists_parrying_buckler
   name: Duelist's Parrying Buckler
   game_id: 555
@@ -8643,9 +8656,9 @@
   magic_defense: 5
   stats: {DEX: 2, FLEE: 4}
   durability: 250
+  value: 450
   description: |
     A small steel buckler with a spike, for turning a blade aside.
-  value: 450
 - id: mirrored_buckler
   name: Mirrored Buckler
   game_id: 556
@@ -8661,9 +8674,9 @@
   magic_defense: 7
   stats: {AGI: 3, RESIST_HOLY: 6}
   durability: 300
+  value: 4268
   description: |
     A buckler polished to a mirror, to blind whoever stands in front of it.
-  value: 4268
 - id: round_shield
   name: Round Shield
   game_id: 557
@@ -8678,9 +8691,9 @@
   defense: 5
   magic_defense: 2
   durability: 150
+  value: 68
   description: |
     A round shield of planks with an iron boss.
-  value: 68
 - id: bronze_heater
   name: Bronze Heater
   game_id: 558
@@ -8695,9 +8708,9 @@
   defense: 6
   magic_defense: 3
   durability: 180
+  value: 482
   description: |
     A heater-shaped shield faced in bronze.
-  value: 482
 - id: steel_kite_shield
   name: Steel Kite Shield
   game_id: 559
@@ -8713,9 +8726,9 @@
   magic_defense: 4
   stats: {VIT: 2}
   durability: 240
+  value: 778
   description: |
     A tall kite shield of steel, pointed at the bottom.
-  value: 778
 - id: runed_ward
   name: Runed Ward
   game_id: 560
@@ -8731,9 +8744,9 @@
   magic_defense: 5
   stats: {WIL: 3, RESIST_SHADOW: 6}
   durability: 280
+  value: 23526
   description: |
     A shield carved with warding runes that glow when darkness is near.
-  value: 23526
 - id: gearlock_shield
   name: Gearlock Shield
   game_id: 561
@@ -8749,9 +8762,9 @@
   magic_defense: 5
   stats: {DEX: 2, INT: 2}
   durability: 320
+  value: 24231
   description: |
     A shield that unfolds from a bracer at the turn of a key.
-  value: 24231
 - id: iron_pavise
   name: Iron Pavise
   game_id: 562
@@ -8766,9 +8779,9 @@
   defense: 8
   magic_defense: 2
   durability: 250
+  value: 222
   description: |
     A tall rectangular shield that can be set on the ground to stand behind.
-  value: 222
 - id: bulwark_pavise
   name: Bulwark Pavise
   game_id: 563
@@ -8784,9 +8797,9 @@
   magic_defense: 3
   stats: {VIT: 3}
   durability: 340
+  value: 23095
   description: |
     A pavise of iron-faced oak, a wall in one hand.
-  value: 23095
 - id: cathedral_tower_shield
   name: Cathedral Tower Shield
   game_id: 564
@@ -8802,9 +8815,9 @@
   magic_defense: 3
   stats: {VIT: 4, WIL: 2}
   durability: 390
+  value: 59256
   description: |
     A tower shield with the window of a cathedral painted across it.
-  value: 59256
 - id: bastion_of_the_first_wall
   name: Bastion of the First Wall
   game_id: 565
@@ -8820,9 +8833,9 @@
   magic_defense: 4
   stats: {VIT: 6, MAX_HP: 6, RESIST_NORMAL: 6}
   durability: 450
+  value: 92206
   description: |
     A slab of grey stone bound in iron straps. It was cut from the first wall ever built around a city.
-  value: 92206
 - id: cracked_monocle
   name: Cracked Monocle
   game_id: 566
@@ -8835,9 +8848,9 @@
   slot: Head Mid
   stats: {DEX: 1, HIT: 2}
   durability: 120
+  value: 15
   description: |
     A monocle with a crack across it. It still helps.
-  value: 15
 - id: leather_eyepatch
   name: Leather Eyepatch
   game_id: 567
@@ -8850,9 +8863,9 @@
   slot: Head Mid
   stats: {HIT: 3}
   durability: 130
+  value: 20
   description: |
     An eyepatch. The eye beneath it is fine; the other one is better for it.
-  value: 20
 - id: cloth_face_mask
   name: Cloth Face Mask
   game_id: 568
@@ -8865,9 +8878,9 @@
   slot: Head Mid
   stats: {RESIST_POISON: 3}
   durability: 140
+  value: 189
   description: |
     A cloth tied over the mouth and nose against dust and fumes.
-  value: 189
 - id: smoked_goggles
   name: Smoked Goggles
   game_id: 569
@@ -8880,9 +8893,9 @@
   slot: Head Mid
   stats: {DEX: 2, RESIST_FIRE: 3}
   durability: 150
+  value: 41
   description: |
     Goggles of smoked glass for watching molten metal.
-  value: 41
 - id: jewellers_loupe
   name: Jeweller's Loupe
   game_id: 570
@@ -8895,9 +8908,9 @@
   slot: Head Mid
   stats: {DEX: 3, HIT: 4}
   durability: 160
+  value: 91
   description: |
     A jeweller's loupe on a band, for telling a gem from glass.
-  value: 91
 - id: plague_beak_mask
   name: Plague Beak Mask
   game_id: 571
@@ -8910,9 +8923,9 @@
   slot: Head Mid
   stats: {VIT: 1, RESIST_POISON: 9}
   durability: 170
+  value: 72
   description: |
     A long-beaked mask stuffed with dried herbs.
-  value: 72
 - id: masquerade_half_mask
   name: Masquerade Half-Mask
   game_id: 572
@@ -8925,9 +8938,9 @@
   slot: Head Mid
   stats: {DEX: 2, WIL: 2}
   durability: 180
+  value: 37
   description: |
     A gilded half-mask from a masquerade nobody remembers ending.
-  value: 37
 - id: assassins_veil
   name: Assassin's Veil
   game_id: 573
@@ -8940,9 +8953,9 @@
   slot: Head Mid
   stats: {AGI: 2, CRIT: 1}
   durability: 190
+  value: 143
   description: |
     A veil of black gauze that hides the face and nothing else.
-  value: 143
 - id: spyglass_monocle
   name: Spyglass Monocle
   game_id: 574
@@ -8955,9 +8968,9 @@
   slot: Head Mid
   stats: {DEX: 2, HIT: 6}
   durability: 200
+  value: 210
   description: |
     A monocle with a tiny telescoping lens.
-  value: 210
 - id: iron_face_guard
   name: Iron Face-Guard
   game_id: 575
@@ -8970,9 +8983,9 @@
   slot: Head Mid
   stats: {VIT: 3, RESIST_NORMAL: 3}
   durability: 220
+  value: 67
   description: |
     An iron plate shaped to the face, with slits for the eyes.
-  value: 67
 - id: owl_eye_lenses
   name: Owl-Eye Lenses
   game_id: 576
@@ -8985,9 +8998,9 @@
   slot: Head Mid
   stats: {DEX: 3, INT: 3, HIT: 5}
   durability: 230
+  value: 90
   description: |
     Round amber lenses that make the night as clear as dusk.
-  value: 90
 - id: mask_of_the_hollow_choir
   name: Mask of the Hollow Choir
   game_id: 577
@@ -9000,9 +9013,9 @@
   slot: Head Mid
   stats: {INT: 4, WIL: 4, MDEF: 3, RESIST_SHADOW: 9}
   durability: 280
+  value: 24484
   description: |
     A silver mask with an open mouth. Those who wear it hear singing.
-  value: 24484
 - id: copper_band
   name: Copper Band
   game_id: 578
@@ -9014,9 +9027,9 @@
   min_level: 4
   slot: Accessory
   durability: 120
+  value: 87
   description: |
     A plain copper ring that turns the finger green.
-  value: 87
 - id: bone_charm
   name: Bone Charm
   game_id: 579
@@ -9029,9 +9042,9 @@
   slot: Accessory
   stats: {WIL: 1, RESIST_UNDEAD: 3}
   durability: 130
+  value: 190
   description: |
     A carved bone on a cord, said to keep the dead at rest.
-  value: 190
 - id: iron_ring
   name: Iron Ring
   game_id: 580
@@ -9044,9 +9057,9 @@
   slot: Accessory
   stats: {STR: 1}
   durability: 130
+  value: 133
   description: |
     A heavy ring of black iron, plain and cold.
-  value: 133
 - id: rabbits_foot_charm
   name: Rabbit's-Foot Charm
   game_id: 581
@@ -9059,9 +9072,9 @@
   slot: Accessory
   stats: {AGI: 1, FLEE: 2}
   durability: 140
+  value: 19
   description: |
     A rabbit's foot on a leather cord, worn bald in places. Lucky for its owner, if not for the rabbit.
-  value: 19
 - id: brawlers_bracer
   name: Brawler's Bracer
   game_id: 582
@@ -9074,9 +9087,9 @@
   slot: Accessory
   stats: {STR: 2}
   durability: 150
+  value: 12
   description: |
     A thick leather bracer that steadies the wrist for a punch.
-  value: 12
 - id: rangers_thumb_ring
   name: Ranger's Thumb Ring
   game_id: 583
@@ -9089,9 +9102,9 @@
   slot: Accessory
   stats: {DEX: 2, HIT: 3}
   durability: 150
+  value: 9676
   description: |
     A horn ring worn on the thumb to draw a bowstring.
-  value: 9676
 - id: merchants_signet
   name: Merchant's Signet
   game_id: 584
@@ -9104,9 +9117,9 @@
   slot: Accessory
   stats: {DEX: 1, AGI: 1}
   durability: 160
+  value: 44
   description: |
     A brass signet ring, its seal worn soft by years of wax. Merchants press it into their contracts.
-  value: 44
 - id: alchemists_phylactery
   name: Alchemist's Phylactery
   game_id: 585
@@ -9119,9 +9132,9 @@
   slot: Accessory
   stats: {INT: 2, RESIST_POISON: 6}
   durability: 160
+  value: 45
   description: |
     A tiny vial on a chain, filled with an antidote for emergencies.
-  value: 45
 - id: jade_earring
   name: Jade Earring
   game_id: 586
@@ -9134,9 +9147,9 @@
   slot: Accessory
   stats: {WIL: 2, MANA_REGEN: 2}
   durability: 170
+  value: 192
   description: |
     A drop of green jade that calms the mind.
-  value: 192
 - id: silver_holy_symbol
   name: Silver Holy Symbol
   game_id: 587
@@ -9149,9 +9162,9 @@
   slot: Accessory
   stats: {WIL: 3, RESIST_SHADOW: 6}
   durability: 180
+  value: 4944
   description: |
     A silver sun on a chain, blessed at dawn.
-  value: 4944
 - id: tigers_eye_ring
   name: Tiger's-Eye Ring
   game_id: 588
@@ -9164,9 +9177,9 @@
   slot: Accessory
   stats: {DEX: 2, CRIT: 1}
   durability: 180
+  value: 4853
   description: |
     A ring set with a banded brown stone that catches the light like an eye.
-  value: 4853
 - id: garnet_ring
   name: Garnet Ring
   game_id: 589
@@ -9179,9 +9192,9 @@
   slot: Accessory
   stats: {STR: 2, VIT: 2, MAX_HP: 3}
   durability: 190
+  value: 24033
   description: |
     A gold ring set with a deep red garnet.
-  value: 24033
 - id: sapphire_pendant
   name: Sapphire Pendant
   game_id: 590
@@ -9194,9 +9207,9 @@
   slot: Accessory
   stats: {INT: 3, MAX_MANA: 4}
   durability: 200
+  value: 48271
   description: |
     A sapphire on a silver chain, cool against the skin.
-  value: 48271
 - id: bards_charm_bracelet
   name: Bard's Charm Bracelet
   game_id: 591
@@ -9209,9 +9222,9 @@
   slot: Accessory
   stats: {DEX: 2, WIL: 2}
   durability: 200
+  value: 4980
   description: |
     A bracelet hung with little charms from every town its owner played in.
-  value: 4980
 - id: miners_lodestone
   name: Miner's Lodestone
   game_id: 592
@@ -9224,9 +9237,9 @@
   slot: Accessory
   stats: {VIT: 2, RESIST_EARTH: 9}
   durability: 200
+  value: 6076
   description: |
     A lodestone on a leather thong that tugs toward iron.
-  value: 6076
 - id: wolf_tooth_necklace
   name: Wolf-Tooth Necklace
   game_id: 593
@@ -9239,9 +9252,9 @@
   slot: Accessory
   stats: {STR: 2, AGI: 2}
   durability: 210
+  value: 158
   description: |
     A necklace of wolf teeth, each taken by its wearer.
-  value: 158
 - id: earring_of_the_dancing_blade
   name: Earring of the Dancing Blade
   game_id: 594
@@ -9254,9 +9267,9 @@
   slot: Accessory
   stats: {AGI: 3, CRIT: 1}
   durability: 220
+  value: 5764
   description: |
     A silver earring shaped like a tiny dagger.
-  value: 5764
 - id: ring_of_warding
   name: Ring of Warding
   game_id: 595
@@ -9269,9 +9282,9 @@
   slot: Accessory
   stats: {VIT: 2, MDEF: 2, RESIST_NORMAL: 3}
   durability: 220
+  value: 6221
   description: |
     A steel ring engraved with a circle of wards.
-  value: 6221
 - id: runestone_amulet
   name: Runestone Amulet
   game_id: 596
@@ -9283,9 +9296,9 @@
   min_level: 32
   slot: Accessory
   durability: 230
+  value: 144
   description: |
     A flat stone carved with a single rune. Which rune it is changes from stone to stone.
-  value: 144
 - id: emerald_ring_of_growth
   name: Emerald Ring of Growth
   game_id: 597
@@ -9298,9 +9311,9 @@
   slot: Accessory
   stats: {VIT: 3, HP_REGEN: 4}
   durability: 230
+  value: 6844
   description: |
     A gold ring set with a bright green emerald. Cuts heal faster under it.
-  value: 6844
 - id: opal_of_the_tides
   name: Opal of the Tides
   game_id: 598
@@ -9313,9 +9326,9 @@
   slot: Accessory
   stats: {INT: 3, RESIST_WATER: 9}
   durability: 240
+  value: 3376
   description: |
     An opal whose colours shift like the sea.
-  value: 3376
 - id: ruby_signet
   name: Ruby Signet
   game_id: 599
@@ -9328,9 +9341,9 @@
   slot: Accessory
   stats: {STR: 4, RESIST_FIRE: 6}
   durability: 240
+  value: 7924
   description: |
     A heavy signet set with a ruby the colour of hot iron.
-  value: 7924
 - id: onyx_ring
   name: Onyx Ring
   game_id: 600
@@ -9343,9 +9356,9 @@
   slot: Accessory
   stats: {AGI: 3, DEX: 3, RESIST_SHADOW: 6}
   durability: 250
+  value: 14755
   description: |
     A ring of black onyx that seems to swallow light.
-  value: 14755
 - id: pilgrims_amulet
   name: Pilgrim's Amulet
   game_id: 601
@@ -9358,9 +9371,9 @@
   slot: Accessory
   stats: {WIL: 4, VIT: 2, RESIST_HOLY: 9}
   durability: 260
+  value: 14476
   description: |
     A worn bronze amulet hung with tiny shrine tokens. It was carried to every shrine in the world, and blessed at each.
-  value: 14476
 - id: band_of_a_thousand_bargains
   name: Band of a Thousand Bargains
   game_id: 602
@@ -9373,9 +9386,9 @@
   slot: Accessory
   stats: {DEX: 4, AGI: 4}
   durability: 280
+  value: 28989
   description: |
     A thick gold band stamped with a ring of tiny scales. Every merchant who wore it died rich, and none of them died happy.
-  value: 28989
 - id: eye_of_the_oracle
   name: Eye of the Oracle
   game_id: 603
@@ -9388,9 +9401,9 @@
   slot: Accessory
   stats: {INT: 5, WIL: 5, CAST_TIME: 6}
   durability: 280
+  value: 14400
   description: |
     A pale stone that shows, in its depths, a moment that has not happened yet.
-  value: 14400
 - id: heart_of_the_behemoth
   name: Heart of the Behemoth
   game_id: 604
@@ -9403,9 +9416,9 @@
   slot: Accessory
   stats: {VIT: 6, STR: 4, MAX_HP: 8}
   durability: 290
+  value: 7209
   description: |
     A red stone the size of a fist that beats, very slowly, once an hour.
-  value: 7209
 - id: ring_of_the_hollow_king
   name: Ring of the Hollow King
   game_id: 605
@@ -9418,9 +9431,9 @@
   slot: Accessory
   stats: {AGI: 5, DEX: 5, CRIT: 2, RESIST_SHADOW: 9}
   durability: 290
+  value: 15844
   description: |
     A band of tarnished gold with an empty setting. It fits any finger, and none comfortably.
-  value: 15844
 - id: tin_lantern
   name: Tin Lantern
   game_id: 606
@@ -9432,9 +9445,9 @@
   min_level: 5
   slot: Light Source
   durability: 1440
+  value: 145
   description: |
     A tin lantern with horn windows. It burns far longer than a torch, and a smith can refit it.
-  value: 145
 - id: hooded_lantern
   name: Hooded Lantern
   game_id: 607
@@ -9447,9 +9460,9 @@
   slot: Light Source
   stats: {DEX: 1}
   durability: 2160
+  value: 394
   description: |
     A lantern with a shutter that can dim it to a sliver.
-  value: 394
 - id: miners_carbide_lamp
   name: Miner's Carbide Lamp
   game_id: 608
@@ -9462,9 +9475,9 @@
   slot: Light Source
   stats: {VIT: 1}
   durability: 2880
+  value: 292
   description: |
     A bright, hissing lamp that lights a whole tunnel.
-  value: 292
 - id: glowcap_lantern
   name: Glowcap Lantern
   game_id: 609
@@ -9477,9 +9490,9 @@
   slot: Light Source
   stats: {RESIST_POISON: 3}
   durability: 3600
+  value: 331
   description: |
     A glass lantern of luminous fungus. It needs no fuel, only a little water now and then.
-  value: 331
 - id: everflame_lantern
   name: Everflame Lantern
   game_id: 610
@@ -9492,9 +9505,9 @@
   slot: Light Source
   stats: {WIL: 2, RESIST_SHADOW: 6}
   durability: 7200
+  value: 3175
   description: |
     A brass lantern whose flame has burned for longer than anyone has owned it.
-  value: 3175
 - id: lantern_of_the_lost_saint
   name: Lantern of the Lost Saint
   game_id: 611
@@ -9507,9 +9520,9 @@
   slot: Light Source
   stats: {WIL: 5, RESIST_UNDEAD: 15, RESIST_SHADOW: 9}
   durability: 10800
+  value: 28938
   description: |
     A plain iron lantern with a pale, steady flame. A saint carried it into the dark to find the lost, and the dark still remembers it.
-  value: 28938
 - id: rusted_scrap
   name: Rusted Scrap
   game_id: 612
@@ -9531,11 +9544,11 @@
   weight: 4.0
   item_level: 10
   material: Wood
+  value: 73
   description: |
     A dark-stained board on two posts, with a pouch of chalk and a fistful of nails.
 
     Set it up inside a town without one, and anyone may post or take on quests there.
-  value: 73
 - id: alchemy_laboratory_kit
   name: Alchemy Laboratory Kit
   game_id: 614
@@ -9570,11 +9583,11 @@
   weight: 15.0
   item_level: 1
   material: Stone
+  value: 214
   description: |
     A slab of engraved stone and a bundle of copper rods, wrapped in oilcloth.
 
     Set it down and it becomes a Transmutation Workbench, where mundane matter is reshaped.
-  value: 214
 - id: super_trap
   name: Super Trap
   game_id: 617
@@ -9690,12 +9703,12 @@
   min_level: 10
   slot: Accessory
   durability: 200
+  value: 14404
   icon: sigil-of-redemption.png
   description: |
     A heavy gold sigil bearing the crest of an Order.
 
     Worn by whoever performs the rite of [Banished From The Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), it undoes their holy ties and is consumed.
-  value: 14404
 - id: item_bundle
   name: Item Bundle
   game_id: 626
@@ -9704,11 +9717,11 @@
   weight: 0.1
   item_level: 1
   material: Cloth
+  value: 3
   description: |
     A cloth tied around everything a bestia carried, its worn gear too.
 
     Unpack it to put it all into your bag.
-  value: 3
 - id: bestia_ledger
   name: Bestia Ledger
   game_id: 627
@@ -9717,11 +9730,11 @@
   weight: 0.1
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A slim book with the name of every bestia you keep in storage, in the hand of a Bestia Keeper.
 
     Open it to call a stored bestia or to swap one with your party.
-  value: 3
 - id: earth_crystal
   name: Earth Crystal
   game_id: 629
@@ -9745,11 +9758,11 @@
   material: Metal
   ammo_type: Arrow
   attack: 7
+  value: 4
   description: |
     A reed shaft with a narrow steel head, ground to a needle point.
 
     It hits harder than a plain arrow.
-  value: 4
 - id: fire_arrow
   name: Fire Arrow
   game_id: 631
@@ -9760,11 +9773,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 15
   description: |
     An arrow whose head glows dull red, a splinter of ember core bound behind it.
 
     It strikes as Fire.
-  value: 15
 - id: crystal_arrow
   name: Crystal Arrow
   game_id: 632
@@ -9775,11 +9788,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 15
   description: |
     An arrow tipped with a sliver of frost crystal, cold enough to fog in warm air.
 
     It strikes as Water.
-  value: 15
 - id: wind_arrow
   name: Wind Arrow
   game_id: 633
@@ -9790,11 +9803,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 25
   description: |
     An arrow fletched with a storm feather that will not lie flat.
 
     It strikes as Wind.
-  value: 25
 - id: stone_arrow
   name: Stone Arrow
   game_id: 634
@@ -9805,11 +9818,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 15
   description: |
     An arrow with a head of brown crystal, blunt and heavy.
 
     It strikes as Earth.
-  value: 15
 - id: silver_arrow
   name: Silver Arrow
   game_id: 635
@@ -9820,11 +9833,11 @@
   material: Metal
   ammo_type: Arrow
   attack: 3
+  value: 10
   description: |
     An arrow with a bright silver head, polished until it shows your face.
 
     It strikes as Holy, and the undead fear it.
-  value: 10
 - id: shadow_arrow
   name: Shadow Arrow
   game_id: 636
@@ -9835,11 +9848,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 30
   description: |
     An arrow with a black head that seems to swallow the light around it.
 
     It strikes as Shadow.
-  value: 30
 - id: sharp_arrow
   name: Sharp Arrow
   game_id: 637
@@ -9850,11 +9863,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 2
   description: |
     An arrow with a barbed fang for a head, filed thin along both edges.
 
     It finds the gaps in a hide: far more of its shots are critical.
-  value: 2
 - id: poison_arrow
   name: Poison Arrow
   game_id: 638
@@ -9865,11 +9878,11 @@
   material: Wood
   ammo_type: Arrow
   attack: 3
+  value: 3
   description: |
     An arrow whose head is stained green and smells of the venom it was dipped in.
 
     It strikes as Poison, and may poison what it hits.
-  value: 3
 - id: stun_arrow
   name: Stun Arrow
   game_id: 639
@@ -9880,11 +9893,11 @@
   material: Stone
   ammo_type: Arrow
   attack: 3
+  value: 20
   description: |
     An arrow with a dark, blunt head of lodestone that hums against the palm.
 
     It may stun what it hits.
-  value: 20
 - id: carving_table_kit
   name: Carving Table Kit
   game_id: 640
@@ -9893,37 +9906,89 @@
   weight: 10.0
   item_level: 1
   material: Wood
+  value: 179
   description: |
     A heavy folding table with vices, fine gravers and a shaded lamp.
 
     Set it down and it becomes a Carving Table, where Runic Etching binds a Bestia into a cut gem.
-  value: 179
+- id: weapon_repair_kit
+  name: Weapon Repair Kit
+  game_id: 641
+  type: Usable
+  categories: [station]
+  weight: 4.0
+  item_level: 1
+  material: Metal
+  value: 180
+  description: |
+    A leather roll with a whetstone, a small hammer, rivets and a strip of iron to patch a blade.
+
+    Use it on a damaged weapon, held or worn, to restore its full durability.
+- id: armor_repair_kit
+  name: Armor Repair Kit
+  game_id: 642
+  type: Usable
+  categories: [station]
+  weight: 5.0
+  item_level: 1
+  material: Metal
+  value: 180
+  description: |
+    A leather roll with iron plates, rivets, a punch and spare straps to patch a suit of armour.
+
+    Use it on damaged armour, held or worn, to restore its full durability.
+- id: observation_outpost_kit
+  name: Observation Outpost Kit
+  game_id: 644
+  type: Usable
+  categories: [station]
+  weight: 2.5
+  item_level: 10
+  material: Wood
+  value: 305
+  description: |
+    Poles, planks and a brass spyglass, bundled for carrying into the wild.
+
+    Put up anywhere outside a town, it becomes an Observation Outpost. Only a Master who knows Observation can raise it.
 - id: mint_kit
   name: Mint Kit
-  game_id: 641
+  game_id: 645
   type: Usable
   categories: [station]
   weight: 15.0
   item_level: 1
   material: Stone
+  value: 367
   description: |
     A stone block, a screw press and a pair of bronze dies, packed in straw.
 
     Set it down and it becomes a Mint, where Minting strikes gold bars into coin.
-  value: 367
 - id: warm_stone
   name: Warm Stone
-  game_id: 642
+  game_id: 646
   type: Etc
   categories: [material, drop]
   weight: 1.2
   item_level: 18
   material: Stone
+  value: 10
   description: |
     A dark, dense pebble that drinks in heat and gives it back for hours.
 
     It is still warm long after the fire around it has gone out.
-  value: 10
+- id: corrupted_shard
+  name: Corrupted Shard
+  game_id: 647
+  type: Etc
+  categories: [material, drop]
+  weight: 0.2
+  item_level: 30
+  material: Crystal
+  value: 23
+  description: |
+    A grey, oily splinter of crystal that still crawls faintly under the fingers.
+
+    The land around the crystal it came from had already begun to rot.
 - id: alchemical_salt
   name: Alchemical Salt
   game_id: 648
@@ -10509,3 +10574,1372 @@
     A draught in which a philosopher's stone was dissolved. It tastes of nothing at all.
 
     Every attribute +15 for 10 min.
+- id: wild_garlic
+  name: Wild Garlic
+  game_id: 693
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 1
+  material: Plant
+  value: 3
+  description: |
+    A bulb of wild garlic, dug from the forest floor. The smell stays on your hands for a day.
+
+    Grows in forage patches of the temperate forests and the grasslands.
+- id: wild_onion
+  name: Wild Onion
+  game_id: 694
+  type: Etc
+  categories: [material]
+  weight: 0.08
+  item_level: 1
+  material: Plant
+  value: 3
+  description: |
+    A small, sharp onion with its green still on.
+
+    Grows in forage patches of the grasslands and the dry plains.
+- id: field_mushroom
+  name: Field Mushroom
+  game_id: 695
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 3
+  material: Plant
+  value: 4
+  description: |
+    A pale, meaty mushroom that is, for once, entirely safe to eat.
+
+    Grows in forage patches of the temperate forests.
+- id: sweetroot
+  name: Sweetroot
+  game_id: 696
+  type: Etc
+  categories: [material]
+  weight: 0.15
+  item_level: 5
+  material: Plant
+  value: 4
+  description: |
+    A knobbly orange root that turns soft and sweet over a fire.
+
+    Grows in forage patches of the temperate forests and along the rivers.
+- id: sea_kelp
+  name: Sea Kelp
+  game_id: 697
+  type: Etc
+  categories: [material]
+  weight: 0.1
+  item_level: 6
+  material: Plant
+  value: 5
+  description: |
+    A rubbery ribbon of kelp, still smelling of the tide.
+
+    Grows in forage patches on the beaches.
+- id: bog_cranberry
+  name: Bog Cranberry
+  game_id: 698
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 8
+  material: Plant
+  value: 5
+  description: |
+    A handful of tart red berries from the moss of a bog.
+
+    Grows in forage patches of the bogs and swamps.
+- id: marsh_rice
+  name: Marsh Rice
+  game_id: 699
+  type: Etc
+  categories: [material]
+  weight: 0.1
+  item_level: 9
+  material: Plant
+  value: 6
+  description: |
+    Long dark grains stripped from a stalk of wild rice.
+
+    Grows in forage patches of the swamps and along the rivers.
+- id: frost_mint
+  name: Frost Mint
+  game_id: 700
+  type: Etc
+  categories: [material]
+  weight: 0.03
+  item_level: 22
+  material: Plant
+  value: 13
+  description: |
+    Pale mint leaves rimed with frost that never quite melts.
+
+    Grows in forage patches of the tundra and the taiga.
+- id: peppercorn
+  name: Peppercorn
+  game_id: 701
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 25
+  material: Plant
+  value: 16
+  description: |
+    A twist of black peppercorns from a jungle vine. Worth more than its weight in copper.
+
+    Grows in forage patches of the seasonal tropical forests.
+- id: desert_date
+  name: Desert Date
+  game_id: 702
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 30
+  material: Plant
+  value: 23
+  description: |
+    A sticky, honey-sweet date from a palm that should not grow where it does.
+
+    Grows in forage patches of the deserts and dry plains.
+- id: cinnamon_bark
+  name: Cinnamon Bark
+  game_id: 703
+  type: Etc
+  categories: [material]
+  weight: 0.03
+  item_level: 34
+  material: Plant
+  value: 30
+  description: |
+    A curl of fragrant inner bark, peeled from a tropical tree.
+
+    Grows in forage patches of the tropical forests.
+- id: ember_chili
+  name: Ember Chili
+  game_id: 704
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 42
+  material: Plant
+  value: 51
+  description: |
+    A chili that glows faintly red in the dark. Do not rub your eyes.
+
+    Grows in forage patches on the lava fields and in the badlands.
+- id: cloudberry
+  name: Cloudberry
+  game_id: 705
+  type: Etc
+  categories: [material]
+  weight: 0.03
+  item_level: 46
+  material: Plant
+  value: 67
+  description: |
+    A golden berry from the high meadows, said to taste of the clouds it grows under.
+
+    Grows in forage patches of the alpine heights.
+- id: black_truffle
+  name: Black Truffle
+  game_id: 706
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 52
+  material: Plant
+  value: 101
+  description: |
+    A lumpy black truffle with a smell that fills a room.
+
+    Grows, rarely, in forage patches of the temperate rainforests.
+- id: vanilla_pod
+  name: Vanilla Pod
+  game_id: 707
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 58
+  material: Plant
+  value: 152
+  description: |
+    A long, dark, glossy pod from an orchid of the deep jungle.
+
+    Grows, rarely, in forage patches of the tropical rainforests.
+- id: saffron_thread
+  name: Saffron Thread
+  game_id: 708
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 66
+  material: Plant
+  value: 261
+  description: |
+    A pinch of crimson threads from a crocus of the dry heights. Gold is easier to come by.
+
+    Grows, rarely, in forage patches of the dry plains and cold deserts.
+- id: starlight_lotus
+  name: Starlight Lotus
+  game_id: 709
+  type: Etc
+  categories: [material]
+  weight: 0.03
+  item_level: 80
+  material: Plant
+  value: 673
+  description: |
+    A lotus that opens only under the stars, and keeps a little of their light.
+
+    Grows, rarely, in forage patches on the shores of lakes.
+- id: ambrosia_bloom
+  name: Ambrosia Bloom
+  game_id: 710
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 100
+  material: Plant
+  value: 2603
+  description: |
+    A flower from the hot springs whose nectar the old songs call the food of gods.
+
+    Grows, rarely, in forage patches of the geothermal basins.
+- id: speckled_egg
+  name: Speckled Egg
+  game_id: 711
+  type: Etc
+  categories: [material, drop]
+  weight: 0.1
+  item_level: 2
+  material: Food
+  value: 3
+  description: |
+    A brown egg speckled like a pecklet's breast. Handle with care.
+
+    Dropped by pecklets.
+- id: crab_claw
+  name: Crab Claw
+  game_id: 712
+  type: Etc
+  categories: [material, drop]
+  weight: 0.3
+  item_level: 4
+  material: Food
+  value: 4
+  description: |
+    A shellsnip's claw, heavy with sweet white meat once you crack it.
+
+    Dropped by shellsnips.
+- id: nectar_drop
+  name: Nectar Drop
+  game_id: 713
+  type: Etc
+  categories: [material, drop]
+  weight: 0.05
+  item_level: 6
+  material: Food
+  value: 5
+  description: |
+    A bead of golden nectar a buzzlet was carrying home.
+
+    Dropped by buzzlets.
+- id: snail_meat
+  name: Snail Meat
+  game_id: 714
+  type: Etc
+  categories: [material, drop]
+  weight: 0.2
+  item_level: 7
+  material: Food
+  value: 5
+  description: |
+    The chewy foot of a bogsnail. Better than it sounds, with enough garlic.
+
+    Dropped by bogsnails.
+- id: puffcap_cap
+  name: Puffcap Cap
+  game_id: 715
+  type: Etc
+  categories: [material, drop]
+  weight: 0.1
+  item_level: 10
+  material: Food
+  value: 6
+  description: |
+    The spongy cap of a puffcap, emptied of its spores. Nutty, once cooked.
+
+    Dropped by puffcaps.
+- id: scorpion_tail
+  name: Scorpion Tail
+  game_id: 716
+  type: Etc
+  categories: [material, drop]
+  weight: 0.15
+  item_level: 12
+  material: Food
+  value: 7
+  description: |
+    A stingtail's tail with the sting cut off. Crunchy.
+
+    Dropped by stingtails.
+- id: venison
+  name: Venison
+  game_id: 717
+  type: Etc
+  categories: [material, drop]
+  weight: 1.2
+  item_level: 20
+  material: Food
+  value: 12
+  description: |
+    A lean, dark haunch of deer.
+
+    Dropped by tallhorns and mossback stags.
+- id: yak_butter
+  name: Yak Butter
+  game_id: 718
+  type: Etc
+  categories: [material, drop]
+  weight: 0.4
+  item_level: 25
+  material: Food
+  value: 16
+  description: |
+    A pale yellow block of butter churned from a woolhorn yak's milk.
+
+    Dropped by woolhorn yaks.
+- id: veil_jelly
+  name: Veil Jelly
+  game_id: 719
+  type: Etc
+  categories: [material, drop]
+  weight: 0.15
+  item_level: 26
+  material: Food
+  value: 17
+  description: |
+    A cool, blue-glowing jelly from a jellyveil's bell. It stops stinging once it is cooked.
+
+    Dropped by jellyveils.
+- id: mountain_mutton
+  name: Mountain Mutton
+  game_id: 720
+  type: Etc
+  categories: [material, drop]
+  weight: 1.2
+  item_level: 29
+  material: Food
+  value: 21
+  description: |
+    A tough, gamey cut from a crag ram that wants a long time in the pot.
+
+    Dropped by crag rams.
+- id: seal_blubber
+  name: Seal Blubber
+  game_id: 721
+  type: Etc
+  categories: [material, drop]
+  weight: 0.8
+  item_level: 34
+  material: Food
+  value: 30
+  description: |
+    A slab of tuskseal blubber. It keeps a body warm from the inside.
+
+    Dropped by tuskseals.
+- id: croc_tail
+  name: Croc Tail
+  game_id: 722
+  type: Etc
+  categories: [material, drop]
+  weight: 1.5
+  item_level: 37
+  material: Food
+  value: 37
+  description: |
+    A mudjaw's tail, scaled and boned. Tastes like a chicken that could eat you.
+
+    Dropped by mudjaws.
+- id: magma_jelly
+  name: Magma Jelly
+  game_id: 723
+  type: Etc
+  categories: [material, drop]
+  weight: 0.2
+  item_level: 39
+  material: Food
+  value: 42
+  description: |
+    A lump of jelly from a magmaslug, still warm enough to cook an egg on.
+
+    Dropped by magmaslugs.
+- id: royal_jelly
+  name: Royal Jelly
+  game_id: 724
+  type: Etc
+  categories: [material, drop]
+  weight: 0.2
+  item_level: 42
+  material: Food
+  value: 51
+  description: |
+    The rich, shimmering jelly a blob queen is made of. Blobs fight over every drop.
+
+    Dropped by the blob queen.
+- id: sunmane_flank
+  name: Sunmane Flank
+  game_id: 725
+  type: Etc
+  categories: [material, drop]
+  weight: 1.4
+  item_level: 44
+  material: Food
+  value: 59
+  description: |
+    A flank of sunmane, golden-marbled and warm to the touch.
+
+    Dropped by sunmanes.
+- id: queen_honey
+  name: Queen's Honey
+  game_id: 726
+  type: Etc
+  categories: [material, drop]
+  weight: 0.3
+  item_level: 54
+  material: Food
+  value: 116
+  description: |
+    Dark amber honey from the heart of a hive queen's comb.
+
+    Dropped by the hive queen.
+- id: thunder_egg
+  name: Thunder Egg
+  game_id: 727
+  type: Etc
+  categories: [material, drop]
+  weight: 0.4
+  item_level: 55
+  material: Food
+  value: 124
+  description: |
+    A stormstrider's egg that crackles when you shake it. Don't.
+
+    Dropped by stormstriders.
+- id: frost_marrow
+  name: Frost Marrow
+  game_id: 728
+  type: Etc
+  categories: [material, drop]
+  weight: 0.6
+  item_level: 60
+  material: Food
+  value: 174
+  description: |
+    A marrow bone from a rimehulk yeti, cold as a glacier at its core.
+
+    Dropped by rimehulk yetis.
+- id: drake_steak
+  name: Drake Steak
+  game_id: 729
+  type: Etc
+  categories: [material, drop]
+  weight: 1.6
+  item_level: 62
+  material: Food
+  value: 199
+  description: |
+    A thick steak from a geyser drake, steaming even when raw.
+
+    Dropped by geyser drakes.
+- id: serpent_fillet
+  name: Serpent Fillet
+  game_id: 730
+  type: Etc
+  categories: [material, drop]
+  weight: 1.0
+  item_level: 70
+  material: Food
+  value: 342
+  description: |
+    A translucent fillet from a brineserpent, fine enough to eat raw.
+
+    Dropped by brineserpents.
+- id: hydra_heart
+  name: Hydra Heart
+  game_id: 731
+  type: Etc
+  categories: [material, drop]
+  weight: 0.8
+  item_level: 75
+  material: Food
+  value: 480
+  description: |
+    One of a hydra's hearts. It still beats now and then.
+
+    Dropped by hydras.
+- id: wyvern_tenderloin
+  name: Wyvern Tenderloin
+  game_id: 732
+  type: Etc
+  categories: [material, drop]
+  weight: 1.4
+  item_level: 78
+  material: Food
+  value: 588
+  description: |
+    The tenderest cut of a wyvern, from under the wing.
+
+    Dropped by frost wyverns and canyon wyverns.
+- id: ember_gland
+  name: Ember Gland
+  game_id: 733
+  type: Etc
+  categories: [material, drop]
+  weight: 0.2
+  item_level: 79
+  material: Food
+  value: 629
+  description: |
+    The gland a salamander breathes fire from. A cook's spice, used by the grain.
+
+    Dropped by salamanders.
+- id: phoenix_egg
+  name: Phoenix Egg
+  game_id: 734
+  type: Etc
+  categories: [material, drop]
+  weight: 0.5
+  item_level: 105
+  material: Food
+  value: 3651
+  description: |
+    An egg of the ember phoenix, too hot to hold without gloves.
+
+    Dropped by the ember phoenix.
+- id: leviathan_steak
+  name: Leviathan Steak
+  game_id: 735
+  type: Etc
+  categories: [material, drop]
+  weight: 3.0
+  item_level: 112
+  material: Food
+  value: 5863
+  description: |
+    A steak cut from a leviathan, enough to feed a village, if a village dared.
+
+    Dropped by the leviathan.
+- id: behemoth_rib
+  name: Behemoth Rib
+  game_id: 736
+  type: Etc
+  categories: [material, drop]
+  weight: 4.0
+  item_level: 120
+  material: Food
+  value: 10073
+  description: |
+    A single rib of the behemoth, with meat on it. It takes two to carry.
+
+    Dropped by the behemoth.
+- id: grilled_skewer
+  name: Grilled Skewer
+  game_id: 737
+  type: Usable
+  categories: [consumable]
+  weight: 0.32
+  item_level: 2
+  material: Food
+  value: 13
+  description: |
+    Chunks of meat and onion charred on a stick over an open fire.
+
+    Satisfied for 15 min: +10% stamina regeneration, +5% speed off the road.
+- id: jelly_dumplings
+  name: Jelly Dumplings
+  game_id: 738
+  type: Usable
+  categories: [consumable]
+  weight: 0.32
+  item_level: 2
+  material: Food
+  value: 8
+  description: |
+    Wobbly dumplings with a sweet jelly heart. Better than they look.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3% healing received.
+- id: garlic_fish
+  name: Garlic Fish
+  game_id: 739
+  type: Usable
+  categories: [consumable]
+  weight: 0.33
+  item_level: 3
+  material: Food
+  value: 7
+  description: |
+    A whole fish roasted with a bulb of wild garlic in its belly.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3 HIT.
+- id: grain_porridge
+  name: Rat-Grain Porridge
+  game_id: 740
+  type: Usable
+  categories: [consumable]
+  weight: 0.33
+  item_level: 3
+  material: Food
+  value: 13
+  description: |
+    A thick porridge of field grain with a grated apple stirred in. Farmhands swear by it.
+
+    Satisfied for 15 min: +10% stamina regeneration, skills cost 10% less stamina.
+- id: fried_egg_and_herbs
+  name: Fried Egg & Herbs
+  game_id: 741
+  type: Usable
+  categories: [consumable]
+  weight: 0.34
+  item_level: 4
+  material: Food
+  value: 8
+  description: |
+    A speckled egg fried in a pan, scattered with chopped herbs.
+
+    Satisfied for 15 min: +10% stamina regeneration, +2 HP regeneration.
+- id: crab_claw_broth
+  name: Crab-Claw Broth
+  game_id: 742
+  type: Usable
+  categories: [consumable]
+  weight: 0.35
+  item_level: 5
+  material: Food
+  value: 18
+  description: |
+    A salty broth of crab and kelp that tastes of the sea.
+
+    Satisfied for 15 min: +10% stamina regeneration, +5% water resistance.
+- id: mushroom_pan
+  name: Mushroom Pan
+  game_id: 743
+  type: Usable
+  categories: [consumable]
+  weight: 0.35
+  item_level: 5
+  material: Food
+  value: 14
+  description: |
+    Mushrooms and strips of meat sizzled together in their own juices.
+
+    Satisfied for 15 min: +10% stamina regeneration, +2 INT, +2 mana regeneration.
+- id: sweetroot_mash
+  name: Sweetroot Mash
+  game_id: 744
+  type: Usable
+  categories: [consumable]
+  weight: 0.37
+  item_level: 7
+  material: Food
+  value: 12
+  description: |
+    A bowl of mashed sweetroot, smooth with a spoon of jelly. A worker's breakfast.
+
+    Satisfied for 15 min: +10% stamina regeneration, 15% less stamina lost to work, weather and the road.
+- id: berry_tart
+  name: Berry Tart
+  game_id: 745
+  type: Usable
+  categories: [consumable]
+  weight: 0.38
+  item_level: 8
+  material: Food
+  value: 16
+  description: |
+    A crumbly tart of bramble berries glazed with nectar.
+
+    Satisfied for 15 min: +10% stamina regeneration, +2 AGI.
+- id: garlic_snails
+  name: Garlic Snails
+  game_id: 746
+  type: Usable
+  categories: [consumable]
+  weight: 0.39
+  item_level: 9
+  material: Food
+  value: 15
+  description: |
+    Bogsnail cooked in its own juices with plenty of garlic. The bog has never tasted better.
+
+    Satisfied for 15 min: +10% stamina regeneration, +10% poison resistance.
+- id: smoked_perch
+  name: Smoked Perch
+  game_id: 747
+  type: Usable
+  categories: [consumable]
+  weight: 0.4
+  item_level: 10
+  material: Food
+  value: 8
+  description: |
+    A perch salted and hung in the smoke of the campfire overnight.
+
+    Satisfied for 15 min: +10% stamina regeneration, +5% carry capacity.
+- id: puffcap_risotto
+  name: Puffcap Risotto
+  game_id: 748
+  type: Usable
+  categories: [consumable]
+  weight: 0.44
+  item_level: 14
+  material: Food
+  value: 17
+  description: |
+    Creamy marsh rice stirred slowly with puffcap and herbs.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3 WIL.
+- id: cranberry_boar_roast
+  name: Cranberry Boar Roast
+  game_id: 749
+  type: Usable
+  categories: [consumable]
+  weight: 0.46
+  item_level: 16
+  material: Food
+  value: 22
+  description: |
+    A roast of boar glazed with tart bog cranberries.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3 STR.
+- id: crispy_scorpion
+  name: Crispy Scorpion
+  game_id: 750
+  type: Usable
+  categories: [consumable]
+  weight: 0.48
+  item_level: 18
+  material: Food
+  value: 20
+  description: |
+    Stingtail tails fried until they crack between the teeth.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3 CRIT.
+- id: bream_rice_bowl
+  name: Bream Rice Bowl
+  game_id: 751
+  type: Usable
+  categories: [consumable]
+  weight: 0.5
+  item_level: 20
+  material: Food
+  value: 22
+  description: |
+    Flaked bream on a bed of marsh rice, wrapped in kelp to carry.
+
+    Satisfied for 15 min: +10% stamina regeneration, +5% carry capacity, 5% less stamina lost to work, weather and the road.
+- id: venison_pie
+  name: Venison Pie
+  game_id: 752
+  type: Usable
+  categories: [consumable]
+  weight: 0.52
+  item_level: 22
+  material: Food
+  value: 39
+  description: |
+    A deep pie of venison and mushrooms under a golden crust.
+
+    Satisfied for 20 min: +20% stamina regeneration, +4 VIT, +3% max HP.
+- id: frost_mint_tea_cake
+  name: Frost-Mint Tea Cake
+  game_id: 753
+  type: Usable
+  categories: [consumable]
+  weight: 0.54
+  item_level: 24
+  material: Food
+  value: 25
+  description: |
+    A sweet little cake that leaves a cool tingle and, oddly, a warm belly.
+
+    Satisfied for 20 min: +20% stamina regeneration, +10% water resistance, 10% less stamina lost to work, weather and the road, and keeps you warm in the cold.
+- id: peppered_pike
+  name: Peppered Pike
+  game_id: 754
+  type: Usable
+  categories: [consumable]
+  weight: 0.56
+  item_level: 26
+  material: Food
+  value: 36
+  description: |
+    A pike steak crusted thick with cracked pepper.
+
+    Satisfied for 20 min: +20% stamina regeneration, +5 HIT, +3 FLEE.
+- id: yak_butter_bread
+  name: Yak Butter Bread
+  game_id: 755
+  type: Usable
+  categories: [consumable]
+  weight: 0.58
+  item_level: 28
+  material: Food
+  value: 29
+  description: |
+    A heavy flatbread soaked in yak butter. The mountain folk work all day on one.
+
+    Satisfied for 20 min: +20% stamina regeneration, 25% less stamina lost to work, weather and the road.
+- id: veil_jelly_aspic
+  name: Veil-Jelly Aspic
+  game_id: 756
+  type: Usable
+  categories: [consumable]
+  weight: 0.6
+  item_level: 30
+  material: Food
+  value: 78
+  description: |
+    A cold, faintly glowing aspic of jellyveil and mint.
+
+    Satisfied for 20 min: +20% stamina regeneration, +5% max mana, +4 mana regeneration.
+- id: mutton_hotpot
+  name: Mutton Hotpot
+  game_id: 757
+  type: Usable
+  categories: [consumable]
+  weight: 0.62
+  item_level: 32
+  material: Food
+  value: 60
+  description: |
+    Crag ram stewed for hours with sweetroot and garlic until it falls apart.
+
+    Satisfied for 20 min: +20% stamina regeneration, +10% carry capacity.
+- id: date_stuffed_eel
+  name: Date-Stuffed Eel
+  game_id: 758
+  type: Usable
+  categories: [consumable]
+  weight: 0.64
+  item_level: 34
+  material: Food
+  value: 79
+  description: |
+    An eel roasted with sweet desert dates in its belly. It keeps a body cool under any sun.
+
+    Satisfied for 20 min: +20% stamina regeneration, +10% fire resistance, and keeps you cool in the heat.
+- id: cinnamon_honeycakes
+  name: Cinnamon Honeycakes
+  game_id: 759
+  type: Usable
+  categories: [consumable]
+  weight: 0.66
+  item_level: 36
+  material: Food
+  value: 52
+  description: |
+    Small sticky cakes of honey and cinnamon. Fingers stay nimble, if sticky.
+
+    Satisfied for 20 min: +20% stamina regeneration, +4 DEX, 5% faster casting.
+- id: blubber_stew
+  name: Blubber Stew
+  game_id: 760
+  type: Usable
+  categories: [consumable]
+  weight: 0.68
+  item_level: 38
+  material: Food
+  value: 65
+  description: |
+    A rich, oily stew from the ice shelves. Nothing keeps a fighter going like it.
+
+    Satisfied for 20 min: +20% stamina regeneration, HP and mana keep regenerating in combat.
+- id: lava_jelly_flambe
+  name: Lava-Jelly Flambé
+  game_id: 761
+  type: Usable
+  categories: [consumable]
+  weight: 0.7
+  item_level: 40
+  material: Food
+  value: 234
+  description: |
+    Magmaslug jelly set alight at the table. Eat it before it eats the table.
+
+    Satisfied for 20 min: +20% stamina regeneration, +8% damage against earth creatures.
+- id: royal_jelly_custard
+  name: Royal Jelly Custard
+  game_id: 762
+  type: Usable
+  categories: [consumable]
+  weight: 0.72
+  item_level: 42
+  material: Food
+  value: 71
+  description: |
+    A trembling custard made with the blob queen's own jelly. Fit for a king, or a very large blob.
+
+    Satisfied for 30 min: +30% stamina regeneration, +3 to every attribute.
+- id: smoked_salmon_plate
+  name: Smoked Salmon Plate
+  game_id: 763
+  type: Usable
+  categories: [consumable]
+  weight: 0.74
+  item_level: 44
+  material: Food
+  value: 52
+  description: |
+    Thin slices of smoked salmon dressed with frost mint.
+
+    Satisfied for 30 min: +30% stamina regeneration, +6 WIL, +5% healing received.
+- id: croc_tail_gumbo
+  name: Croc-Tail Gumbo
+  game_id: 764
+  type: Usable
+  categories: [consumable]
+  weight: 0.76
+  item_level: 46
+  material: Food
+  value: 144
+  description: |
+    A dark, peppery swamp stew with chunks of mudjaw tail.
+
+    Satisfied for 30 min: +30% stamina regeneration, +10% poison and bleeding resistance.
+- id: sunmane_steak
+  name: Sunmane Steak
+  game_id: 765
+  type: Usable
+  categories: [consumable]
+  weight: 0.78
+  item_level: 48
+  material: Food
+  value: 135
+  description: |
+    A sunmane steak seared hot and fast, with a chili rub that bites back.
+
+    Satisfied for 30 min: +30% stamina regeneration, +6 STR, +3% attack speed.
+- id: cloudberry_parfait
+  name: Cloudberry Parfait
+  game_id: 766
+  type: Usable
+  categories: [consumable]
+  weight: 0.8
+  item_level: 50
+  material: Food
+  value: 181
+  description: |
+    A light, airy parfait of cloudberries. You feel you could float past anyone.
+
+    Satisfied for 30 min: +30% stamina regeneration, 15% shorter range at which creatures notice you.
+- id: truffle_venison
+  name: Truffle Venison
+  game_id: 767
+  type: Usable
+  categories: [consumable]
+  weight: 0.84
+  item_level: 54
+  material: Food
+  value: 139
+  description: |
+    Venison with shaved black truffle. Bestias follow the smell for miles.
+
+    Satisfied for 30 min: +30% stamina regeneration, +5 catch chance when taming.
+- id: queens_honey_glaze
+  name: Queen's Honey Glaze
+  game_id: 768
+  type: Usable
+  categories: [consumable]
+  weight: 0.86
+  item_level: 56
+  material: Food
+  value: 205
+  description: |
+    Sturgeon lacquered in the hive queen's dark honey. A whole workday in one plate.
+
+    Satisfied for 30 min: +30% stamina regeneration, 40% less stamina lost to work, weather and the road, +10% carry capacity.
+- id: thunder_egg_souffle
+  name: Thunder-Egg Soufflé
+  game_id: 769
+  type: Usable
+  categories: [consumable]
+  weight: 0.9
+  item_level: 60
+  material: Food
+  value: 350
+  description: |
+    A soufflé that rises with a crackle of static. Your feet feel lighter for hours.
+
+    Satisfied for 30 min: +30% stamina regeneration, +8 AGI, +10% speed off the road.
+- id: drake_steak_diane
+  name: Drake Steak Diane
+  game_id: 770
+  type: Usable
+  categories: [consumable]
+  weight: 0.94
+  item_level: 64
+  material: Food
+  value: 761
+  description: |
+    Drake steak in a saffron and marrow sauce. Hot drake, cold marrow, and a warrior's appetite.
+
+    Satisfied for 45 min: +40% stamina regeneration, +6% max HP, +8 VIT.
+- id: serpent_sushi
+  name: Serpent Sushi
+  game_id: 771
+  type: Usable
+  categories: [consumable]
+  weight: 1.0
+  item_level: 70
+  material: Food
+  value: 609
+  description: |
+    Rolls of brineserpent and moonscale on marsh rice. Demands a steady hand to make and gives one back.
+
+    Satisfied for 45 min: +40% stamina regeneration, +8 DEX, +8 HIT.
+- id: hydra_heart_ragout
+  name: Hydra Heart Ragout
+  game_id: 772
+  type: Usable
+  categories: [consumable]
+  weight: 1.06
+  item_level: 76
+  material: Food
+  value: 759
+  description: |
+    A ragout of hydra heart. Every bite makes you a little hungrier for the next fight.
+
+    Satisfied for 45 min: +40% stamina regeneration, 1% of damage dealt heals you.
+- id: wyvern_wellington
+  name: Wyvern Wellington
+  game_id: 773
+  type: Usable
+  categories: [consumable]
+  weight: 1.12
+  item_level: 82
+  material: Food
+  value: 1773
+  description: |
+    Wyvern tenderloin wrapped in pastry, spiced with ember gland and saffron.
+
+    Satisfied for 60 min: +50% stamina regeneration, +10 STR, +10% fire and water resistance.
+- id: lotus_leviathan_broth
+  name: Lotus Leviathan Broth
+  game_id: 774
+  type: Usable
+  categories: [consumable]
+  weight: 1.3
+  item_level: 100
+  material: Food
+  value: 8179
+  description: |
+    A clear broth of the deep, with a starlight lotus floating in it.
+
+    Satisfied for 60 min: +50% stamina regeneration, +10% max HP and mana, skills cost 20% less stamina.
+- id: phoenix_feast
+  name: Phoenix Feast
+  game_id: 775
+  type: Usable
+  categories: [consumable]
+  weight: 1.45
+  item_level: 115
+  material: Food
+  value: 19593
+  description: |
+    A feast of legends: behemoth rib, phoenix egg and ambrosia. They will sing of the cook.
+
+    Satisfied for 60 min: +50% stamina regeneration, +10 to every attribute, HP and mana keep regenerating in combat.
+- id: glimmerfin_minnow
+  name: Glimmerfin Minnow
+  game_id: 776
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.05
+  item_level: 3
+  material: Food
+  value: 4
+  description: |
+    A finger-long fish whose scales catch the sun like spilled coins. Rivers and ponds are full of them by day.
+
+    Fried by the handful, or hooked whole as bait for something hungrier.
+- id: mudgill_loach
+  name: Mudgill Loach
+  game_id: 777
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.15
+  item_level: 6
+  material: Food
+  value: 5
+  description: |
+    A whiskered, slippery loach that lives in pond mud and bog water and tastes of both.
+
+    Too oily to eat with pleasure, which makes it just right for pressing into fish oil.
+- id: tidecrawler_prawn
+  name: Tidecrawler Prawn
+  game_id: 778
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.1
+  item_level: 12
+  material: Food
+  value: 7
+  description: |
+    A glassy prawn that walks the sea floor on tiptoe and snaps at anything that glitters.
+
+    Sweet in a broth, where it takes the place of salt.
+- id: thornback_puffer
+  name: Thornback Puffer
+  game_id: 779
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.25
+  item_level: 20
+  material: Food
+  value: 12
+  description: |
+    A sea fish that swells into a ball of spines when hooked. Its liver holds enough venom to fell a horse.
+
+    Nobody cooks it twice. An alchemist draws its venom off as a toxin.
+- id: stormscale_herring
+  name: Stormscale Herring
+  game_id: 780
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.2
+  item_level: 28
+  material: Food
+  value: 20
+  description: |
+    A silver-blue herring of the open sea. Its shoals rise to the surface when rain beats on the water.
+
+    Fat enough to press for oil, and good in a seal-blubber stew.
+- id: frostjaw_char
+  name: Frostjaw Char
+  game_id: 781
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.45
+  item_level: 36
+  material: Food
+  value: 34
+  description: |
+    A char with a pale blue jaw, fished from lakes and rivers in the cold north. It bites best in falling snow.
+
+    Its flesh stays cool long after the catch; cooks set it in aspic, alchemists in cooling draughts.
+- id: mirelurk_catfish
+  name: Mirelurk Catfish
+  game_id: 782
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.7
+  item_level: 46
+  material: Food
+  value: 67
+  description: |
+    A heavy, black catfish of swamp and bog water that rises from the murk after dark.
+
+    The heart of a proper gumbo.
+- id: emberfin_koi
+  name: Emberfin Koi
+  game_id: 783
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.4
+  item_level: 52
+  material: Food
+  value: 101
+  description: |
+    A red-gold koi that swims in the hot pools of volcanic ground. Its fins glow like coals.
+
+    It keeps its warmth after the catch, which a flambé and a thawing tonic both put to use.
+- id: inkhorn_squid
+  name: Inkhorn Squid
+  game_id: 784
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.55
+  item_level: 60
+  material: Food
+  value: 174
+  description: |
+    A squid with a curled horn on its mantle that hunts the sea at night and clouds the water black when hooked.
+
+    Its ink sac fills a pot of writing ink; the rest is calamari.
+- id: tempest_ray
+  name: Tempest Ray
+  game_id: 785
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.9
+  item_level: 74
+  material: Food
+  value: 448
+  description: |
+    A broad ray whose wings crackle with stored lightning. It only rises in a thunderstorm, to feed under the strikes.
+
+    Grilled wing is a sailors' legend. An alchemist puts its spark into elixirs of grace.
+- id: voidgill_angler
+  name: Voidgill Angler
+  game_id: 786
+  type: Etc
+  categories: [material, fishing]
+  weight: 0.8
+  item_level: 92
+  material: Food
+  value: 1515
+  description: |
+    An eyeless angler that only lives in water the corruption has reached. Its lure burns with a sickly violet light.
+
+    Poison through and through, and so the one thing that makes a panacea work.
+- id: fish_oil
+  name: Fish Oil
+  game_id: 787
+  type: Etc
+  categories: [material]
+  weight: 0.15
+  item_level: 12
+  material: Glass
+  value: 14
+  description: |
+    A bottle of amber oil pressed from oily fish. It smells exactly like what it is.
+
+    Burns in a lamp, softens a salve and binds chum and lures together.
+- id: puffer_toxin
+  name: Puffer Toxin
+  game_id: 788
+  type: Etc
+  categories: [material]
+  weight: 0.1
+  item_level: 20
+  material: Glass
+  value: 42
+  description: |
+    A few clear drops of thornback venom, drawn off and fixed with alchemical salt.
+
+    A little goes a long way: three vials of poison come from one.
+- id: earthworm
+  name: Earthworm
+  game_id: 789
+  type: Ammo
+  categories: [ammo]
+  weight: 0.01
+  item_level: 1
+  material: Plant
+  ammo_type: Bait
+  value: 3
+  description: |
+    A fat worm dug from the leaf litter. Put it in the quiver beside a rod and it goes on the hook.
+
+    Draws the fish that grub along the bottom.
+- id: minnow_bait
+  name: Minnow Bait
+  game_id: 790
+  type: Ammo
+  categories: [ammo]
+  weight: 0.02
+  item_level: 5
+  material: Food
+  ammo_type: Bait
+  value: 2
+  description: |
+    A glimmerfin minnow threaded on a hook so it still flashes in the water.
+
+    Draws the hunters: pike, salmon, char and swordfish.
+- id: chum_ball
+  name: Chum Ball
+  game_id: 791
+  type: Ammo
+  categories: [ammo]
+  weight: 0.03
+  item_level: 12
+  material: Food
+  ammo_type: Bait
+  value: 7
+  description: |
+    Mashed loach bound with fish oil. It clouds the water round the hook.
+
+    Shoals come quickly to it, and everything bites sooner.
+- id: glowgrub_lure
+  name: Glowgrub Lure
+  game_id: 792
+  type: Ammo
+  categories: [ammo]
+  weight: 0.02
+  item_level: 55
+  material: Plant
+  ammo_type: Bait
+  value: 31
+  description: |
+    A glowcap soaked in fish oil until it glows on its own.
+
+    Draws the fish of the dark: moonscale, inkhorn squid and the lanternfish of the deep.
+- id: glimmerfin_fritters
+  name: Glimmerfin Fritters
+  game_id: 793
+  type: Usable
+  categories: [consumable]
+  weight: 0.15
+  item_level: 5
+  material: Food
+  value: 17
+  description: |
+    A handful of minnows fried crisp with onion. Eaten with the fingers.
+
+    Satisfied for 15 min: +10% stamina regeneration, +2 AGI.
+- id: inkhorn_calamari
+  name: Inkhorn Calamari
+  game_id: 794
+  type: Usable
+  categories: [consumable]
+  weight: 0.7
+  item_level: 60
+  material: Food
+  value: 219
+  description: |
+    Rings of inkhorn squid fried in batter and served on rice blackened with their own ink.
+
+    Satisfied for 30 min: +30% stamina regeneration, +8 INT, cast time -5%.
+- id: swordfish_steak
+  name: Swordfish Steak
+  game_id: 795
+  type: Usable
+  categories: [consumable]
+  weight: 0.85
+  item_level: 68
+  material: Food
+  value: 133
+  description: |
+    A thick swordfish steak seared with peppercorn and sweetroot.
+
+    Satisfied for 45 min: +40% stamina regeneration, +6 STR, +5 CRIT.
+- id: stormgrilled_ray_wing
+  name: Stormgrilled Ray Wing
+  game_id: 796
+  type: Usable
+  categories: [consumable]
+  weight: 0.95
+  item_level: 74
+  material: Food
+  value: 542
+  description: |
+    A tempest ray wing grilled over embers until it stops crackling. It still tingles on the tongue.
+
+    Satisfied for 45 min: +40% stamina regeneration, +8 AGI, +5% attack speed.
+- id: barnacled_strongbox
+  name: Barnacled Strongbox
+  game_id: 797
+  type: Usable
+  categories: [consumable]
+  weight: 1.2
+  item_level: 1
+  material: Metal
+  value: 3
+  description: |
+    An iron box crusted with barnacles, hauled up from the bottom on a line by sheer luck. Something rattles inside.
+
+    What it holds was sealed in when it came up, so a box keeps its contents whoever opens it.

@@ -470,7 +470,9 @@ WIL lift it. Stronger brews need a {{< item "crystal_vial" >}} instead of a bott
 | Item Lv. | Alchemy Lv. | Makes | From | Effect |
 | -------- | ----------- | ----- | ---- | ------ |
 | 10 | 1 | 2× {{< item "alchemical_salt" >}} | 2× {{< item "salt" >}}, 1× {{< item "charcoal" >}} | Reagent |
+| 12 | 2 | {{< item "fish_oil" >}} | 3× {{< item "raw_fish" >}} or 2× {{< item "mudgill_loach" >}}, 1× {{< item "empty_bottle" >}}; or 2× {{< item "stormscale_herring" >}} and 2 bottles for 2 | Reagent; also 2× {{< item "lamp_oil" >}} at a workbench |
 | 15 | 2 | {{< item "herbal_extract" >}} | 3× {{< item "medicinal_herb" >}}, 1× {{< item "alchemical_salt" >}}, 1× {{< item "empty_bottle" >}} | Reagent |
+| 20 | 2 | {{< item "puffer_toxin" >}} | 1× {{< item "thornback_puffer" >}}, 1× {{< item "alchemical_salt" >}}, 1× {{< item "empty_bottle" >}} | Reagent; 1 toxin and 2 bottles make 3× {{< item "basic_poison" >}} (Alchemy 1) |
 | 25 | 3 | {{< item "catalyst" >}} | 2× {{< item "alchemical_salt" >}}, 2× {{< item "mana_dust" >}}, 1× {{< item "spore_dust" >}} | Reagent |
 | 25 | 3 | 3× {{< item "smelting_flux" >}} | 2× {{< item "alchemical_salt" >}}, 2× {{< item "bone_shard" >}} | Reagent |
 | 30 | 3 | {{< item "blasting_charge" >}} | 2× {{< item "charcoal" >}}, 2× {{< item "alchemical_salt" >}}, 1× {{< item "lamp_oil" >}} | Blasting |
@@ -496,7 +498,7 @@ The potion ladder. The Slim Supreme potions are the light ones to carry: the sam
 | -------- | ----------- | ----- | ---- | ------ |
 | 10 | 1 | {{< item "medicine" >}} | 2× {{< item "medicinal_herb" >}}, 1× {{< item "honeycomb" >}}, 1× {{< item "empty_bottle" >}} | 70 HP, 30 stamina |
 | 20 | 2 | {{< item "vigor_draught" >}} | 2× {{< item "thornvine" >}}, 2× {{< item "apple" >}}, 1× {{< item "empty_bottle" >}} | Restores 120 stamina. Throwable |
-| 40 | 4 | {{< item "regeneration_draught" >}} | 2× {{< item "herbal_extract" >}}, 2× {{< item "jelly" >}}, 1× {{< item "empty_bottle" >}} | Restores 100 HP, then Regeneration, 3% max HP every 2 s for 10 s. Throwable |
+| 40 | 4 | {{< item "regeneration_draught" >}} | 2× {{< item "herbal_extract" >}}, 1× {{< item "jelly" >}}, 1× {{< item "fish_oil" >}}, 1× {{< item "empty_bottle" >}} | Restores 100 HP, then Regeneration, 3% max HP every 2 s for 10 s. Throwable |
 | 50 | 5 | {{< item "greater_health_potion" >}} | 3× {{< item "herbal_extract" >}}, 1× {{< item "glowcap" >}}, 1× {{< item "crystal_vial" >}} | Restores 300 HP. Throwable |
 | 50 | 5 | {{< item "greater_mana_potion" >}} | 2× {{< item "mana_tincture" >}}, 2× {{< item "mana_herb" >}}, 1× {{< item "crystal_vial" >}} | Restores 300 mana. Throwable |
 | 60 | 6 | {{< item "endurance_tonic" >}} | 3× {{< item "thornvine" >}}, 1× {{< item "frost_herb" >}}, 1× {{< item "herbal_extract" >}}, 1× {{< item "crystal_vial" >}} | Restores 100 HP and 300 stamina. Throwable |
@@ -515,14 +517,14 @@ The potion ladder. The Slim Supreme potions are the light ones to carry: the sam
 | -------- | ----------- | ----- | ---- | ------ |
 | 12 | 2 | {{< item "antidote" >}} | 1× {{< item "medicinal_herb" >}}, 1× {{< item "venom_sac" >}}, 1× {{< item "empty_bottle" >}} | Cures Poison, restores 30 HP. Throwable |
 | 22 | 3 | {{< item "warming_draught" >}} | 1× {{< item "warm_stone" >}}, 1× {{< item "herbal_extract" >}}, 1× {{< item "empty_bottle" >}} | Warmed: the cold bites later |
-| 25 | 3 | {{< item "burn_salve" >}} | 1× {{< item "herbal_extract" >}}, 2× {{< item "resin" >}}, 1× {{< item "jelly" >}} | Cures Burning, restores 60 HP. Throwable |
+| 25 | 3 | {{< item "burn_salve" >}} | 1× {{< item "herbal_extract" >}}, 2× {{< item "resin" >}}, 1× {{< item "fish_oil" >}} | Cures Burning, restores 60 HP. Throwable |
 | 35 | 4 | {{< item "swiftness_potion" >}} | 3× {{< item "feather" >}}, 1× {{< item "mana_tincture" >}}, 1× {{< item "empty_bottle" >}} | Swiftness Lv. 2: move speed +20% |
 | 40 | 4 | {{< item "clarity_draught" >}} | 1× {{< item "mana_herb" >}}, 1× {{< item "holy_water" >}}, 1× {{< item "spore_dust" >}}, 1× {{< item "empty_bottle" >}} | Cures Blind and Confusion. Throwable |
-| 55 | 6 | {{< item "thawing_tonic" >}} | 1× {{< item "ember_core" >}}, 1× {{< item "herbal_extract" >}}, 1× {{< item "crystal_vial" >}} | Cures Frozen and Slowed, then Warmed: the cold bites later. Throwable |
-| 60 | 6 | {{< item "cooling_draught" >}} | 2× {{< item "frost_herb" >}}, 1× {{< item "alchemical_salt" >}}, 1× {{< item "crystal_vial" >}} | Cooled: the heat bites later |
+| 55 | 6 | {{< item "thawing_tonic" >}} | 1× {{< item "ember_core" >}}, 1× {{< item "emberfin_koi" >}}, 1× {{< item "herbal_extract" >}}, 1× {{< item "crystal_vial" >}} | Cures Frozen and Slowed, then Warmed: the cold bites later. Throwable |
+| 60 | 6 | {{< item "cooling_draught" >}} | 1× {{< item "frost_herb" >}}, 1× {{< item "frostjaw_char" >}}, 1× {{< item "alchemical_salt" >}}, 1× {{< item "crystal_vial" >}} | Cooled: the heat bites later |
 | 65 | 7 | {{< item "stone_softener" >}} | 1× {{< item "quicksilver" >}}, 2× {{< item "holy_water" >}}, 1× {{< item "crystal_vial" >}} | Cures Stoning and Stone. Throwable |
 | 70 | 7 | {{< item "barrier_potion" >}} | 1× {{< item "earth_crystal" >}}, 1× {{< item "golden_carapace" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | Barrier Lv. 5: soaks the next blows |
-| 90 | 9 | {{< item "panacea" >}} | 1× {{< item "sun_herb" >}}, 1× {{< item "alkahest" >}}, 2× {{< item "holy_water" >}}, 1× {{< item "sea_pearl" >}}, 1× {{< item "crystal_vial" >}} | Cures Poison, Bleeding, Burning, Sickness, Blind, Confusion, Stoning, Frozen, Slowed, Cripple, Weakened, Withered, Silence, Mana Seal and Corrosion. Throwable |
+| 90 | 9 | {{< item "panacea" >}} | 1× {{< item "sun_herb" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "holy_water" >}}, 1× {{< item "voidgill_angler" >}}, 1× {{< item "sea_pearl" >}}, 1× {{< item "crystal_vial" >}} | Cures Poison, Bleeding, Burning, Sickness, Blind, Confusion, Stoning, Frozen, Slowed, Cripple, Weakened, Withered, Silence, Mana Seal and Corrosion. Throwable |
 
 #### Elixirs
 
@@ -539,7 +541,7 @@ attribute, and a plain one leaves a greater one in place. They last 10 minutes.
 | 52 | 6 | {{< item "elixir_of_resolve" >}} | 1× {{< item "cut_amethyst" >}}, 1× {{< item "holy_water" >}}, 1× {{< item "crystal_vial" >}} | WIL +5 for 10 min |
 | 88 | 9 | {{< item "greater_elixir_of_precision" >}} | 2× {{< item "storm_feather" >}}, 1× {{< item "cut_opal" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | DEX +10 for 10 min |
 | 90 | 9 | {{< item "greater_elixir_of_might" >}} | 1× {{< item "wyrm_bone" >}}, 1× {{< item "dragon_scale" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | STR +10 for 10 min |
-| 92 | 10 | {{< item "greater_elixir_of_grace" >}} | 1× {{< item "moonscale" >}}, 2× {{< item "shadow_shard" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | AGI +10 for 10 min |
+| 92 | 10 | {{< item "greater_elixir_of_grace" >}} | 1× {{< item "moonscale" >}}, 1× {{< item "tempest_ray" >}}, 1× {{< item "shadow_shard" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | AGI +10 for 10 min |
 | 95 | 10 | {{< item "greater_elixir_of_insight" >}} | 1× {{< item "star_core" >}}, 1× {{< item "quintessence" >}}, 1× {{< item "crystal_vial" >}} | INT +10 for 10 min |
 | 98 | 10 | {{< item "greater_elixir_of_fortitude" >}} | 1× {{< item "deepmaw" >}}, 2× {{< item "golden_carapace" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | VIT +10 for 10 min |
 | 100 | 10 | {{< item "greater_elixir_of_resolve" >}} | 2× {{< item "ghost_herb" >}}, 2× {{< item "holy_water" >}}, 1× {{< item "quintessence" >}}, 1× {{< item "crystal_vial" >}} | WIL +10 for 10 min |

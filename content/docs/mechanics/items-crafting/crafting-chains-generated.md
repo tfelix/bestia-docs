@@ -77,12 +77,21 @@ graph LR
     charcoal -->|1| mithril_ingot
     charcoal -->|1| adamantium_ingot
     charcoal -->|1| brick
+    smelting_flux["Smelting Flux (Lv. 25)"]
+    smelting_flux -->|1| iron_ingot
+    smelting_flux -->|1| silver_ingot
+    smelting_flux -->|1| gold_bar
+    arcane_flux["Arcane Flux (Lv. 75)"]
+    arcane_flux -->|1| palladium_ingot
+    arcane_flux -->|1| mithril_ingot
+    arcane_flux -->|1| adamantium_ingot
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ADAMANTIUM_INGOT` | 2 x Adamantium Ore (Lv. 100), 1 x Coal (Lv. 5) | 1 x Adamantium Ingot (Lv. 100) | ore refinement 3 | -60% | 24.0 | yes |
 | `ADAMANTIUM_INGOT_CHARCOAL` | 2 x Adamantium Ore (Lv. 100), 1 x Charcoal (Lv. 1) | 1 x Adamantium Ingot (Lv. 100) | ore refinement 3 | -70% | 24.0 | yes |
+| `ADAMANTIUM_INGOT_FLUXED` | 2 x Adamantium Ore (Lv. 100), 1 x Coal (Lv. 5), 1 x Arcane Flux (Lv. 75) | 1 x Adamantium Ingot (Lv. 100) | ore refinement 3 | -35% | 24.0 | yes |
 | `BLACKIRON_INGOT` | 1 x Steel Ingot (Lv. 32), 1 x Shadow Shard (Lv. 55) | 1 x Blackiron Ingot (Lv. 65) | ore refinement 3 | -25% | 18.0 | yes |
 | `BRICK` | 2 x Clay (Lv. 1), 1 x Coal (Lv. 5) | 2 x Brick (Lv. 5) | ore refinement 1 | 60% | 8.0 | yes |
 | `BRICK_CHARCOAL` | 2 x Clay (Lv. 1), 1 x Charcoal (Lv. 1) | 2 x Brick (Lv. 5) | ore refinement 1 | 50% | 8.0 | yes |
@@ -92,15 +101,20 @@ graph LR
 | `COPPER_INGOT_CHARCOAL` | 2 x Copper Ore (Lv. 10), 1 x Charcoal (Lv. 1) | 1 x Copper Ingot (Lv. 10) | ore refinement 1 | 20% | 10.0 | yes |
 | `GOLD_BAR` | 2 x Gold Ore (Lv. 50), 1 x Coal (Lv. 5) | 1 x Gold Bar (Lv. 50) | ore refinement 1 | -10% | 14.0 | yes |
 | `GOLD_BAR_CHARCOAL` | 2 x Gold Ore (Lv. 50), 1 x Charcoal (Lv. 1) | 1 x Gold Bar (Lv. 50) | ore refinement 1 | -20% | 14.0 | yes |
+| `GOLD_BAR_FLUXED` | 2 x Gold Ore (Lv. 50), 1 x Coal (Lv. 5), 1 x Smelting Flux (Lv. 25) | 1 x Gold Bar (Lv. 50) | ore refinement 1 | 15% | 14.0 | yes |
 | `IRON_INGOT` | 2 x Iron Ore (Lv. 20), 1 x Coal (Lv. 5) | 1 x Iron Ingot (Lv. 20) | ore refinement 1 | 20% | 10.0 | yes |
 | `IRON_INGOT_CHARCOAL` | 2 x Iron Ore (Lv. 20), 1 x Charcoal (Lv. 1) | 1 x Iron Ingot (Lv. 20) | ore refinement 1 | 10% | 10.0 | yes |
+| `IRON_INGOT_FLUXED` | 2 x Iron Ore (Lv. 20), 1 x Coal (Lv. 5), 1 x Smelting Flux (Lv. 25) | 1 x Iron Ingot (Lv. 20) | ore refinement 1 | 45% | 10.0 | yes |
 | `MITHRIL_INGOT` | 2 x Mithril Ore (Lv. 85), 1 x Coal (Lv. 5) | 1 x Mithril Ingot (Lv. 85) | ore refinement 3 | -45% | 20.0 | yes |
 | `MITHRIL_INGOT_CHARCOAL` | 2 x Mithril Ore (Lv. 85), 1 x Charcoal (Lv. 1) | 1 x Mithril Ingot (Lv. 85) | ore refinement 3 | -55% | 20.0 | yes |
+| `MITHRIL_INGOT_FLUXED` | 2 x Mithril Ore (Lv. 85), 1 x Coal (Lv. 5), 1 x Arcane Flux (Lv. 75) | 1 x Mithril Ingot (Lv. 85) | ore refinement 3 | -20% | 20.0 | yes |
 | `PALLADIUM_INGOT` | 2 x Palladium Ore (Lv. 70), 1 x Coal (Lv. 5) | 1 x Palladium Ingot (Lv. 70) | ore refinement 3 | -30% | 18.0 | yes |
 | `PALLADIUM_INGOT_CHARCOAL` | 2 x Palladium Ore (Lv. 70), 1 x Charcoal (Lv. 1) | 1 x Palladium Ingot (Lv. 70) | ore refinement 3 | -40% | 18.0 | yes |
+| `PALLADIUM_INGOT_FLUXED` | 2 x Palladium Ore (Lv. 70), 1 x Coal (Lv. 5), 1 x Arcane Flux (Lv. 75) | 1 x Palladium Ingot (Lv. 70) | ore refinement 3 | -5% | 18.0 | yes |
 | `QUICKSILVER` | 2 x Mercury Ore (Lv. 60) | 1 x Quicksilver (Lv. 60) | ore refinement 3 | -20% | 16.0 | yes |
 | `SILVER_INGOT` | 2 x Silver Ore (Lv. 35), 1 x Coal (Lv. 5) | 1 x Silver Ingot (Lv. 38) | ore refinement 2 | 5% | 14.0 | yes |
 | `SILVER_INGOT_CHARCOAL` | 2 x Silver Ore (Lv. 35), 1 x Charcoal (Lv. 1) | 1 x Silver Ingot (Lv. 38) | ore refinement 2 | -5% | 14.0 | yes |
+| `SILVER_INGOT_FLUXED` | 2 x Silver Ore (Lv. 35), 1 x Coal (Lv. 5), 1 x Smelting Flux (Lv. 25) | 1 x Silver Ingot (Lv. 38) | ore refinement 2 | 30% | 14.0 | yes |
 | `STEEL_INGOT` | 1 x Iron Ingot (Lv. 20), 1 x Coal (Lv. 5) | 1 x Steel Ingot (Lv. 32) | ore refinement 2 | 8% | 14.0 | yes |
 | `STEEL_INGOT_CHARCOAL` | 1 x Iron Ingot (Lv. 20), 1 x Charcoal (Lv. 1) | 1 x Steel Ingot (Lv. 32) | ore refinement 2 | -2% | 14.0 | yes |
 | `TIN_INGOT` | 2 x Tin Ore (Lv. 5), 1 x Coal (Lv. 5) | 1 x Tin Ingot (Lv. 5) | ore refinement 1 | 30% | 10.0 | yes |
@@ -435,6 +449,29 @@ graph LR
     log -->|4| blackboard_kit
     plank -->|8| blackboard_kit
     coal -->|2| blackboard_kit
+    fish_oil["Fish Oil (Lv. 12)"]
+    fish_oil -->|1| lamp_oil
+    inkhorn_squid[/"Inkhorn Squid (Lv. 60)"/]
+    inkhorn_squid -->|1| ink
+    empty_bottle -->|3| ink
+    minnow_bait["Minnow Bait (Lv. 5)"]
+    glimmerfin_minnow[/"Glimmerfin Minnow (Lv. 3)"/]
+    glimmerfin_minnow -->|2| minnow_bait
+    chum_ball["Chum Ball (Lv. 12)"]
+    mudgill_loach[/"Mudgill Loach (Lv. 6)"/]
+    mudgill_loach -->|2| chum_ball
+    tidecrawler_prawn[/"Tidecrawler Prawn (Lv. 12)"/]
+    tidecrawler_prawn -->|1| chum_ball
+    fish_oil -->|1| chum_ball
+    leather["Leather (Lv. 5)"]
+    old_boot[/"Old Boot (Lv. 1)"/]
+    old_boot -->|2| leather
+    charcoal["Charcoal (Lv. 1)"]
+    driftwood[/"Driftwood (Lv. 3)"/]
+    driftwood -->|1| charcoal
+    rope["Rope (Lv. 3)"]
+    tangled_net[/"Tangled Net (Lv. 6)"/]
+    tangled_net -->|2| rope
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
@@ -472,6 +509,7 @@ graph LR
 | `CARAVAN_GUARD_CROSSBOW` | 4 x Ironwood (Lv. 45), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Bone Shard (Lv. 5), 1 x Coal (Lv. 5) | 1 x Caravan Guard Crossbow (Lv. 46) | forge weapon 5 | 33% | 2764.8 | discover |
 | `CAUSTIC_FLASK` | 2 x Glass (Lv. 8), 1 x Feather (Lv. 1), 2 x Basic Poison (Lv. 5) | 1 x Caustic Flask (Lv. 48) | forge weapon 5 | 33% | 2764.8 | discover |
 | `CESTUS` | 3 x Hardened Leather (Lv. 22), 2 x Leather (Lv. 5), 1 x Horn (Lv. 10) | 1 x Cestus (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `CHUM_BALL` | 2 x Mudgill Loach (Lv. 6), 1 x Tidecrawler Prawn (Lv. 12), 1 x Fish Oil (Lv. 12) | 5 x Chum Ball (Lv. 12) | fishing 2 | 100% | 4.0 | discover |
 | `CLOTH_FACE_MASK` | 1 x Cloth (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Cloth Face Mask (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
 | `CODEX_OF_UNWRITTEN_PAGES` | 3 x Mana Paper (Lv. 60), 2 x Parchment (Lv. 5), 1 x Mana Ink (Lv. 35), 1 x Coal (Lv. 5) | 1 x Codex of Unwritten Pages (Lv. 74) | forge weapon 10 | -36% | 10603.2 | discover |
 | `COMPOSITE_LONGBOW` | 3 x Yew Billet (Lv. 20), 2 x Rope (Lv. 3), 3 x Feather (Lv. 1), 1 x Soft Fur (Lv. 3) | 1 x Composite Longbow (Lv. 48) | forge weapon 6 | 27% | 3244.8 | discover |
@@ -524,6 +562,7 @@ graph LR
 | `JADE_EARRING` | 2 x Lodestone (Lv. 45), 1 x Cut Jade (Lv. 33) | 1 x Jade Earring (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
 | `JEWELLERS_LOUPE` | 2 x Lens (Lv. 30), 1 x Lamp Oil (Lv. 5) | 1 x Jeweller's Loupe (Lv. 24) | forge armor 4 | 56% | 1228.8 | discover |
 | `LAMP_OIL` | 2 x Flax (Lv. 1) | 1 x Lamp Oil (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
+| `LAMP_OIL_FROM_FISH_OIL` | 1 x Fish Oil (Lv. 12) | 2 x Lamp Oil (Lv. 5) | basic skill 1 | 100% | 4.0 | discover |
 | `LEADED_SLING` | 3 x Fine Leather (Lv. 35), 2 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5) | 1 x Leaded Sling (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
 | `LEATHER_CAP` | 3 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5) | 1 x Leather Cap (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
 | `LEATHER_EYEPATCH` | 1 x Hardened Leather (Lv. 22), 1 x Bone Shard (Lv. 5) | 1 x Leather Eyepatch (Lv. 11) | forge armor 2 | 84% | 235.2 | discover |
@@ -537,6 +576,7 @@ graph LR
 | `MANTLE_OF_THE_STARLIT_CHOIR` | 4 x Starweave (Lv. 80), 2 x Cut Diamond (Lv. 100) | 1 x Mantle of the Starlit Choir (Lv. 58) | forge armor 10 | -37% | 10830.0 | discover |
 | `MASQUERADE_HALF_MASK` | 1 x Silk Cloth (Lv. 35), 1 x Salt (Lv. 1) | 1 x Masquerade Half-Mask (Lv. 38) | forge armor 4 | 45% | 1920.0 | discover |
 | `MINERS_LODESTONE` | 1 x Lodestone (Lv. 45), 2 x Star Core (Lv. 80) | 1 x Miner's Lodestone (Lv. 50) | forge armor 6 | 27% | 3244.8 | discover |
+| `MINNOW_BAIT` | 2 x Glimmerfin Minnow (Lv. 3) | 5 x Minnow Bait (Lv. 5) | fishing 1 | 100% | 3.0 | discover |
 | `MINSTRELS_DOUBLET` | 4 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Horn (Lv. 10) | 1 x Minstrel's Doublet (Lv. 38) | forge armor 4 | 45% | 1920.0 | discover |
 | `NESTING_BUNDLE` | 1 x Reed Stalk (Lv. 1), 1 x Soft Fur (Lv. 3), 1 x Feather (Lv. 1) | 1 x Nesting Bundle (Lv. 1) | carpentry 1 | 90% | 4.0 | yes |
 | `OBSIDIAN_WAND` | 3 x Obsidian (Lv. 50), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 1 x Lamp Oil (Lv. 5) | 1 x Obsidian Wand (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
@@ -574,6 +614,9 @@ graph LR
 | `ROUND_SHIELD` | 4 x Yew Billet (Lv. 20), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5) | 1 x Round Shield (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
 | `RUNESTONE_AMULET` | 2 x Obsidian (Lv. 50) | 1 x Runestone Amulet (Lv. 64) | forge armor 7 | 9% | 4915.2 | discover |
 | `SAGES_ROOTSTAFF` | 3 x Yew Billet (Lv. 20), 4 x Stick (Lv. 1), 1 x Mana Essence (Lv. 5), 1 x Reed Stalk (Lv. 1) | 1 x Sage's Rootstaff (Lv. 55) | forge weapon 6 | 18% | 4036.8 | discover |
+| `SALVAGE_DRIFTWOOD` | 1 x Driftwood (Lv. 3) | 2 x Charcoal (Lv. 1) | basic skill 1 | 100% | 4.0 | discover |
+| `SALVAGE_OLD_BOOT` | 2 x Old Boot (Lv. 1) | 1 x Leather (Lv. 5) | basic skill 1 | 100% | 4.0 | discover |
+| `SALVAGE_TANGLED_NET` | 2 x Tangled Net (Lv. 6) | 1 x Rope (Lv. 3) | basic skill 1 | 100% | 5.0 | discover |
 | `SCHOLARS_CAP` | 2 x Cloth (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Coal (Lv. 5) | 1 x Scholar's Cap (Lv. 35) | forge armor 4 | 51% | 1555.2 | discover |
 | `SCHOLARS_HABIT` | 5 x Silk Cloth (Lv. 35), 1 x Mana Essence (Lv. 5) | 1 x Scholar's Habit (Lv. 27) | forge armor 3 | 60% | 1080.0 | discover |
 | `SCHOLARS_MANTLET` | 3 x Silk Cloth (Lv. 35), 1 x Salt (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Scholar's Mantlet (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
@@ -591,6 +634,7 @@ graph LR
 | `SONGSTRING_BOW` | 3 x Heartwood (Lv. 80), 2 x Rope (Lv. 3), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 1 x Songstring Bow (Lv. 69) | forge weapon 8 | -3% | 6220.8 | discover |
 | `SPIKED_CLUB` | 2 x Yew Billet (Lv. 20), 2 x Loose Stone (Lv. 1) | 1 x Spiked Club (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
 | `SPYGLASS_MONOCLE` | 2 x Glass (Lv. 8), 1 x Mana Essence (Lv. 5) | 1 x Spyglass Monocle (Lv. 46) | forge armor 6 | 27% | 3244.8 | discover |
+| `SQUID_INK` | 1 x Inkhorn Squid (Lv. 60), 3 x Empty Bottle (Lv. 1) | 3 x Ink (Lv. 1) | basic skill 1 | 100% | 5.0 | discover |
 | `STAFF_OF_MENDING_LIGHT` | 4 x Heartwood (Lv. 80), 2 x Stick (Lv. 1), 1 x Sun Herb (Lv. 80) | 1 x Staff of Mending Light (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
 | `STAFF_OF_THE_SEVENTH_EMBER` | 3 x Heartwood (Lv. 80), 4 x Stick (Lv. 1), 2 x Ember Core (Lv. 45) | 1 x Staff of the Seventh Ember (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
 | `STARFALL_WAND` | 5 x Cut Diamond (Lv. 100), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15) | 1 x Starfall Wand (Lv. 75) | forge weapon 10 | -48% | 12484.8 | discover |
@@ -741,29 +785,616 @@ graph LR
     grape[/"Grape (Lv. 1)"/]
     grape -->|2| mana_potion
     empty_bottle -->|1| mana_potion
+    alchemical_salt["Alchemical Salt (Lv. 10)"]
+    salt[/"Salt (Lv. 1)"/]
+    salt -->|2| alchemical_salt
+    charcoal["Charcoal (Lv. 1)"]
+    charcoal -->|1| alchemical_salt
+    medicine["Medicine (Lv. 10)"]
+    medicinal_herb -->|2| medicine
+    honeycomb[/"Honeycomb (Lv. 8)"/]
+    honeycomb -->|1| medicine
+    empty_bottle -->|1| medicine
+    antidote["Antidote (Lv. 12)"]
+    medicinal_herb -->|1| antidote
+    venom_sac[/"Venom Sac (Lv. 15)"/]
+    venom_sac -->|1| antidote
+    empty_bottle -->|1| antidote
+    herbal_extract["Herbal Extract (Lv. 15)"]
+    medicinal_herb -->|3| herbal_extract
+    alchemical_salt -->|1| herbal_extract
+    empty_bottle -->|1| herbal_extract
+    vigor_draught["Vigor Draught (Lv. 20)"]
+    thornvine[/"Thornvine (Lv. 20)"/]
+    thornvine -->|2| vigor_draught
+    apple -->|2| vigor_draught
+    empty_bottle -->|1| vigor_draught
+    warming_draught["Warming Draught (Lv. 22)"]
+    warm_stone[/"Warm Stone (Lv. 18)"/]
+    warm_stone -->|1| warming_draught
+    herbal_extract -->|1| warming_draught
+    empty_bottle -->|1| warming_draught
+    catalyst["Catalyst (Lv. 25)"]
+    alchemical_salt -->|2| catalyst
+    mana_dust[/"Mana Dust (Lv. 15)"/]
+    mana_dust -->|2| catalyst
+    spore_dust[/"Spore Dust (Lv. 10)"/]
+    spore_dust -->|1| catalyst
+    smelting_flux["Smelting Flux (Lv. 25)"]
+    alchemical_salt -->|2| smelting_flux
+    bone_shard[/"Bone Shard (Lv. 5)"/]
+    bone_shard -->|2| smelting_flux
+    burn_salve["Burn Salve (Lv. 25)"]
+    herbal_extract -->|1| burn_salve
+    resin[/"Resin (Lv. 1)"/]
+    resin -->|2| burn_salve
+    fish_oil["Fish Oil (Lv. 12)"]
+    fish_oil -->|1| burn_salve
+    blasting_charge["Blasting Charge (Lv. 30)"]
+    charcoal -->|2| blasting_charge
+    alchemical_salt -->|2| blasting_charge
+    lamp_oil["Lamp Oil (Lv. 5)"]
+    lamp_oil -->|1| blasting_charge
+    mana_tincture["Mana Tincture (Lv. 35)"]
+    mana_herb -->|2| mana_tincture
+    mana_essence[/"Mana Essence (Lv. 5)"/]
+    mana_essence -->|1| mana_tincture
+    empty_bottle -->|1| mana_tincture
+    swiftness_potion["Swiftness Potion (Lv. 35)"]
+    feather[/"Feather (Lv. 1)"/]
+    feather -->|3| swiftness_potion
+    mana_tincture -->|1| swiftness_potion
+    empty_bottle -->|1| swiftness_potion
+    regeneration_draught["Regeneration Draught (Lv. 40)"]
+    herbal_extract -->|2| regeneration_draught
+    jelly[/"Jelly (Lv. 1)"/]
+    jelly -->|1| regeneration_draught
+    fish_oil -->|1| regeneration_draught
+    empty_bottle -->|1| regeneration_draught
+    clarity_draught["Clarity Draught (Lv. 40)"]
+    mana_herb -->|1| clarity_draught
+    holy_water["Holy Water (Lv. 5)"]
+    holy_water -->|1| clarity_draught
+    spore_dust -->|1| clarity_draught
+    empty_bottle -->|1| clarity_draught
+    crystal_vial["Crystal Vial (Lv. 45)"]
+    glass["Glass (Lv. 8)"]
+    glass -->|3| crystal_vial
+    aetherite_shard[/"Aetherite Shard (Lv. 10)"/]
+    aetherite_shard -->|1| crystal_vial
+    elixir_of_might["Elixir of Might (Lv. 45)"]
+    horn[/"Horn (Lv. 10)"/]
+    horn -->|2| elixir_of_might
+    herbal_extract -->|1| elixir_of_might
+    crystal_vial -->|1| elixir_of_might
+    elixir_of_fortitude["Elixir of Fortitude (Lv. 46)"]
+    reptile_scale[/"Reptile Scale (Lv. 15)"/]
+    reptile_scale -->|2| elixir_of_fortitude
+    herbal_extract -->|1| elixir_of_fortitude
+    crystal_vial -->|1| elixir_of_fortitude
+    elixir_of_grace["Elixir of Grace (Lv. 47)"]
+    feather -->|3| elixir_of_grace
+    glowcap[/"Glowcap (Lv. 45)"/]
+    glowcap -->|1| elixir_of_grace
+    crystal_vial -->|1| elixir_of_grace
+    elixir_of_precision["Elixir of Precision (Lv. 48)"]
+    lens["Lens (Lv. 30)"]
+    lens -->|1| elixir_of_precision
+    thornvine -->|2| elixir_of_precision
+    crystal_vial -->|1| elixir_of_precision
+    elixir_of_insight["Elixir of Insight (Lv. 50)"]
+    mana_ink["Mana Ink (Lv. 35)"]
+    mana_ink -->|1| elixir_of_insight
+    mana_tincture -->|1| elixir_of_insight
+    crystal_vial -->|1| elixir_of_insight
+    greater_health_potion["Greater Health Potion (Lv. 50)"]
+    herbal_extract -->|3| greater_health_potion
+    glowcap -->|1| greater_health_potion
+    crystal_vial -->|1| greater_health_potion
+    greater_mana_potion["Greater Mana Potion (Lv. 50)"]
+    mana_tincture -->|2| greater_mana_potion
+    mana_herb -->|2| greater_mana_potion
+    crystal_vial -->|1| greater_mana_potion
+    elixir_of_resolve["Elixir of Resolve (Lv. 52)"]
+    cut_amethyst["Cut Amethyst (Lv. 20)"]
+    cut_amethyst -->|1| elixir_of_resolve
+    holy_water -->|1| elixir_of_resolve
+    crystal_vial -->|1| elixir_of_resolve
+    thawing_tonic["Thawing Tonic (Lv. 55)"]
+    ember_core[/"Ember Core (Lv. 45)"/]
+    ember_core -->|1| thawing_tonic
+    emberfin_koi[/"Emberfin Koi (Lv. 52)"/]
+    emberfin_koi -->|1| thawing_tonic
+    herbal_extract -->|1| thawing_tonic
+    crystal_vial -->|1| thawing_tonic
+    alkahest["Alkahest (Lv. 60)"]
+    quicksilver["Quicksilver (Lv. 60)"]
+    quicksilver -->|1| alkahest
+    alchemical_salt -->|2| alkahest
+    catalyst -->|1| alkahest
+    crystal_vial -->|1| alkahest
+    endurance_tonic["Endurance Tonic (Lv. 60)"]
+    thornvine -->|3| endurance_tonic
+    frost_herb[/"Frost Herb (Lv. 60)"/]
+    frost_herb -->|1| endurance_tonic
+    herbal_extract -->|1| endurance_tonic
+    crystal_vial -->|1| endurance_tonic
+    cooling_draught["Cooling Draught (Lv. 60)"]
+    frost_herb -->|1| cooling_draught
+    frostjaw_char[/"Frostjaw Char (Lv. 36)"/]
+    frostjaw_char -->|1| cooling_draught
+    alchemical_salt -->|1| cooling_draught
+    crystal_vial -->|1| cooling_draught
+    rejuvenation_potion["Rejuvenation Potion (Lv. 65)"]
+    herbal_extract -->|2| rejuvenation_potion
+    mana_tincture -->|2| rejuvenation_potion
+    coral[/"Coral (Lv. 45)"/]
+    coral -->|1| rejuvenation_potion
+    crystal_vial -->|1| rejuvenation_potion
+    stone_softener["Stone Softener (Lv. 65)"]
+    quicksilver -->|1| stone_softener
+    holy_water -->|2| stone_softener
+    crystal_vial -->|1| stone_softener
+    barrier_potion["Barrier Potion (Lv. 70)"]
+    earth_crystal[/"earth crystal (Lv. 40)"/]
+    earth_crystal -->|1| barrier_potion
+    golden_carapace[/"Golden Carapace (Lv. 65)"/]
+    golden_carapace -->|1| barrier_potion
+    alkahest -->|1| barrier_potion
+    crystal_vial -->|1| barrier_potion
+    superior_health_potion["Superior Health Potion (Lv. 75)"]
+    herbal_extract -->|4| superior_health_potion
+    frost_herb -->|2| superior_health_potion
+    crystal_vial -->|1| superior_health_potion
+    superior_mana_potion["Superior Mana Potion (Lv. 75)"]
+    mana_tincture -->|3| superior_mana_potion
+    frost_crystal[/"Frost Crystal (Lv. 40)"/]
+    frost_crystal -->|1| superior_mana_potion
+    crystal_vial -->|1| superior_mana_potion
+    greater_elixir_of_precision["Greater Elixir of Precision (Lv. 88)"]
+    storm_feather[/"Storm Feather (Lv. 65)"/]
+    storm_feather -->|2| greater_elixir_of_precision
+    cut_opal["Cut Opal (Lv. 66)"]
+    cut_opal -->|1| greater_elixir_of_precision
+    alkahest -->|1| greater_elixir_of_precision
+    crystal_vial -->|1| greater_elixir_of_precision
+    greater_elixir_of_might["Greater Elixir of Might (Lv. 90)"]
+    wyrm_bone[/"Wyrm Bone (Lv. 75)"/]
+    wyrm_bone -->|1| greater_elixir_of_might
+    dragon_scale[/"Dragon Scale (Lv. 75)"/]
+    dragon_scale -->|1| greater_elixir_of_might
+    alkahest -->|1| greater_elixir_of_might
+    crystal_vial -->|1| greater_elixir_of_might
+    panacea["Panacea (Lv. 90)"]
+    sun_herb[/"Sun Herb (Lv. 80)"/]
+    sun_herb -->|1| panacea
+    alkahest -->|1| panacea
+    holy_water -->|1| panacea
+    voidgill_angler[/"Voidgill Angler (Lv. 92)"/]
+    voidgill_angler -->|1| panacea
+    sea_pearl[/"Sea Pearl (Lv. 30)"/]
+    sea_pearl -->|1| panacea
+    crystal_vial -->|1| panacea
+    greater_elixir_of_grace["Greater Elixir of Grace (Lv. 92)"]
+    moonscale[/"Moonscale (Lv. 82)"/]
+    moonscale -->|1| greater_elixir_of_grace
+    tempest_ray[/"Tempest Ray (Lv. 74)"/]
+    tempest_ray -->|1| greater_elixir_of_grace
+    shadow_shard[/"Shadow Shard (Lv. 55)"/]
+    shadow_shard -->|1| greater_elixir_of_grace
+    alkahest -->|1| greater_elixir_of_grace
+    crystal_vial -->|1| greater_elixir_of_grace
+    quintessence["Quintessence (Lv. 95)"]
+    pure_mana_essence["Pure Mana Essence (Lv. 30)"]
+    pure_mana_essence -->|2| quintessence
+    star_core[/"Star Core (Lv. 80)"/]
+    star_core -->|1| quintessence
+    alkahest -->|1| quintessence
+    crystal_vial -->|1| quintessence
+    supreme_health_potion["Supreme Health Potion (Lv. 95)"]
+    herbal_extract -->|4| supreme_health_potion
+    sun_herb -->|2| supreme_health_potion
+    quintessence -->|1| supreme_health_potion
+    crystal_vial -->|1| supreme_health_potion
+    supreme_mana_potion["Supreme Mana Potion (Lv. 95)"]
+    mana_tincture -->|3| supreme_mana_potion
+    star_core -->|1| supreme_mana_potion
+    quintessence -->|1| supreme_mana_potion
+    crystal_vial -->|1| supreme_mana_potion
+    greater_elixir_of_insight["Greater Elixir of Insight (Lv. 95)"]
+    star_core -->|1| greater_elixir_of_insight
+    quintessence -->|1| greater_elixir_of_insight
+    crystal_vial -->|1| greater_elixir_of_insight
+    greater_elixir_of_fortitude["Greater Elixir of Fortitude (Lv. 98)"]
+    deepmaw[/"Deepmaw (Lv. 98)"/]
+    deepmaw -->|1| greater_elixir_of_fortitude
+    golden_carapace -->|2| greater_elixir_of_fortitude
+    alkahest -->|1| greater_elixir_of_fortitude
+    crystal_vial -->|1| greater_elixir_of_fortitude
+    greater_elixir_of_resolve["Greater Elixir of Resolve (Lv. 100)"]
+    ghost_herb[/"Ghost Herb (Lv. 100)"/]
+    ghost_herb -->|2| greater_elixir_of_resolve
+    holy_water -->|2| greater_elixir_of_resolve
+    quintessence -->|1| greater_elixir_of_resolve
+    crystal_vial -->|1| greater_elixir_of_resolve
+    slim_supreme_health_potion["Slim Supreme Health Potion (Lv. 100)"]
+    supreme_health_potion -->|2| slim_supreme_health_potion
+    alkahest -->|1| slim_supreme_health_potion
+    slim_supreme_mana_potion["Slim Supreme Mana Potion (Lv. 100)"]
+    supreme_mana_potion -->|2| slim_supreme_mana_potion
+    alkahest -->|1| slim_supreme_mana_potion
+    elixir_of_life["Elixir of Life (Lv. 105)"]
+    ghost_herb -->|2| elixir_of_life
+    sun_herb -->|2| elixir_of_life
+    quintessence -->|1| elixir_of_life
+    abyssal_lanternfish[/"Abyssal Lanternfish (Lv. 115)"/]
+    abyssal_lanternfish -->|1| elixir_of_life
+    crystal_vial -->|1| elixir_of_life
+    philosophers_draught["Philosopher's Draught (Lv. 115)"]
+    philosophers_stone["Philosopher's Stone (Lv. 110)"]
+    philosophers_stone -->|1| philosophers_draught
+    quintessence -->|1| philosophers_draught
+    abyssal_lanternfish -->|1| philosophers_draught
+    crystal_vial -->|1| philosophers_draught
+    raw_fish[/"Raw Fish (Lv. 1)"/]
+    raw_fish -->|3| fish_oil
+    empty_bottle -->|1| fish_oil
+    mudgill_loach[/"Mudgill Loach (Lv. 6)"/]
+    mudgill_loach -->|2| fish_oil
+    stormscale_herring[/"Stormscale Herring (Lv. 28)"/]
+    stormscale_herring -->|2| fish_oil
+    empty_bottle -->|2| fish_oil
+    puffer_toxin["Puffer Toxin (Lv. 20)"]
+    thornback_puffer[/"Thornback Puffer (Lv. 20)"/]
+    thornback_puffer -->|1| puffer_toxin
+    alchemical_salt -->|1| puffer_toxin
+    empty_bottle -->|1| puffer_toxin
+    basic_poison["Basic Poison (Lv. 5)"]
+    puffer_toxin -->|1| basic_poison
+    empty_bottle -->|2| basic_poison
+    glowgrub_lure["Glowgrub Lure (Lv. 55)"]
+    glowcap -->|1| glowgrub_lure
+    fish_oil -->|1| glowgrub_lure
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
+| `ALCHEMICAL_SALT` | 2 x Salt (Lv. 1), 1 x Charcoal (Lv. 1) | 2 x Alchemical Salt (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
+| `ALKAHEST` | 1 x Quicksilver (Lv. 60), 2 x Alchemical Salt (Lv. 10), 1 x Catalyst (Lv. 25), 1 x Crystal Vial (Lv. 45) | 1 x Alkahest (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
+| `ANTIDOTE` | 1 x Medicinal Herb (Lv. 20), 1 x Venom Sac (Lv. 15), 1 x Empty Bottle (Lv. 1) | 1 x Antidote (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `BARRIER_POTION` | 1 x earth crystal (Lv. 40), 1 x Golden Carapace (Lv. 65), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Barrier Potion (Lv. 70) | alchemy 7 | 0% | 25.0 | discover |
+| `BASIC_POISON_FROM_PUFFER_TOXIN` | 1 x Puffer Toxin (Lv. 20), 2 x Empty Bottle (Lv. 1) | 3 x Basic Poison (Lv. 5) | alchemy 1 | 97% | 5.5 | discover |
+| `BLASTING_CHARGE` | 2 x Charcoal (Lv. 1), 2 x Alchemical Salt (Lv. 10), 1 x Lamp Oil (Lv. 5) | 1 x Blasting Charge (Lv. 30) | alchemy 3 | 60% | 13.0 | discover |
+| `BURN_SALVE` | 1 x Herbal Extract (Lv. 15), 2 x Resin (Lv. 1), 1 x Fish Oil (Lv. 12) | 1 x Burn Salve (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
+| `CATALYST` | 2 x Alchemical Salt (Lv. 10), 2 x Mana Dust (Lv. 15), 1 x Spore Dust (Lv. 10) | 1 x Catalyst (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
+| `CLARITY_DRAUGHT` | 1 x Mana Herb (Lv. 40), 1 x Holy Water (Lv. 5), 1 x Spore Dust (Lv. 10), 1 x Empty Bottle (Lv. 1) | 1 x Clarity Draught (Lv. 40) | alchemy 4 | 45% | 16.0 | discover |
+| `COOLING_DRAUGHT` | 1 x Frost Herb (Lv. 60), 1 x Frostjaw Char (Lv. 36), 1 x Alchemical Salt (Lv. 10), 1 x Crystal Vial (Lv. 45) | 1 x Cooling Draught (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
+| `CRYSTAL_VIAL` | 3 x Glass (Lv. 8), 1 x Aetherite Shard (Lv. 10) | 2 x Crystal Vial (Lv. 45) | alchemy 5 | 37% | 17.5 | discover |
+| `ELIXIR_OF_FORTITUDE` | 2 x Reptile Scale (Lv. 15), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Fortitude (Lv. 46) | alchemy 5 | 36% | 17.8 | discover |
+| `ELIXIR_OF_GRACE` | 3 x Feather (Lv. 1), 1 x Glowcap (Lv. 45), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Grace (Lv. 47) | alchemy 5 | 34% | 18.1 | discover |
+| `ELIXIR_OF_INSIGHT` | 1 x Mana Ink (Lv. 35), 1 x Mana Tincture (Lv. 35), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Insight (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
+| `ELIXIR_OF_LIFE` | 2 x Ghost Herb (Lv. 100), 2 x Sun Herb (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Abyssal Lanternfish (Lv. 115), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Life (Lv. 105) | alchemy 10 | -52% | 35.5 | discover |
+| `ELIXIR_OF_MIGHT` | 2 x Horn (Lv. 10), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Might (Lv. 45) | alchemy 5 | 37% | 17.5 | discover |
+| `ELIXIR_OF_PRECISION` | 1 x Lens (Lv. 30), 2 x Thornvine (Lv. 20), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Precision (Lv. 48) | alchemy 5 | 33% | 18.4 | discover |
+| `ELIXIR_OF_RESOLVE` | 1 x Cut Amethyst (Lv. 20), 1 x Holy Water (Lv. 5), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Resolve (Lv. 52) | alchemy 6 | 27% | 19.6 | discover |
+| `ENDURANCE_TONIC` | 3 x Thornvine (Lv. 20), 1 x Frost Herb (Lv. 60), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Endurance Tonic (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
+| `FISH_OIL` | 3 x Raw Fish (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Fish Oil (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `FISH_OIL_FROM_HERRING` | 2 x Stormscale Herring (Lv. 28), 2 x Empty Bottle (Lv. 1) | 2 x Fish Oil (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `FISH_OIL_FROM_LOACH` | 2 x Mudgill Loach (Lv. 6), 1 x Empty Bottle (Lv. 1) | 1 x Fish Oil (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `GLOWGRUB_LURE` | 1 x Glowcap (Lv. 45), 1 x Fish Oil (Lv. 12) | 3 x Glowgrub Lure (Lv. 55) | fishing 3 | 90% | 6.0 | discover |
+| `GREATER_ELIXIR_OF_FORTITUDE` | 1 x Deepmaw (Lv. 98), 2 x Golden Carapace (Lv. 65), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Fortitude (Lv. 98) | alchemy 10 | -42% | 33.4 | discover |
+| `GREATER_ELIXIR_OF_GRACE` | 1 x Moonscale (Lv. 82), 1 x Tempest Ray (Lv. 74), 1 x Shadow Shard (Lv. 55), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Grace (Lv. 92) | alchemy 10 | -33% | 31.6 | discover |
+| `GREATER_ELIXIR_OF_INSIGHT` | 1 x Star Core (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Insight (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `GREATER_ELIXIR_OF_MIGHT` | 1 x Wyrm Bone (Lv. 75), 1 x Dragon Scale (Lv. 75), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Might (Lv. 90) | alchemy 9 | -30% | 31.0 | discover |
+| `GREATER_ELIXIR_OF_PRECISION` | 2 x Storm Feather (Lv. 65), 1 x Cut Opal (Lv. 66), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Precision (Lv. 88) | alchemy 9 | -27% | 30.4 | discover |
+| `GREATER_ELIXIR_OF_RESOLVE` | 2 x Ghost Herb (Lv. 100), 2 x Holy Water (Lv. 5), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Resolve (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
+| `GREATER_HEALTH_POTION` | 3 x Herbal Extract (Lv. 15), 1 x Glowcap (Lv. 45), 1 x Crystal Vial (Lv. 45) | 1 x Greater Health Potion (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
+| `GREATER_MANA_POTION` | 2 x Mana Tincture (Lv. 35), 2 x Mana Herb (Lv. 40), 1 x Crystal Vial (Lv. 45) | 1 x Greater Mana Potion (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
 | `HEALTH_POTION` | 4 x Medicinal Herb (Lv. 20), 2 x Apple (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Health Potion (Lv. 30) | alchemy 3 | 70% | 15.0 | discover |
+| `HERBAL_EXTRACT` | 3 x Medicinal Herb (Lv. 20), 1 x Alchemical Salt (Lv. 10), 1 x Empty Bottle (Lv. 1) | 1 x Herbal Extract (Lv. 15) | alchemy 2 | 82% | 8.5 | discover |
 | `MANA_POTION` | 4 x Mana Herb (Lv. 40), 2 x Grape (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Mana Potion (Lv. 30) | alchemy 3 | 70% | 15.0 | discover |
+| `MANA_TINCTURE` | 2 x Mana Herb (Lv. 40), 1 x Mana Essence (Lv. 5), 1 x Empty Bottle (Lv. 1) | 1 x Mana Tincture (Lv. 35) | alchemy 4 | 52% | 14.5 | discover |
+| `MEDICINE` | 2 x Medicinal Herb (Lv. 20), 1 x Honeycomb (Lv. 8), 1 x Empty Bottle (Lv. 1) | 1 x Medicine (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
+| `PANACEA` | 1 x Sun Herb (Lv. 80), 1 x Alkahest (Lv. 60), 1 x Holy Water (Lv. 5), 1 x Voidgill Angler (Lv. 92), 1 x Sea Pearl (Lv. 30), 1 x Crystal Vial (Lv. 45) | 1 x Panacea (Lv. 90) | alchemy 9 | -30% | 31.0 | discover |
+| `PHILOSOPHERS_DRAUGHT` | 1 x Philosopher's Stone (Lv. 110), 1 x Quintessence (Lv. 95), 1 x Abyssal Lanternfish (Lv. 115), 1 x Crystal Vial (Lv. 45) | 1 x Philosopher's Draught (Lv. 115) | alchemy 10 | -67% | 38.5 | discover |
+| `PUFFER_TOXIN` | 1 x Thornback Puffer (Lv. 20), 1 x Alchemical Salt (Lv. 10), 1 x Empty Bottle (Lv. 1) | 1 x Puffer Toxin (Lv. 20) | alchemy 2 | 75% | 10.0 | discover |
+| `QUINTESSENCE` | 2 x Pure Mana Essence (Lv. 30), 1 x Star Core (Lv. 80), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Quintessence (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `REGENERATION_DRAUGHT` | 2 x Herbal Extract (Lv. 15), 1 x Jelly (Lv. 1), 1 x Fish Oil (Lv. 12), 1 x Empty Bottle (Lv. 1) | 1 x Regeneration Draught (Lv. 40) | alchemy 4 | 45% | 16.0 | discover |
+| `REJUVENATION_POTION` | 2 x Herbal Extract (Lv. 15), 2 x Mana Tincture (Lv. 35), 1 x Coral (Lv. 45), 1 x Crystal Vial (Lv. 45) | 1 x Rejuvenation Potion (Lv. 65) | alchemy 7 | 7% | 23.5 | discover |
+| `SLIM_SUPREME_HEALTH_POTION` | 2 x Supreme Health Potion (Lv. 95), 1 x Alkahest (Lv. 60) | 2 x Slim Supreme Health Potion (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
+| `SLIM_SUPREME_MANA_POTION` | 2 x Supreme Mana Potion (Lv. 95), 1 x Alkahest (Lv. 60) | 2 x Slim Supreme Mana Potion (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
 | `SMALL_HEALTH_POTION` | 2 x Medicinal Herb (Lv. 20), 1 x Empty Bottle (Lv. 1) | 1 x Small Health Potion (Lv. 3) | alchemy 1 | 90% | 8.0 | discover |
 | `SMALL_MANA_POTION` | 2 x Mana Herb (Lv. 40), 1 x Empty Bottle (Lv. 1) | 1 x Small Mana Potion (Lv. 3) | alchemy 1 | 90% | 8.0 | discover |
+| `SMELTING_FLUX` | 2 x Alchemical Salt (Lv. 10), 2 x Bone Shard (Lv. 5) | 3 x Smelting Flux (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
+| `STONE_SOFTENER` | 1 x Quicksilver (Lv. 60), 2 x Holy Water (Lv. 5), 1 x Crystal Vial (Lv. 45) | 1 x Stone Softener (Lv. 65) | alchemy 7 | 7% | 23.5 | discover |
+| `SUPERIOR_HEALTH_POTION` | 4 x Herbal Extract (Lv. 15), 2 x Frost Herb (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Superior Health Potion (Lv. 75) | alchemy 8 | -7% | 26.5 | discover |
+| `SUPERIOR_MANA_POTION` | 3 x Mana Tincture (Lv. 35), 1 x Frost Crystal (Lv. 40), 1 x Crystal Vial (Lv. 45) | 1 x Superior Mana Potion (Lv. 75) | alchemy 8 | -7% | 26.5 | discover |
+| `SUPREME_HEALTH_POTION` | 4 x Herbal Extract (Lv. 15), 2 x Sun Herb (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Supreme Health Potion (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `SUPREME_MANA_POTION` | 3 x Mana Tincture (Lv. 35), 1 x Star Core (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Supreme Mana Potion (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `SWIFTNESS_POTION` | 3 x Feather (Lv. 1), 1 x Mana Tincture (Lv. 35), 1 x Empty Bottle (Lv. 1) | 1 x Swiftness Potion (Lv. 35) | alchemy 4 | 52% | 14.5 | discover |
+| `THAWING_TONIC` | 1 x Ember Core (Lv. 45), 1 x Emberfin Koi (Lv. 52), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Thawing Tonic (Lv. 55) | alchemy 6 | 22% | 20.5 | discover |
+| `VIGOR_DRAUGHT` | 2 x Thornvine (Lv. 20), 2 x Apple (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Vigor Draught (Lv. 20) | alchemy 2 | 75% | 10.0 | discover |
+| `WARMING_DRAUGHT` | 1 x Warm Stone (Lv. 18), 1 x Herbal Extract (Lv. 15), 1 x Empty Bottle (Lv. 1) | 1 x Warming Draught (Lv. 22) | alchemy 3 | 72% | 10.6 | discover |
 
 ## Campfire
 
 ```mermaid
 graph LR
-    hearty_stew["Hearty Stew (Lv. 5)"]
+    hearty_stew["Hearty Stew (Lv. 1)"]
     apple[/"Apple (Lv. 1)"/]
     apple -->|2| hearty_stew
     jelly[/"Jelly (Lv. 1)"/]
     jelly -->|1| hearty_stew
+    grilled_skewer["Grilled Skewer (Lv. 2)"]
+    raw_meat[/"Raw Meat (Lv. 1)"/]
+    raw_meat -->|2| grilled_skewer
+    wild_onion[/"Wild Onion (Lv. 1)"/]
+    wild_onion -->|1| grilled_skewer
+    jelly_dumplings["Jelly Dumplings (Lv. 2)"]
+    jelly -->|2| jelly_dumplings
+    grain[/"Grain (Lv. 1)"/]
+    grain -->|1| jelly_dumplings
+    garlic_fish["Garlic Fish (Lv. 3)"]
+    raw_fish[/"Raw Fish (Lv. 1)"/]
+    raw_fish -->|1| garlic_fish
+    wild_garlic[/"Wild Garlic (Lv. 1)"/]
+    wild_garlic -->|1| garlic_fish
+    grain_porridge["Rat-Grain Porridge (Lv. 3)"]
+    grain -->|3| grain_porridge
+    apple -->|1| grain_porridge
+    fried_egg_and_herbs["Fried Egg & Herbs (Lv. 4)"]
+    speckled_egg[/"Speckled Egg (Lv. 2)"/]
+    speckled_egg -->|1| fried_egg_and_herbs
+    wild_herb[/"Wild Herb (Lv. 1)"/]
+    wild_herb -->|1| fried_egg_and_herbs
+    crab_claw_broth["Crab-Claw Broth (Lv. 5)"]
+    crab_claw[/"Crab Claw (Lv. 4)"/]
+    crab_claw -->|1| crab_claw_broth
+    tidecrawler_prawn[/"Tidecrawler Prawn (Lv. 12)"/]
+    tidecrawler_prawn -->|1| crab_claw_broth
+    sea_kelp[/"Sea Kelp (Lv. 6)"/]
+    sea_kelp -->|1| crab_claw_broth
+    mushroom_pan["Mushroom Pan (Lv. 5)"]
+    field_mushroom[/"Field Mushroom (Lv. 3)"/]
+    field_mushroom -->|2| mushroom_pan
+    raw_meat -->|1| mushroom_pan
+    sweetroot_mash["Sweetroot Mash (Lv. 7)"]
+    sweetroot[/"Sweetroot (Lv. 5)"/]
+    sweetroot -->|2| sweetroot_mash
+    jelly -->|1| sweetroot_mash
+    berry_tart["Berry Tart (Lv. 8)"]
+    bramble_berries[/"Bramble Berries (Lv. 1)"/]
+    bramble_berries -->|2| berry_tart
+    grain -->|1| berry_tart
+    nectar_drop[/"Nectar Drop (Lv. 6)"/]
+    nectar_drop -->|1| berry_tart
+    garlic_snails["Garlic Snails (Lv. 9)"]
+    snail_meat[/"Snail Meat (Lv. 7)"/]
+    snail_meat -->|2| garlic_snails
+    wild_garlic -->|1| garlic_snails
+    smoked_perch["Smoked Perch (Lv. 10)"]
+    perch[/"Perch (Lv. 8)"/]
+    perch -->|1| smoked_perch
+    salt[/"Salt (Lv. 1)"/]
+    salt -->|1| smoked_perch
+    puffcap_risotto["Puffcap Risotto (Lv. 14)"]
+    puffcap_cap[/"Puffcap Cap (Lv. 10)"/]
+    puffcap_cap -->|1| puffcap_risotto
+    marsh_rice[/"Marsh Rice (Lv. 9)"/]
+    marsh_rice -->|1| puffcap_risotto
+    wild_herb -->|1| puffcap_risotto
+    cranberry_boar_roast["Cranberry Boar Roast (Lv. 16)"]
+    raw_meat -->|2| cranberry_boar_roast
+    bog_cranberry[/"Bog Cranberry (Lv. 8)"/]
+    bog_cranberry -->|2| cranberry_boar_roast
+    crispy_scorpion["Crispy Scorpion (Lv. 18)"]
+    scorpion_tail[/"Scorpion Tail (Lv. 12)"/]
+    scorpion_tail -->|2| crispy_scorpion
+    wild_onion -->|1| crispy_scorpion
+    bream_rice_bowl["Bream Rice Bowl (Lv. 20)"]
+    bream[/"Bream (Lv. 15)"/]
+    bream -->|1| bream_rice_bowl
+    marsh_rice -->|1| bream_rice_bowl
+    sea_kelp -->|1| bream_rice_bowl
+    venison_pie["Venison Pie (Lv. 22)"]
+    venison[/"Venison (Lv. 20)"/]
+    venison -->|2| venison_pie
+    grain -->|2| venison_pie
+    field_mushroom -->|1| venison_pie
+    frost_mint_tea_cake["Frost-Mint Tea Cake (Lv. 24)"]
+    frost_mint[/"Frost Mint (Lv. 22)"/]
+    frost_mint -->|1| frost_mint_tea_cake
+    grain -->|1| frost_mint_tea_cake
+    nectar_drop -->|1| frost_mint_tea_cake
+    peppered_pike["Peppered Pike (Lv. 26)"]
+    pike[/"Pike (Lv. 24)"/]
+    pike -->|1| peppered_pike
+    peppercorn[/"Peppercorn (Lv. 25)"/]
+    peppercorn -->|1| peppered_pike
+    yak_butter_bread["Yak Butter Bread (Lv. 28)"]
+    yak_butter[/"Yak Butter (Lv. 25)"/]
+    yak_butter -->|1| yak_butter_bread
+    grain -->|2| yak_butter_bread
+    salt -->|1| yak_butter_bread
+    veil_jelly_aspic["Veil-Jelly Aspic (Lv. 30)"]
+    veil_jelly[/"Veil Jelly (Lv. 26)"/]
+    veil_jelly -->|1| veil_jelly_aspic
+    frostjaw_char[/"Frostjaw Char (Lv. 36)"/]
+    frostjaw_char -->|1| veil_jelly_aspic
+    frost_mint -->|1| veil_jelly_aspic
+    mutton_hotpot["Mutton Hotpot (Lv. 32)"]
+    mountain_mutton[/"Mountain Mutton (Lv. 29)"/]
+    mountain_mutton -->|2| mutton_hotpot
+    wild_garlic -->|1| mutton_hotpot
+    sweetroot -->|1| mutton_hotpot
+    date_stuffed_eel["Date-Stuffed Eel (Lv. 34)"]
+    eel[/"Eel (Lv. 32)"/]
+    eel -->|1| date_stuffed_eel
+    desert_date[/"Desert Date (Lv. 30)"/]
+    desert_date -->|2| date_stuffed_eel
+    cinnamon_honeycakes["Cinnamon Honeycakes (Lv. 36)"]
+    honeycomb[/"Honeycomb (Lv. 8)"/]
+    honeycomb -->|1| cinnamon_honeycakes
+    cinnamon_bark[/"Cinnamon Bark (Lv. 34)"/]
+    cinnamon_bark -->|1| cinnamon_honeycakes
+    grain -->|1| cinnamon_honeycakes
+    blubber_stew["Blubber Stew (Lv. 38)"]
+    seal_blubber[/"Seal Blubber (Lv. 34)"/]
+    seal_blubber -->|1| blubber_stew
+    sea_kelp -->|1| blubber_stew
+    stormscale_herring[/"Stormscale Herring (Lv. 28)"/]
+    stormscale_herring -->|1| blubber_stew
+    lava_jelly_flambe["Lava-Jelly Flambé (Lv. 40)"]
+    magma_jelly[/"Magma Jelly (Lv. 39)"/]
+    magma_jelly -->|1| lava_jelly_flambe
+    emberfin_koi[/"Emberfin Koi (Lv. 52)"/]
+    emberfin_koi -->|1| lava_jelly_flambe
+    ember_chili[/"Ember Chili (Lv. 42)"/]
+    ember_chili -->|1| lava_jelly_flambe
+    royal_jelly_custard["Royal Jelly Custard (Lv. 42)"]
+    royal_jelly[/"Royal Jelly (Lv. 42)"/]
+    royal_jelly -->|1| royal_jelly_custard
+    speckled_egg -->|1| royal_jelly_custard
+    nectar_drop -->|1| royal_jelly_custard
+    smoked_salmon_plate["Smoked Salmon Plate (Lv. 44)"]
+    salmon[/"Salmon (Lv. 42)"/]
+    salmon -->|1| smoked_salmon_plate
+    frost_mint -->|1| smoked_salmon_plate
+    croc_tail_gumbo["Croc-Tail Gumbo (Lv. 46)"]
+    croc_tail[/"Croc Tail (Lv. 37)"/]
+    croc_tail -->|1| croc_tail_gumbo
+    mirelurk_catfish[/"Mirelurk Catfish (Lv. 46)"/]
+    mirelurk_catfish -->|1| croc_tail_gumbo
+    peppercorn -->|1| croc_tail_gumbo
+    sunmane_steak["Sunmane Steak (Lv. 48)"]
+    sunmane_flank[/"Sunmane Flank (Lv. 44)"/]
+    sunmane_flank -->|1| sunmane_steak
+    ember_chili -->|1| sunmane_steak
+    salt -->|1| sunmane_steak
+    cloudberry_parfait["Cloudberry Parfait (Lv. 50)"]
+    cloudberry[/"Cloudberry (Lv. 46)"/]
+    cloudberry -->|2| cloudberry_parfait
+    yak_butter -->|1| cloudberry_parfait
+    truffle_venison["Truffle Venison (Lv. 54)"]
+    venison -->|1| truffle_venison
+    black_truffle[/"Black Truffle (Lv. 52)"/]
+    black_truffle -->|1| truffle_venison
+    wild_herb -->|1| truffle_venison
+    queens_honey_glaze["Queen's Honey Glaze (Lv. 56)"]
+    queen_honey[/"Queen's Honey (Lv. 54)"/]
+    queen_honey -->|1| queens_honey_glaze
+    sturgeon[/"Sturgeon (Lv. 55)"/]
+    sturgeon -->|1| queens_honey_glaze
+    thunder_egg_souffle["Thunder-Egg Soufflé (Lv. 60)"]
+    thunder_egg[/"Thunder Egg (Lv. 55)"/]
+    thunder_egg -->|1| thunder_egg_souffle
+    vanilla_pod[/"Vanilla Pod (Lv. 58)"/]
+    vanilla_pod -->|1| thunder_egg_souffle
+    yak_butter -->|1| thunder_egg_souffle
+    drake_steak_diane["Drake Steak Diane (Lv. 64)"]
+    drake_steak[/"Drake Steak (Lv. 62)"/]
+    drake_steak -->|1| drake_steak_diane
+    saffron_thread[/"Saffron Thread (Lv. 66)"/]
+    saffron_thread -->|1| drake_steak_diane
+    frost_marrow[/"Frost Marrow (Lv. 60)"/]
+    frost_marrow -->|1| drake_steak_diane
+    serpent_sushi["Serpent Sushi (Lv. 70)"]
+    serpent_fillet[/"Serpent Fillet (Lv. 70)"/]
+    serpent_fillet -->|1| serpent_sushi
+    marsh_rice -->|1| serpent_sushi
+    moonscale[/"Moonscale (Lv. 82)"/]
+    moonscale -->|1| serpent_sushi
+    hydra_heart_ragout["Hydra Heart Ragout (Lv. 76)"]
+    hydra_heart[/"Hydra Heart (Lv. 75)"/]
+    hydra_heart -->|1| hydra_heart_ragout
+    black_truffle -->|1| hydra_heart_ragout
+    ember_chili -->|1| hydra_heart_ragout
+    wyvern_wellington["Wyvern Wellington (Lv. 82)"]
+    wyvern_tenderloin[/"Wyvern Tenderloin (Lv. 78)"/]
+    wyvern_tenderloin -->|1| wyvern_wellington
+    ember_gland[/"Ember Gland (Lv. 79)"/]
+    ember_gland -->|1| wyvern_wellington
+    saffron_thread -->|1| wyvern_wellington
+    lotus_leviathan_broth["Lotus Leviathan Broth (Lv. 100)"]
+    deepmaw[/"Deepmaw (Lv. 98)"/]
+    deepmaw -->|1| lotus_leviathan_broth
+    starlight_lotus[/"Starlight Lotus (Lv. 80)"/]
+    starlight_lotus -->|1| lotus_leviathan_broth
+    leviathan_steak[/"Leviathan Steak (Lv. 112)"/]
+    leviathan_steak -->|1| lotus_leviathan_broth
+    phoenix_feast["Phoenix Feast (Lv. 115)"]
+    phoenix_egg[/"Phoenix Egg (Lv. 105)"/]
+    phoenix_egg -->|1| phoenix_feast
+    ambrosia_bloom[/"Ambrosia Bloom (Lv. 100)"/]
+    ambrosia_bloom -->|1| phoenix_feast
+    behemoth_rib[/"Behemoth Rib (Lv. 120)"/]
+    behemoth_rib -->|1| phoenix_feast
+    glimmerfin_fritters["Glimmerfin Fritters (Lv. 5)"]
+    glimmerfin_minnow[/"Glimmerfin Minnow (Lv. 3)"/]
+    glimmerfin_minnow -->|3| glimmerfin_fritters
+    wild_onion -->|1| glimmerfin_fritters
+    inkhorn_calamari["Inkhorn Calamari (Lv. 60)"]
+    inkhorn_squid[/"Inkhorn Squid (Lv. 60)"/]
+    inkhorn_squid -->|1| inkhorn_calamari
+    marsh_rice -->|1| inkhorn_calamari
+    speckled_egg -->|1| inkhorn_calamari
+    swordfish_steak["Swordfish Steak (Lv. 68)"]
+    swordfish[/"Swordfish (Lv. 68)"/]
+    swordfish -->|1| swordfish_steak
+    peppercorn -->|1| swordfish_steak
+    sweetroot -->|1| swordfish_steak
+    stormgrilled_ray_wing["Stormgrilled Ray Wing (Lv. 74)"]
+    tempest_ray[/"Tempest Ray (Lv. 74)"/]
+    tempest_ray -->|1| stormgrilled_ray_wing
+    wild_herb -->|1| stormgrilled_ray_wing
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `HEARTY_STEW` | 2 x Apple (Lv. 1), 1 x Jelly (Lv. 1) | 1 x Hearty Stew (Lv. 5) | cooking 1 | 50% | 6.0 | yes |
+| `BERRY_TART` | 2 x Bramble Berries (Lv. 1), 1 x Grain (Lv. 1), 1 x Nectar Drop (Lv. 6) | 1 x Berry Tart (Lv. 8) | cooking 1 | 84% | 5.2 | discover |
+| `BLUBBER_STEW` | 1 x Seal Blubber (Lv. 34), 1 x Sea Kelp (Lv. 6), 1 x Stormscale Herring (Lv. 28) | 1 x Blubber Stew (Lv. 38) | cooking 1 | 60% | 9.7 | discover |
+| `BREAM_RICE_BOWL` | 1 x Bream (Lv. 15), 1 x Marsh Rice (Lv. 9), 1 x Sea Kelp (Lv. 6) | 1 x Bream Rice Bowl (Lv. 20) | cooking 1 | 74% | 7.0 | discover |
+| `CINNAMON_HONEYCAKES` | 1 x Honeycomb (Lv. 8), 1 x Cinnamon Bark (Lv. 34), 1 x Grain (Lv. 1) | 1 x Cinnamon Honeycakes (Lv. 36) | cooking 1 | 61% | 9.4 | discover |
+| `CLOUDBERRY_PARFAIT` | 2 x Cloudberry (Lv. 46), 1 x Yak Butter (Lv. 25) | 1 x Cloudberry Parfait (Lv. 50) | cooking 1 | 50% | 11.5 | discover |
+| `CRAB_CLAW_BROTH` | 1 x Crab Claw (Lv. 4), 1 x Tidecrawler Prawn (Lv. 12), 1 x Sea Kelp (Lv. 6) | 1 x Crab-Claw Broth (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
+| `CRANBERRY_BOAR_ROAST` | 2 x Raw Meat (Lv. 1), 2 x Bog Cranberry (Lv. 8) | 1 x Cranberry Boar Roast (Lv. 16) | cooking 1 | 77% | 6.4 | discover |
+| `CRISPY_SCORPION` | 2 x Scorpion Tail (Lv. 12), 1 x Wild Onion (Lv. 1) | 1 x Crispy Scorpion (Lv. 18) | cooking 1 | 76% | 6.7 | discover |
+| `CROC_TAIL_GUMBO` | 1 x Croc Tail (Lv. 37), 1 x Mirelurk Catfish (Lv. 46), 1 x Peppercorn (Lv. 25) | 1 x Croc-Tail Gumbo (Lv. 46) | cooking 1 | 53% | 10.9 | discover |
+| `DATE_STUFFED_EEL` | 1 x Eel (Lv. 32), 2 x Desert Date (Lv. 30) | 1 x Date-Stuffed Eel (Lv. 34) | cooking 1 | 63% | 9.1 | discover |
+| `DRAKE_STEAK_DIANE` | 1 x Drake Steak (Lv. 62), 1 x Saffron Thread (Lv. 66), 1 x Frost Marrow (Lv. 60) | 1 x Drake Steak Diane (Lv. 64) | cooking 1 | 39% | 13.6 | discover |
+| `FRIED_EGG_AND_HERBS` | 1 x Speckled Egg (Lv. 2), 1 x Wild Herb (Lv. 1) | 1 x Fried Egg & Herbs (Lv. 4) | cooking 1 | 87% | 4.6 | discover |
+| `FROST_MINT_TEA_CAKE` | 1 x Frost Mint (Lv. 22), 1 x Grain (Lv. 1), 1 x Nectar Drop (Lv. 6) | 1 x Frost-Mint Tea Cake (Lv. 24) | cooking 1 | 71% | 7.6 | discover |
+| `GARLIC_FISH` | 1 x Raw Fish (Lv. 1), 1 x Wild Garlic (Lv. 1) | 1 x Garlic Fish (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
+| `GARLIC_SNAILS` | 2 x Snail Meat (Lv. 7), 1 x Wild Garlic (Lv. 1) | 1 x Garlic Snails (Lv. 9) | cooking 1 | 83% | 5.3 | discover |
+| `GLIMMERFIN_FRITTERS` | 3 x Glimmerfin Minnow (Lv. 3), 1 x Wild Onion (Lv. 1) | 1 x Glimmerfin Fritters (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
+| `GRAIN_PORRIDGE` | 3 x Grain (Lv. 1), 1 x Apple (Lv. 1) | 1 x Rat-Grain Porridge (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
+| `GRILLED_SKEWER` | 2 x Raw Meat (Lv. 1), 1 x Wild Onion (Lv. 1) | 1 x Grilled Skewer (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
+| `HEARTY_STEW` | 2 x Apple (Lv. 1), 1 x Jelly (Lv. 1) | 1 x Hearty Stew (Lv. 1) | cooking 1 | 50% | 6.0 | yes |
+| `HYDRA_HEART_RAGOUT` | 1 x Hydra Heart (Lv. 75), 1 x Black Truffle (Lv. 52), 1 x Ember Chili (Lv. 42) | 1 x Hydra Heart Ragout (Lv. 76) | cooking 1 | 28% | 15.4 | discover |
+| `INKHORN_CALAMARI` | 1 x Inkhorn Squid (Lv. 60), 1 x Marsh Rice (Lv. 9), 1 x Speckled Egg (Lv. 2) | 1 x Inkhorn Calamari (Lv. 60) | cooking 1 | 42% | 13.0 | discover |
+| `JELLY_DUMPLINGS` | 2 x Jelly (Lv. 1), 1 x Grain (Lv. 1) | 1 x Jelly Dumplings (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
+| `LAVA_JELLY_FLAMBE` | 1 x Magma Jelly (Lv. 39), 1 x Emberfin Koi (Lv. 52), 1 x Ember Chili (Lv. 42) | 1 x Lava-Jelly Flambé (Lv. 40) | cooking 1 | 57% | 10.0 | discover |
+| `LOTUS_LEVIATHAN_BROTH` | 1 x Deepmaw (Lv. 98), 1 x Starlight Lotus (Lv. 80), 1 x Leviathan Steak (Lv. 112) | 1 x Lotus Leviathan Broth (Lv. 100) | cooking 1 | 10% | 19.0 | discover |
+| `MUSHROOM_PAN` | 2 x Field Mushroom (Lv. 3), 1 x Raw Meat (Lv. 1) | 1 x Mushroom Pan (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
+| `MUTTON_HOTPOT` | 2 x Mountain Mutton (Lv. 29), 1 x Wild Garlic (Lv. 1), 1 x Sweetroot (Lv. 5) | 1 x Mutton Hotpot (Lv. 32) | cooking 1 | 64% | 8.8 | discover |
+| `PEPPERED_PIKE` | 1 x Pike (Lv. 24), 1 x Peppercorn (Lv. 25) | 1 x Peppered Pike (Lv. 26) | cooking 1 | 69% | 7.9 | discover |
+| `PHOENIX_FEAST` | 1 x Phoenix Egg (Lv. 105), 1 x Ambrosia Bloom (Lv. 100), 1 x Behemoth Rib (Lv. 120) | 1 x Phoenix Feast (Lv. 115) | cooking 1 | -2% | 21.2 | discover |
+| `PUFFCAP_RISOTTO` | 1 x Puffcap Cap (Lv. 10), 1 x Marsh Rice (Lv. 9), 1 x Wild Herb (Lv. 1) | 1 x Puffcap Risotto (Lv. 14) | cooking 1 | 79% | 6.1 | discover |
+| `QUEENS_HONEY_GLAZE` | 1 x Queen's Honey (Lv. 54), 1 x Sturgeon (Lv. 55) | 1 x Queen's Honey Glaze (Lv. 56) | cooking 1 | 45% | 12.4 | discover |
+| `ROYAL_JELLY_CUSTARD` | 1 x Royal Jelly (Lv. 42), 1 x Speckled Egg (Lv. 2), 1 x Nectar Drop (Lv. 6) | 1 x Royal Jelly Custard (Lv. 42) | cooking 1 | 56% | 10.3 | discover |
+| `SERPENT_SUSHI` | 1 x Serpent Fillet (Lv. 70), 1 x Marsh Rice (Lv. 9), 1 x Moonscale (Lv. 82) | 1 x Serpent Sushi (Lv. 70) | cooking 1 | 34% | 14.5 | discover |
+| `SMOKED_PERCH` | 1 x Perch (Lv. 8), 1 x Salt (Lv. 1) | 1 x Smoked Perch (Lv. 10) | cooking 1 | 82% | 5.5 | discover |
+| `SMOKED_SALMON_PLATE` | 1 x Salmon (Lv. 42), 1 x Frost Mint (Lv. 22) | 1 x Smoked Salmon Plate (Lv. 44) | cooking 1 | 55% | 10.6 | discover |
+| `STORMGRILLED_RAY_WING` | 1 x Tempest Ray (Lv. 74), 1 x Wild Herb (Lv. 1) | 1 x Stormgrilled Ray Wing (Lv. 74) | cooking 1 | 30% | 15.1 | discover |
+| `SUNMANE_STEAK` | 1 x Sunmane Flank (Lv. 44), 1 x Ember Chili (Lv. 42), 1 x Salt (Lv. 1) | 1 x Sunmane Steak (Lv. 48) | cooking 1 | 52% | 11.2 | discover |
+| `SWEETROOT_MASH` | 2 x Sweetroot (Lv. 5), 1 x Jelly (Lv. 1) | 1 x Sweetroot Mash (Lv. 7) | cooking 1 | 84% | 5.0 | discover |
+| `SWORDFISH_STEAK` | 1 x Swordfish (Lv. 68), 1 x Peppercorn (Lv. 25), 1 x Sweetroot (Lv. 5) | 1 x Swordfish Steak (Lv. 68) | cooking 1 | 35% | 14.2 | discover |
+| `THUNDER_EGG_SOUFFLE` | 1 x Thunder Egg (Lv. 55), 1 x Vanilla Pod (Lv. 58), 1 x Yak Butter (Lv. 25) | 1 x Thunder-Egg Soufflé (Lv. 60) | cooking 1 | 42% | 13.0 | discover |
+| `TRUFFLE_VENISON` | 1 x Venison (Lv. 20), 1 x Black Truffle (Lv. 52), 1 x Wild Herb (Lv. 1) | 1 x Truffle Venison (Lv. 54) | cooking 1 | 47% | 12.1 | discover |
+| `VEIL_JELLY_ASPIC` | 1 x Veil Jelly (Lv. 26), 1 x Frostjaw Char (Lv. 36), 1 x Frost Mint (Lv. 22) | 1 x Veil-Jelly Aspic (Lv. 30) | cooking 1 | 66% | 8.5 | discover |
+| `VENISON_PIE` | 2 x Venison (Lv. 20), 2 x Grain (Lv. 1), 1 x Field Mushroom (Lv. 3) | 1 x Venison Pie (Lv. 22) | cooking 1 | 72% | 7.3 | discover |
+| `WYVERN_WELLINGTON` | 1 x Wyvern Tenderloin (Lv. 78), 1 x Ember Gland (Lv. 79), 1 x Saffron Thread (Lv. 66) | 1 x Wyvern Wellington (Lv. 82) | cooking 1 | 24% | 16.3 | discover |
+| `YAK_BUTTER_BREAD` | 1 x Yak Butter (Lv. 25), 2 x Grain (Lv. 1), 1 x Salt (Lv. 1) | 1 x Yak Butter Bread (Lv. 28) | cooking 1 | 68% | 8.2 | discover |
 
 ## Carving Table
 
@@ -859,12 +1490,30 @@ graph LR
     red_mana_crystal["Red Mana Crystal (Lv. 30)"]
     yellow_mana_crystal -->|3| red_mana_crystal
     mana_concentrate -->|2| red_mana_crystal
+    quicksilver["Quicksilver (Lv. 60)"]
+    silver_ingot["Silver Ingot (Lv. 38)"]
+    silver_ingot -->|1| quicksilver
+    mana_concentrate -->|1| quicksilver
+    arcane_flux["Arcane Flux (Lv. 75)"]
+    smelting_flux["Smelting Flux (Lv. 25)"]
+    smelting_flux -->|2| arcane_flux
+    pure_mana_essence -->|1| arcane_flux
+    quicksilver -->|1| arcane_flux
+    philosophers_stone["Philosopher's Stone (Lv. 110)"]
+    red_mana_crystal -->|2| philosophers_stone
+    quintessence["Quintessence (Lv. 95)"]
+    quintessence -->|1| philosophers_stone
+    cut_diamond["Cut Diamond (Lv. 100)"]
+    cut_diamond -->|1| philosophers_stone
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
+| `ARCANE_FLUX` | 2 x Smelting Flux (Lv. 25), 1 x Pure Mana Essence (Lv. 30), 1 x Quicksilver (Lv. 60) | 2 x Arcane Flux (Lv. 75) | transmutation 8 | -7% | 26.5 | discover |
 | `MANA_CONCENTRATE` | 2 x Pure Mana Essence (Lv. 30), 1 x Mana Crystal (Lv. 5) | 1 x Mana Concentrate (Lv. 20) | transmutation 3 | 70% | 20.0 | discover |
+| `PHILOSOPHERS_STONE` | 2 x Red Mana Crystal (Lv. 30), 1 x Quintessence (Lv. 95), 1 x Cut Diamond (Lv. 100) | 1 x Philosopher's Stone (Lv. 110) | transmutation 10 | -60% | 37.0 | discover |
 | `PURE_MANA_ESSENCE` | 3 x Mana Essence (Lv. 5) | 1 x Pure Mana Essence (Lv. 30) | transmutation 1 | 80% | 15.0 | discover |
+| `QUICKSILVER_TRANSMUTED` | 1 x Silver Ingot (Lv. 38), 1 x Mana Concentrate (Lv. 20) | 1 x Quicksilver (Lv. 60) | transmutation 6 | 15% | 22.0 | discover |
 | `RED_MANA_CRYSTAL` | 3 x Yellow Mana Crystal (Lv. 30), 2 x Mana Concentrate (Lv. 20) | 1 x Red Mana Crystal (Lv. 30) | transmutation 7 | 50% | 30.0 | discover |
 | `YELLOW_MANA_CRYSTAL` | 3 x Blue Mana Crystal (Lv. 15), 1 x Mana Concentrate (Lv. 20) | 1 x Yellow Mana Crystal (Lv. 30) | transmutation 5 | 60% | 25.0 | discover |
 
@@ -1043,47 +1692,97 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 
 | Material | Level | Carries craft-axes | In the world |
 | --- | --- | --- | --- |
+| Abyssal Lanternfish | 115 | yes | fishing |
 | Adamantium Ore | 100 | no | mining |
+| Aetherite Shard | 10 | yes | mobs, props |
+| Ambrosia Bloom | 100 | yes | no |
 | Apple | 1 | yes | mobs |
+| Behemoth Rib | 120 | yes | mobs |
+| Black Truffle | 52 | yes | no |
 | Blue Mana Crystal | 15 | yes | mobs |
+| Bog Cranberry | 8 | yes | no |
 | Bone Shard | 5 | yes | mobs, props |
+| Bramble Berries | 1 | yes | mobs, props |
+| Bream | 15 | yes | fishing |
+| Cinnamon Bark | 34 | yes | no |
 | Clay | 1 | yes | mobs |
+| Cloudberry | 46 | yes | no |
 | Coal | 5 | yes | mobs |
 | Copper Ore | 10 | no | mining |
 | Coral | 45 | yes | fishing |
+| Crab Claw | 4 | yes | mobs |
+| Croc Tail | 37 | yes | mobs |
 | Deathcap | 15 | yes | mobs |
+| Deepmaw | 98 | yes | fishing |
+| Desert Date | 30 | yes | no |
 | Dragon Scale | 75 | yes | mobs |
 | Drake Hide | 55 | yes | mobs |
+| Drake Steak | 62 | yes | mobs |
+| Driftwood | 3 | yes | fishing |
 | earth crystal | 40 | yes | mobs |
 | Ectoplasm | 25 | yes | mobs |
+| Eel | 32 | yes | fishing |
+| Ember Chili | 42 | yes | no |
 | Ember Core | 45 | yes | mobs |
+| Ember Gland | 79 | yes | mobs |
+| Emberfin Koi | 52 | yes | fishing |
 | Feather | 1 | yes | mobs |
+| Field Mushroom | 3 | yes | no |
 | Flax | 1 | no | mobs |
 | Flint | 1 | yes | props |
 | Frost Crystal | 40 | yes | mobs |
+| Frost Herb | 60 | yes | props |
+| Frost Marrow | 60 | yes | mobs |
+| Frost Mint | 22 | yes | no |
+| Frostjaw Char | 36 | yes | fishing |
+| Ghost Herb | 100 | yes | props |
+| Glimmerfin Minnow | 3 | yes | fishing |
 | Glowcap | 45 | yes | mobs |
 | Gold Ore | 50 | no | mobs, mining |
+| Golden Carapace | 65 | yes | mobs |
+| Grain | 1 | yes | mobs |
 | Grape | 1 | yes | mobs |
 | Heartwood | 80 | yes | mobs |
+| Honeycomb | 8 | yes | mobs |
 | Horn | 10 | yes | mobs |
+| Hydra Heart | 75 | yes | mobs |
+| Inkhorn Squid | 60 | yes | fishing |
 | Iron Ore | 20 | no | mobs, mining |
 | Ironwood | 45 | yes | mobs |
 | Jelly | 1 | yes | mobs |
+| Leviathan Steak | 112 | yes | mobs |
 | Lodestone | 45 | yes | mining |
 | Log | 1 | no | mobs, props |
 | Loose Stone | 1 | yes | props |
+| Magma Jelly | 39 | yes | mobs |
 | Mana Crystal | 5 | yes | mobs, props |
 | Mana Dust | 15 | yes | mobs |
 | Mana Essence | 5 | yes | mobs |
 | Mana Herb | 40 | yes | props |
+| Marsh Rice | 9 | yes | no |
 | Medicinal Herb | 20 | yes | props |
 | Mercury Ore | 60 | no | mining |
+| Mirelurk Catfish | 46 | yes | fishing |
 | Mithril Ore | 85 | no | mining |
+| Moonscale | 82 | yes | fishing |
+| Mountain Mutton | 29 | yes | mobs |
+| Mudgill Loach | 6 | yes | fishing |
+| Nectar Drop | 6 | yes | mobs |
 | Obsidian | 50 | yes | mining |
+| Old Boot | 1 | yes | fishing |
 | Palladium Ore | 70 | no | mining |
+| Peppercorn | 25 | yes | no |
+| Perch | 8 | yes | fishing |
+| Phoenix Egg | 105 | yes | mobs |
+| Pike | 24 | yes | fishing |
+| Puffcap Cap | 10 | yes | mobs |
 | Quarried Stone | 5 | yes | mobs, props |
+| Queen's Honey | 54 | yes | mobs |
+| Raw Fish | 1 | yes | mobs, fishing |
 | Raw Hide | 1 | no | mobs |
+| Raw Meat | 1 | yes | mobs |
 | Reed Stalk | 1 | yes | mobs, props |
+| Reptile Scale | 15 | yes | mobs |
 | Resin | 1 | yes | props |
 | Rough Amethyst | 20 | no | props, mining |
 | Rough Diamond | 100 | no | mining |
@@ -1096,23 +1795,53 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Rough Ruby | 60 | no | fishing, mining |
 | Rough Sapphire | 45 | no | mining |
 | Rough Tiger's Eye | 37 | no | mining |
+| Royal Jelly | 42 | yes | mobs |
+| Saffron Thread | 66 | yes | no |
+| Salmon | 42 | yes | fishing |
 | Salt | 1 | yes | mobs |
 | Sand | 1 | no | props, mining |
+| Scorpion Tail | 12 | yes | mobs |
+| Sea Kelp | 6 | yes | no |
+| Sea Pearl | 30 | yes | mobs, fishing |
+| Seal Blubber | 34 | yes | mobs |
+| Serpent Fillet | 70 | yes | mobs |
 | Shadow Shard | 55 | yes | mobs |
 | Sharp Fang | 5 | yes | mobs |
 | Silk Thread | 8 | no | mobs |
 | Silver Ore | 35 | no | mining |
+| Snail Meat | 7 | yes | mobs |
 | Soft Fur | 3 | yes | mobs |
+| Speckled Egg | 2 | yes | mobs |
+| Spore Dust | 10 | yes | mobs |
 | Star Core | 80 | yes | mobs |
+| Starlight Lotus | 80 | yes | no |
 | Stick | 1 | yes | props |
 | Storm Feather | 65 | yes | mobs |
+| Stormscale Herring | 28 | yes | fishing |
+| Sturgeon | 55 | yes | fishing |
 | Sun Herb | 80 | yes | props |
+| Sunmane Flank | 44 | yes | mobs |
+| Sweetroot | 5 | yes | no |
+| Swordfish | 68 | yes | fishing |
+| Tangled Net | 6 | yes | fishing |
+| Tempest Ray | 74 | yes | fishing |
+| Thornback Puffer | 20 | yes | fishing |
 | Thornvine | 20 | yes | mobs |
+| Thunder Egg | 55 | yes | mobs |
+| Tidecrawler Prawn | 12 | yes | fishing |
 | Tin Ore | 5 | no | mining |
+| Vanilla Pod | 58 | yes | no |
+| Veil Jelly | 26 | yes | mobs |
+| Venison | 20 | yes | mobs |
 | Venom Sac | 15 | yes | mobs |
 | Void Essence | 30 | yes | mobs |
+| Voidgill Angler | 92 | yes | fishing |
 | Warm Stone | 18 | yes | mobs |
-| Wild Herb | 1 | no | mobs, props |
+| Wild Garlic | 1 | yes | no |
+| Wild Herb | 1 | yes | mobs, props |
+| Wild Onion | 1 | yes | no |
 | Wool | 1 | no | mobs |
 | Wyrm Bone | 75 | yes | mobs |
+| Wyvern Tenderloin | 78 | yes | mobs |
+| Yak Butter | 25 | yes | mobs |
 | Yew Billet | 20 | yes | mobs |

@@ -70,7 +70,7 @@ Cooking's ranks, DEX and WIL add to the success chance as for every craft.
 | 4 | Garlic Fish | 3 | raw fish, wild garlic | +3 HIT |
 | 5 | Rat-Grain Porridge | 3 | grain ×3, apple | skills cost 10 % less stamina |
 | 6 | Fried Egg & Herbs | 4 | speckled egg, wild herb | +2 HP regeneration |
-| 7 | Crab-Claw Broth | 5 | crab claw, salt, sea kelp | +5 % water resistance |
+| 7 | Crab-Claw Broth | 5 | crab claw, tidecrawler prawn, sea kelp | +5 % water resistance |
 | 8 | Mushroom Pan | 5 | field mushroom ×2, raw meat | +2 INT, +2 mana regeneration |
 | 9 | Sweetroot Mash | 7 | sweetroot ×2, jelly | 15 % less stamina lost to work, weather and the road |
 | 10 | Berry Tart | 8 | bramble berries ×2, grain, nectar drop | +2 AGI |
@@ -84,15 +84,15 @@ Cooking's ranks, DEX and WIL add to the success chance as for every craft.
 | 18 | Frost-Mint Tea Cake | 24 | frost mint, grain, nectar drop | +10 % water resistance, 10 % less stamina lost to work, weather and the road; warms against the cold |
 | 19 | Peppered Pike | 26 | pike, peppercorn | +5 HIT, +3 FLEE |
 | 20 | Yak Butter Bread | 28 | yak butter, grain ×2, salt | 25 % less stamina lost to work, weather and the road |
-| 21 | Veil-Jelly Aspic | 30 | veil jelly ×2, frost mint | +5 % max mana, +4 mana regeneration |
+| 21 | Veil-Jelly Aspic | 30 | veil jelly, frostjaw char, frost mint | +5 % max mana, +4 mana regeneration |
 | 22 | Mutton Hotpot | 32 | mountain mutton ×2, wild garlic, sweetroot | +10 % carry capacity |
 | 23 | Date-Stuffed Eel | 34 | eel, desert date ×2 | +10 % fire resistance; cools against the heat |
 | 24 | Cinnamon Honeycakes | 36 | honeycomb, cinnamon bark, grain | +4 DEX, 5 % faster casting |
-| 25 | Blubber Stew | 38 | seal blubber, sea kelp, salt | HP and mana keep regenerating in combat |
-| 26 | Lava-Jelly Flambé | 40 | magma jelly, ember chili | +8 % damage against earth creatures |
+| 25 | Blubber Stew | 38 | seal blubber, sea kelp, stormscale herring | HP and mana keep regenerating in combat |
+| 26 | Lava-Jelly Flambé | 40 | magma jelly, emberfin koi, ember chili | +8 % damage against earth creatures |
 | 27 | Royal Jelly Custard | 42 | royal jelly, speckled egg, nectar drop | +3 to every attribute |
 | 28 | Smoked Salmon Plate | 44 | salmon, frost mint | +6 WIL, +5 % healing received |
-| 29 | Croc-Tail Gumbo | 46 | croc tail, marsh rice, peppercorn | +10 % poison and bleeding resistance |
+| 29 | Croc-Tail Gumbo | 46 | croc tail, mirelurk catfish, peppercorn | +10 % poison and bleeding resistance |
 | 30 | Sunmane Steak | 48 | sunmane flank, ember chili, salt | +6 STR, +3 % attack speed |
 | 31 | Cloudberry Parfait | 50 | cloudberry ×2, yak butter | creatures notice you 15 % closer |
 | 32 | Truffle Venison | 54 | venison, black truffle, wild herb | +5 catch chance when taming |
@@ -104,6 +104,13 @@ Cooking's ranks, DEX and WIL add to the success chance as for every craft.
 | 38 | Wyvern Wellington | 82 | wyvern tenderloin, ember gland, saffron thread | +10 STR, +10 % fire and water resistance |
 | 39 | Lotus Leviathan Broth | 100 | deepmaw, starlight lotus, leviathan steak | +10 % max HP and mana, skills cost 20 % less stamina |
 | 40 | Phoenix Feast | 115 | phoenix egg, ambrosia bloom, behemoth rib | +10 to every attribute, HP and mana keep regenerating in combat |
+| 41 | Glimmerfin Fritters | 5 | glimmerfin minnow ×3, wild onion | +2 AGI |
+| 42 | Inkhorn Calamari | 60 | inkhorn squid, marsh rice, speckled egg | +8 INT, 5 % faster casting |
+| 43 | Swordfish Steak | 68 | swordfish, peppercorn, sweetroot | +6 STR, +5 CRIT |
+| 44 | Stormgrilled Ray Wing | 74 | tempest ray, wild herb | +8 AGI, +5 % attack speed |
+
+Meals 41 to 44 and the fish in the others come from [fishing](/docs/mechanics/items-crafting/fishing/#catch-table):
+which fish bite depends on the water, the land around it, the weather and the hour.
 
 Every meal up to level 20 is cooked from what a new master finds early: drops of bestias up to level 15, forage an
 untrained herbalist may pick, and fish a willow rod lands.
@@ -120,13 +127,13 @@ biome with nothing in reach yields nothing.
 
 | Biome | Forage (weight) |
 | ----- | --------------- |
-| Temperate forest | wild garlic (30), field mushroom (30), sweetroot (20), wild herb (15), bramble berries (15), apple (10) |
-| Temperate rainforest | field mushroom (35), wild herb (20), bramble berries (15), black truffle (4) |
-| Grassland | wild onion (30), grain (25), wild garlic (20), wild herb (15) |
+| Temperate forest | wild garlic (30), field mushroom (30), sweetroot (20), wild herb (15), bramble berries (15), apple (10), earthworm (20) |
+| Temperate rainforest | field mushroom (35), wild herb (20), bramble berries (15), black truffle (4), earthworm (20) |
+| Grassland | wild onion (30), grain (25), wild garlic (20), wild herb (15), earthworm (15) |
 | Dryland | wild onion (30), grain (20), desert date (10), saffron thread (3) |
 | Desert | desert date (30), wild onion (15) |
 | Cold desert | wild onion (15), saffron thread (5) |
-| Riparian | sweetroot (25), marsh rice (25), wild herb (15) |
+| Riparian | sweetroot (25), marsh rice (25), wild herb (15), earthworm (25) |
 | Lake shore | wild herb (20), starlight lotus (5) |
 | Beach | sea kelp (40), salt (20) |
 | Bog | bog cranberry (40), wild herb (10) |
