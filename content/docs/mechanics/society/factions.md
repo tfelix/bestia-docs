@@ -388,7 +388,7 @@ The skills are also on the [Attack List](/docs/mechanics/combat/attack-list/).
 
 # War Zones
 
-Where the Orders clash, the world opens a **war zone**: a circle of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
+Where the Orders clash, the world opens a **war zone**: a circle with a radius of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
 
 A Master who is not sworn gets no special protection in a war zone. Whoever harms them follows the normal honor rules.
 
