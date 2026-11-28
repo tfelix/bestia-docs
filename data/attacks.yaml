@@ -69,7 +69,7 @@
 - id: banished_from_the_citadel
   name: Banished From The Citadel
   icon: banished-from-the-citadel.png
-  level: 60
+  level: 40
   bestia: false
   description: |
     A rite on a scroll, not a learned skill: reading the Citadel Banishment Scroll severs your ties to your [Order](/docs/mechanics/society/factions/#switching-an-order) and leaves you unsworn. It works at once, only on yourself, and only while you wear a [Sigil of Redemption](/docs/mechanics/items-crafting/item-database/?id=sigil_of_redemption), which the rite destroys. Only the Rift Warden drops the scroll (`2%`). Your Order rank drops to zero, and the Unsworn status halves all six attributes for `Lv/2` (rounded up) Bestia days, also while you are offline. It cannot be dispelled.
