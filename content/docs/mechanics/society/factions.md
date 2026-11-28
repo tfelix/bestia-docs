@@ -398,7 +398,7 @@ Leaving an Order is possible, deliberate, and expensive. It is done through the 
 
 The rite is a scroll, the **Citadel Banishment Scroll**. Reading it is the rite. It works at once and needs no ritual charge. It requires:
 
-- The scroll itself, which needs level 60. Only the [Rift Warden](/docs/mechanics/world/world-events/#rifts), the anchor boss of a rift, drops it, with a chance of `2%`. It cannot be crafted or memorized, and reading it uses it up.
+- The scroll itself. It has no level limit, so every sworn Master can read it. Only the [Rift Warden](/docs/mechanics/world/world-events/#rifts), the anchor boss of a rift, drops it, with a chance of `2%`. It cannot be crafted or memorized, and reading it uses it up.
 - A {{< item "sigil_of_redemption" >}}, worn by the Master and **destroyed** by the rite. The Sigil is a very costly and rare item.
 
 On completion the Master's ties are cut and they become **unsworn**:
