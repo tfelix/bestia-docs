@@ -394,17 +394,17 @@ A Master who is not sworn gets no special protection in a war zone. Whoever harm
 
 # Switching an Order
 
-Leaving an Order is possible, deliberate, and expensive. It is done through the ritual [Banished from the Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), which a Master performs **on themselves**. Nobody can force another player out of their Order.
+Leaving an Order is possible, deliberate, and expensive. It is done through the rite [Banished from the Citadel](/docs/mechanics/combat/attack-list/#banished-from-the-citadel), which a Master performs **on themselves**. Nobody can force another player out of their Order.
 
-The ritual requires:
+The rite is a scroll, the **Citadel Banishment Scroll**. Reading it is the rite. It works at once and needs no ritual charge. It requires:
 
-- A {{< item "sigil_of_redemption" >}}, worn by the Master performing the rite and **consumed** by it. The Sigil is a very costly and rare item.
-- The scroll of the rite. It is only found as a drop and cannot be memorized.
+- The scroll itself, which needs level 60. Only the [Rift Warden](/docs/mechanics/world/world-events/#rifts), the anchor boss of a rift, drops it, with a chance of `2%`. It cannot be crafted or memorized, and reading it uses it up.
+- A {{< item "sigil_of_redemption" >}}, worn by the Master and **destroyed** by the rite. The Sigil is a very costly and rare item.
 
 On completion the Master's ties are cut and they become **unsworn**:
 
 - Their [Order rank](#order-rank) drops to zero.
-- A debuff reduces all status values to `50%` for `Lv/2` (rounded up) [Bestia days](/docs/mechanics/world/environment/#in-game-time). One Bestia day is 8 real hours, and the time also counts while the Master is offline. **A level 74 Master carries this debuff for 37 Bestia days, about 12 real days.**
+- The **Unsworn** status halves all six attributes (STR, VIT, INT, DEX, WIL, AGI) for `Lv/2` (rounded up) [Bestia days](/docs/mechanics/world/environment/#in-game-time). One Bestia day is 8 real hours, and the time also counts while the Master is offline. **A level 74 Master is unsworn for 37 Bestia days, 296 real hours.** The status shows a countdown. Nobody can dispel or cancel it.
 - While unsworn, a Master gets no Ascendancy, no Faction Advantage buff, and no temple services.
 
 Once the debuff ends, the Master may start the [Novitiate](#the-novitiate) of any Order again, also the one they left.
