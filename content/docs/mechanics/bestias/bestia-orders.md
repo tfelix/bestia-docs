@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine and Rest, Courage, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Build, Transport and Follow jobs, which jobs a species may take, the care item lists, the gather filter, helping in fights, storm shelter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine and Rest, Courage, helping in fights, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Build, Transport and Follow jobs, which jobs a species may take, the care item lists, the gather filter, storm shelter, and the report when you come back." />}}
 
 # Orders
 
@@ -102,11 +102,14 @@ When one of your Bestias, or you, is attacked, every Bestia of yours that sees i
 Courage decides as for its own fights: a timid Bestia never comes, and a careful one does not take on a stronger foe.
 When the fight is over, each goes back to its work.
 
-A Bestia that should keep out of harm, for example a soft crafter, can be set to **Stays out of others' fights**. It
-still defends itself.
+A Bestia sees a fight within its sight. The attacker may stand up to twice as far, so an archer that shoots at you from
+afar is not out of reach.
 
-A Bestia that cannot fight at all, such as a grazer, raises the alarm instead: you get the _under attack_ notice, and
-the others come.
+A Bestia that should keep out of harm, for example a soft crafter, can be set to **Stays out of others' fights**. It
+still defends itself. This setting is the Bestia's own: it keeps it when it follows a preset, so one frail Bestia needs
+no preset of its own.
+
+Joining a fight goes into the Diary once per fight, and the report says so when you come back.
 
 ## Retreat and Shelter
 
@@ -194,7 +197,7 @@ A master has up to 20 presets, with names of up to 32 letters.
 
 A preset stays linked: change it once, and every Bestia that uses it changes too. A Bestia can still keep its own value
 for single Fine-tune numbers; those stay its own when the preset changes. Job, Courage, fallback and rules always come
-from the preset.
+from the preset. _Stays out of others' fights_ is always the Bestia's own.
 
 Deleting a preset leaves its Bestias with the orders they had, as their own. Giving a linked Bestia orders of its own,
 in the game or in the app, takes it off the preset.
