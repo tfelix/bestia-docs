@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport, Follow and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: routes on the map, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport, Follow and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Orders
 
@@ -294,8 +294,9 @@ A typical route runs from the mine to the base camp. The carrier waits at the mi
 there, carries it to the base camp, takes some bread for the way back, and returns. With _keep 10 Bread at From_, it
 also brings bread for the miner, so the miner never runs out.
 
-A route can be up to 512 tiles long. Beyond 32 tiles the carrier travels the roads like a traveller. The map shows each
-route as a line between its two chests. A carrier lives at the start of its route and waits there for the next load.
+A route can be up to 512 tiles long. Beyond 32 tiles the carrier travels the roads like a traveller. The app's map shows
+each route as a line in the carrier's colour between its two chests, with an arrow for the way the goods go. A route to
+the guild storage marks only its start chest. A carrier lives at the start of its route and waits there for the next load.
 Carrying costs stamina for each tile a load travels.
 
 A carrier can only put goods into guild storage, never take them out, and only if your guild rank lets you deposit.
