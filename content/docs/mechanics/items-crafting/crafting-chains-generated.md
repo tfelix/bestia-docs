@@ -936,7 +936,7 @@ graph LR
     holy_water -->|2| stone_softener
     crystal_vial -->|1| stone_softener
     barrier_potion["Barrier Potion (Lv. 70)"]
-    earth_crystal[/"earth crystal (Lv. 40)"/]
+    earth_crystal[/"Earth Crystal (Lv. 40)"/]
     earth_crystal -->|1| barrier_potion
     golden_carapace[/"Golden Carapace (Lv. 65)"/]
     golden_carapace -->|1| barrier_potion
@@ -1062,7 +1062,7 @@ graph LR
 | `ALCHEMICAL_SALT` | 2 x Salt (Lv. 1), 1 x Charcoal (Lv. 1) | 2 x Alchemical Salt (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
 | `ALKAHEST` | 1 x Quicksilver (Lv. 60), 2 x Alchemical Salt (Lv. 10), 1 x Catalyst (Lv. 25), 1 x Crystal Vial (Lv. 45) | 1 x Alkahest (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
 | `ANTIDOTE` | 1 x Medicinal Herb (Lv. 20), 1 x Venom Sac (Lv. 15), 1 x Empty Bottle (Lv. 1) | 1 x Antidote (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
-| `BARRIER_POTION` | 1 x earth crystal (Lv. 40), 1 x Golden Carapace (Lv. 65), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Barrier Potion (Lv. 70) | alchemy 7 | 0% | 25.0 | discover |
+| `BARRIER_POTION` | 1 x Earth Crystal (Lv. 40), 1 x Golden Carapace (Lv. 65), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Barrier Potion (Lv. 70) | alchemy 7 | 0% | 25.0 | discover |
 | `BASIC_POISON_FROM_PUFFER_TOXIN` | 1 x Puffer Toxin (Lv. 20), 2 x Empty Bottle (Lv. 1) | 3 x Basic Poison (Lv. 5) | alchemy 1 | 97% | 5.5 | discover |
 | `BLASTING_CHARGE` | 2 x Charcoal (Lv. 1), 2 x Alchemical Salt (Lv. 10), 1 x Lamp Oil (Lv. 5) | 1 x Blasting Charge (Lv. 30) | alchemy 3 | 60% | 13.0 | discover |
 | `BURN_SALVE` | 1 x Herbal Extract (Lv. 15), 2 x Resin (Lv. 1), 1 x Fish Oil (Lv. 12) | 1 x Burn Salve (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
@@ -1596,43 +1596,43 @@ graph LR
     copper_ingot -->|4| transmutation_workbench_kit
     mana_crystal[/"Mana Crystal (Lv. 5)"/]
     mana_crystal -->|2| transmutation_workbench_kit
-    steel_arrow["steel arrow (Lv. 30)"]
+    steel_arrow["Steel Arrow (Lv. 30)"]
     arrow -->|20| steel_arrow
     steel_ingot["Steel Ingot (Lv. 32)"]
     steel_ingot -->|1| steel_arrow
-    sharp_arrow["sharp arrow (Lv. 10)"]
+    sharp_arrow["Sharp Arrow (Lv. 10)"]
     arrow -->|20| sharp_arrow
     sharp_fang[/"Sharp Fang (Lv. 5)"/]
     sharp_fang -->|1| sharp_arrow
-    fire_arrow["fire arrow (Lv. 45)"]
+    fire_arrow["Fire Arrow (Lv. 45)"]
     arrow -->|20| fire_arrow
     ember_core[/"Ember Core (Lv. 45)"/]
     ember_core -->|1| fire_arrow
-    crystal_arrow["crystal arrow (Lv. 40)"]
+    crystal_arrow["Crystal Arrow (Lv. 40)"]
     arrow -->|20| crystal_arrow
     frost_crystal[/"Frost Crystal (Lv. 40)"/]
     frost_crystal -->|1| crystal_arrow
-    wind_arrow["wind arrow (Lv. 65)"]
+    wind_arrow["Wind Arrow (Lv. 65)"]
     arrow -->|20| wind_arrow
     storm_feather[/"Storm Feather (Lv. 65)"/]
     storm_feather -->|1| wind_arrow
-    stone_arrow["stone arrow (Lv. 40)"]
+    stone_arrow["Stone Arrow (Lv. 40)"]
     arrow -->|20| stone_arrow
-    earth_crystal[/"earth crystal (Lv. 40)"/]
+    earth_crystal[/"Earth Crystal (Lv. 40)"/]
     earth_crystal -->|1| stone_arrow
-    silver_arrow["silver arrow (Lv. 38)"]
+    silver_arrow["Silver Arrow (Lv. 38)"]
     arrow -->|20| silver_arrow
     silver_ingot["Silver Ingot (Lv. 38)"]
     silver_ingot -->|1| silver_arrow
-    shadow_arrow["shadow arrow (Lv. 55)"]
+    shadow_arrow["Shadow Arrow (Lv. 55)"]
     arrow -->|20| shadow_arrow
     shadow_shard[/"Shadow Shard (Lv. 55)"/]
     shadow_shard -->|1| shadow_arrow
-    poison_arrow["poison arrow (Lv. 15)"]
+    poison_arrow["Poison Arrow (Lv. 15)"]
     arrow -->|20| poison_arrow
     venom_sac[/"Venom Sac (Lv. 15)"/]
     venom_sac -->|1| poison_arrow
-    stun_arrow["stun arrow (Lv. 45)"]
+    stun_arrow["Stun Arrow (Lv. 45)"]
     arrow -->|20| stun_arrow
     lodestone[/"Lodestone (Lv. 45)"/]
     lodestone -->|1| stun_arrow
@@ -1655,8 +1655,8 @@ graph LR
 | `CAMPFIRE_KIT` | 4 x Stick (Lv. 1), 3 x Loose Stone (Lv. 1), 1 x Resin (Lv. 1) | 1 x Campfire Kit (Lv. 1) | cooking 1 | 100% | 5.0 | yes |
 | `CARVING_TABLE_KIT` | 8 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 1 x Glass (Lv. 8) | 1 x Carving Table Kit (Lv. 1) | runic etching 1 | 100% | 20.0 | yes |
 | `CHEST_KIT` | 3 x Log (Lv. 1), 1 x Iron Ingot (Lv. 20) | 1 x Chest Kit (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
-| `CRYSTAL_ARROW` | 20 x Arrow (Lv. 1), 1 x Frost Crystal (Lv. 40) | 20 x crystal arrow (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
-| `FIRE_ARROW` | 20 x Arrow (Lv. 1), 1 x Ember Core (Lv. 45) | 20 x fire arrow (Lv. 45) | arrow crafting 3 | 100% | 6.0 | yes |
+| `CRYSTAL_ARROW` | 20 x Arrow (Lv. 1), 1 x Frost Crystal (Lv. 40) | 20 x Crystal Arrow (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
+| `FIRE_ARROW` | 20 x Arrow (Lv. 1), 1 x Ember Core (Lv. 45) | 20 x Fire Arrow (Lv. 45) | arrow crafting 3 | 100% | 6.0 | yes |
 | `FORGE_KIT` | 10 x Loose Stone (Lv. 1), 2 x Iron Ingot (Lv. 20), 2 x Log (Lv. 1) | 1 x Forge Kit (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
 | `FURNACE_KIT` | 12 x Loose Stone (Lv. 1), 2 x Log (Lv. 1) | 1 x Furnace Kit (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
 | `GEM_CUT_STATION_KIT` | 8 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 4 x Sand (Lv. 1) | 1 x Gem Cut Station Kit (Lv. 1) | gem cutting 1 | 100% | 20.0 | yes |
@@ -1667,22 +1667,22 @@ graph LR
 | `MINT_KIT` | 6 x Cut Stone (Lv. 10), 4 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 2 x Bronze Ingot (Lv. 15) | 1 x Mint Kit (Lv. 1) | minting 1 | 100% | 20.0 | yes |
 | `OBSERVATION_OUTPOST_KIT` | 20 x Log (Lv. 1), 10 x Loose Stone (Lv. 1), 2 x Iron Ingot (Lv. 20) | 1 x Observation Outpost Kit (Lv. 10) | carpentry 1 | 100% | 20.0 | yes |
 | `PICKAXE` | 2 x Iron Ingot (Lv. 20), 1 x Log (Lv. 1) | 1 x Pickaxe (Lv. 10) | mining 1 | 100% | 10.0 | yes |
-| `POISON_ARROW` | 20 x Arrow (Lv. 1), 1 x Venom Sac (Lv. 15) | 20 x poison arrow (Lv. 15) | arrow crafting 4 | 100% | 6.0 | yes |
-| `SHADOW_ARROW` | 20 x Arrow (Lv. 1), 1 x Shadow Shard (Lv. 55) | 20 x shadow arrow (Lv. 55) | arrow crafting 4 | 100% | 6.0 | yes |
-| `SHARP_ARROW` | 20 x Arrow (Lv. 1), 1 x Sharp Fang (Lv. 5) | 20 x sharp arrow (Lv. 10) | arrow crafting 2 | 100% | 6.0 | yes |
+| `POISON_ARROW` | 20 x Arrow (Lv. 1), 1 x Venom Sac (Lv. 15) | 20 x Poison Arrow (Lv. 15) | arrow crafting 4 | 100% | 6.0 | yes |
+| `SHADOW_ARROW` | 20 x Arrow (Lv. 1), 1 x Shadow Shard (Lv. 55) | 20 x Shadow Arrow (Lv. 55) | arrow crafting 4 | 100% | 6.0 | yes |
+| `SHARP_ARROW` | 20 x Arrow (Lv. 1), 1 x Sharp Fang (Lv. 5) | 20 x Sharp Arrow (Lv. 10) | arrow crafting 2 | 100% | 6.0 | yes |
 | `SHOVEL` | 2 x Stick (Lv. 1), 1 x Log (Lv. 1) | 1 x Shovel (Lv. 1) | basic skill 1 | 80% | 8.0 | yes |
-| `SILVER_ARROW` | 20 x Arrow (Lv. 1), 1 x Silver Ingot (Lv. 38) | 20 x silver arrow (Lv. 38) | arrow crafting 4 | 100% | 6.0 | yes |
-| `STEEL_ARROW` | 20 x Arrow (Lv. 1), 1 x Steel Ingot (Lv. 32) | 20 x steel arrow (Lv. 30) | arrow crafting 2 | 100% | 6.0 | yes |
-| `STONE_ARROW` | 20 x Arrow (Lv. 1), 1 x earth crystal (Lv. 40) | 20 x stone arrow (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
+| `SILVER_ARROW` | 20 x Arrow (Lv. 1), 1 x Silver Ingot (Lv. 38) | 20 x Silver Arrow (Lv. 38) | arrow crafting 4 | 100% | 6.0 | yes |
+| `STEEL_ARROW` | 20 x Arrow (Lv. 1), 1 x Steel Ingot (Lv. 32) | 20 x Steel Arrow (Lv. 30) | arrow crafting 2 | 100% | 6.0 | yes |
+| `STONE_ARROW` | 20 x Arrow (Lv. 1), 1 x Earth Crystal (Lv. 40) | 20 x Stone Arrow (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
 | `STONE_HATCHET` | 2 x Loose Stone (Lv. 1), 1 x Stick (Lv. 1) | 1 x Stone Hatchet (Lv. 1) | basic skill 1 | 80% | 5.0 | yes |
 | `STONE_KNIFE` | 1 x Flint (Lv. 1), 1 x Stick (Lv. 1) | 1 x Stone Knife (Lv. 1) | basic skill 1 | 80% | 4.0 | yes |
-| `STUN_ARROW` | 20 x Arrow (Lv. 1), 1 x Lodestone (Lv. 45) | 20 x stun arrow (Lv. 45) | arrow crafting 5 | 100% | 6.0 | yes |
+| `STUN_ARROW` | 20 x Arrow (Lv. 1), 1 x Lodestone (Lv. 45) | 20 x Stun Arrow (Lv. 45) | arrow crafting 5 | 100% | 6.0 | yes |
 | `TANNING_RACK_KIT` | 6 x Plank (Lv. 5), 4 x Rope (Lv. 3), 2 x Salt (Lv. 1) | 1 x Tanning Rack Kit (Lv. 1) | carpentry 2 | 100% | 12.0 | yes |
 | `TORCH` | 1 x Stick (Lv. 1), 1 x Resin (Lv. 1) | 1 x Torch (Lv. 1) | basic skill 1 | 90% | 3.0 | yes |
 | `TRANSMUTATION_WORKBENCH_KIT` | 8 x Cut Stone (Lv. 10), 4 x Copper Ingot (Lv. 10), 2 x Mana Crystal (Lv. 5) | 1 x Transmutation Workbench Kit (Lv. 1) | carpentry 3 | 100% | 20.0 | yes |
 | `UPGRADE_EQUIPMENT` | 2 x Iron Ingot (Lv. 20), 1 x Mana Dust (Lv. 15) | upgrade | upgrade equipment 1 | 30% | 8.0 | discover |
 | `WILLOW_ROD` | 2 x Stick (Lv. 1), 1 x Resin (Lv. 1) | 1 x Willow Rod (Lv. 1) | basic skill 1 | 80% | 4.0 | yes |
-| `WIND_ARROW` | 20 x Arrow (Lv. 1), 1 x Storm Feather (Lv. 65) | 20 x wind arrow (Lv. 65) | arrow crafting 3 | 100% | 6.0 | yes |
+| `WIND_ARROW` | 20 x Arrow (Lv. 1), 1 x Storm Feather (Lv. 65) | 20 x Wind Arrow (Lv. 65) | arrow crafting 3 | 100% | 6.0 | yes |
 | `WORKBENCH_KIT` | 4 x Log (Lv. 1), 4 x Stick (Lv. 1) | 1 x Workbench Kit (Lv. 1) | basic skill 1 | 100% | 10.0 | yes |
 
 ## Raw materials
@@ -1719,7 +1719,7 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Drake Hide | 55 | yes | mobs |
 | Drake Steak | 62 | yes | mobs |
 | Driftwood | 3 | yes | fishing |
-| earth crystal | 40 | yes | mobs |
+| Earth Crystal | 40 | yes | mobs |
 | Ectoplasm | 25 | yes | mobs |
 | Eel | 32 | yes | fishing |
 | Ember Chili | 42 | yes | no |
