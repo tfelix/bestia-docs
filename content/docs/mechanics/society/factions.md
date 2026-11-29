@@ -73,7 +73,7 @@ Each Order has one verb for a [rift](/docs/mechanics/world/world-events/#rifts).
 
 **Eternity seals.** Sealing is the ritual [Dispel](/docs/mechanics/master/scholar-tree/#skill-dispel) in the seal window after the anchor falls. Anyone may seal a rift. Only a sworn Eternity caster earns a deed for it. The seal stone that is left behind earns a second deed.
 
-**Chaos kindles.** **Kindle** is a Chaos [rank skill](#order-rank), cast at the rift gate with the charge of a [ritual](/docs/mechanics/combat/spell-potency/#rituals). It feeds mana into the rift and brings its collapse closer. Chaos earns a deed for each Kindle and a bonus when the rift collapses. Chaos kindles during the seal window to push the rift on while Eternity tries to seal it. That window is where the two Orders meet.
+**Chaos kindles.** **Kindle** is a Chaos [rank skill](#order-rank), cast at the rift gate with the charge of a [ritual](/docs/mechanics/combat/spell-potency/#rituals). It adds `5%` to the rift's mana, and the rift reaches its next stages and its collapse one real hour sooner. Chaos earns a deed for each Kindle and a bonus when the rift collapses. Chaos kindles during the seal window to push the rift on while Eternity tries to seal it. That window is where the two Orders meet.
 
 **The Circle tempers.** **Temper** is a Circle rank skill, also cast at the gate with the charge of a ritual. It puts the rift into **stasis**:
 
@@ -81,9 +81,11 @@ Each Order has one verb for a [rift](/docs/mechanics/world/world-events/#rifts).
 - Seal and Kindle fail while the stasis holds.
 - The stasis lasts **8 real hours** and can be renewed.
 - A rival's Dispel can lift it.
-- A tempered rift that reaches its end dissolves quietly. It does not spill.
+- A rift that was ever tempered dissolves quietly at its end, also when its stasis ran out before. It does not spill, and Chaos gets no collapse bonus for it.
 
-The Circle earns a deed for every hour the stasis holds, and more when rivals did deeds in the same province that week.
+The Temper itself is a deed of the Master who cast it. Every further real hour the stasis holds is a deed of the whole Order, worth double when another Order did deeds in the same province that week.
+
+**Eternity holds the window.** **Bulwark**, an Eternity rank skill cast at the gate, keeps an open seal window open `15` real minutes longer, once per window.
 
 # Deeds
 
@@ -95,20 +97,24 @@ A deed counts in three places at once:
 - For the Order's influence in the province where it happened.
 - For the rank of the Master who did it.
 
-| Deed              | Order    | When it counts                                                                    |
-| ----------------- | -------- | --------------------------------------------------------------------------------- |
-| Rift sealed       | Eternity | A Dispel seals a rift in its seal window                                          |
-| Seal stone raised | Eternity | A sealed rift leaves its seal stone                                               |
-| Rift kindled      | Chaos    | A Kindle feeds a rift; a bonus when the rift collapses                            |
-| Store broken      | Chaos    | A seal stone or another mana store is broken                                      |
-| Rift tempered     | Circle   | Every hour a Temper holds                                                         |
-| Temple rite       | all      | A rite at a temple moves the province's mana the Order's way                      |
-| Temple built      | all      | A temple of the Order is finished                                                 |
-| Temple razed      | all      | A temple of a rival Order is destroyed                                            |
-| Temple standing   | all      | Once a week, for every temple of the Order that still stands                      |
-| Rival slain       | all      | A member of an opposing Order is killed in a war zone; capped per victim per day  |
+| Deed              | Order    | Points | When it counts                                                                       |
+| ----------------- | -------- | :----: | ------------------------------------------------------------------------------------ |
+| Rift sealed       | Eternity |   10   | A Dispel seals a rift in its seal window                                             |
+| Seal stone raised | Eternity |   5    | A sealed rift leaves its seal stone                                                  |
+| Rift kindled      | Chaos    |   4    | A Kindle feeds a rift                                                                |
+| Kindled collapse  | Chaos    |   10   | A rift that was kindled collapses. It counts for the Order, not for one Master       |
+| Store broken      | Chaos    |   5    | Unbind breaks a seal stone                                                           |
+| Rift tempered     | Circle   |   3    | The Temper, and every further hour it holds; double where rivals did deeds that week |
+| Temple rite       | all      |   8    | A rite at the Order's temple moves the province's mana the Order's way               |
+| Temple built      | all      |   50   | A temple of the Order is finished                                                    |
+| Temple razed      | all      |   60   | A member strikes the last blow on a rival Order's temple                             |
+| Temple standing   | all      |   20   | Once a week, for every temple of the Order that still stands; double with a citadel  |
+| Citadel standing  | all      |   60   | Once a week, while the Order's citadel stands                                        |
+| Rival slain       | all      |   —    | A member of an opposing Order is killed in a war zone; capped per victim per day     |
 
-Each deed has a weight. The weights are server settings. The Circle has no deeds for sealing or kindling: it scores with Temper and its temple rite.
+The points are server settings. The Circle has no deeds for sealing or kindling: it scores with Temper and its temple rite.
+
+A rival kill is not counted as a deed yet. Only ground [crystals](/docs/mechanics/world/mana/) are another kind of mana store, and anyone could drop and burn them to farm the deed, so Unbind breaks seal stones only.
 
 # Sphere of Influence
 
@@ -116,7 +122,7 @@ The world is divided into **provinces**: the land around each town or city, and 
 
 Influence comes from the [deeds](#deeds) done in the province: a temple rite at a temple there, a rift sealed, kindled or tempered there, a rival slain in a [war zone](/docs/mechanics/society/pvp/#war-zone) there, a temple that stands there.
 
-Influence decays. At the end of every [Covenant week](#covenant-week) each province keeps `80%` of its influence. A sphere of influence has to be defended all the time, not won once.
+Influence decays. At the end of every [Covenant week](#covenant-week) each province keeps `80%` of its influence. A sphere of influence has to be defended all the time, not won once. Two Orders with the same influence in a province both fall short: nobody dominates it.
 
 **Influence buys present power, not persistent power.** Dominating a region gives the Ascendancy buff described below. It does _not_ turn into [Advantage Points](#earning-advantage-points). The day-to-day reward stays apart from the cross-world reward, so a dominant Order cannot carry its lead into the next world.
 
@@ -139,19 +145,27 @@ Players build the temples and the citadel of their Order. A temple is a long and
 
 ## Raising a Temple
 
-A temple starts with a **Cornerstone**, a [wild structure](/docs/mechanics/towns-trade/where-to-build/#wild-and-town-structures) a member places. The Cornerstone is free to place, but it follows rules:
+A temple starts with a **Temple Cornerstone**, a [wild structure](/docs/mechanics/towns-trade/where-to-build/#wild-and-town-structures) a member places. An Envoy of the Order gives one for free to a member who carries none. The Cornerstone follows rules:
 
 - One temple per Order in each province.
 - Never in a start province.
-- A minimum distance from towns and from other temples.
+- At least `1.5 km` from any other temple, and `400 m` from the town the province grew from.
 
-The ghost turns red where a rule is broken, as for every [kit](/docs/mechanics/towns-trade/where-to-build/#before-the-click).
+The ghost keeps the gap every [kit](/docs/mechanics/towns-trade/where-to-build/#before-the-click) keeps from other Masters' structures. The client knows no provinces or temples, so the server checks the temple's own rules and says why when it refuses.
 
-A temple needs materials in **three phases**. Each phase has its own list. Work on the building can only go as far as the delivered phases allow. Each phase opens a shared quest to bring the materials. Members take it at the Cornerstone or from an Envoy. Only members of the Order can deliver. Every hand-over pays experience and [rank](#order-rank) points.
+A temple needs materials in **three phases**. The work on the building can only reach one third of the whole per phase delivered, so a new site waits for its first phase. Each phase is a shared quest to bring its materials. A member takes it from an Envoy or with the first hand-over. Only members of the Order can deliver: a member clicks the site while carrying what the phase still wants, and hands it over. Every unit pays `15` experience and `1` [rank](#order-rank) point.
+
+| Phase | Materials                                     |
+| :---: | --------------------------------------------- |
+|   1   | 200 cut stone, 120 planks, 60 nails           |
+|   2   | 300 bricks, 60 iron ingots, 40 glass          |
+|   3   | 10 gold bars, 30 mana crystals, 100 cut stone |
+
+The lists are server settings. Once the materials are in, a temple takes `20` hours of work by one builder.
 
 When a Cornerstone is placed, and with each phase, the townsfolk nearby talk about it: a temple is rising. Rivals hear it too.
 
-A site where nobody works for a long time crumbles away.
+A site where nobody works or delivers for `72` hours crumbles away.
 
 ## What a Temple Gives
 
@@ -161,21 +175,25 @@ A site where nobody works for a long time crumbles away.
 - The reading rank skills, like Read the Flux and Vigil.
 - The temple rites: Flux Rite, Quiet Rite and Counterweight.
 - A recall point for Temple Road.
-- A one-hour **Blessing** for members who pray there: a small buff of the Order's [signature strength](#signature-strengths).
+- A one-hour **Blessing** for members who pray there, by clicking the temple: `+2%` of the Order's [signature strength](#signature-strengths).
+
+{{< alert context="info" text="**Not built yet.** The temple's priest. Until it stands, the Envoy takes the pilgrimage and the oath of the Novitiate, and a temple's ritual circle is the ordinary ritual." />}}
 
 ## Fortify and Destroy
 
-Members can donate coins to a finished temple. The coins raise its defense.
+A finished temple has `30,000` HP and `60` defense, like any other structure.
 
-A temple has HP and defense like any other structure. A temple of an opposing Order is a target. An attack on it opens a [war zone](#war-zones). Whoever razes a temple earns a deed for their own Order. The temple's Order loses its influence from it, and the townsfolk talk about it.
+Members can donate coins to it, one step at a time: a member clicks the temple, and the client asks whether to pay the next step. A step costs `500` coins times the level it builds toward. Every five steps make a level, up to level `10`. Each level adds `3,000` HP and `10` defense. Health the temple already lost stays lost.
+
+A temple of another Order is a target. A hit on it opens a [war zone](#war-zones) around it. A member of another Order who strikes the last blow earns the deed for their own Order. The temple's Order loses the influence its temple deeds gave it in that province, and the townsfolk talk about it.
 
 ## The Citadel
 
-Each Order can raise **one citadel**. It can only be started when the Order has **3 finished temples** standing in the world. It is built like a temple, with longer material lists.
+Each Order can raise **one citadel**. It can only be started when the Order has **3 finished temples** standing in the world. Then an Envoy gives a **Citadel Cornerstone** to a member of rank 4 or more. It is built like a temple, with three times the materials, `60` hours of work and `90,000` HP.
 
 A standing citadel gives:
 
-- A large influence bonus in its province. The choice of site is a strategic decision in its own right.
+- A large influence bonus in its province: `60` points every week. The choice of site is a strategic decision in its own right.
 - The World Gauge rank skill.
 - The Order's rank-4 skills: they need the citadel standing.
 - The Order's weekly temple deeds count **double**.
@@ -241,9 +259,10 @@ The quota tunes itself. It grows with the Order's active members, and slightly f
 quota = baseline * active_members * (active_members / average_active_members) ^ 0.4
 ```
 
+- An **active member** is a Master who did at least one deed for the Order that week. An idle member does not raise the quota.
 - `baseline` is the Order's own score per active member, averaged over its last 3 scored weeks, times `1.1`. An Order has to beat its own average a little.
 - `average_active_members` is the average over all three Orders.
-- The quota has a floor, and it can change by at most `25%` from one week to the next. So an Order cannot lower its quota by doing nothing for a while.
+- The quota has a floor of `20` points, and it can change by at most `25%` from one week to the next. So an Order cannot lower its quota by doing nothing for a while.
 - The server can set a fixed quota for an Order instead. This switches the self-tuning off.
 
 The exponent means a large Order has to achieve _more per head_ than a small one. An Order with half the server's population faces a bar about `18%` harder per member than an even split. An Order at half the average size finds it about `24%` easier.
@@ -335,6 +354,8 @@ There is no hard cutoff. An Order that runs away with a world still gains, but t
 
 {{< /table >}}
 
+The game rounds the bonus down to a whole percent, so `80` points give `5%`.
+
 A realistic world gives an Order between about `80` and `360` Advantage Points. That puts the practical spread at roughly `6%` to `16%`: a meaningful edge, never a decisive one.
 
 A **catch-up floor** applies on top: the lowest-scoring Order always banks at least **40%** of the highest-scoring Order's total. Together with the curve, this keeps the gap between a faction's best and worst world from growing across incarnations.
@@ -358,37 +379,39 @@ Each Order's buff expresses its identity. The three are balanced against each ot
 
 # Order Rank
 
-A member has an **Order rank** from 1 to 5. It comes from the Master's own deed points: every [deed](#deeds) a Master does, and every material they hand over for a temple, adds to them. The thresholds are server settings.
+A member has an **Order rank** from 1 to 5. It comes from the Master's own deed points: every [deed](#deeds) a Master does, and every material they hand over for a temple, adds to them. Rank 2 needs `50` points, rank 3 `200`, rank 4 `600` and rank 5 `1,500`. The thresholds are server settings.
 
 The rank is **permanent**. It stays from world to world. It drops back to zero when the Master [leaves the Order](#switching-an-order).
 
 Each rank unlocks **rank skills**. They come on top of the [Master skill trees](/docs/mechanics/master/basics/#skill-trees) and cost no skill points. No spell, class or craft is locked behind an Order. What the Orders give is rituals, temple services, buffs and their own knowledge.
 
-| Skill           | Order    | Rank | Where             | Effect                                                                       |
-| --------------- | -------- | :--: | ----------------- | ---------------------------------------------------------------------------- |
-| Read the Flux   | all      |  1   | temple, citadel   | Shows the province's mana, where the band is and which way your Order pushes |
-| Temple Road     | all      |  2   | anywhere          | Recalls you to the nearest temple of your Order. Long cooldown               |
-| Rally           | all      |  3   | anywhere          | Marks a place on every member's map for one hour                             |
-| World Gauge     | all      |  4   | citadel           | Shows `T`, the doomsday's pace and all three Covenant bars                   |
-| Kindle          | Chaos    |  1   | rift gate, ritual | Feeds a rift, see [Seal, Kindle and Temper](#seal-kindle-and-temper)         |
-| Flux Rite       | Chaos    |  2   | temple, ritual    | Raises the province's mana                                                   |
-| Scent the Wound | Chaos    |  3   | anywhere          | Shows seal stones and rift knots in the province                             |
-| Unbind          | Chaos    |  4   | anywhere          | A strong blow against seal stones and mana stores                            |
-| Quiet Rite      | Eternity |  2   | temple, ritual    | Lowers the province's mana                                                   |
-| Vigil           | Eternity |  3   | temple            | Shows open rifts and kindling in the province                                |
-| Bulwark         | Eternity |  4   | rift gate         | Makes the seal window longer                                                 |
-| Temper          | Circle   |  1   | rift gate, ritual | Puts a rift into stasis                                                      |
-| Measure         | Circle   |  2   | anywhere          | Reads the exact mana on the spot                                             |
-| Counterweight   | Circle   |  3   | temple, ritual    | Moves the province's mana toward the band                                    |
-| True Hour       | Circle   |  4   | anywhere          | The World Gauge without a citadel                                            |
+| Skill           | Order    | Rank | Where             | Effect                                                                                 |
+| --------------- | -------- | :--: | ----------------- | -------------------------------------------------------------------------------------- |
+| Read the Flux   | all      |  1   | temple, citadel   | Shows the exact mana at the temple                                                     |
+| Temple Road     | all      |  2   | anywhere          | Recalls you to the nearest temple of your Order. Cooldown 60 minutes                   |
+| Rally           | all      |  3   | anywhere          | Marks your spot on every member's map for one hour, until another member rallies       |
+| World Gauge     | all      |  4   | citadel           | Shows `T` and all three Covenant bars                                                  |
+| Kindle          | Chaos    |  1   | rift gate, ritual | Feeds a rift, see [Seal, Kindle and Temper](#seal-kindle-and-temper)                   |
+| Flux Rite       | Chaos    |  2   | temple, ritual    | Raises the mana within `1.5 km` of the temple                                          |
+| Scent the Wound | Chaos    |  3   | anywhere          | Shows every seal stone and rift knot in the province for two minutes                   |
+| Unbind          | Chaos    |  4   | anywhere          | Breaks the seal stone it is aimed at. The stone spills its mana                        |
+| Quiet Rite      | Eternity |  2   | temple, ritual    | Lowers the mana within `1.5 km` of the temple                                          |
+| Vigil           | Eternity |  3   | temple            | Shows the open rifts of the province for two minutes, and how often each was kindled   |
+| Bulwark         | Eternity |  4   | rift gate         | Keeps the seal window open `15` minutes longer, once per window                        |
+| Temper          | Circle   |  1   | rift gate, ritual | Puts a rift into stasis                                                                |
+| Measure         | Circle   |  2   | anywhere          | Reads the exact mana on the spot                                                       |
+| Counterweight   | Circle   |  3   | temple, ritual    | Moves the mana within `1.5 km` of the temple toward the band, `45%` to `55%`           |
+| True Hour       | Circle   |  4   | anywhere          | The World Gauge away from the citadel                                                  |
 
-Eternity has no rank-1 verb of its own: sealing is the ritual Dispel, open to everybody.
+Eternity has no rank-1 verb of its own: sealing is the ritual Dispel, open to everybody. "At a temple" means within `20` m of a temple of your own Order.
+
+The rank-4 skills need the Order's [citadel](#the-citadel) standing. While it stands in ruins, nobody of the Order can cast them.
 
 The skills are also on the [Attack List](/docs/mechanics/combat/attack-list/).
 
 # War Zones
 
-Where the Orders clash, the world opens a **war zone**: a circle with a radius of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
+Where the Orders clash, the world opens a **war zone**: a circle with a radius of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, when a temple is attacked, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
 
 A Master who is not sworn gets no special protection in a war zone. Whoever harms them follows the normal honor rules.
 
@@ -434,5 +457,5 @@ Some of what an Order achieves should outlast the world it achieved it in, perma
 - The world-end tally pays at most `40` or `50`. A world of one to two years banks about 50 to 300 Covenant points. The tally may need to grow so that the climax still matters.
 - Vouching: a sworn member speaks for a newcomer, who then skips the proof step of the Novitiate. Left out for now.
 - Envoys stand in every larger town. Whether a town's [patron god](/docs/mechanics/world/pantheon/) should decide which Envoys stand there is open.
-- What counts as an active member for the quota.
-- The rank thresholds, the temple distances and the material lists.
+- A rift that was ever tempered dissolves at its end, also after its stasis ran out. That takes Chaos's collapse bonus away from it. It may be enough that only a rift in stasis at its end dissolves.
+- The rank thresholds, the temple distances, the deed points and the material lists are first guesses.

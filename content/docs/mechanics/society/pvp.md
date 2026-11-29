@@ -147,12 +147,13 @@ The numbers come from [Fixed Potency](/docs/mechanics/combat/spell-potency/#fixe
 
 # War Zone
 
-A war zone is where the [Orders](/docs/mechanics/society/factions/) fight openly. It is a circle with a radius of **1 km**, shown on everybody's map. Two things open one:
+A war zone is where the [Orders](/docs/mechanics/society/factions/) fight openly. It is a circle with a radius of **1 km**, shown on everybody's map. Three things open one:
 
 - **A contested site.** Two opposing Orders do [deeds](/docs/mechanics/society/factions/#deeds) at the same rift, temple or temple site within 30 minutes. The zone opens around that site.
-- **Rival kills.** Members of opposing Orders kill each other often in one area within a short time. The zone opens around that area.
+- **An attack on a temple.** Any hit on a finished [temple](/docs/mechanics/society/factions/#citadels-and-temples) opens a zone around it.
+- **Rival kills.** Members of opposing Orders kill each other `3` times within `10` minutes and `300 m`. The zone opens around these kills.
 
-The zone closes **30 minutes** after the last deed of an opposing Order or the last rival kill in it.
+The zone closes **30 minutes** after the last deed of an opposing Order, the last hit on its temple or the last rival kill in it.
 
 Which Orders oppose each other is set on the Factions page: Chaos and Eternity always, and the Circle opposes the leader of the week, see [The Reading](/docs/mechanics/society/factions/#the-reading). Guild mates never count as rivals.
 
