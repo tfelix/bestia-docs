@@ -6,7 +6,7 @@
 # has one; a mob YAML's learnset refers to it by skill.
 # bestia: false marks an attack a bestia cannot learn.
 # Master skills stay on the Master page, never here: a Master levels a skill up, a bestia does not.
-# Order rank skills are the exception: an Order rank unlocks them, they have no levels and no mana cost yet.
+# Order rank skills are the exception: an Order rank unlocks them, and they have no levels.
 
 - id: minor_heal
   name: Minor Heal
@@ -79,94 +79,106 @@
 - id: read_the_flux
   name: Read the Flux
   level: 40
+  mana: 10
   archetype: utility
   bestia: false
   description: |
-    Order rank 1, every Order. At a temple or citadel: shows the province's mana, where the band is and which way your Order pushes.
+    Order rank 1, every Order. Within 20 m of your Order's temple or citadel: shows the exact mana there. Cooldown 30 seconds.
 
 - id: temple_road
   name: Temple Road
   level: 40
+  mana: 40
   archetype: utility
   bestia: false
   description: |
-    Order rank 2, every Order. Recalls you to the nearest temple of your Order. Long cooldown.
+    Order rank 2, every Order. Recalls you to the nearest temple of your Order. Cooldown 60 minutes.
 
 - id: rally
   name: Rally
   level: 40
+  mana: 20
   archetype: utility
   bestia: false
   description: |
-    Order rank 3, every Order. Marks a place on the map of every member of your Order for one hour.
+    Order rank 3, every Order. Marks your spot on the map of every member of your Order for one hour. A newer rally of your Order replaces it. Cooldown 10 minutes.
 
 - id: world_gauge
   name: World Gauge
   level: 40
+  mana: 20
   archetype: utility
   bestia: false
   description: |
-    Order rank 4, every Order. At your Order's citadel: shows how far the world has run against its life span, the doomsday's pace and all three Covenant bars.
+    Order rank 4, every Order. At your Order's citadel: shows how far the world has run against its life span (`T`) and all three Covenant bars. Needs the citadel standing.
 
 - id: kindle
   name: Kindle
   level: 40
+  mana: 60
   archetype: utility
   bestia: false
   description: |
-    Order rank 1, Chaos. A ritual at a rift gate: feeds mana into the rift and brings its collapse closer. Fails while the rift is tempered.
+    Order rank 1, Chaos. A ritual at a rift gate: adds `5%` to the rift's mana, and its next stages and its collapse come one real hour sooner. Fails while the rift is tempered.
 
 - id: flux_rite
   name: Flux Rite
   level: 40
+  mana: 60
   archetype: utility
   bestia: false
   description: |
-    Order rank 2, Chaos. A ritual at a temple: raises the province's mana.
+    Order rank 2, Chaos. A ritual at your Order's temple: raises the mana within `1.5 km` of it. Cooldown 60 minutes.
 
 - id: scent_the_wound
   name: Scent the Wound
   level: 40
+  mana: 30
   archetype: utility
   bestia: false
   description: |
-    Order rank 3, Chaos. Shows the seal stones and rift knots in the province.
+    Order rank 3, Chaos. Shows every seal stone and rift knot in the province for two minutes.
 
 - id: unbind
   name: Unbind
   level: 40
+  mana: 60
   archetype: strike
   bestia: false
   description: |
-    Order rank 4, Chaos. A strong blow against seal stones and mana stores. Needs the citadel standing.
+    Order rank 4, Chaos. Aimed at a seal stone within 3 tiles: after an 8 second cast the stone breaks and spills its mana. Cooldown 30 minutes. Needs the citadel standing.
 
 - id: quiet_rite
   name: Quiet Rite
   level: 40
+  mana: 60
   archetype: utility
   bestia: false
   description: |
-    Order rank 2, Eternity. A ritual at a temple: lowers the province's mana.
+    Order rank 2, Eternity. A ritual at your Order's temple: lowers the mana within `1.5 km` of it. Cooldown 60 minutes.
 
 - id: vigil
   name: Vigil
   level: 40
+  mana: 20
   archetype: utility
   bestia: false
   description: |
-    Order rank 3, Eternity. At a temple: shows the open rifts and the kindling in the province.
+    Order rank 3, Eternity. At your Order's temple: shows the open rifts in the province for two minutes, and how often each was kindled.
 
 - id: bulwark
   name: Bulwark
   level: 40
+  mana: 60
   archetype: utility
   bestia: false
   description: |
-    Order rank 4, Eternity. At a rift gate: makes the seal window longer. Needs the citadel standing.
+    Order rank 4, Eternity. At a rift gate: keeps an open seal window open `15` real minutes longer, once per window. Needs the citadel standing.
 
 - id: temper
   name: Temper
   level: 40
+  mana: 60
   archetype: utility
   bestia: false
   description: |
@@ -175,6 +187,7 @@
 - id: measure
   name: Measure
   level: 40
+  mana: 10
   archetype: utility
   bestia: false
   description: |
@@ -183,18 +196,20 @@
 - id: counterweight
   name: Counterweight
   level: 40
+  mana: 60
   archetype: utility
   bestia: false
   description: |
-    Order rank 3, Circle. A ritual at a temple: moves the province's mana toward the band.
+    Order rank 3, Circle. A ritual at your Order's temple: moves the mana within `1.5 km` of it toward the band, `45%` to `55%`. Cooldown 60 minutes.
 
 - id: true_hour
   name: True Hour
   level: 40
+  mana: 40
   archetype: utility
   bestia: false
   description: |
-    Order rank 4, Circle. The World Gauge anywhere, without a citadel.
+    Order rank 4, Circle. The World Gauge anywhere, away from the citadel. Like every rank-4 skill, it needs the citadel standing.
 
 # Physical
 - id: headbutt
