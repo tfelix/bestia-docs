@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Follow job, routes on the map, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport, Follow and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: routes on the map, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Orders
 
@@ -37,7 +37,7 @@ earlier or haul sooner, but it cannot teach it a new trick.
 | **Mine**      | Works a [Mining Shaft](/docs/mechanics/master/survival-tree/#miner) | Mining Shaft, chest   |
 | **Build**     | Builds your construction sites and repairs your structures          | Area, chest           |
 | **Transport** | Carries goods from one chest to another and brings food back        | Route: two chests     |
-| **Follow**    | Stays close to you while you play                                   | Home                  |
+| **Follow**    | Stays close to you while you play                                   | Area, for when you go |
 | **Rest**      | Stays at home, eats and recovers stamina                            | Home                  |
 
 ## Main Job and Fallback
@@ -48,7 +48,8 @@ start of its route, or you are offline and the main job is Follow. As soon as th
 puts the fallback work down and goes back to it.
 
 Only jobs that can run out of work take a fallback: Gather, Craft, Mine, Build, Transport and Follow. A guard is never
-out of work, and Rest is what a Bestia does anyway, so neither takes one, and Rest is never a fallback.
+out of work, and Rest is what a Bestia does anyway, so neither takes one, and Rest is never a fallback. Follow needs
+you there, so it is never a fallback either.
 
 A common pair is _Gather, else Craft_: the Bestia gathers until the field is bare, then helps at the workbench. Without a
 fallback, a Bestia with nothing to do goes home and rests.
@@ -307,11 +308,13 @@ A loaded carrier is worth robbing. If it falls on the way, its bag drops as loot
 
 ## Follow and Rest
 
-**Follow** keeps a Bestia close to you while you play, within about 6 tiles. If you travel far ahead, it follows you
-along the roads. It helps when you or your Bestias are attacked, within its Courage.
+**Follow** keeps a Bestia close to you while you play, within about 6 tiles. When you drive another of your Bestias,
+it follows that one. If you get more than 64 tiles ahead, it travels after you along the roads. It helps when you or
+your Bestias are attacked, within its Courage. While you play it does not sleep, and its fallback job waits.
 
-When you log out, a following Bestia walks to its home place, its named area or its home, and runs its fallback job
-there, or rests. If it has no named place, it stays where you left it, and the report when you come back warns you.
+When you log out, a following Bestia walks to its named area and runs its fallback job there, or rests. If it has no
+named area, it stays where you left it and works its fallback job around that spot. The report when you come back
+says so.
 
 **Rest** keeps a Bestia at home. It eats, sleeps and recovers stamina as far as rest allows. A Bestia whose job has
 nothing to do and has no fallback rests too.
