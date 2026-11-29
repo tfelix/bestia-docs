@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine and Rest, Courage, helping in fights, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Build, Transport and Follow jobs, which jobs a species may take, the care item lists, the gather filter, storm shelter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Build, Transport and Follow jobs, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Orders
 
@@ -115,16 +115,18 @@ Joining a fight goes into the Diary once per fight, and the report says so when 
 
 A storm is a thunderstorm, heavy rain, a blizzard, a sandstorm or a tornado. In a storm, a Bestia whose Courage says so
 stops work and takes shelter. It counts as sheltered under a roof or a rock no higher than 4 m above it, or inside a
-[Base Camp](/docs/mechanics/master/survival-tree/#skill-base-camp) of level 2 or more.
+[Base Camp](/docs/mechanics/master/survival-tree/#skill-base-camp) of level 2 or more. A mana storm is not on the list:
+no roof keeps it off, so hiding would only stop the work.
 
-A Bestia that retreats, or hides from a storm, looks for a roof in this order:
+A Bestia that hides from a storm looks for a roof in this order:
 
-1. A roofed structure **you own**.
-2. If none is near, any **public** roof, for example a town building.
-3. If there is no roof at all, its **home**.
+1. A roofed structure **you own**, up to 64 m away.
+2. If none is near, the door of a **town** building.
+3. If there is neither, its **home**.
 
-It avoids buildings of other players. Once it is safe, the storm is over and its HP is back above the retreat line, it
-goes back to work.
+It avoids buildings of other players, and waits at its roof until the storm is over. A crafter or miner whose station
+stands under a roof keeps working. A Bestia that retreats from a fight goes home. Once the storm is over and its HP is
+back above the retreat line, it goes back to work.
 
 A roof also protects you: under a roof, the cold and heat of the weather reach you more weakly.
 
