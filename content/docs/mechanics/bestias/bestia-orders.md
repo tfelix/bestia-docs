@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Transport and Follow jobs, a builder filling its bag from its chest, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Follow job, guild storage as the end of a route, routes on the map, a builder filling its bag from its chest, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Orders
 
@@ -279,7 +279,8 @@ A finished site goes into the Diary and the report when you come back.
 
 ## Transport
 
-A carrier moves goods along a **route** from one chest to another. A route is set up in four lines:
+A carrier moves goods along a **route** from one chest to another. Both chests must be named on the map. A route is
+set up in four lines:
 
 | Line           | What you choose                                                                          |
 | -------------- | ---------------------------------------------------------------------------------------- |
@@ -292,11 +293,13 @@ A typical route runs from the mine to the base camp. The carrier waits at the mi
 there, carries it to the base camp, takes some bread for the way back, and returns. With _keep 10 Bread at From_, it
 also brings bread for the miner, so the miner never runs out.
 
-A route can be up to 512 tiles long. On long routes the carrier travels the roads like a traveller. The map shows each
-route as a line between its two chests.
+A route can be up to 512 tiles long. Beyond 32 tiles the carrier travels the roads like a traveller. The map shows each
+route as a line between its two chests. A carrier lives at the start of its route and waits there for the next load.
+Carrying costs stamina for each tile a load travels.
 
 A carrier can only put goods into guild storage, never take them out, and only if your guild rank lets you deposit.
-If _To_ is full, or the guild storage refuses it, the carrier stops and you get a notice.
+If _To_ is full, or the guild storage refuses it, the carrier stops and you get a notice. You also get one when a chest
+of the route is gone.
 
 A loaded carrier is worth robbing. If it falls on the way, its bag drops as loot like any other Bestia's.
 
