@@ -272,7 +272,7 @@ The IV is scaled by level, so it is nearly irrelevant on a fresh Lv. 1 hatchling
 
 Breeding can give the offspring up to **three inherited attacks** on top of the ~20 attacks its species learns naturally. Only the **father** passes attacks on; the mother decides the species.
 
-The player influences the outcome on three levels.
+The outcome is decided in three steps. The player steers the first and the third.
 
 ### 1. Season — which attacks are eligible
 
@@ -287,11 +287,11 @@ Only attacks whose learn level falls inside the current [Bestia season's](/docs/
 
 A season lasts one real-time month, and a Bestia knows about 20 attacks spread over Lv. 1 - 100, so a band typically leaves about **five** of the father's attacks eligible. Waiting for the right season is the coarse, free control.
 
-### 2. Priming — which eligible attacks are attempted
+### 2. Chance — which eligible attacks are attempted
 
-Up to three eligible attacks are drawn at random. These are the candidates.
-
-{{< alert context="warning" text="**Planned.** The player will be able to load up to three spell scrolls of eligible father attacks into the farm. Those become the candidates instead, and the scrolls are used up when breeding begins. Spell scrolls come from the Sage's [Spell Inscription](/docs/mechanics/master/scholar-tree/#skill-spell-inscription) skill, which does not exist in the game yet." />}}
+Up to three eligible attacks are drawn at random. These are the candidates. The player cannot pick them: spell scrolls
+play no part in breeding. An attack the offspring did not inherit can still be taught to it later from a scroll with
+[Spell Training](/docs/mechanics/master/scholar-tree/#skill-spell-training).
 
 ### 3. Investment — how likely each candidate is to land
 
