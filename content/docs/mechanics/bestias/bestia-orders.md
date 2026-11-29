@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Follow job, guild storage as the end of a route, routes on the map, a builder filling its bag from its chest, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Follow job, routes on the map, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Orders
 
@@ -298,6 +298,8 @@ route as a line between its two chests. A carrier lives at the start of its rout
 Carrying costs stamina for each tile a load travels.
 
 A carrier can only put goods into guild storage, never take them out, and only if your guild rank lets you deposit.
+It hands them to your guild's nearest steward, so your guild needs a steward and must have learned Guild Storage. A
+route to guild storage brings nothing back.
 If _To_ is full, or the guild storage refuses it, the carrier stops and you get a notice. You also get one when a chest
 of the route is gone.
 
