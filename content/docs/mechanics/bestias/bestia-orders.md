@@ -4,7 +4,7 @@ title: Bestia Orders
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Build, Transport and Follow jobs, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: the Transport and Follow jobs, a builder filling its bag from its chest, which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Orders
 
@@ -272,8 +272,10 @@ first. You pay a site's kit when you place it, as always, so a builder needs not
 in half the time, as two players do.
 
 When no site is left, it repairs your damaged structures in the area, where repairs are allowed: in a town, or on a
-stronghold's grounds. It pays the repair from its bag, and fills its bag from its chest first. When a site is finished,
-you get the _construction done_ notice.
+stronghold's grounds. It pays the repair from its bag, and fills its bag from its chest first. If it carries nothing a
+repair needs, it leaves that structure alone for 10 minutes. Repairing costs stamina like building, for you too.
+
+A finished site goes into the Diary and the report when you come back.
 
 ## Transport
 
