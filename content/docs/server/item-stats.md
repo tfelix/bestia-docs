@@ -14,8 +14,9 @@ The rules are on the [Forging](/docs/mechanics/items-crafting/crafting/#forging-
 | Pools                      | `StatPool`                                                                                  |
 | Item level formula         | `ItemLevel`                                                                                 |
 | Static stats and templates | `ItemStatCatalog`, filled from `items.yml` by `ItemImporterBootRunner`                      |
-| Rolling                    | `ItemStatRoller`, called by `CraftingService` when a forge succeeds                         |
+| Rolling                    | `ItemStatRoller`: forged copies, mob loot, treasure caches, relics, the sunken strongbox    |
 | Forge cap                  | `MasterCraftBonusService.rollCap`                                                           |
+| Loot cap                   | The killed mob's level, passed by `DeathSystem` to `MobLootSpawner`                         |
 | Applying to the wearer     | `EquipmentStatusContributor` and `StatBonusEquipmentScript`, during the status value recalc |
 
 # Static Data
@@ -81,11 +82,17 @@ An `ItemStatValue` names its stat as a string, so a new stat reaches an older cl
 breaking the message. Fixed stats are static data and are not sent. The client shows the stats in the item tooltip,
 with labels from `general.csv` (`ITEM_STAT_<NAME>`).
 
+# Rolls on the Ground
+
+A dropped item has no instance until someone picks it up, so its roll travels on the ground item
+(`GroundItemStack.roll`) and is saved and loaded with it. The copy made on pickup gets that roll.
+
+- **Mob loot** rolls when the mob dies, capped at the mob's level, so a stronger mob drops a better copy. Only an
+  item with `random-stats` rolls; everything else drops as the plain copy.
+- **A forged copy that does not fit** into the smith's inventory lands on the ground with the roll it was forged with.
+
 # Open Points
 
-- **Loot drops do not roll yet.** A dropped item has no instance until someone picks it up, so the bestia's level is
-  lost by then. The same is true for a forged copy that does not fit into the smith's inventory: it lands on the
-  ground and loses its roll. Both need the roll to travel on the ground item.
 - **The client does not know an item's fixed stats.** `syncItemDb` does not copy `stats` into the client's item
   database yet, so the tooltip only lists rolled stats.
 - **Base attack of forged weapons.** The iron sword has no `attack` yet, while the reference master assumes weapon

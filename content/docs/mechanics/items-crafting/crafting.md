@@ -570,8 +570,9 @@ That is 8 points, and its item level is 31.
 
 ### Loot
 
-Equipment that drops from a bestia will roll the same way, with the bestia's level as the cap. This is not built
-yet: today a dropped item has no per-copy state until someone picks it up.
+Equipment that drops from a bestia rolls the same way, with the bestia's level as the cap: a level 70 boss drops a
+better copy than a level 40 one. The roll is made when the bestia dies and lies on the ground with the item, so
+whoever picks it up gets that copy.
 
 ## Sockets and Essences
 
