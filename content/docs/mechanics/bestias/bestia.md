@@ -459,32 +459,49 @@ After the killing blow is delivered, the resulting pool is distributed among the
 
 ## Environment Interaction
 
-Experience is also earned by working with the world rather than fighting it:
+Experience is also earned by working with the world rather than fighting it. All of it is work and is paid by the time
+it took, see [Work Experience](#work-experience), except travelling and quests:
 
-| Activity                                                         | EXP gained                                                          |
-| :--------------------------------------------------------------- | :------------------------------------------------------------------ |
-| Travelling                                                       | `3` per km travelled                                                |
-| Gathering a resource (mining, lumberjacking, herbalism, fishing) | `2 * resource_level + 5`                                            |
-| Crafting an item (forging, brewing, transmuting, …)              | by the time the craft took, see [Work Experience](#work-experience) |
-| Constructing a structure                                         | `3 * item_level + 10`                                               |
-| Destroying another master's structure                            | by a quarter of its build time, see [Where to Build](/docs/mechanics/towns-trade/where-to-build/#clearing-away-structures) |
+| Activity                                                            | Pace   | Effort that is paid                                       |
+| :------------------------------------------------------------------ | :----- | :-------------------------------------------------------- |
+| Crafting an item (forging, brewing, cooking, transmuting, …)        | `0.75` | the time the craft took                                   |
+| Constructing a structure, a temple or a citadel                     | `0.75` | each builder's own seconds of work on the site            |
+| Clearing away another master's structure                          | `0.75` | a quarter of its build time, see [Where to Build](/docs/mechanics/towns-trade/where-to-build/#clearing-away-structures) |
+| Charting land with [Cartography](/docs/mechanics/master/survival-tree/) | `0.75` | `10` minutes for a chart drawn at a theodolite         |
+| Gathering a herb, crystal, stick or stone, or the logs of a tree    | `0.5`  | `10 s` per unit                                           |
+| Mining an ore block                                                 | `0.5`  | `20 s` per block, the time a swing spends on it           |
+| Landing a catch, see [Fishing](/docs/mechanics/items-crafting/fishing/) | `0.5`  | `12 s` per catch, junk included                        |
+| Travelling                                                          | —      | `3` EXP per km walked, at every level                     |
+| Finishing a quest of the world                                      | —      | `15` minutes of fighting at its suggested level, at most `35 %` of that level |
 
-Gathering sits at about half of `4 * lv + 5`, the base experience for defeating a Bestia of the same level.
+Gathering pays a Master and a Bestia alike, each at its own level. A resource below the gatherer's level is worth less
+of its effort, `(resource_lv + 5) / (lv + 5)`, so a Lv. 50 Master picking Lv. 1 herbs earns about a ninth of what a
+herb of its own level pays. At Lv. 50 an own-level herb pays `41` EXP, an ore block `82`, a felled tree with four logs
+and two resin `246`.
 
-Travel experience is deliberately tiny: at Lv. 50 a single level would take about 45,000 km on foot. It is a top-up for players who are out exploring anyway, never a progression route of its own.
+A chart is paid when it is collected from the theodolite. At Lv. 50 that is `3,690` EXP, about `3 %` of the level.
+
+Travel experience is deliberately tiny and does not grow with the level: at Lv. 50 a single level would take about
+45,000 km on foot. It is a top-up for players who are out exploring anyway, never a progression route of its own. It is
+read from where the Master or Bestia stands every few seconds, so a teleport, warp or respawn pays nothing.
+
+Handing materials to a temple site pays rank in the Order, not experience: the building does.
+
+Every one of these pays its guild tax like a kill, see [Guild Tax](/docs/mechanics/society/party-guild/#tax-and-guild-experience).
 
 ### Work Experience
 
-A Master who crafts earns experience for **successful** crafts, so a job-focused playstyle levels without fighting. What pays is not the cast of a skill but the _time the work took_, counted in effort seconds. The cast of a crafting skill only opens the crafting window, and a skill with no cooldown could be cast endlessly, so neither mana, nor skill rank, nor the number of casts count.
+A Master who works earns experience for **successful** work, so a job-focused playstyle levels without fighting. What pays is not the cast of a skill but the _time the work took_, counted in effort seconds. The cast of a crafting skill only opens the crafting window, and a skill with no cooldown could be cast endlessly, so neither mana, nor skill rank, nor the number of casts count.
 
-An effort second is paid like a second of fighting, times a `pace` of `0.75`:
+An effort second is paid like a second of fighting, times a `pace` of `0.75` for crafting, building and charting and
+`0.5` for gathering:
 
 <!-- prettier-ignore -->
 {{< katex display >}}
-exp_{work} = 0.75 \cdot effort \cdot \frac{4 \cdot lv + 5}{25\,\text{s}}
+exp_{work} = pace \cdot effort \cdot \frac{4 \cdot lv + 5}{25\,\text{s}}
 {{< /katex >}}
 
-Equivalently, an action pays `0.75 * effort / t(lv)` of the level (see [The Level Curve](#the-level-curve)), so the **share of a level one action pays falls as the level rises**. Gear takes `1.2 * item_level^2` seconds to craft. Crafting an item of your own level pays:
+Equivalently, an action pays `pace * effort / t(lv)` of the level (see [The Level Curve](#the-level-curve)), so the **share of a level one action pays falls as the level rises**. Gear takes `1.2 * item_level^2` seconds to craft. Crafting an item of your own level pays:
 
 | Master Lv. | Craft time |     EXP | Share of the level | Crafts per level |
 | ---------: | ---------: | ------: | -----------------: | ---------------: |
@@ -496,14 +513,14 @@ Equivalently, an action pays `0.75 * effort / t(lv)` of the level (see [The Leve
 
 Four rules keep it honest:
 
-- **Only the work counts.** A craft pays for its own time, capped at what an item five levels above the Master takes, so reaching far above your level does not pay as if it had been worked. A trivial craft at a high level is worth next to nothing. A single payout is never more than `35 %` of a level.
-- **Only success pays.** A failed craft has already cost its materials and pays nothing.
-- **One effort second per second.** Every Master has an _effort bank_ that fills one second per real second, up to one hour, online or off. Every payout draws from it, so no number of stations or skills can beat the curve, and logging out and in does not refill it. Even a Master who does nothing but work reaches `75 %` of a fighter at the very best; walking, gathering materials and trading make it less.
-- **The Master plays.** The work of a Bestia at a station counts for its Master, and only while that Master is in the world. Work finished while the Master is offline pays nothing.
+- **Only the work counts.** An action pays for its own time, capped at what an item five levels above the worker takes to craft, so reaching far above your level does not pay as if it had been worked. A trivial craft at a high level is worth next to nothing. A single payout is never more than `35 %` of a level.
+- **Only success pays.** A failed craft has already cost its materials and pays nothing; a missed catch or a survey game lost pays nothing either.
+- **One effort second per second.** Every Master has an _effort bank_ that fills one second per real second, up to one hour, online or off. Every payout draws from it, the work of the Master's Bestias included, so no number of stations, sites, skills or Bestias can beat the curve, and logging out and in does not refill it. Even a Master who does nothing but craft reaches `75 %` of a fighter at the very best, one who only gathers `50 %`; walking and trading make it less.
+- **The Master plays.** Work done by a Bestia counts only while its Master is in the world. Work at a station or a construction site is paid to the Master; a Bestia that gathers levels itself, from its Master's bank. Work finished while the Master is offline pays nothing.
 
 The guild tax applies to work experience as it does to kills; a party does not share it.
 
-{{< alert context="info" text="Crafting and [clearing away other masters' structures](/docs/mechanics/towns-trade/where-to-build/#clearing-away-structures) are the only sources of work experience today. Support skills that land on a player who needed them (healing or curing someone else, buffing someone who lacked it) and Master gathering are meant to follow, on the same curve. Fighting skills, self-only buffs, movement and detection skills and the like never pay: they have no work product and are too cheap to repeat." />}}
+{{< alert context="info" text="Support skills used in a fight (healing, curing, buffing) pay through the party: a party in Even share splits the kill among its members near it, see [Parties](/docs/mechanics/society/party-guild/#sharing-experience). Fighting skills, self-only buffs, movement and detection skills and the like never pay on their own: they have no work product and are too cheap to repeat." />}}
 
 ## Death Penalty
 

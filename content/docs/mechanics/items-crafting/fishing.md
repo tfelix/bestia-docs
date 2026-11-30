@@ -24,7 +24,7 @@ the land around it, the weather and the hour decide which fish are there.
 Only water too deep to wade holds fish. A strike before the bite only pulls the line in empty. Walking, attacking,
 using a skill, crafting or putting the rod away reels the line in, and the cast is lost.
 
-A catch gives the master gathering experience of `2 * catch level + 5`, the same as any other
+A catch gives the master gathering experience for `12 s` of work, drawn from its effort bank like any other
 [gathering](/docs/mechanics/bestias/bestia/#environment-interaction). Junk counts too.
 
 The wait gets shorter with the [Faster Bite](/docs/mechanics/items-crafting/essences/) essence, with bait and with a

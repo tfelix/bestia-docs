@@ -210,8 +210,8 @@ Your Master is doing nothing while you are away. Your Bestia need not be.
 
 The [postal system](/docs/mechanics/towns-trade/postal/#carrying-the-mail) already lets players send their Bestia to
 carry the mail instead of leaving it to the coach, and a Bestia already earns
-[experience for ordinary work](/docs/mechanics/bestias/bestia/#environment-interaction) — `3` per km travelled,
-`2 * resource_level + 5` per unit gathered, at roughly half the rate of fighting. Standing Orders are how
+[experience for ordinary work](/docs/mechanics/bestias/bestia/#environment-interaction) — `3` per km travelled, and
+for what it gathers at half the rate of fighting, while its master plays. Standing Orders are how
 you set that going from the app:
 
 - **Run a route.** Assign an idle Bestia to a postal run, and it earns the courier's cut that would

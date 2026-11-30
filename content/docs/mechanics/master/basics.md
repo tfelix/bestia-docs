@@ -61,13 +61,15 @@ but not its equipment.
 
 # Skill Experience
 
-A master does not have to fight to level. A successful craft pays experience for the time it took, on the same curve that fighting levels on, at no more than `75 %` of a fighter's pace; the formulas, the effort bank and a table per level are under [Work Experience](/docs/mechanics/bestias/bestia/#work-experience). Not every skill is meant to pay, because what pays is a work product that took time, never a cast that can simply be repeated:
+A master does not have to fight to level. A successful craft, a structure built, a chart drawn or a resource gathered pays experience for the time it took, on the same curve that fighting levels on, at no more than `75 %` of a fighter's pace (`50 %` for gathering); the formulas, the effort bank and a table per level are under [Work Experience](/docs/mechanics/bestias/bestia/#work-experience). Not every skill is meant to pay, because what pays is a work product that took time, never a cast that can simply be repeated:
 
 | Skills                                                                                                           | Experience                                      |
 | :--------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
 | Everything that crafts: Cooking, Carpentry, Ore Refinement, Forge Weapon and Armor, Alchemy, Equipment Repair, … | Pays on success, by the time the craft took     |
-| Healing, curing and buffing another player who needed it (Heal, First Aid, Blessing, …)                          | Planned, on the same curve                      |
-| Gathering with a master skill (Mining, Lumberjack, Herbalism)                                                    | Planned, on the same curve                      |
+| Building a structure at a construction site                                                                     | Pays for each second of work on the site        |
+| Cartography                                                                                                      | Pays for the chart once it is collected         |
+| Gathering: Mining, Lumberjack, Herbalism, Fishing and picking up what lies about                                 | Pays per unit gathered, at the gathering pace   |
+| Healing, curing and buffing (Heal, First Aid, Blessing, …)                                                       | Never on their own. A party shares the kill     |
 | Attacks and debuffs                                                                                              | Never. Kills pay                                |
 | Self-only buffs, Hide, Cloak, Sprint, Teleport and the other movement skills                                     | Never. No work product, and too cheap to repeat |
 | Senses and detection such as Sense, Magic Sense, Ruwach and Observation                                          | Never                                           |
