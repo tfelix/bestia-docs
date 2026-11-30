@@ -2680,7 +2680,7 @@
   type: Etc
   categories: [material]
   weight: 0.02
-  item_level: 30
+  item_level: 40
   material: Crystal
   value: 600
   description: |
@@ -2691,7 +2691,7 @@
   type: Etc
   categories: [material, drop]
   weight: 0.02
-  item_level: 15
+  item_level: 20
   material: Crystal
   value: 300
   description: |
@@ -2745,7 +2745,7 @@
   type: Etc
   categories: [material]
   weight: 0.02
-  item_level: 30
+  item_level: 60
   material: Crystal
   value: 1200
   description: |
@@ -3174,7 +3174,7 @@
   description: |
     A sheet of pressed reed paper.
 - id: mana_ink
-  name: Mana Ink
+  name: Shimmering Ink
   game_id: 235
   type: Etc
   categories: [material]
@@ -11943,3 +11943,90 @@
     An iron box crusted with barnacles, hauled up from the bottom on a line by sheer luck. Something rattles inside.
 
     What it holds was sealed in when it came up, so a box keeps its contents whoever opens it.
+- id: citadel_banishment_scroll
+  name: Banished from the Citadel
+  game_id: 798
+  type: Usable
+  categories: [consumable, drop]
+  weight: 0.1
+  item_level: 60
+  material: Paper
+  description: |
+    A scroll sealed in black wax: the rite of Banished from the Citadel.
+
+    Read it while you wear the Sigil of Redemption, and your Order lets you go. The sigil is spent. For a long time afterwards, you are unsworn: your attributes are halved, and no Order takes you.
+  value: 174
+- id: temple_cornerstone
+  name: Temple Cornerstone
+  game_id: 799
+  type: Usable
+  categories: [consumable]
+  weight: 20.0
+  item_level: 40
+  material: Stone
+  description: |
+    A dressed block of stone, cut with your Order's sign. An Envoy of your Order gives it to you for free.
+
+    Put it down in the wild, and your Order can raise a temple there: one per Order in each province, never in a start province, and away from towns and other temples.
+  value: 45
+- id: citadel_cornerstone
+  name: Citadel Cornerstone
+  game_id: 800
+  type: Usable
+  categories: [consumable]
+  weight: 20.0
+  item_level: 60
+  material: Stone
+  description: |
+    A great block of stone, carved with your Order's sign on every face. An Envoy gives it to a high-ranking member once three of the Order's temples stand.
+
+    Put it down in the wild, and your Order can raise its one citadel there. It is built like a temple, with far more material. While it stands, the Order's rank-4 skills work.
+  value: 174
+- id: blackstar_crystal
+  name: Blackstar Crystal
+  game_id: 801
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 80
+  material: Crystal
+  description: |
+    A mana crystal so dark it seems to drink the light, with a single cold spark turning deep inside it.
+  value: 9720
+- id: crystal_of_eternity
+  name: Crystal of Eternity
+  game_id: 802
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 100
+  material: Crystal
+  description: |
+    A clear crystal with a slow golden pulse, like a heartbeat that has never once missed.
+
+    The Order of Eternity holds that a ward emptied at the right moment leaves one behind.
+  value: 2603
+- id: primordial_riftborn_crystal
+  name: Primordial Riftborn Crystal
+  game_id: 803
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 120
+  material: Crystal
+  description: |
+    A splinter of the mana that was here before the world. Its colour will not hold still, and it hums against the palm.
+  value: 10073
+- id: crystal_grinder
+  name: Crystal Grinder
+  game_id: 804
+  type: Usable
+  categories: [consumable]
+  weight: 0.2
+  item_level: 1
+  material: Stone
+  description: |
+    A small stone mortar with a rough pestle, good for one crystal.
+
+    Use it to grind a Mana Crystal from your bag into three Mana Dust. The grinder wears out doing it.
+  value: 12
