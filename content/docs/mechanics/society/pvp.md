@@ -1,7 +1,7 @@
 ---
 weight: 1000
 title: PvP & Honor
-description: "How honor and reputation shape player conflict in Bestia: NPC memory, penalties for griefing, protected and war zones, and redemption at the Shrines of Judgement."
+description: "How honor and reputation shape player conflict in Bestia: NPC memory, penalties for griefing, protected and war zones, and redemption at the Shrines of Atonement."
 ---
 
 In Bestia, players can perform malicious actions that negatively impact others. This is by design, but there are incentives to discourage such behavior, especially to protect low-level players from griefing. Players who maintain good behavior and increase their honor level will receive rewards. Conversely, those with negative honor will gain a bad reputation and face repercussions, potentially becoming targets for player-initiated hunts.
@@ -169,15 +169,26 @@ Everything else follows the normal rules. A Master who is not sworn gets no spec
 
 War zones never appear in a [Protected Zone](#protected-zones).
 
-# Shrines of Judgement
+# Shrines of Atonement
 
 <figure class="figure d-block my-4">
-  <a href="/images/artwork/judgement-shrine.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/judgement-shrine.jpg" alt="Concept art: a Shrine of Judgement above a warded valley" loading="lazy"></a>
-  <figcaption class="figure-caption">A Shrine of Judgement above a warded valley</figcaption>
+  <a href="/images/artwork/atonement-shrine.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/atonement-shrine.jpg" alt="Concept art: a Shrine of Atonement above a warded valley" loading="lazy"></a>
+  <figcaption class="figure-caption">A Shrine of Atonement above a warded valley</figcaption>
 </figure>
 
-There are 5 shrines in each game world incarnation where a player can make a sacrifice to restore a reputation that has fallen below the **persecution threshold** — the point at which a player's global honor is so low that NPCs, and other players, actively hunt them.
+Each world has **4 Shrines of Atonement**. They stand as far from every settlement as the land allows, at least 20 km from each other, on dry high ground. Every map shows them, at every zoom.
 
-The sacrifice is costly and usually very painful, scaling with how far the reputation has fallen. Even once it has been made, the effect is not instant: it can take several days before news of the atonement spreads and the player's standing recovers across the world.
+A Master whose global honor has fallen below **-60** is **persecuted**. Only a persecuted Master may atone; smaller debts heal with time and good deeds. The sacrifice has two parts, and both grow with the honor owed (how far global honor is below 0):
 
-{{< alert context="warning" text="This section needs a rework. The exact persecution threshold, the cost of a sacrifice, and how much reputation it restores are not yet defined." />}}
+- **Coins:** `1,000` for every point owed. They go back to the world reserve, see [Nothing is burned](/docs/server/money-supply/#nothing-is-burned).
+- **A bestia:** one of the Master's own bestias, of level `owed ÷ 2` or more (at most `80`). It may be out in the world or in storage, but not the one the player is driving. It is gone for good.
+
+Each further atonement of the same Master in the same world **doubles** both: the coins and the level the bestia needs (still at most `80`).
+
+The effect is immediate, an intervention of the gods:
+
+- Global honor rises to `0`. What the Master earned before stays earned.
+- Every settlement and every townsperson forgets the Master, also a town that swore never to forget.
+- The Dishonored and Thief marks end.
+
+A Master clicks the shrine to see the price and picks the bestia to offer.
