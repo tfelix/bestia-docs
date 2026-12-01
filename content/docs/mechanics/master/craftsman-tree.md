@@ -290,22 +290,67 @@ graph TD
 <br>
 {{< skill name="Mana Harvester" maxLevel="10"
     type="Active" manaCost="19" castTime="10s" cooldown="30s" range="2" target="Ground"
-    description="Build and operate Mana Harvesters which channel mana from the environment into raw crystals - the source of magic for many use cases. Yield follows the local [mana density](/docs/mechanics/world/environment/#mana-concentration), and harvesting lowers it, so where a harvester stands matters as much as its rank." >}}
+    description="Build and run Mana Harvesters, which grow mana crystals out of mana dust and the mana in the air around them. The richer the land in [mana](/docs/mechanics/world/environment/#mana-concentration), the faster they grow, and every crystal takes its mana out of the land." >}}
 
-Level 1 enables you to place a Mana Harvester.
+The cast opens the crafting window on the {{< item "mana_harvester_kit" >}}: 4 Copper Ingots, 2 Glass and 2 Mana
+Crystals. The kit goes down anywhere, in the wild as well as in a town. Click the finished harvester to open its
+window. Only you can open it, but anyone can knock it down.
 
-| Lv. | Harvesting Time Reduction | Crystal Yield | Total Active Harvesters |
-| --- | ------------------------- | ------------- | ----------------------- |
-| 1   | 5%                        | +3%           | 1                       |
-| 2   | 10%                       | +6%           | 1                       |
-| 3   | 15%                       | +9%           | 1                       |
-| 4   | 20%                       | +12%          | 2                       |
-| 5   | 25%                       | +15%          | 2                       |
-| 6   | 30%                       | +18%          | 2                       |
-| 7   | 35%                       | +21%          | 3                       |
-| 8   | 40%                       | +24%          | 3                       |
-| 9   | 45%                       | +27%          | 3                       |
-| 10  | 50%                       | +30%          | 4                       |
+**Load it with dust.** A harvester holds up to 20 {{< item "mana_essence" >}}, {{< item "pure_mana_essence" >}} or
+{{< item "mana_concentrate" >}}, one kind at a time, and each crystal uses one. It keeps growing while you are away or
+logged out. Its tray holds 20 crystals, and a full tray stops it until you take some out. The
+[Companion App](/docs/mechanics/companion-app/) shows how far each of your harvesters has got.
+
+**The mana sets the time.** Only the mana in the air decides how long one crystal takes, and there is no cap:
+
+| Mana density | Where                | One crystal   |
+| ------------ | -------------------- | ------------- |
+| 0.10         | most new land        | about 8 h     |
+| 0.30         |                      | about 1 h     |
+| 0.65         | the best start land  | about 15 min  |
+| 1.0          | a full field         | about 7 min   |
+| 3.0          | close to a Wound     | about 1 min   |
+
+That is `10 s + 400 s / density^1.86`, and the skill cuts it further, see the table below. Below a density of 0.02
+there is nothing to draw, and the harvester stands still.
+
+**The skill sets the crystal.** Every crystal starts as a {{< item "mana_crystal" >}} and climbs the ladder one step at
+a time: {{< item "blue_mana_crystal" >}}, {{< item "yellow_mana_crystal" >}}, {{< item "red_mana_crystal" >}},
+{{< item "blackstar_crystal" >}}, {{< item "crystal_of_eternity" >}}. Each step succeeds with
+
+```text
+15% + 2.5% per skill level + 25% x density (up to 1.0)
+    + 5% for Pure Mana Essence, + 10% for Mana Concentrate
+```
+
+and it never climbs past the highest crystal your level allows. A harvester at level 10 on a full field (density 1.0
+or more) also has a 0.15% chance per crystal of a {{< item "primordial_riftborn_crystal" >}}, the rarest crystal there
+is. Nothing else grows one.
+
+For example, at level 10 on a full field with Mana Essence each step succeeds 65% of the time: 65% of the crystals are
+Blue or better, 42% Yellow or better, 27% Red or better, 18% Blackstar or better and 12% Crystals of Eternity.
+
+**It drains the land.** Each crystal takes its mana out of the land around the harvester: a Mana Crystal the least,
+every tier above twice as much. One harvester running all day on rich land lowers its surroundings by about a tenth,
+and several in one valley drain it clearly. That is one of the ways players hold back
+[rifts](/docs/mechanics/world/world-events/#rifts). A harvester that is knocked down shatters the crystals in its tray
+and the one growing, and their mana goes back into the land where it stood. The dust is lost.
+
+| Lv. | Time Reduction | Second Crystal | Highest Crystal         | Harvesters |
+| --- | -------------- | -------------- | ----------------------- | ---------- |
+| 1   | 5%             | 3%             | Blue                    | 1          |
+| 2   | 10%            | 6%             | Blue                    | 1          |
+| 3   | 15%            | 9%             | Yellow                  | 1          |
+| 4   | 20%            | 12%            | Yellow                  | 2          |
+| 5   | 25%            | 15%            | Red                     | 2          |
+| 6   | 30%            | 18%            | Red                     | 2          |
+| 7   | 35%            | 21%            | Blackstar               | 3          |
+| 8   | 40%            | 24%            | Blackstar               | 3          |
+| 9   | 45%            | 27%            | Crystal of Eternity     | 3          |
+| 10  | 50%            | 30%            | Crystal of Eternity     | 4          |
+
+**Second Crystal** is the chance that a crystal comes out twice. **Harvesters** is how many you may run at once; one
+still being built counts.
 
 {{< /skill >}}
 

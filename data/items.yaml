@@ -11951,11 +11951,11 @@
   weight: 0.1
   item_level: 60
   material: Paper
+  value: 174
   description: |
     A scroll sealed in black wax: the rite of Banished from the Citadel.
 
     Read it while you wear the Sigil of Redemption, and your Order lets you go. The sigil is spent. For a long time afterwards, you are unsworn: your attributes are halved, and no Order takes you.
-  value: 174
 - id: temple_cornerstone
   name: Temple Cornerstone
   game_id: 799
@@ -11964,11 +11964,11 @@
   weight: 20.0
   item_level: 40
   material: Stone
+  value: 45
   description: |
     A dressed block of stone, cut with your Order's sign. An Envoy of your Order gives it to you for free.
 
     Put it down in the wild, and your Order can raise a temple there: one per Order in each province, never in a start province, and away from towns and other temples.
-  value: 45
 - id: citadel_cornerstone
   name: Citadel Cornerstone
   game_id: 800
@@ -11977,11 +11977,11 @@
   weight: 20.0
   item_level: 60
   material: Stone
+  value: 174
   description: |
     A great block of stone, carved with your Order's sign on every face. An Envoy gives it to a high-ranking member once three of the Order's temples stand.
 
     Put it down in the wild, and your Order can raise its one citadel there. It is built like a temple, with far more material. While it stands, the Order's rank-4 skills work.
-  value: 174
 - id: blackstar_crystal
   name: Blackstar Crystal
   game_id: 801
@@ -11990,9 +11990,9 @@
   weight: 0.02
   item_level: 80
   material: Crystal
+  value: 9720
   description: |
     A mana crystal so dark it seems to drink the light, with a single cold spark turning deep inside it.
-  value: 9720
 - id: crystal_of_eternity
   name: Crystal of Eternity
   game_id: 802
@@ -12001,11 +12001,11 @@
   weight: 0.02
   item_level: 100
   material: Crystal
+  value: 2603
   description: |
     A clear crystal with a slow golden pulse, like a heartbeat that has never once missed.
 
     The Order of Eternity holds that a ward emptied at the right moment leaves one behind.
-  value: 2603
 - id: primordial_riftborn_crystal
   name: Primordial Riftborn Crystal
   game_id: 803
@@ -12014,9 +12014,9 @@
   weight: 0.02
   item_level: 120
   material: Crystal
+  value: 10073
   description: |
     A splinter of the mana that was here before the world. Its colour will not hold still, and it hums against the palm.
-  value: 10073
 - id: crystal_grinder
   name: Crystal Grinder
   game_id: 804
@@ -12025,8 +12025,21 @@
   weight: 0.2
   item_level: 1
   material: Stone
+  value: 12
   description: |
     A small stone mortar with a rough pestle, good for one crystal.
 
     Use it to grind a Mana Crystal from your bag into three Mana Dust. The grinder wears out doing it.
-  value: 12
+- id: mana_harvester_kit
+  name: Mana Harvester Kit
+  game_id: 805
+  type: Usable
+  categories: [station]
+  weight: 8.0
+  item_level: 1
+  material: Metal
+  description: |
+    Copper coils, a stoppered glass vessel and a squat stone foot, packed in straw.
+
+    Set it down and it becomes a Mana Harvester: load it with mana dust, and it grows mana crystals out of the mana in the air around it.
+  value: 194
