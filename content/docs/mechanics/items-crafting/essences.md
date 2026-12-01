@@ -38,13 +38,16 @@ Every etching starts with a Bestia [locked into a Carving Table](#locking-a-best
 that table picks a cut gem and one of the locked Bestias, and casts Runic Etching. The success chance is the one in
 the [skill table](/docs/mechanics/master/craftsman-tree/#skill-runic-etching).
 
+The two highest gems burn a mana crystal with them: a Pyrelith takes a {{< item "red_mana_crystal" >}} and a Diamond a
+{{< item "blackstar_crystal" >}}. The crystal is spent when the etching starts, like the gem.
+
 The etching takes the [craft duration](/docs/mechanics/items-crafting/crafting/#craft-duration) of the Bestia's level,
 `1.2 · L²` seconds: under a minute for a Lv 6 boar, about 34 minutes at Lv 41, two hours at Lv 81 and four hours for
 a Lv 110 boss. Master Craftsman shortens it like any craft. Once it starts, it runs on its own. The Artificer may
 leave, and the success chance is fixed at the start.
 
 - **Success:** the Bestia is gone. The **Essence Gem** of that species goes to the Bestia's owner by post.
-- **Failure:** the gem shatters. The owner gets a letter. The Bestia stays locked in and can try again with a new
+- **Failure:** the gem shatters, and the crystal is spent too. The owner gets a letter. The Bestia stays locked in and can try again with a new
   gem.
 
 <figure class="figure d-block my-4">
@@ -54,7 +57,8 @@ leave, and the success chance is fixed at the start.
 
 So a Bestia is only used up when it really becomes an essence. The price of bad luck is the gem.
 
-The Artificer can call their etching off at any time. The cut gem then comes back to them by post.
+The Artificer can call their etching off at any time. The cut gem, and the crystal if any, then come back to them by
+post.
 
 ## Locking a Bestia into the Table
 

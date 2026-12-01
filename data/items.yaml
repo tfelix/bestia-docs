@@ -9620,7 +9620,7 @@
   type: Usable
   categories: [consumable]
   weight: 2.0
-  item_level: 60
+  item_level: 80
   material: Metal
   value: 3000
   description: |
@@ -12038,8 +12038,107 @@
   weight: 8.0
   item_level: 1
   material: Metal
+  value: 194
   description: |
     Copper coils, a stoppered glass vessel and a squat stone foot, packed in straw.
 
     Set it down and it becomes a Mana Harvester: load it with mana dust, and it grows mana crystals out of the mana in the air around it.
-  value: 194
+- id: blue_trap_core
+  name: Blue Trap Core
+  game_id: 806
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 20
+  material: Crystal
+  description: |
+    A Blue mana crystal ground to a bead and caged in copper wire. Squeeze the cage and it hums.
+  value: 398
+- id: red_trap_core
+  name: Red Trap Core
+  game_id: 807
+  type: Etc
+  categories: [material]
+  weight: 0.25
+  item_level: 60
+  material: Crystal
+  description: |
+    A Red mana crystal in a double cage of copper. It is warm to hold and pulls faintly at anything alive.
+  value: 1517
+- id: blackstar_trap_core
+  name: Blackstar Trap Core
+  game_id: 808
+  type: Etc
+  categories: [material]
+  weight: 0.3
+  item_level: 80
+  material: Crystal
+  description: |
+    A Blackstar crystal held in three copper cages, one inside the other. Even the inner cage seems to lean towards it.
+  value: 11779
+- id: blue_altar_focus
+  name: Blue Altar Focus
+  game_id: 809
+  type: Etc
+  categories: [material]
+  weight: 0.1
+  item_level: 20
+  material: Crystal
+  description: |
+    Two Blue crystals ground into one lens and set in clear glass. Light passing through it comes out cooler.
+  value: 736
+- id: yellow_altar_focus
+  name: Yellow Altar Focus
+  game_id: 810
+  type: Etc
+  categories: [material]
+  weight: 0.12
+  item_level: 40
+  material: Crystal
+  description: |
+    A lens of Yellow crystal in a silver ring. It throws a little warm light of its own in the dark.
+  value: 6240
+- id: red_altar_focus
+  name: Red Altar Focus
+  game_id: 811
+  type: Etc
+  categories: [material]
+  weight: 0.14
+  item_level: 60
+  material: Crystal
+  description: |
+    A lens of Red crystal set in gold. Look through it long enough and everything takes on the colour of embers.
+  value: 26880
+- id: blackstar_altar_focus
+  name: Blackstar Altar Focus
+  game_id: 812
+  type: Etc
+  categories: [material]
+  weight: 0.14
+  item_level: 80
+  material: Crystal
+  description: |
+    A lens of Blackstar crystal in a thin mithril ring. Through it, the stars look closer than they should.
+  value: 37733
+- id: eternity_altar_focus
+  name: Eternity Altar Focus
+  game_id: 813
+  type: Etc
+  categories: [material]
+  weight: 0.15
+  item_level: 100
+  material: Crystal
+  description: |
+    A Crystal of Eternity cut into a lens and ringed in mithril. It is never warm and never cold, whatever the weather.
+  value: 17528
+- id: riftborn_altar_focus
+  name: Riftborn Altar Focus
+  game_id: 814
+  type: Etc
+  categories: [material]
+  weight: 0.15
+  item_level: 120
+  material: Crystal
+  description: |
+    A Primordial Riftborn shard fused to a Crystal of Eternity, the only thing that holds it still. Its edges blur if you stare at them.
+  value: 15211

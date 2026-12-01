@@ -175,11 +175,21 @@ does not wait for a grown tree nearby the way a stump left alone does.
 
 {{< skill name="Trapping" maxLevel="5"
     type="Passive"
-    description="Knowing where to set a trap, how to bait it and when to spring it. Mana dust and patience do the rest." >}}
+    description="Knowing where to set a trap, how to bait it and when to spring it. A mana crystal and patience do the rest." >}}
 
 Raises the catch chance of every [Bestia trap](/docs/mechanics/bestias/bestia/#catching-bestias) the master throws. Anyone can
-throw a Bestia trap; this skill only makes it hold better. The traps themselves are made with
-[Carpentry](/docs/mechanics/master/craftsman-tree/#skill-carpentry).
+throw a Bestia trap; this skill makes it hold better, and lets the master build traps at a Workbench.
+
+The plain trap is known from Lv. 1. The three stronger ones are [discovered](/docs/mechanics/items-crafting/crafting/#discovery-learning-a-blueprint),
+and each is built around a trap core a [Manaflow Expert](/docs/mechanics/master/craftsman-tree/#skill-manaflow-expert)
+shapes from a mana crystal.
+
+| Trap                       | Ingredients                                                                                                  | Lv. |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ | --- |
+| {{< item "bestia_trap" >}} | 2 × {{< item "plank" >}}, 1 × {{< item "mana_crystal" >}}                                                    | 1   |
+| {{< item "super_trap" >}}  | 1 × {{< item "blue_trap_core" >}}, 2 × {{< item "bronze_ingot" >}}, 2 × {{< item "plank" >}}                 | 2   |
+| {{< item "mega_trap" >}}   | 2 × {{< item "steel_ingot" >}}, 1 × {{< item "silver_ingot" >}}, 1 × {{< item "red_trap_core" >}}            | 3   |
+| {{< item "master_trap" >}} | 2 × {{< item "blackiron_ingot" >}}, 1 × {{< item "mithril_ingot" >}}, 1 × {{< item "blackstar_trap_core" >}} | 4   |
 
 | Lv. | Catch Chance |
 | --- | ------------ |

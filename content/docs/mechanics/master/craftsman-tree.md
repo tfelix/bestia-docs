@@ -355,22 +355,43 @@ still being built counts.
 {{< /skill >}}
 
 {{< skill name="Manaflow Expert" maxLevel="5" requires="Mana Harvester Lv. 3"
-    type="Active" manaCost="22" castTime="10s" cooldown="0s" range="2" target="Crystal Lathe"
-    description="Refine the raw and unstable mana crystals harvested by a Mana Harvester into the finest arcane raw materials used to build powerful magic artifacts. The Crystal Lathe is for mana crystals only - a Miner's [Gem Cutting](/docs/mechanics/master/survival-tree/#skill-gem-cutting) handles ordinary gemstones." >}}
-Level 1 enables you to place a Crystal Lathe. The cast only places the lathe or opens its recipes. The refining itself
-takes the [craft duration](/docs/mechanics/items-crafting/crafting/#craft-duration) of the crystal's item level.
+    type="Active" manaCost="22" castTime="10s" cooldown="0s" range="2" target="Gem Cut Station"
+    description="Shapes mana crystals into the parts magic is built from: trap cores for the stronger Bestia traps, Altar Foci for the Magic Artisan, and the runes Teleport and Warp Portal burn." >}}
+The shaping is done at a Gem Cut Station, the same one a Miner's
+[Gem Cutting](/docs/mechanics/master/survival-tree/#skill-gem-cutting) uses. The cast opens its recipes there. No part is
+known from the start: every one is [discovered](/docs/mechanics/items-crafting/crafting/#discovery-learning-a-blueprint) from the crystals and
+metals it is made of.
 
-| Lv. | Success Chance | Max Crystal Level |
-| --- | -------------- | ----------------- |
-| 1   | +4%            | 20                |
-| 2   | +8%            | 40                |
-| 3   | +12%           | 60                |
-| 4   | +16%           | 80                |
-| 5   | +20%           | 100+              |
+A rank shapes crystals up to one tier above it. The parts of a higher crystal stay out of the list until the rank is
+reached.
 
-A crystal above your max crystal level cannot be refined.
+| Lv. | Success Chance | Highest Crystal                                                         |
+| --- | -------------- | ----------------------------------------------------------------------- |
+| 1   | +4%            | {{< item "blue_mana_crystal" >}}                                        |
+| 2   | +8%            | {{< item "yellow_mana_crystal" >}}                                      |
+| 3   | +12%           | {{< item "red_mana_crystal" >}}                                         |
+| 4   | +16%           | {{< item "blackstar_crystal" >}}                                        |
+| 5   | +20%           | {{< item "crystal_of_eternity" >}}, {{< item "primordial_riftborn_crystal" >}} |
+
+| Part                                 | Ingredients                                                                  | Lv. | Base Chance |
+| ------------------------------------ | ---------------------------------------------------------------------------- | --- | ----------- |
+| {{< item "blue_trap_core" >}}        | 1 × {{< item "blue_mana_crystal" >}}, 1 × {{< item "copper_ingot" >}}        | 1   | 85%         |
+| {{< item "red_trap_core" >}}         | 1 × {{< item "red_mana_crystal" >}}, 2 × {{< item "copper_ingot" >}}         | 3   | 65%         |
+| {{< item "blackstar_trap_core" >}}   | 1 × {{< item "blackstar_crystal" >}}, 3 × {{< item "copper_ingot" >}}        | 4   | 50%         |
+| {{< item "blue_altar_focus" >}}      | 2 × {{< item "blue_mana_crystal" >}}, 1 × {{< item "glass" >}}               | 1   | 80%         |
+| {{< item "yellow_altar_focus" >}}    | 2 × {{< item "yellow_mana_crystal" >}}, 1 × {{< item "silver_ingot" >}}      | 2   | 70%         |
+| {{< item "red_altar_focus" >}}       | 2 × {{< item "red_mana_crystal" >}}, 1 × {{< item "gold_bar" >}}             | 3   | 60%         |
+| {{< item "blackstar_altar_focus" >}} | 2 × {{< item "blackstar_crystal" >}}, 1 × {{< item "mithril_ingot" >}}       | 4   | 50%         |
+| {{< item "eternity_altar_focus" >}}  | 1 × {{< item "crystal_of_eternity" >}}, 1 × {{< item "mithril_ingot" >}}     | 5   | 40%         |
+| {{< item "riftborn_altar_focus" >}}  | 1 × {{< item "primordial_riftborn_crystal" >}}, 1 × {{< item "crystal_of_eternity" >}} | 5 | 30% |
+| 2 × {{< item "teleport_rune" >}}     | 1 × {{< item "cut_stone" >}}, 1 × {{< item "blue_mana_crystal" >}}           | 1   | 85%         |
+| {{< item "portal_rune" >}}           | 2 × {{< item "cut_stone" >}}, 1 × {{< item "yellow_mana_crystal" >}}         | 2   | 70%         |
+
+The trap cores go into the [stronger traps](/docs/mechanics/master/survival-tree/#skill-trapping), and the Altar Foci into
+the [Magic Artisan](#skill-magic-artisan)'s bindings.
 
 {{< /skill >}}
+
 
 {{< skill name="Runic Etching" maxLevel="10" requires="Item Customization Lv. 3"
     type="Active" manaCost="25" castTime="10s" cooldown="0s" range="2" target="Carving Table"
@@ -524,7 +545,7 @@ WIL lift it. Stronger brews need a {{< item "crystal_vial" >}} instead of a bott
 | 35 | 4 | {{< item "mana_tincture" >}} | 2× {{< item "mana_herb" >}}, 1× {{< item "mana_essence" >}}, 1× {{< item "empty_bottle" >}} | Reagent |
 | 45 | 5 | 2× {{< item "crystal_vial" >}} | 3× {{< item "glass" >}}, 1× {{< item "aetherite_shard" >}} | Reagent |
 | 60 | 6 | {{< item "alkahest" >}} | 1× {{< item "quicksilver" >}}, 2× {{< item "alchemical_salt" >}}, 1× {{< item "catalyst" >}}, 1× {{< item "crystal_vial" >}} | Reagent |
-| 95 | 10 | {{< item "quintessence" >}} | 2× {{< item "pure_mana_essence" >}}, 1× {{< item "star_core" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | Reagent |
+| 95 | 10 | {{< item "quintessence" >}} | 1× {{< item "blackstar_crystal" >}}, 1× {{< item "star_core" >}}, 1× {{< item "alkahest" >}}, 1× {{< item "crystal_vial" >}} | Reagent |
 
 #### Health and mana potions
 
@@ -549,7 +570,7 @@ The potion ladder. The Slim Supreme potions are the light ones to carry: the sam
 | 60 | 6 | {{< item "endurance_tonic" >}} | 3× {{< item "thornvine" >}}, 1× {{< item "frost_herb" >}}, 1× {{< item "herbal_extract" >}}, 1× {{< item "crystal_vial" >}} | Restores 100 HP and 300 stamina. Throwable |
 | 65 | 7 | {{< item "rejuvenation_potion" >}} | 2× {{< item "herbal_extract" >}}, 2× {{< item "mana_tincture" >}}, 1× {{< item "coral" >}}, 1× {{< item "crystal_vial" >}} | Restores 300 HP and 300 mana. Throwable |
 | 75 | 8 | {{< item "superior_health_potion" >}} | 4× {{< item "herbal_extract" >}}, 2× {{< item "frost_herb" >}}, 1× {{< item "crystal_vial" >}} | Restores 480 HP. Throwable |
-| 75 | 8 | {{< item "superior_mana_potion" >}} | 3× {{< item "mana_tincture" >}}, 1× {{< item "frost_crystal" >}}, 1× {{< item "crystal_vial" >}} | Restores 480 mana. Throwable |
+| 75 | 8 | {{< item "superior_mana_potion" >}} | 3× {{< item "mana_tincture" >}}, 1× {{< item "red_mana_crystal" >}}, 1× {{< item "crystal_vial" >}} | Restores 480 mana. Throwable |
 | 95 | 10 | {{< item "supreme_health_potion" >}} | 4× {{< item "herbal_extract" >}}, 2× {{< item "sun_herb" >}}, 1× {{< item "quintessence" >}}, 1× {{< item "crystal_vial" >}} | Restores 650 HP. Throwable |
 | 95 | 10 | {{< item "supreme_mana_potion" >}} | 3× {{< item "mana_tincture" >}}, 1× {{< item "star_core" >}}, 1× {{< item "quintessence" >}}, 1× {{< item "crystal_vial" >}} | Restores 650 mana. Throwable |
 | 100 | 10 | 2× {{< item "slim_supreme_health_potion" >}} | 2× {{< item "supreme_health_potion" >}}, 1× {{< item "alkahest" >}} | Restores 650 HP. Throwable |
