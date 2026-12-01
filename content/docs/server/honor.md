@@ -95,6 +95,17 @@ Each layer keeps what was earned and what is owed apart. Only what is owed heals
 - Settlement honor and grudges heal the same way, unless they fell below -100 and became permanent.
 - Gains stop at each layer's cap (+100 for global honor) and are not banked beyond it.
 
+# Atonement
+
+`HonorService.atone` is what a [Shrine of Atonement](/docs/mechanics/society/pvp/#shrines-of-atonement) calls once
+the price is paid (`Atonements`, priced by `AtonementPrice`). It lowers the global debt so the value is at least 0 and
+keeps what was earned. `LocalHonorRegistry.forget` deletes every settlement and grudge row of the master, permanent
+ones too. Dishonored and Thief are removed. The master row counts atonements per world (`master.atonements`, reset
+with a new world), which doubles the next price.
+
+The shrines come from the worldgen stage `AtonementShrineStage` and are raised at every boot by
+`ShrinesOfAtonement`; they are not stored.
+
 # Where honor is read
 
 - **Shop prices.** The combined value (global + settlement + the merchant's grudge) scales the buy
