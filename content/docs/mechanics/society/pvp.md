@@ -118,7 +118,7 @@ A player who steals an item is also marked with the **Thief** debuff, which gran
 
 # Protected Zones
 
-Every home village where new players arrive has a **ward stone**. The stone carries a powerful spell, and its field reaches about **3.5 km** in every direction. That field is the Protected Zone.
+Every home village where new players arrive has a **ward stone**. The stone carries a powerful spell, and its field reaches about **3.5 km** in every direction. That field is the Protected Zone. Once a Master has charted the land, the map shows the field as a blue circle.
 
 Everything a player owns inside the field is warded: the master, their bestias and their crafting stations. The townsfolk of the village are warded the same way. Everybody can see the ward as a buff on the warded entity. It lasts a few seconds, and the stone renews it as long as its owner stays in the field. While a ward holds:
 

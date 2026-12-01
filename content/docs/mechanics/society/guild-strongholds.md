@@ -99,7 +99,7 @@ still fill the air above it.
 
 ## The Grounds
 
-Once an Empyrite is planted, the circle of **500 m** around it is the Stronghold's **grounds**:
+Once an Empyrite is planted, the circle of **500 m** around it is the Stronghold's **grounds**. The map shows them to everybody who charted the land:
 
 - **Nobody digs** on the grounds, not even the guild that holds them. Nobody can undermine a wall or a building.
 - Only members of the holding guild may **build** on the grounds. Walls, gates, towers and stations stand here as
