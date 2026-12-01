@@ -301,8 +301,8 @@ have separate cooldowns.
 {{< /skill >}}
 
 A **War Banner** is an item forged at a forge from planks, cloth, dye and an iron ingot. A member whose guild knows
-Rally to the Banner, and whose rank may use guild skills, plants it within `5` tiles. A guild has one banner: a new
-one takes the old one down.
+Rally to the Banner, and whose rank may use guild skills, plants it within `5` tiles, but never in the field of a
+[ward stone](/docs/mechanics/society/pvp/#protected-zones). A guild has one banner: a new one takes the old one down.
 
 The banner stands for `300 s` and has `1,500` HP. Members of other guilds with Official Guild Approval can cut it
 down, as any [guild structure](/docs/mechanics/society/guild-strongholds/#who-may-attack); nobody else can, and a [ward stone](/docs/mechanics/society/pvp/#protected-zones) protects it like anything else a player owns. Every

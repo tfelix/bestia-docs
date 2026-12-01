@@ -126,6 +126,8 @@ Everything a player owns inside the field is warded: the master, their bestias a
 - Monsters are not affected. A creature still attacks a warded player, and a warded player still fights back.
 - An attack or harmful skill aimed at a warded target does not start. Clicking a warded bestia only selects it, and if an attack is sent anyway, the attacker is told that a ward stone protects the target.
 
+Nothing of an Order or a guild stands in the field. A Master cannot lay a temple or citadel Cornerstone there, plant a Stronghold's Empyrite or a War Banner. The server refuses and says that a ward stone protects the land.
+
 The ward on a player cannot be dispelled. The only way to end the protection is to deal with the stone itself, which takes a ritual of strong players. The stone's own spell shields it, so nothing can harm the stone while its magic holds. Only once that magic is countered can the stone be attacked. A destroyed stone is gone for the rest of the world incarnation, and so is its Protected Zone. How its magic is countered is described under [Countering the Ward Stone](#countering-the-ward-stone).
 
 Honor still applies inside the field. Killing an NPC there is only possible once the ward stone's magic is countered. It then costs a flat 10 honor (no level-based reduction), even if no observer is in sight. All honor loss inside a Protected Zone is doubled, so such a kill costs **20 honor** in total. Honor-increasing actions are multiplied by 1.5.
@@ -150,7 +152,7 @@ The numbers come from [Fixed Potency](/docs/mechanics/combat/spell-potency/#fixe
 A war zone is where the [Orders](/docs/mechanics/society/factions/) fight openly. It is a circle with a radius of **1 km**, shown on everybody's map. Three things open one:
 
 - **A contested site.** Two opposing Orders do [deeds](/docs/mechanics/society/factions/#deeds) at the same rift, temple or temple site within 30 minutes. The zone opens around that site.
-- **An attack on a temple.** Any hit on a finished [temple](/docs/mechanics/society/factions/#citadels-and-temples) opens a zone around it.
+- **An attack on a temple.** A hit by a sworn member of an opposing Order on a finished [temple](/docs/mechanics/society/factions/#citadels-and-temples) opens a zone around it. A monster or a Master who is not sworn opens none.
 - **Rival kills.** Members of opposing Orders kill each other `3` times within `10` minutes and `300 m`. The zone opens around these kills.
 
 The zone closes **30 minutes** after the last deed of an opposing Order, the last hit on its temple or the last rival kill in it.
@@ -160,10 +162,10 @@ Which Orders oppose each other is set on the Factions page: Chaos and Eternity a
 Inside a war zone, a sworn member pays **no honor** for these acts against an opposing Order:
 
 - Killing one of its members or their bestias, whatever the level difference.
-- Damaging or destroying one of its buildings, like a temple.
+- Damaging or destroying one of its buildings, like a temple or a temple site.
 - Killing one of its NPCs, like a temple priest.
 
-Everything else follows the normal rules. A Master who is not sworn gets no special protection. Whoever harms them, and whatever they harm, counts as anywhere else.
+Everything else follows the normal rules. A Master who is not sworn gets no special protection. Whoever harms them, and whatever they harm, counts as anywhere else. Damaging a temple outside a war zone, or as anybody but a rival, costs honor like [any other building](#negative-honor).
 
 War zones never appear in a [Protected Zone](#protected-zones).
 
