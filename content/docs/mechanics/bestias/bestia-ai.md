@@ -5,7 +5,7 @@ aliases: ["/docs/mechanics/bestias/bestia-ai/"]
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 
-{{< alert context="warning" text="Built: Guard, Gather, Craft, Mine, Build, Transport, Follow and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
+{{< alert context="warning" text="Built: Guard, Gather, Craft, Tend, Mine, Build, Transport, Follow and Rest, Courage, helping in fights, storm shelter, Care from the bag and the chest, Fine-tune, presets, places, the Diary and the notifications. Still planned: which jobs a species may take, the care item lists, the gather filter, and the report when you come back." />}}
 
 # Overview
 
@@ -36,6 +36,7 @@ earlier or haul sooner, but it cannot teach it a new trick.
 | **Guard**     | Stays in an area and drives off intruders                           | Area                  |
 | **Gather**    | Collects resources in an area and brings them to a chest            | Area, chest           |
 | **Craft**     | Works the queue of a station                                        | One station, or "any" |
+| **Tend**      | Empties your Mana Harvesters and loads them with mana dust          | Area, chest           |
 | **Mine**      | Works a [Mining Shaft](/docs/mechanics/master/survival-tree/#miner) | Mining Shaft, chest   |
 | **Build**     | Builds your construction sites and repairs your structures          | Area, chest           |
 | **Transport** | Carries goods from one chest to another and brings food back        | Route: two chests     |
@@ -45,11 +46,11 @@ earlier or haul sooner, but it cannot teach it a new trick.
 ## Main Job and Fallback
 
 Every Bestia has a **main job** and may have one **fallback job**. The fallback runs when the main job has nothing to do:
-the area is picked clean and the bag is hauled, no station, site or Mining Shaft waits for it, no load waits at the
-start of its route, or you are offline and the main job is Follow. As soon as the main job has work again, the Bestia
+the area is picked clean and the bag is hauled, no station, site, Mining Shaft or Mana Harvester waits for it, no load
+waits at the start of its route, or you are offline and the main job is Follow. As soon as the main job has work again, the Bestia
 puts the fallback work down and goes back to it.
 
-Only jobs that can run out of work take a fallback: Gather, Craft, Mine, Build, Transport and Follow. A guard is never
+Only jobs that can run out of work take a fallback: Gather, Craft, Tend, Mine, Build, Transport and Follow. A guard is never
 out of work, and Rest is what a Bestia does anyway, so neither takes one, and Rest is never a fallback. Follow needs
 you there, so it is never a fallback either.
 
@@ -61,8 +62,8 @@ Rules never switch jobs. Only the fallback does, so it is always clear what a Be
 ## Which Species Can Do What
 
 Every species has a fixed list of jobs it can take. A bird can gather herbs but cannot carry stone, swing a pick or
-build. A small creature cannot carry goods along a route. Only creatures with hands craft and build. Every species
-can follow and rest.
+build. A small creature cannot carry goods along a route. Only creatures with hands craft, tend and build. Every
+species can follow and rest.
 
 The job picker greys out what a species cannot do and says why. Orders with a job the species cannot take are refused,
 in the game and in the app.
@@ -251,6 +252,21 @@ comes from your own bag while you are away.
 
 A crafter at a campfire also keeps the fire going with wood from the chest, so the queue does not stop when the fire burns
 down.
+
+## Tend
+
+A tender looks after your [Mana Harvesters](/docs/mechanics/master/craftsman-tree/#skill-mana-harvester) in its area, so
+they keep growing while you are away.
+
+- **Empty**: it takes the crystals out of a harvester's tray into its bag, as many as it can carry, lowest first.
+- **Load**: once a harvester has room for half a load or more, it fetches mana dust from your chest on the way and
+  loads it: the kind the harvester holds, or the first kind the chest has when it is empty. Dust already in its bag
+  goes in first.
+- **Haul**: once every harvester in its area is seen to, it carries the crystals to your chest.
+- **Order**: the nearest harvester that wants it first.
+
+Without dust in the chest it still empties the harvesters, so a full tray never stops one. A harvester you open
+yourself shows what the tender did.
 
 ## Mine
 
