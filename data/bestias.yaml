@@ -516,7 +516,7 @@
   - TROPICAL_RAINFOREST
   comfort: [8, 29]
   ai: passive_wanderer
-  jobs: [GATHER, CRAFT, BUILD, FOLLOW, REST]
+  jobs: [GATHER, CRAFT, TEND, BUILD, FOLLOW, REST]
   description: A cheeky monkey that snatches shiny things and flees into the canopy. Keep a hand on your purse under the trees.
   inspiredBy: RO Yoyo, Aipom
   loot:
@@ -771,7 +771,7 @@
   - TEMPERATE_RAINFOREST
   comfort: [-1, 29]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, CRAFT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, FOLLOW, REST]
   description: A raccoon that balances a leaf on its head and swears it is a disguise. It hoards mushrooms and trinkets in
     hollow logs.
   inspiredBy: RO Smokie, Zigzagoon
@@ -1341,7 +1341,7 @@
   comfort: [13, 48]
   weather: {likes: [SANDSTORM], dislikes: [RAIN, HEAVY_RAIN]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A wrapped corpse that guards tombs long after its masters turned to dust. Its loose bandages burn well.
   inspiredBy: RO Mummy, Cofagrigus
   loot:
@@ -1615,7 +1615,7 @@
   comfort: [0, 60]
   weather: {likes: [CLEAR], dislikes: [RAIN, HEAVY_RAIN, THUNDERSTORM, SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, BUILD, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, FOLLOW, REST]
   description: A little horned trickster that smells of rotten eggs. It plays pranks on travellers by the vents, and some
     pranks explode.
   inspiredBy: RO Deviruchi, Impidimp
@@ -1784,7 +1784,7 @@
   - BADLANDS
   comfort: [-9, 18]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, FOLLOW, REST]
   description: Small dog-faced miners that dig for ore and fight over every scrap. Their camps are full of stolen tools.
   inspiredBy: RO Kobold
   loot:
@@ -1996,7 +1996,7 @@
   comfort: [-20, 4]
   weather: {likes: [SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A shaggy giant whose roar starts avalanches. It hurls blocks of ice, so never let it take the high ground.
   inspiredBy: RO Sasquatch, Abomasnow
   loot:
@@ -2068,7 +2068,7 @@
   - OCEAN
   comfort: [-23, 27]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
   description: Fish-folk with tridents who raid the coast at high tide. They flee to the sea when hurt, so finish the fight
     on the sand.
   inspiredBy: RO Merman
@@ -2240,7 +2240,7 @@
   comfort: [14, 31]
   weather: {likes: [THUNDERSTORM]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A silver-backed ape that beats its chest like thunder. It throws whole branches and fights harder when its
     troop is near.
   inspiredBy: Primeape, Passimian
@@ -2540,7 +2540,7 @@
   habitat: []
   comfort: [-11, 30]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: Empty armour still holding the line it swore to hold before the Rift. It never retreats and never tires; holy
     blades break its oath.
   inspiredBy: RO Raydric, Aegislash
@@ -2569,7 +2569,7 @@
   habitat: []
   comfort: [-20, 29]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, BUILD, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, FOLLOW, REST]
   description: An angel the corruption twisted into a mockery of itself. Its halo has turned black, and it hates light.
   inspiredBy: RO Fallen Bishop, Archangeling
   loot:
@@ -2756,7 +2756,7 @@
   - TEMPERATE_RAINFOREST
   - TAIGA
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: Warlord of the forest clans, in armour made of trophies. His war horn calls every orc nearby.
   inspiredBy: RO Orc Lord, Orc Hero
   loot:
@@ -2976,7 +2976,7 @@
   - DESERT
   weather: {likes: [CLEAR, SANDSTORM], dislikes: [RAIN, HEAVY_RAIN]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
   description: A buried king who rises when his tomb is disturbed. His curse follows whoever takes his gold.
   inspiredBy: RO Pharaoh and Osiris, Cofagrigus
   loot:
@@ -3228,7 +3228,7 @@
   habitat:
   - BADLANDS
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A goat-headed demon with a huge scythe who preaches to the corrupted. Its sermons summon lesser demons.
   inspiredBy: RO Baphomet
   loot:
@@ -3336,7 +3336,7 @@
   habitat: []
   comfort: [-17, 29]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
   description: The king who ruled before the Rift and refused to die with his kingdom. He holds the corrupted land with an
     army of the dead.
   inspiredBy: RO Lord of Death and Dark Lord, Giratina
@@ -3407,7 +3407,7 @@
   essence: {group: weapon, effect: precision}
   habitat: []
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A farmhand called up for a war that was lost long ago, still in its rotten jerkin. It rises on old
     battlefields when the moon is up and swings whatever it was given.
   inspiredBy: RO Zombie, Soldier Skeleton
@@ -3467,7 +3467,7 @@
   essence: {group: shield, effect: ward, target: HUMANOID}
   habitat: []
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A captain who swore to hold a field and died holding it. The oath outlived the flesh, and it still
     challenges anyone who crosses its line.
   inspiredBy: RO Raydric, Dullahan
@@ -3680,7 +3680,7 @@
     text: "1% chance on hit to drop a target that is not a boss to 1 HP."
   habitat: []
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
   description: A towering figure in an oversized black cloak that hides its hands and feet. Its head is an orange skull with
     red glowing eyes and a mouth full of fangs. It is the master of doom, and also of more doom.
   inspiredBy: RO Lord of Death, Dusknoir
