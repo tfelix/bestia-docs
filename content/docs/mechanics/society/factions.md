@@ -148,7 +148,7 @@ Players build the temples and the citadel of their Order. A temple is a long and
 A temple starts with a **Temple Cornerstone**, a [wild structure](/docs/mechanics/towns-trade/where-to-build/#wild-and-town-structures) a member places. An Envoy of the Order gives one for free to a member who carries none. The Cornerstone follows rules:
 
 - One temple per Order in each province.
-- Never in a start province.
+- Never in a start province, and never in the field of a [ward stone](/docs/mechanics/society/pvp/#protected-zones).
 - At least `1.5 km` from any other temple, and `400 m` from the town the province grew from.
 
 The ghost keeps the gap every [kit](/docs/mechanics/towns-trade/where-to-build/#before-the-click) keeps from other Masters' structures. The client knows no provinces or temples, so the server checks the temple's own rules and says why when it refuses.
@@ -185,7 +185,7 @@ A finished temple has `30,000` HP and `60` defense, like any other structure.
 
 Members can donate coins to it, one step at a time: a member clicks the temple, and the client asks whether to pay the next step. A step costs `500` coins times the level it builds toward. Every five steps make a level, up to level `10`. Each level adds `3,000` HP and `10` defense. Health the temple already lost stays lost.
 
-A temple of another Order is a target. A hit on it opens a [war zone](#war-zones) around it. A member of another Order who strikes the last blow earns the deed for their own Order. The temple's Order loses the influence its temple deeds gave it in that province, and the townsfolk talk about it.
+A temple of another Order is a target. A hit by a member of an opposing Order opens a [war zone](#war-zones) around it. A member of another Order who strikes the last blow earns the deed for their own Order. The temple's Order loses the influence its temple deeds gave it in that province, and the townsfolk talk about it.
 
 ## The Citadel
 
@@ -411,7 +411,7 @@ The skills are also on the [Attack List](/docs/mechanics/combat/attack-list/).
 
 # War Zones
 
-Where the Orders clash, the world opens a **war zone**: a circle with a radius of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, when a temple is attacked, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
+Where the Orders clash, the world opens a **war zone**: a circle with a radius of 1 km in which the honor rules change for sworn members who fight opposing Orders. A war zone opens when two opposing Orders do deeds at the same rift or temple, when a rival Order attacks a temple, or when rivals kill each other often in one area. It closes 30 minutes after the last such deed or kill. The full rules are on the [PvP](/docs/mechanics/society/pvp/#war-zone) page.
 
 A Master who is not sworn gets no special protection in a war zone. Whoever harms them follows the normal honor rules.
 
