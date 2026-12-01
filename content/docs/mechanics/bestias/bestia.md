@@ -26,7 +26,7 @@ killed or caught by players, it is gone for good.
 
 # Catching Bestias
 
-To catch a Bestia you need a **Magic {{< item "bestia_trap" >}}**. These are manufactured with the Craftsman's [Carpentry](/docs/mechanics/master/craftsman-tree/#skill-carpentry) skill and empowered with {{< item "mana_dust" >}}. Four tiers exist, each one better than the last at holding a high-level Bestia.
+To catch a Bestia you need a **Magic {{< item "bestia_trap" >}}**. These are built at a Workbench by a master who knows [Trapping](/docs/mechanics/master/survival-tree/#skill-trapping), around a mana crystal or a trap core. Four tiers exist, each one better than the last at holding a high-level Bestia.
 
 <figure class="figure d-block my-4">
   <a href="/images/artwork/forest-encounter.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/forest-encounter.jpg" alt="Concept art: a wild bestia, fresh out of a mini rift" loading="lazy"></a>
