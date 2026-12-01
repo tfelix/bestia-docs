@@ -175,15 +175,43 @@ A site where nobody works or delivers for `72` hours crumbles away.
 - The reading rank skills, like Read the Flux and Vigil.
 - The temple rites: Flux Rite, Quiet Rite and Counterweight.
 - A recall point for Temple Road.
-- A one-hour **Blessing** for members who pray there, by clicking the temple: `+2%` of the Order's [signature strength](#signature-strengths).
+- A one-hour **Blessing** for members who pray there, at the priest: `+2%` of the Order's [signature strength](#signature-strengths).
+- Its own people: a priest, a Quartermaster and the guards the members pay for, see [The Temple's People](#the-temples-people).
 
-{{< alert context="info" text="**Not built yet.** The temple's priest. Until it stands, the Envoy takes the pilgrimage and the oath of the Novitiate, and a temple's ritual circle is the ordinary ritual." />}}
+{{< alert context="info" text="**Not built yet.** A temple's ritual circle is still the ordinary ritual." />}}
+
+## The Temple's People
+
+A finished temple has a **priest** and a **Quartermaster** of its Order. Both can be killed by its rivals. Killing one costs honor like any townsperson, except for a sworn member of an opposing Order inside a [war zone](/docs/mechanics/society/pvp/#war-zone). A fallen priest or Quartermaster comes back an hour later while the temple stands. When the temple is razed, all of its people leave with it.
+
+The **priest** serves the members of the Order. A member clicks the priest and picks a service:
+
+- **Pray** for the Blessing.
+- **Fortify** the temple: pay the next step, see [Fortify and Destroy](#fortify-and-destroy).
+- **Bind** their respawn point to the temple, for free. After a death the Master gets up in front of the priest. A Base Camp the Master set up still comes first. The binding ends when the temple falls or the Master leaves the Order.
+- **Cleanse** harmful spells that can be dispelled, for `500` coins. Honor marks and Blessings stay.
+- **Hire a guard**, see below.
+
+The priest also takes the pilgrimage step of the [Novitiate](#the-novitiate): a novice speaks with the priest of the nearest standing temple of the Order, or with an Envoy while the Order has none.
+
+The **Quartermaster** sells to members, at fixed prices. Buying never changes the price, and the Quartermaster buys nothing back.
+
+| Item               | Price | Use                                                        |
+| ------------------ | ----: | ---------------------------------------------------------- |
+| Rift Salt          |   400 | Used up by Kindle and Temper                               |
+| Sigil Shard        | 1,500 | Used up by Unbind and Bulwark                              |
+| Seer's Candle      |   150 | Used up by Read the Flux, Vigil, World Gauge and True Hour |
+| Temple Road Scroll | 2,000 | Recalls the reader to the nearest temple of their Order    |
+
+**Temple guards** are hired at the priest for `20,000` coins each and stay until they are killed. A temple keeps at most `2 + fortification level ÷ 2` guards, twice that at the citadel. A guard's level is `50 + 3 × fortification level`. Guards attack whoever harms the temple, its people or a member near it, the wild that comes close, and every member of an opposing Order inside an open war zone around the temple.
+
+All coins paid to the temple's people go back to the world reserve.
 
 ## Fortify and Destroy
 
 A finished temple has `30,000` HP and `60` defense, like any other structure.
 
-Members can donate coins to it, one step at a time: a member clicks the temple, and the client asks whether to pay the next step. A step costs `500` coins times the level it builds toward. Every five steps make a level, up to level `10`. Each level adds `3,000` HP and `10` defense. Health the temple already lost stays lost.
+Members can donate coins to it, one step at a time: a member asks the priest, and the client asks whether to pay the next step. A step costs `500` coins times the level it builds toward. Every five steps make a level, up to level `10`. Each level adds `3,000` HP and `10` defense. Health the temple already lost stays lost.
 
 A temple of another Order is a target. A hit by a member of an opposing Order opens a [war zone](#war-zones) around it. A member of another Order who strikes the last blow earns the deed for their own Order. The temple's Order loses the influence its temple deeds gave it in that province, and the townsfolk talk about it.
 
@@ -402,6 +430,8 @@ Each rank unlocks **rank skills**. They come on top of the [Master skill trees](
 | Measure         | Circle   |  2   | anywhere          | Reads the exact mana on the spot                                                       |
 | Counterweight   | Circle   |  3   | temple, ritual    | Moves the mana within `1.5 km` of the temple toward the band, `45%` to `55%`           |
 | True Hour       | Circle   |  4   | anywhere          | The World Gauge away from the citadel                                                  |
+
+Some rank skills use up a reagent from the [Quartermaster](#the-temples-people): Kindle and Temper a Rift Salt, Unbind and Bulwark a Sigil Shard, and Read the Flux, Vigil, World Gauge and True Hour a Seer's Candle.
 
 Eternity has no rank-1 verb of its own: sealing is the ritual Dispel, open to everybody. "At a temple" means within `20` m of a temple of your own Order.
 
