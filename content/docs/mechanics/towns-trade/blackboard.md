@@ -1,7 +1,7 @@
 ---
 weight: 730
 title: City Blackboard
-description: "The blackboard where players post and take delivery commissions, the quest log that remembers what you signed, and the quest tracker on the screen."
+description: "The blackboard where players post and take commissions, the quest log that remembers what you signed, and the quest tracker on the screen."
 ---
 
 A **city blackboard** is a wooden board in a town square. Players pin paid work to it, and other players take it. It
@@ -9,7 +9,7 @@ is where [player commissions](/docs/mechanics/world/questing/#player-commissions
 signed and how they pay is on the [Questing](/docs/mechanics/world/questing/) page. This page is about the board
 itself, its window, and how a player keeps track of what they signed.
 
-{{< alert context="info" text="**Being built** on the bestia-behemoth branches `quest/01..07`. The board uses a placeholder model, and the window layouts are not final." />}}
+{{< alert context="info" text="**Partly built.** The board, Gather commissions, the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions are being built on the bestia-behemoth branches `commission/01..10`. The board uses a placeholder model, and the window layouts are not final." />}}
 
 # The Board
 
@@ -47,16 +47,31 @@ opens. It has three tabs:
 
 | Tab              | What you do there                                                                                                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Open quests**  | Read every open commission in the world. Search by item name, sort by pay or by level. **Sign** a commission, or **hand in** units of one you signed.                   |
-| **Post a quest** | Pick the item, the amount, the coins per unit and the duration (1, 3 or 7 days). The tab shows the pot, the fee and the total before you post.                           |
+| **Open quests**  | Read every open commission in the world. Search by name, sort by pay or by level. **Sign** a commission, **hand in** units of a Gather, or pick up the crate of a Transport. |
+| **Post a quest** | Pick the [type](/docs/mechanics/world/questing/#commission-types), fill in its form, and the duration (1, 3 or 7 days). The tab shows the pot, the fee and the total before you post. |
 | **My postings**  | See your open commissions and how far each has come. **Withdraw** one; it closes after a [notice hour](/docs/mechanics/world/questing/#withdrawing-a-commission).        |
 
 Each row shows the [commission's text](/docs/mechanics/world/questing/#the-text-of-a-commission), its suggested level in
-colour, the coins per unit, how many units are still missing, and the time left.
+colour, the pay, what is still missing, and the time left. An assigned commission also shows its job time and the
+collateral it asks for. Once somebody signed it, it shows as taken.
+
+## The post forms
+
+| Type          | You fill in                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| **Gather**    | The item, the amount and the coins per unit.                                                       |
+| **Transport** | The goods from your bag, the destination town, the job time and the reward.                        |
+| **Bounty**    | The target (a named bestia you know of, a species you have seen and an amount, or a marked outlaw), open or assigned, and the reward. |
+| **Bodyguard** | The destination town of your trip, the job time and the reward.                                    |
+
+The board suggests the job time from the road: twice the time it takes to walk it.
 
 When you hand in, the board takes as many copies of the item as you carry, up to what is still missing. Any copy
 counts. The coins go into your bag, and the goods are in the issuer's mailbox at once, like
 [auction mail](/docs/mechanics/towns-trade/postal/#auction-mail).
+
+A Transport crate is delivered at the board **or** the post office of the destination town. Clicking either with the
+crate in your bag hands it over.
 
 # The Quest Log
 
@@ -78,7 +93,8 @@ notice appears on screen and in the chat. An ended quest stays in the log, with 
 3 days pass. So a player who was offline still learns how it ended.
 
 The log holds at most [25 quests](/docs/mechanics/world/questing/#limits). Abandoning a Gather commission costs
-nothing.
+nothing. Abandoning an assigned commission costs your whole [collateral](/docs/mechanics/world/questing/#collateral) and
+honor; the log asks before it does that.
 
 ## Dropped by
 
