@@ -73,7 +73,7 @@ Every objective is verifiable from **physical world state**, never from self-rep
 | ------------- | -------------------------------------------------------------------------------------------- | ----------- | ------------- |
 | **Gather**    | Hand in _N_ units of one item at any blackboard. Any copy of the item counts.                | Open        | Built         |
 | **Transport** | Carry a sealed crate of goods from one board to the board or post office of another town.    | Assigned    | Being built   |
-| **Bounty**    | Kill a named bestia, _N_ bestias of a species in an area, or a marked outlaw.                | Either      | Being built   |
+| **Bounty**    | Kill a world boss, _N_ bestias of a species in an area, or a marked outlaw.                  | Either      | Being built   |
 | **Bodyguard** | Keep the issuer alive on their own trip to another town.                                     | Assigned    | Being built   |
 
 Escorting an NPC is not built. No NPC travels between towns yet, so a Bodyguard guards the issuer.
@@ -113,18 +113,20 @@ at a board.
 
 A bounty names one of three kinds of target:
 
-- **A named bestia.** A [world boss](/docs/mechanics/world/world-events/) in its lair, or an alpha, apex or rare bestia.
-  The issuer can only name a target they **know about**: a lair boss they have seen in their
-  [Compendium](/docs/mechanics/bestias/bestia/#bestia-compendium), or a bestia that a board's event notice names right
-  now. The board never reveals a boss nobody has found.
-- **_N_ bestias of a species in an area.** "Kill 20 wolves around Eastholm." The area is the town of the board or a
-  circle around it. The issuer can only pick a species they have seen. Each kill is paid when it happens.
+- **A world boss.** A [world boss](/docs/mechanics/world/world-events/) in its lair. The issuer can only name a boss
+  they **know about**: one they have seen in their [Compendium](/docs/mechanics/bestias/bestia/#bestia-compendium). The
+  board never reveals a boss nobody has found.
+- **_N_ bestias of a species in an area.** "Kill 20 wolves around Eastholm." The area is a circle of `2 km` around
+  the board it was posted at. The issuer can only pick a species they have seen. Each kill is paid when it happens.
 - **A marked outlaw.** A player who carries the **Dishonored** or the **Thief** mark, named by the issuer. The target
-  must carry the mark when the bounty is posted, and again when they die. One kill completes the bounty. The bounty
-  does not replace the [honor bounty](/docs/mechanics/society/pvp/#negative-honor): the killer gets both.
+  must be in the world and carry the mark when the bounty is posted, and carry it again when they die. One kill
+  completes the bounty. The bounty does not replace the [honor bounty](/docs/mechanics/society/pvp/#negative-honor):
+  the killer gets both.
 
-The bounty pays to whoever dealt **the most damage** of the masters who signed it. An open bounty on a named bestia
-splits the pot instead, see [Open vs. Assigned](#open-vs-assigned). Catching the named bestia counts like killing it.
+The bounty pays to whoever dealt **the most damage** of the masters who signed it. An open bounty on a world boss
+splits the pot instead, see [Open vs. Assigned](#open-vs-assigned).
+
+{{< alert context="warning" text="**Not built.** Bounties on alpha, apex and rare bestias: these have no name yet that outlives the creature. Catching a world boss does not count for its bounty yet." />}}
 
 When a named target is gone without the accepter's fault (somebody else killed it, it was caught, or it vanished), the
 bounty ends. The unspent pot goes back to the issuer, and the collateral of an assigned bounty is returned in full.
@@ -204,13 +206,13 @@ sign, so that a contract cannot be blocked by somebody who signs and then stalls
 An assigned commission has **two clocks**:
 
 - **Board time**: how long it waits on the boards for an accepter, 1, 3 or 7 days, as for every commission.
-- **Job time**: how long the accepter has, from the moment they sign. The issuer sets it when posting. The board
-  suggests twice the walking time of the road.
+- **Job time**: how long the accepter has, from the moment they sign. The issuer sets it when posting. A suggestion
+  from the length of the road is not built yet.
 
 So nobody signs a 7-day posting on its last day and finds that only an hour is left.
 
-A **Bounty** may be posted either way. An assigned bounty pays its single accepter if they deal the most damage of all
-masters, or catch the target. An **open bounty on a named bestia splits the pot among the signers in proportion to the
+A **Bounty** on a world boss may be posted either way. An assigned bounty pays its single accepter if they deal the
+most damage of all masters. An **open bounty on a named bestia splits the pot among the signers in proportion to the
 damage they dealt**, scaled up so that the whole pot is paid. Damage by players who did not sign counts for nobody.
 Because the gold follows the damage, there is nothing for a last-hit thief to steal. Bounties on a species and on an
 outlaw are always open: each kill pays the signer who dealt the most damage.

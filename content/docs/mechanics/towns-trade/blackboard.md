@@ -61,10 +61,12 @@ collateral it asks for. Once somebody signed it, it shows as taken.
 | ------------- | -------------------------------------------------------------------------------------------------- |
 | **Gather**    | The item, the amount and the coins per unit.                                                       |
 | **Transport** | The goods from your bag, the destination town, the job time and the reward.                        |
-| **Bounty**    | The target (a named bestia you know of, a species you have seen and an amount, or a marked outlaw), open or assigned, and the reward. |
+| **Bounty**    | A species you have seen, the amount and the gold per kill.                                         |
+| **World boss**| A boss you have seen in its lair, the reward, and whether one hunter takes it alone with a job time. |
+| **Outlaw**    | The name of a marked master in the world, and the reward.                                          |
 | **Bodyguard** | The destination town of your trip, the job time and the reward.                                    |
 
-The board suggests the job time from the road: twice the time it takes to walk it.
+A Transport and a Bodyguard start in the board's own town, so a board out in the wilds offers neither.
 
 When you hand in, the board takes as many copies of the item as you carry, up to what is still missing. Any copy
 counts. The coins go into your bag, and the goods are in the issuer's mailbox at once, like
