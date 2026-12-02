@@ -11982,9 +11982,61 @@
     A great block of stone, carved with your Order's sign on every face. An Envoy gives it to a high-ranking member once three of the Order's temples stand.
 
     Put it down in the wild, and your Order can raise its one citadel there. It is built like a temple, with far more material. While it stands, the Order's rank-4 skills work.
+- id: rift_salt
+  name: Rift Salt
+  game_id: 801
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 40
+  material: Crystal
+  description: |
+    Grey salt scraped from the lip of a rift. A temple's Quartermaster sells it to the Order's members.
+
+    Kindle and Temper each use up one.
+  value: 45
+- id: sigil_shard
+  name: Sigil Shard
+  game_id: 802
+  type: Etc
+  categories: [material]
+  weight: 0.1
+  item_level: 50
+  material: Stone
+  description: |
+    A chip of stone cut with the Order's sign, still warm from the temple's altar. A temple's Quartermaster sells it to the Order's members.
+
+    Unbind and Bulwark each use up one.
+  value: 88
+- id: seers_candle
+  name: Seer's Candle
+  game_id: 803
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 40
+  material: Plant
+  description: |
+    A thin candle that burns without smoke. Its flame leans toward the mana. A temple's Quartermaster sells it to the Order's members.
+
+    Read the Flux, Vigil, World Gauge and True Hour each burn one.
+  value: 45
+- id: temple_road_scroll
+  name: Temple Road Scroll
+  game_id: 804
+  type: Usable
+  categories: [consumable]
+  weight: 0.1
+  item_level: 40
+  material: Paper
+  description: |
+    A scroll with your Order's road drawn on it. A temple's Quartermaster sells it to the Order's members.
+
+    Read it, and it takes you to the nearest standing temple of your Order, once.
+  value: 45
 - id: blackstar_crystal
   name: Blackstar Crystal
-  game_id: 801
+  game_id: 805
   type: Etc
   categories: [material]
   weight: 0.02
@@ -11995,7 +12047,7 @@
     A mana crystal so dark it seems to drink the light, with a single cold spark turning deep inside it.
 - id: crystal_of_eternity
   name: Crystal of Eternity
-  game_id: 802
+  game_id: 806
   type: Etc
   categories: [material]
   weight: 0.02
@@ -12008,7 +12060,7 @@
     The Order of Eternity holds that a ward emptied at the right moment leaves one behind.
 - id: primordial_riftborn_crystal
   name: Primordial Riftborn Crystal
-  game_id: 803
+  game_id: 807
   type: Etc
   categories: [material]
   weight: 0.02
@@ -12019,7 +12071,7 @@
     A splinter of the mana that was here before the world. Its colour will not hold still, and it hums against the palm.
 - id: crystal_grinder
   name: Crystal Grinder
-  game_id: 804
+  game_id: 808
   type: Usable
   categories: [consumable]
   weight: 0.2
@@ -12032,7 +12084,7 @@
     Use it to grind a Mana Crystal from your bag into three Mana Dust. The grinder wears out doing it.
 - id: mana_harvester_kit
   name: Mana Harvester Kit
-  game_id: 805
+  game_id: 809
   type: Usable
   categories: [station]
   weight: 8.0
@@ -12045,100 +12097,113 @@
     Set it down and it becomes a Mana Harvester: load it with mana dust, and it grows mana crystals out of the mana in the air around it.
 - id: blue_trap_core
   name: Blue Trap Core
-  game_id: 806
+  game_id: 810
   type: Etc
   categories: [material]
   weight: 0.2
   item_level: 20
   material: Crystal
+  value: 398
   description: |
     A Blue mana crystal ground to a bead and caged in copper wire. Squeeze the cage and it hums.
-  value: 398
 - id: red_trap_core
   name: Red Trap Core
-  game_id: 807
+  game_id: 811
   type: Etc
   categories: [material]
   weight: 0.25
   item_level: 60
   material: Crystal
+  value: 1517
   description: |
     A Red mana crystal in a double cage of copper. It is warm to hold and pulls faintly at anything alive.
-  value: 1517
 - id: blackstar_trap_core
   name: Blackstar Trap Core
-  game_id: 808
+  game_id: 812
   type: Etc
   categories: [material]
   weight: 0.3
   item_level: 80
   material: Crystal
+  value: 11779
   description: |
     A Blackstar crystal held in three copper cages, one inside the other. Even the inner cage seems to lean towards it.
-  value: 11779
 - id: blue_altar_focus
   name: Blue Altar Focus
-  game_id: 809
+  game_id: 813
   type: Etc
   categories: [material]
   weight: 0.1
   item_level: 20
   material: Crystal
+  value: 736
   description: |
     Two Blue crystals ground into one lens and set in clear glass. Light passing through it comes out cooler.
-  value: 736
 - id: yellow_altar_focus
   name: Yellow Altar Focus
-  game_id: 810
+  game_id: 814
   type: Etc
   categories: [material]
   weight: 0.12
   item_level: 40
   material: Crystal
+  value: 6240
   description: |
     A lens of Yellow crystal in a silver ring. It throws a little warm light of its own in the dark.
-  value: 6240
 - id: red_altar_focus
   name: Red Altar Focus
-  game_id: 811
+  game_id: 815
   type: Etc
   categories: [material]
   weight: 0.14
   item_level: 60
   material: Crystal
+  value: 26880
   description: |
     A lens of Red crystal set in gold. Look through it long enough and everything takes on the colour of embers.
-  value: 26880
 - id: blackstar_altar_focus
   name: Blackstar Altar Focus
-  game_id: 812
+  game_id: 816
   type: Etc
   categories: [material]
   weight: 0.14
   item_level: 80
   material: Crystal
+  value: 37733
   description: |
     A lens of Blackstar crystal in a thin mithril ring. Through it, the stars look closer than they should.
-  value: 37733
 - id: eternity_altar_focus
   name: Eternity Altar Focus
-  game_id: 813
+  game_id: 817
   type: Etc
   categories: [material]
   weight: 0.15
   item_level: 100
   material: Crystal
+  value: 17528
   description: |
     A Crystal of Eternity cut into a lens and ringed in mithril. It is never warm and never cold, whatever the weather.
-  value: 17528
 - id: riftborn_altar_focus
   name: Riftborn Altar Focus
-  game_id: 814
+  game_id: 818
   type: Etc
   categories: [material]
   weight: 0.15
   item_level: 120
   material: Crystal
+  value: 15211
   description: |
     A Primordial Riftborn shard fused to a Crystal of Eternity, the only thing that holds it still. Its edges blur if you stare at them.
-  value: 15211
+- id: enchantment_altar_kit
+  name: Enchantment Altar Kit
+  game_id: 819
+  type: Usable
+  categories: [station]
+  weight: 12.0
+  item_level: 1
+  material: Stone
+  value: 10507
+  description: |
+    A carved stone slab, a short pillar and a Blue Altar Focus wrapped in wool, roped together for carrying.
+
+    Set it down and it becomes an Enchantment Altar, where a Magic Artisan binds a permanent enchantment into an item.

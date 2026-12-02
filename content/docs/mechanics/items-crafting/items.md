@@ -344,8 +344,9 @@ parcel. Give an enchanted sword to a friend, and the enchantment goes with it.
 weapon away keeps the element on the weapon, and drawing another weapon does not carry it over. A creature that
 fights without a weapon, like most Bestia, carries the endow on its body as a status effect, as before.
 
-**Permanent enchantments use the same rules.** The enchantments that the parked Artificer skill Magic Artisan binds
-at an altar are enchantments without an end time. They cannot be dispelled.
+**Permanent enchantments use the same rules.** The enchantments the Artificer's
+[Magic Artisan](/docs/mechanics/master/craftsman-tree/#skill-magic-artisan) binds at an Enchantment Altar are
+enchantments without an end time, one to an item. They cannot be dispelled.
 [Essences](/docs/mechanics/items-crafting/crafting/#sockets-and-essences) in a socket are not enchantments: they are part of the item.
 
 ## Dispelling an Enchantment
