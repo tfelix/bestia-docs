@@ -18,8 +18,6 @@ for body heat or wetness. Two rules make up the whole system:
 The goal is that the player picks the bestia that fits the trip. A snow bestia is at home on the ice sheet, a fire
 bestia suffers there. The weather is a reason to go out with the right team, not a tax on every walk.
 
-{{< alert context="info" text="Not built yet: the compendium does not show the comfort window and the likes." />}}
-
 # Comfort Window
 
 ## Species Window
@@ -128,8 +126,8 @@ bestia is not in the world, so the weather cannot reach it.
 - **Icons in the buff bar.** _Freezing_ or _Overheating_ while outside the window, _In its Element_ in liked weather,
   _Uneasy_ in disliked weather. They have no duration and go away when the situation ends.
 - **The stamina bar** of the bestia, which already exists.
-- **The [compendium](/docs/mechanics/bestia-compendium/)** shows the comfort window and the likes and dislikes once
-  the species has been seen.
+- **The [compendium](/docs/mechanics/bestias/bestia/#bestia-compendium)** shows the comfort window and the likes and
+  dislikes once the species has been seen. The companion app does not show them yet.
 
 # Later
 

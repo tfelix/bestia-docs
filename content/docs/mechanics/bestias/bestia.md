@@ -328,7 +328,7 @@ numbers exist would protect nothing. What a master has not seen yet stays blacke
 | State  | What the entry shows                                                                                                                                   |
 | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unseen | The number, a black silhouette and `???`                                                                                                               |
-| Seen   | Portrait, live model, name, kind, habitat, drops, the [description](/docs/mechanics/bestias/bestia-design/#9-the-compendium-entry) and when it was first seen |
+| Seen   | Portrait, live model, name, kind, habitat, weather, drops, the [description](/docs/mechanics/bestias/bestia-design/#9-the-compendium-entry) and when it was first seen |
 | Caught | Everything a seen entry shows, plus a caught mark                                                                                                      |
 
 Townsfolk and creatures made for game masters are not bestias a master would study. A mob YAML with
@@ -362,6 +362,9 @@ A master who owned bestias before the compendium existed finds those species alr
   [Where the text lives](/docs/mechanics/bestias/bestia-design/#where-the-text-lives).
 - **Habitat.** The [biomes](/docs/server/world/world-generation/#biomes) the species spawns in. An empty habitat means
   anywhere on land.
+- **Weather.** The species' [comfort window](/docs/mechanics/bestias/weather-and-bestia/#comfort-window) in °C, and the
+  weather it likes and dislikes, if any. A species without its own window bears the weather like a Bestia Master. Only
+  the game client shows it so far.
 - **Drops.** The items the species can drop, each with its chance per kill. Only a seen
   species shows them.
 
