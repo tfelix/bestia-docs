@@ -290,6 +290,7 @@ graph LR
 | `QUARRY_BREAKER` | 3 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Obsidian (Lv. 50) | 1 x Quarry Breaker (Lv. 51) | forge weapon 6 | 27% | 3244.8 | discover |
 | `RANGERS_THUMB_RING` | 2 x Silver Ingot (Lv. 38), 1 x Glowcap (Lv. 45) | 1 x Ranger's Thumb Ring (Lv. 21) | forge armor 3 | 66% | 811.2 | discover |
 | `RAPIER` | 3 x Blackiron Ingot (Lv. 65), 1 x Flint (Lv. 1) | 1 x Rapier (Lv. 49) | forge weapon 6 | 21% | 3763.2 | discover |
+| `RECYCLE_AT_FORGE` | nothing | recycle | basic skill 1 | 0% | 1.0 | discover |
 | `REPAIR_EQUIPMENT` | 1 x Iron Ingot (Lv. 20), 1 x Coal (Lv. 5) | repair | equipment repair 1 | 80% | 6.0 | discover |
 | `RING_MAIL` | 5 x Iron Ingot (Lv. 20), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5) | 1 x Ring Mail (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
 | `RING_OF_THE_HOLLOW_KING` | 1 x Mithril Ingot (Lv. 85), 2 x Shadow Shard (Lv. 55) | 1 x Ring of the Hollow King (Lv. 77) | forge armor 10 | -39% | 11059.2 | discover |
@@ -637,6 +638,7 @@ graph LR
 | `RANGERS_HOOD` | 2 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5), 1 x Medicinal Herb (Lv. 20), 1 x Clay (Lv. 1) | 1 x Ranger's Hood (Lv. 36) | forge armor 5 | 42% | 2116.8 | discover |
 | `RANGERS_MOCCASINS` | 2 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5), 2 x Medicinal Herb (Lv. 20) | 1 x Ranger's Moccasins (Lv. 23) | forge armor 3 | 69% | 691.2 | discover |
 | `RECURVE_BOW` | 4 x Ironwood (Lv. 45), 1 x Rope (Lv. 3), 1 x Feather (Lv. 1), 1 x Clay (Lv. 1) | 1 x Recurve Bow (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
+| `RECYCLE_AT_WORKBENCH` | nothing | recycle | basic skill 1 | 0% | 1.0 | discover |
 | `REED_FLUTE` | 4 x Medicinal Herb (Lv. 20), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5) | 1 x Reed Flute (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
 | `REPEATING_CROSSBOW` | 3 x Yew Billet (Lv. 20), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 2 x Clockwork Core (Lv. 75) | 1 x Repeating Crossbow (Lv. 54) | forge weapon 6 | 21% | 3763.2 | discover |
 | `RIBBON_OF_THE_MASQUE` | 3 x Starweave (Lv. 80), 2 x Rope (Lv. 3) | 1 x Ribbon of the Masque (Lv. 70) | forge weapon 8 | -6% | 6571.2 | discover |
@@ -1773,6 +1775,7 @@ graph LR
 | `OBSERVATION_OUTPOST_KIT` | 20 x Log (Lv. 1), 10 x Loose Stone (Lv. 1), 2 x Iron Ingot (Lv. 20) | 1 x Observation Outpost Kit (Lv. 10) | carpentry 1 | 100% | 20.0 | yes |
 | `PICKAXE` | 2 x Iron Ingot (Lv. 20), 1 x Log (Lv. 1) | 1 x Pickaxe (Lv. 10) | mining 1 | 100% | 10.0 | yes |
 | `POISON_ARROW` | 20 x Arrow (Lv. 1), 1 x Venom Sac (Lv. 15) | 20 x Poison Arrow (Lv. 15) | arrow crafting 4 | 100% | 6.0 | yes |
+| `RECYCLE_BY_HAND` | nothing | recycle | basic skill 1 | 0% | 1.0 | discover |
 | `SHADOW_ARROW` | 20 x Arrow (Lv. 1), 1 x Shadow Shard (Lv. 55) | 20 x Shadow Arrow (Lv. 55) | arrow crafting 4 | 100% | 6.0 | yes |
 | `SHARP_ARROW` | 20 x Arrow (Lv. 1), 1 x Sharp Fang (Lv. 5) | 20 x Sharp Arrow (Lv. 10) | arrow crafting 2 | 100% | 6.0 | yes |
 | `SHOVEL` | 2 x Stick (Lv. 1), 1 x Log (Lv. 1) | 1 x Shovel (Lv. 1) | basic skill 1 | 80% | 8.0 | yes |
