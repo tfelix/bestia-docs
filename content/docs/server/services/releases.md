@@ -38,6 +38,9 @@ of the changelog. The repo rebase-merges, so this holds for every commit, not ju
 
 Before 1.0, `feat:` and breaking changes bump the minor version, `fix:` the patch version.
 
+The numbering continues the old Alpha line. The last release of it was `vAlpha-0.4.4` (2017), and
+`alpha-0.5.0` was started but never shipped. So the first release from this pipeline is **0.5.0**, "Alpha 5".
+
 # What a release ships
 
 | Artifact                                     | Built from                                        |
