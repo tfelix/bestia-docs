@@ -5,7 +5,8 @@ description: A map of the in-game UI screens and HUD widgets under Game/UI.
 ---
 
 All in-game screens live under `src/Game/UI/`. The hotbar/shortcut system has its own dedicated
-page — see [Shortcuts System](/docs/client/ui-shortcuts) — everything else is summarized here.
+page — see [Shortcuts System](/docs/client/ui-shortcuts) — and so do the new-player hints, see
+[Tutorial Hints](/docs/client/tutorial-hints). Everything else is summarized here.
 
 | Screen               | Key file(s)                                                          | Purpose                                                                                                                                                                                                                                                                                                                           |
 | -------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
