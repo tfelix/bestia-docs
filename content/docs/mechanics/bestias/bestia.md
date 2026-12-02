@@ -363,8 +363,8 @@ A master who owned bestias before the compendium existed finds those species alr
 - **Habitat.** The [biomes](/docs/server/world/world-generation/#biomes) the species spawns in. An empty habitat means
   anywhere on land.
 - **Weather.** The species' [comfort window](/docs/mechanics/bestias/weather-and-bestia/#comfort-window) in °C, and the
-  weather it likes and dislikes, if any. A species without its own window bears the weather like a Bestia Master. Only
-  the game client shows it so far.
+  weather it likes and dislikes, if any. A species without its own window bears the weather like a Bestia Master. The
+  companion app shows it too.
 - **Drops.** The items the species can drop, each with its chance per kill. Only a seen
   species shows them.
 
