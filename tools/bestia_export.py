@@ -4,6 +4,7 @@
     python3 tools/bestia_export.py skills <bestia-behemoth>
     python3 tools/bestia_export.py mobs <bestia-behemoth>
     python3 tools/bestia_export.py essences <bestia-behemoth>
+    python3 tools/bestia_export.py comfort <bestia-behemoth>
 
 `skills` turns every bestia attack of data/attacks.yaml into a row of zone-server's skills.yml, between the
 generated-block markers. The numbers come from the archetypes in data/bestia_blueprint.yaml, so the server
@@ -15,6 +16,8 @@ bestia .tres. Run `./gradlew :zone-server:syncBestiaDb` before it, so every .tre
 
 `essences` writes only the `essence:` line of every mob YAML, without the calculator. Boss essences are hand-made
 text in data/bestias.yaml and are not exported yet.
+
+`comfort` writes only the `comfort-min`/`comfort-max` lines of every mob YAML, without the calculator.
 """
 import json
 import re
@@ -345,6 +348,7 @@ def mob_yaml(species, bp, learned, active):
     ]
     if temperature:
         lines += [f"temperature-min: {temperature[0]}", f"temperature-max: {temperature[1]}"]
+    lines += comfort_lines(i)
     lines.append(f"spawn-weight: {SPAWN_WEIGHT_BY_TIER[i['tier']]}")
     if i["tier"] == "boss":
         lines.append("boss: true")
@@ -405,6 +409,23 @@ def replace_essence(path, species):
     line = essence_line(species)
     if line:
         content = re.sub(r"(?m)^(size: .*\n)", lambda m: m.group(1) + line + "\n", content, count=1)
+    path.write_text(content)
+
+
+def comfort_lines(species):
+    comfort = species.get("comfort")
+    if not comfort:
+        return []
+    return [f"comfort-min: {comfort[0]}", f"comfort-max: {comfort[1]}"]
+
+
+def replace_comfort(path, species):
+    """Writes the comfort lines after the spawn window, or after `habitat:` without one, in place of the old ones."""
+    content = re.sub(r"(?m)^comfort-m(in|ax): .*\n", "", path.read_text())
+    lines = "".join(line + "\n" for line in comfort_lines(species))
+    if lines:
+        anchor = r"(?m)^(temperature-max: .*\n)" if re.search(r"(?m)^temperature-max: ", content) else r"(?m)^(habitat: .*\n)"
+        content = re.sub(anchor, lambda m: m.group(1) + lines, content, count=1)
     path.write_text(content)
 
 
@@ -533,12 +554,21 @@ def export_essences(game):
     print(f"wrote {sum(1 for s in species if essence_line(s))} essences")
 
 
+def export_comfort(game):
+    species = load("bestias.yaml")
+    for s in species:
+        replace_comfort(game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml", s)
+    print(f"wrote {sum(1 for s in species if s.get('comfort'))} comfort windows")
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("skills", "mobs", "essences"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("skills", "mobs", "essences", "comfort"):
         sys.exit(__doc__)
     game = Path(sys.argv[2])
     if sys.argv[1] == "essences":
         export_essences(game)
+    elif sys.argv[1] == "comfort":
+        export_comfort(game)
     elif sys.argv[1] == "skills":
         rows = skill_rows()
         write_block(game / SKILLS_YML, rows)
