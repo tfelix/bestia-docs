@@ -626,7 +626,10 @@ Books, wards and long nights spent staring into scrying bowls. Sages study magic
 
 The Sage has two routes. The **Scribe** trains, inscribes and binds spells and opens the way with Teleport and Warp Portal. The **Battle Sage** fights magic itself: dispels, wards, mana drain and endowed weapons.
 
-{{< alert context="info" text="The runes, mana crystals and blank spell scrolls these skills burn are made by crafting, which is not built yet. Until then only a GM can hand them out." />}}
+What these skills burn is crafted: a [Manaflow Expert](/docs/mechanics/master/craftsman-tree/#skill-manaflow-expert)
+carves the Teleport and Portal runes, the mana crystals grow in a
+[Mana Harvester](/docs/mechanics/master/craftsman-tree/#skill-mana-harvester) or are transmuted, and a Scribe makes the
+{{< item "blank_spell_scroll" >}} from parchment and Shimmering Ink.
 
 ```mermaid
 graph TD

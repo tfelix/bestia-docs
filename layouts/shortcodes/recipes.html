@@ -1,0 +1,57 @@
+{{- /* recipes.html: the recipes of one skill from data/recipes.yaml, which `./gradlew craftGraph` writes from the game, so
+  a table cannot drift from the recipes. {{< recipes skill="M_MANAFLOW_EXPERT" >}} lists every recipe of the skill;
+  station="WORKBENCH" and tier="RED" (for Altar bindings) narrow it. A collapsed block under the table gives where each
+  discoverable recipe's own mix lands on the craft-axes, so a player knows which way to mix to find it. */ -}}
+{{- $skill := .Get "skill" -}}
+{{- $station := .Get "station" -}}
+{{- $tier := .Get "tier" -}}
+{{- $recipes := where site.Data.recipes "skill" $skill -}}
+{{- with $station }}{{ $recipes = where $recipes "station" . }}{{ end -}}
+{{- with $tier }}{{ $recipes = where $recipes "binds.tier" . }}{{ end -}}
+{{- if not $recipes }}{{ errorf "%s: no recipe of skill %q in data/recipes.yaml" .Position $skill }}{{ end -}}
+{{- $axes := slice "STATE" "INTEGRITY" "HEFT" "EDGE" "VITALITY" "ARCANE" "COMPLEXITY" -}}
+{{- $link := "/docs/mechanics/items-crafting/item-database/?id=" -}}
+<table>
+  <thead><tr><th>Makes</th><th>Ingredients</th><th style="text-align:right">Lv.</th><th style="text-align:right">Base Chance</th><th>Known</th></tr></thead>
+  <tbody>
+  {{- range $recipes }}
+    <tr>
+      <td>
+      {{- with .output -}}
+        {{- $out := . -}}
+        {{- if gt $out.amount 1 }}{{ $out.amount }} × {{ end -}}
+        <a href="{{ $link }}{{ $out.item }}">{{ with index (where site.Data.items "id" $out.item) 0 }}{{ .name }}{{ else }}{{ $out.item }}{{ end }}</a>
+      {{- else -}}
+        {{- with .binds }}{{ replace .enchantment "_" " " | lower | title }} · {{ .tier | lower | title }}{{ end -}}
+      {{- end -}}
+      </td>
+      <td>
+      {{- range $i, $in := .inputs -}}
+        {{- if $i }}, {{ end }}{{ $in.amount }} × <a href="{{ $link }}{{ $in.item }}">{{ with index (where site.Data.items "id" $in.item) 0 }}{{ .name }}{{ else }}{{ $in.item }}{{ end }}</a>
+      {{- end -}}
+      </td>
+      <td style="text-align:right">{{ .level }}</td>
+      <td style="text-align:right">{{ mul .chance 100 | printf "%.0f%%" }}</td>
+      <td>{{ if eq .known "start" }}from the start{{ else }}discovered{{ end }}</td>
+    </tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- $found := where $recipes "known" "discover" -}}
+{{- $found = where $found "point" "!=" nil -}}
+{{- with $found }}
+<details>
+  <summary>Discovery axes</summary>
+  <p>Where each recipe's own mix lands, from <code>-1</code> to <code>1</code>. A mix that lands near it, within the
+  reach of the skill's level, may learn it; see <a href="/docs/mechanics/items-crafting/crafting/#discovery-learning-a-blueprint">Discovery</a>.</p>
+  <table>
+    <thead><tr><th>Recipe</th>{{ range $axes }}<th style="text-align:right">{{ . | lower | title }}</th>{{ end }}</tr></thead>
+    <tbody>
+    {{- range . }}
+      {{- $point := .point }}
+      <tr><td><code>{{ .id }}</code></td>{{ range $axes }}<td style="text-align:right">{{ index $point . | printf "%.2f" }}</td>{{ end }}</tr>
+    {{- end }}
+    </tbody>
+  </table>
+</details>
+{{- end }}
