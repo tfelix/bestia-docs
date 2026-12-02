@@ -18,7 +18,7 @@ for body heat or wetness. Two rules make up the whole system:
 The goal is that the player picks the bestia that fits the trip. A snow bestia is at home on the ice sheet, a fire
 bestia suffers there. The weather is a reason to go out with the right team, not a tax on every walk.
 
-{{< alert context="info" text="Not built yet. Today zone-server uses one window for every entity and ignores VIT and WIL and the weather kind." />}}
+{{< alert context="info" text="Not built yet: the compendium does not show the comfort window and the likes." />}}
 
 # Comfort Window
 
@@ -91,7 +91,7 @@ rests. It is added to `STARMod`:
 - A liked weather only helps inside the comfort window. A fire bestia in the snow does not recover faster because it
   happens to like clear skies.
 - Under a roof the weather does not count, neither liked nor disliked. A mana storm ignores the roof here too.
-- Masters have no likes or dislikes.
+- Masters have no likes or dislikes, and neither do wild bestia.
 
 There are no defaults. Each species that has likes or dislikes names them in its mob file:
 
@@ -101,8 +101,21 @@ weather:
   dislikes: [SANDSTORM]
 ```
 
-A species should only get likes that fit its nature, for example a fire species that dislikes rain. Most species have
-none.
+A species should only get likes that fit its nature. Most species have none. The ones that have them follow a few
+patterns:
+
+| Species                         | Likes                     | Dislikes                    |
+| ------------------------------- | ------------------------- | --------------------------- |
+| Fire, for example Salamander    | clear sky                 | rain, storms, snow          |
+| Desert, for example Sidewinder  | clear sky, sandstorm      | rain                        |
+| Frogs, snails and water spirits | rain, some also fog       |                             |
+| Snow, for example Snowcap       | snow, some also blizzards | Snowcap: rain               |
+| Storm, for example Stormstrider | thunderstorm              |                             |
+| Insects that fly in the sun     | clear sky                 | rain                        |
+| Wisps and the drowned           | fog                       |                             |
+| Rift Crawler                    | mana storm                |                             |
+
+The full list is the `weather` key in `data/bestias.yaml`.
 
 # Picking the Team
 
