@@ -490,6 +490,9 @@ graph TD
     type="Passive"
     description="A scrapper's eye for what's still worth keeping - coaxes more usable components out of anything broken down for parts." >}}
 
+Raises the chance to [recycle](/docs/mechanics/items-crafting/natural-resources/#item-recycling) an item. Every master
+can recycle without it.
+
 | Lv. | Recycle Chance |
 | --- | -------------- |
 | 1   | +10%           |

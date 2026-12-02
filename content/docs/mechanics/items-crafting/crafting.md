@@ -68,7 +68,7 @@ _unlucky_:
   moves you closer, so discovery is a search you can reason about, not a lottery. If the school has no unknown
   blueprint left, there is no hint.
 
-Salvaging an item never teaches its blueprint. Discovery and shared recipes are the only ways to learn one.
+Salvaging or [recycling](/docs/mechanics/items-crafting/natural-resources/#item-recycling) an item never teaches its blueprint. Discovery and shared recipes are the only ways to learn one.
 
 The chance to learn drops with item level and rises with skill. It is floored at **0.1%** for items up to Lv. 100 and
 **0.01%** above Lv. 100, so in theory every blueprint is discoverable given enough attempts.
