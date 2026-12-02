@@ -117,11 +117,14 @@ makes it a normal entity for the rest of the server:
 
 # Order of Work
 
-All three steps are built:
+All four steps are built:
 
 1. Definitions, the table, the scripts interface, and the tooltip line that lists an item's enchantments.
 2. Endow on the weapon, through `Equipment` and the recalc.
 3. Enchantments on ground items, Dispel on a ground target, and `SealReturn` for the
    [postal system](/docs/mechanics/towns-trade/postal/).
 
-The Artificer's permanent enchantments wait with the parked Magic Artisan skill.
+4. The Magic Artisan's Altar enchantments (ids 4-19): one `ItemEnchantmentScript` each under `item.enchant.altar`,
+   called for every worn slot through `onWornRecalc`. Effects without a status field of their own have a hook:
+   `RiftstepDodge` on a miss, `RiftSiphonSystem` on a kill, `RejuvenationSystem` every 10 s, Everlasting in
+   `EquipmentWear`, Luminance in `WornGear`. A binding runs as a `BindingJob` holding the item in its own container.

@@ -425,11 +425,22 @@ Same rule as [Forge Weapon](#skill-forge-weapon): no hard cap, but every Bestia 
 
 {{< skill name="Magic Artisan" maxLevel="10" requires="Runic Etching Lv. 5 and Manaflow Expert Lv. 3"
     type="Active" manaCost="38" castTime="10s" cooldown="0s" range="2" target="Enchantment Altar"
-    description="Can create magic artifacts by binding sustained enchantments to an item, going well beyond what a single essence can hold." >}}
+    description="Binds a permanent enchantment into an item at an Enchantment Altar: one to an item, beyond what an essence can hold, and no Dispel breaks it." >}}
 
-Level 1 allows you to place an Enchantment Altar. Every binding needs refined mana crystals. The cast only places the
-altar or opens its recipes. The binding itself takes the [craft duration](/docs/mechanics/items-crafting/crafting/#craft-duration) of the
-item level.
+Level 1 gives the {{< item "enchantment_altar_kit" >}}. A binding puts one **permanent enchantment** into an item. No
+Dispel breaks it, and an item holds only one. Binding a new one into an enchanted item replaces the old one, but only on
+success.
+
+1. **Learn the binding.** At the Altar, mix a mana crystal, an Altar Focus of the same tier and the enchantment's signature
+   material, and [discover](/docs/mechanics/items-crafting/crafting/#discovery-learning-a-blueprint) it like any recipe.
+   Every enchantment is learned once for each crystal tier.
+2. **Bind it.** Click the Altar, pick a known binding and an item from your own bag. Worn gear has to come off first.
+3. **It runs on its own.** The item and the ingredients lie on the Altar for `0.6 · L²` seconds, where L is the item's
+   level: 25 minutes at Lv 50 and 100 minutes at Lv 100. You may leave. The Altar binds one item at a time.
+4. **The outcome comes by post.** On success the item comes back enchanted. On failure the ingredients are gone, and the
+   item breaks at the destroy chance below. If it survives, it comes back unchanged and keeps its old enchantment.
+
+An Altar knocked down sends the item and the ingredients back by post, unbound.
 
 | Lv. | Enchantment Chance | Destroy Chance on Failed Bind |
 | --- | ------------------ | ----------------------------- |
@@ -444,7 +455,51 @@ item level.
 | 9   | +36%               | 16%                           |
 | 10  | +40%               | 13%                           |
 
+The crystal sets the tier: how strong the enchantment is, the lowest item level it goes into, the rank it needs, and the
+base chance before the table above. Points work like an essence's: each enchantment says what one point buys.
+
+| Tier      | Crystal and Focus                                                                          | Points | Item Level | Magic Artisan | Base Chance |
+| --------- | ------------------------------------------------------------------------------------------ | -----: | ---------: | ------------: | ----------: |
+| Blue      | {{< item "blue_mana_crystal" >}}, {{< item "blue_altar_focus" >}}                          |      3 |  any level |         Lv. 1 |         60% |
+| Yellow    | {{< item "yellow_mana_crystal" >}}, {{< item "yellow_altar_focus" >}}                      |      5 |      Lv. 1 |         Lv. 3 |         50% |
+| Red       | {{< item "red_mana_crystal" >}}, {{< item "red_altar_focus" >}}                            |      8 |     Lv. 21 |         Lv. 5 |         40% |
+| Blackstar | {{< item "blackstar_crystal" >}}, {{< item "blackstar_altar_focus" >}}                     |     11 |     Lv. 41 |         Lv. 7 |         30% |
+| Eternity  | {{< item "crystal_of_eternity" >}}, {{< item "eternity_altar_focus" >}}                    |     15 |     Lv. 61 |         Lv. 9 |         20% |
+| Riftborn  | {{< item "primordial_riftborn_crystal" >}}, {{< item "riftborn_altar_focus" >}}            |  fixed |     Lv. 81 |        Lv. 10 |         15% |
+
+| Enchantment       | Goes Into                | Signature                         | Per Point                                                     | At Red (8)   |
+| ----------------- | ------------------------ | --------------------------------- | ------------------------------------------------------------- | ------------ |
+| Fire Brand        | Weapon                   | {{< item "ember_core" >}}         | strikes as Fire, `+2%` damage                                 | `+16%`       |
+| Water Brand       | Weapon                   | {{< item "frost_crystal" >}}      | strikes as Water, `+2%` damage                                | `+16%`       |
+| Wind Brand        | Weapon                   | {{< item "storm_feather" >}}      | strikes as Wind, `+2%` damage                                 | `+16%`       |
+| Earth Brand       | Weapon                   | {{< item "earth_crystal" >}}      | strikes as Earth, `+2%` damage                                | `+16%`       |
+| Manathirst        | Weapon                   | {{< item "mana_herb" >}}          | `0.4%` of the damage dealt comes back as mana                 | `3.2%`       |
+| Spellsurge        | Staff, wand or tome      | {{< item "mana_ink" >}}           | `+1.5%` magic attack                                          | `+12%`       |
+| Everlasting       | Any gear                 | {{< item "steel_ingot" >}}        | `-4%` wear; never wears at Eternity                           | `-32%`       |
+| Rejuvenation      | Body armour              | {{< item "herbal_extract" >}}     | `0.5%` of max HP every 10 s, in a fight too                   | `4%`         |
+| Thornward         | Body armour              | {{< item "thornvine" >}}          | `1%` of a melee blow goes back to the attacker                | `8%`         |
+| Spell Parry       | Shield                   | {{< item "silver_ingot" >}}       | `0.5%` chance to cancel a spell aimed at you alone            | `4%`         |
+| Packmule's Mantle | Garment                  | {{< item "fine_leather" >}}       | `+2%` carry capacity                                          | `+16%`       |
+| Light Tread       | Footgear                 | {{< item "feather" >}}            | `-3%` stamina the road and the weather drain                  | `-24%`       |
+| Mana Thrift       | Headgear                 | {{< item "pure_mana_essence" >}}  | `-1%` mana cost of every skill                                | `-8%`        |
+| Pack Bond         | Accessory                | {{< item "sharp_fang" >}}         | your own Bestias within 15 m deal `+1%` damage                | `+8%`        |
+| Luminance         | Accessory                | {{< item "glowcap" >}}            | a steady light of `1 m`, night and day, seen by everyone      | `8 m`        |
+| Bountiful         | Felling axe, spade, rod  | {{< item "resin" >}}              | `1%` chance of twice the logs, the catch or the dug-up goods  | `8%`         |
+
+Three **Riftborn** enchantments have fixed effects and are bound with a Primordial Riftborn Crystal only:
+
+| Enchantment      | Goes Into   | Signature                      | Effect                                                                                 |
+| ---------------- | ----------- | ------------------------------ | -------------------------------------------------------------------------------------- |
+| Riftstep         | Footgear    | {{< item "tempest_ray" >}}     | A dodged blow blinks you 4 tiles away from the attacker, once a minute.                |
+| Rift Siphon      | Weapon      | {{< item "shadow_shard" >}}    | Each kill draws `5%` of your max mana out of the land around you, which then holds less. |
+| Primordial Aegis | Body armour | {{< item "star_core" >}}       | A killing blow leaves you at 1 HP instead, once every 5 minutes.                       |
+
+A weapon enchantment works only in the weapon hand. An Endow on a branded weapon overrides the brand's element while it
+lasts. Mana Thrift adds to a Pharaoh's Crown essence; Primordial Aegis and Unbreakable do not add up, the shorter
+cooldown counts.
+
 {{< /skill >}}
+
 
 # Alchemist
 
