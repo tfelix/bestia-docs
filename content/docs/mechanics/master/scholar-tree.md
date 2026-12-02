@@ -103,8 +103,8 @@ Each cast lists every brewing event in range. What it tells about each one grows
 | 5   | 5km        | What exactly it is, like "a rift", and roughly when: "within 20 hours" |
 
 **Big events are felt from further away.** The base range counts for small events. A rift is sensed at three times
-the base range, an old seal or a raid at twice. Still planned: a [doomsday](/docs/mechanics/world/doomsday/) stage or
-a growing Wound at ten times.
+the base range, an old seal or a raid at twice, and a [doomsday](/docs/mechanics/world/doomsday/) at ten times, from
+its first omens on.
 
 From level 3, what Observation finds goes on the Scholar's own map as a mark and travels with copies of that map.
 Each cast replaces the marks of the last one.
