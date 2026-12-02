@@ -17,7 +17,7 @@ bestia .tres. Run `./gradlew :zone-server:syncBestiaDb` before it, so every .tre
 `essences` writes only the `essence:` line of every mob YAML, without the calculator. Boss essences are hand-made
 text in data/bestias.yaml and are not exported yet.
 
-`comfort` writes only the `comfort-min`/`comfort-max` lines of every mob YAML, without the calculator.
+`comfort` writes only the `comfort-min`/`comfort-max` and `weather:` lines of every mob YAML, without the calculator.
 """
 import json
 import re
@@ -413,15 +413,21 @@ def replace_essence(path, species):
 
 
 def comfort_lines(species):
+    """The comfort window and the liked and disliked weather: how a species bears the weather."""
+    lines = []
     comfort = species.get("comfort")
-    if not comfort:
-        return []
-    return [f"comfort-min: {comfort[0]}", f"comfort-max: {comfort[1]}"]
+    if comfort:
+        lines += [f"comfort-min: {comfort[0]}", f"comfort-max: {comfort[1]}"]
+    weather = species.get("weather")
+    if weather:
+        parts = [f"{key}: [{', '.join(weather[key])}]" for key in ("likes", "dislikes") if weather.get(key)]
+        lines.append(f"weather: {{ {', '.join(parts)} }}")
+    return lines
 
 
 def replace_comfort(path, species):
     """Writes the comfort lines after the spawn window, or after `habitat:` without one, in place of the old ones."""
-    content = re.sub(r"(?m)^comfort-m(in|ax): .*\n", "", path.read_text())
+    content = re.sub(r"(?m)^(comfort-m(in|ax)|weather): .*\n", "", path.read_text())
     lines = "".join(line + "\n" for line in comfort_lines(species))
     if lines:
         anchor = r"(?m)^(temperature-max: .*\n)" if re.search(r"(?m)^temperature-max: ", content) else r"(?m)^(habitat: .*\n)"
@@ -558,7 +564,7 @@ def export_comfort(game):
     species = load("bestias.yaml")
     for s in species:
         replace_comfort(game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml", s)
-    print(f"wrote {sum(1 for s in species if s.get('comfort'))} comfort windows")
+    print(f"wrote {sum(1 for s in species if s.get('comfort'))} comfort windows, {sum(1 for s in species if s.get('weather'))} weather likes")
 
 
 def main():
