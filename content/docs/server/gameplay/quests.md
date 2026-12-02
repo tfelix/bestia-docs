@@ -5,7 +5,7 @@ aliases: ["/docs/server/gameplay/quests/"]
 description: "Bestia's quest system on the server — runtime quest records, objective kinds and scopes, event-driven tracking, updates to the clients, the blackboard source, and the design for generated quests."
 ---
 
-{{< alert context="info" text="**Partly built.** The quest core, kill tracking and the blackboard source are built. [Automatic Quest Generation](#automatic-quest-generation) is still design, see the [Quest Manager](/docs/server/quest-manager/)." />}}
+{{< alert context="info" text="**Partly built.** The quest core, kill tracking and the blackboard source with Gather are built. Reward kinds, assigned commissions, collateral, commission EXP and the Transport, Bounty and Bodyguard types are being built on the bestia-behemoth branches `commission/01..10`. See the [Quest Manager](/docs/server/quest-manager/) for generated quests." />}}
 
 The game will be more or less an Open World game. But the declared goal will be to try out new ways of storytelling in
 order to present a credible world with developing history to the players. You have to say goodbye to the idea that every
@@ -61,11 +61,26 @@ A `Quest` row holds:
 | `deadline`           | When it expires                                                                                                         |
 | `status`             | `OPEN`, `CLOSING`, `COMPLETED`, `EXPIRED` or `WITHDRAWN`                                                                |
 | `objectives`         | The list of objectives, see below                                                                                       |
-| `rewards`            | What a player gets                                                                                                      |
+| `rewards`            | What a player gets, see [Rewards](#rewards)                                                                             |
+| `assigned`           | Only one master may accept it                                                                                           |
 | `posterMasterId`     | The master who posted it; empty for a quest the world made                                                              |
 
-A source keeps only what is its own. The blackboard keeps the coins per unit, the pot that is left, the fee it took
-and the end of the notice hour in its own `BlackboardPosting` row.
+A source keeps only what is its own. The blackboard keeps the commission type, the pay, the pot that is left, the fee
+it took, the end of the notice hour, the job time and the collateral in its own `BlackboardPosting` row.
+
+## Rewards
+
+A reward is a kind and an amount. The log shows every reward, so a quest the world makes lists what it pays too.
+
+| Kind             | Amount                    | Used by                                    |
+| ---------------- | ------------------------- | ------------------------------------------ |
+| `COINS_PER_UNIT` | coins per unit or per kill | Gather, species bounties, town requests   |
+| `COINS`          | coins once                 | Transport, Bodyguard, named and outlaw bounties, world quests |
+| `EXP`            | experience, an estimate    | Every commission, world quests             |
+| `ITEM`           | an item id and an amount   | Quests the world makes only                |
+
+The reward rows describe the quest. The source pays them: the board from its pot, the Quest Manager from a town's
+treasury.
 
 ## Objectives and their scope
 
@@ -75,7 +90,9 @@ check that matches it; a single quest never needs code of its own.
 | Kind            | Parameters                                   | Status                                   |
 | --------------- | -------------------------------------------- | ---------------------------------------- |
 | `DELIVER_ITEM`  | item, amount                                 | Built, used by the blackboard            |
-| `KILL`          | species, amount, optional area               | Built; no source makes one yet           |
+| `KILL`          | species or one named target, amount, optional area | Built; bounties make it shared or personal |
+| `CARRY`         | a crate, a destination town                  | Being built, Transport                   |
+| `ARRIVE`        | a destination town, the guard                | Being built, Bodyguard                   |
 | `EXAMINE`, `TALK`, `BRING`, `DECIDE` | see [Quest Manager](/docs/server/quest-manager/#changes-to-the-quest-core) | Planned |
 
 Each objective has a **scope**:
@@ -93,8 +110,10 @@ the master's own progress for a personal objective, and "delivered by you" for a
 
 The entries **are** the list of a quest's subscribers. No source keeps its own list of signers.
 
+For an **assigned** quest the entry also holds when the job time ends.
+
 `QuestService` is the one way in for sources: create, accept, abandon, advance a shared counter, record a personal
-count, close, end. Accepting is refused at 25 entries (`quest.log-capacity`). Ended entries are deleted after 3 days
+count, close, end. Accepting an assigned quest that somebody already holds is refused (`QUEST_TAKEN`). Accepting is refused at 25 entries (`quest.log-capacity`). Ended entries are deleted after 3 days
 (`quest.ended-kept-for`), so a player who was offline still sees how a quest ended. When a quest ends, its source can
 react: the blackboard mails the unspent pot back.
 
@@ -132,7 +151,13 @@ objectives the master is counting, indexed by what triggers them. It is built fr
 spawns and when they accept a quest, not from code. It holds no text, levels or rewards; those are built when a view is
 sent. `LiveQuests` mirrors every committed change of the log into the `ActiveQuests` of masters being played.
 
-An "obtain" and a "talk to" observer will follow the same shape, with their first source.
+An "obtain" and a "talk to" observer will follow the same shape, with their first source. Bounties add two more
+listeners of the same shape:
+
+- `KillFact` also carries the **damage share** of every master who hit the bestia, so an open bounty can split its
+  pot. The share is the one `TakenDamage` already keeps for experience.
+- A `PlayerKillObserver` port, called from the honor system, reports a player killed by a player. An outlaw bounty
+  listens there.
 
 # Reaching the Clients
 
@@ -167,6 +192,20 @@ settlements.
 - **Hand-in** puts the copies into an instant parcel for the issuer, pays `amount × coins each` from the pot, advances
   the shared counter, and ends the quest when it is full.
 - **Withdraw and expiry** run on a schedule. The unspent pot goes back by instant parcel.
+- **Assigned commissions.** Signing takes the collateral from the bag and locks the quest to the signer. The same
+  schedule settles the job time. Every outcome moves its money by instant parcel:
+
+  | Outcome            | Accepter                      | Issuer                         |
+  | ------------------ | ----------------------------- | ------------------------------ |
+  | Completed          | reward + collateral           | the goods, if any              |
+  | Job time over      | half the collateral           | half the collateral, pot back  |
+  | Abandoned          | nothing, honor loss           | all the collateral, pot back   |
+  | Issuer cancels     | reward + collateral           | nothing                        |
+
+  The honor goes to the settlement of the board where the accepter signed. The posting remembers it.
+- **Transport crate.** Packing seals the goods into a crate item, like a postal mail sack. A system after `DeathSystem`
+  drops it where the carrier fell. A pickup rule lets the accepter and the issuer take it freely; anybody else steals
+  it. The post office desk of the destination town takes the crate as well as the board.
 - **`BlackboardSMSG`** carries the global open list for the window.
 - **The marker** is a `BlackboardOffer` component on every board: a bitmask of the suggested levels of all open
   quests, levels 1 to 128 in two `fixed64`. It is rewritten on every board when a blackboard quest opens or ends. A
@@ -198,14 +237,15 @@ Players post tasks with a reward, and other players take them. Today that is the
 the reward in trust: the issuer pays the pot and a posting fee up front, and the board pays each signer per unit
 handed in.
 
-Issuers can never mint experience. When commissions pay experience, the server will derive the whole reward from the
-difficulty of the objective and pay it from a capped world pool. See
-[Rewards, Experience and Settlement](/docs/mechanics/world/questing/#rewards-experience-and-settlement) for the
-player-facing rules and the anti-farming measures that go with them. Commissions pay no experience yet.
+Issuers can never mint experience. The server derives the experience from the danger level and the effort of the
+work: half of what the same time spent fighting at that level would earn, through the same `ExpPayout` the other
+non-combat experience uses. A **Weary** status effect counts the commissions that paid experience in the last 24 real
+hours and cuts the experience of the 4th and later ones. The count is stored per master, so a relog does not reset it.
+See [Weariness](/docs/mechanics/world/questing/#weariness) for the steps.
 
 ## Reward Calculation
 
-The issuer chooses the coins per unit. The posting fee depends on the duration: `3%` of the pot for 1 day, `5%` for 3
+The issuer chooses the pay. The posting fee depends on the duration: `3%` of the pot for 1 day, `5%` for 3
 days, `8%` for 7 days. It goes to the [world reserve](/docs/server/settlements/money-supply/#nothing-is-burned) and is never
 refunded. The rates are server settings. A server-wide bound on rewards, and payouts on NPC-issued quests budgeted by
 the [World Treasury Director](/docs/server/settlements/economy/), are not built.
