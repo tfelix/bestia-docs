@@ -8,35 +8,32 @@ description: How temperature and weather wear a bestia down through its stamina,
 # Overview
 
 The weather reaches a bestia through its [stamina](/docs/mechanics/combat/statusvalues/#stamina---sta). There is no extra bar
-for body heat or wetness. Three rules make up the whole system:
+for body heat or wetness. Two rules make up the whole system:
 
 1. **Every species has its own comfort window.** Outside of it the bestia loses stamina, and once stamina is gone it
    loses HP.
-2. **Every species likes or dislikes some weather.** This only changes how fast it regains stamina. It never deals
-   damage.
-3. **A bestia in the bag rests.** The weather cannot reach it there.
+2. **Some species like or dislike some weather.** This only changes how fast it regains stamina while it rests. It
+   never deals damage.
 
 The goal is that the player picks the bestia that fits the trip. A snow bestia is at home on the ice sheet, a fire
 bestia suffers there. The weather is a reason to go out with the right team, not a tax on every walk.
 
-{{< alert context="info" text="Not built yet. Today zone-server uses one window for every entity and ignores VIT and WIL, the weather kind and the bag." />}}
+{{< alert context="info" text="Not built yet. Today zone-server uses one window for every entity and ignores VIT and WIL and the weather kind." />}}
 
 # Comfort Window
 
 ## Species Window
 
-Each species has a window in °C in which it feels fine. The window comes from the
-[biomes](/docs/server/world/world-generation/#biomes) the species lives in: every biome has a rough window, and a species
-gets the widest window of all its biomes. The spawner uses the same window to keep dens in places that fit.
+Each species has a window in °C in which it feels fine. The window is set per species in its mob file, as
+`comfort-min` and `comfort-max`. It is measured on a reference world: the window keeps the species comfortable about
+95% of the year at the places where its dens are. A Snowcap feels fine on the ice sheet, a Magma Titan in a volcanic
+field.
 
-| Species     | Habitat                          | Window [°C] |
-| ----------- | -------------------------------- | ----------- |
-| Snowcap     | Tundra, ice sheet                | -40 to 5    |
-| Puddlehop   | Riparian, lake, bog              | -10 to 40   |
-| Sproutling  | Temperate forest, grassland      | -5 to 30    |
-| Magma Titan | Volcanic field, geothermal basin | 0 to 60     |
+The comfort window is not the spawn window. The spawner uses `temperature-min` and `temperature-max`, which describe
+the **mean** temperature of a whole year. The comfort window is checked against the air **right now**, with its cold
+nights, hot afternoons and storms, so it has to be wider.
 
-A species without a habitat, for example a boss, uses the window of a Bestia Master.
+A species without a comfort window, for example a boss, uses the window of a Bestia Master.
 
 A **Bestia Master** always has the window **-6 °C to 34 °C**. It is wide on purpose. The gentle country, where new
 players start, is outside this window for only about 5% of the year: a few winter nights that teach the mechanic in a
@@ -46,27 +43,30 @@ safe place. Deserts, high mountains and the ice are outside of it most of the ti
 
 These sources widen the window. They add up.
 
-- **Stats.** `VIT` and `WIL` widen both ends by `sqrt(VIT / 2 * WIL / 4)` degrees. This holds for masters and bestia.
-- **Skills.** Passives such as [Weather Resistance](/docs/mechanics/master/survival-tree/#skill-weather-resistance) widen both
-  ends.
+- **Stats.** `VIT` and `WIL` widen both ends by `sqrt(VIT / 2 * WIL / 4) / 2` degrees. This holds for masters and
+  bestia. With `VIT` and `WIL` at 10 this is about 2 °C, at 100 about 18 °C.
+- **Skills.** [Weather Resistance](/docs/mechanics/master/survival-tree/#skill-weather-resistance) widens both ends by
+  3 °C per level. It also counts for the bestia of the master who learned it.
 - **Status effects.** `Warmed` (from the bestia skill Warm Fur) lowers the cold end by 15 °C. `Cooled` (from Cooling
   Mist) raises the hot end by 15 °C. Each one helps on one side only. See [status effects](/docs/mechanics/combat/status-effects/).
+- **Base Camp.** A [Base Camp](/docs/mechanics/master/survival-tree/#skill-base-camp) widens both ends by 5 °C. From
+  Lv. 2 on it keeps the weather out completely.
 - **Shelter.** A roof does not widen the window, it makes the air under it milder. A
   [mana storm](/docs/mechanics/world/doomsday/#mana-storms) ignores shelter.
 
 ```text
-low  = windowLow  - statTolerance - skillTolerance - warmed
-high = windowHigh + statTolerance + skillTolerance + cooled
+low  = windowLow  - statTolerance - skillTolerance - camp - warmed
+high = windowHigh + statTolerance + skillTolerance + camp + cooled
 ```
 
-{{< alert context="warning" text="Balancing is open. Stats have no cap, so VIT 100 and WIL 100 widen the window by about 35 °C. That alone makes the ice sheet bearable for a master. The species windows are also rough: a forest species ends at 28 °C, which a summer afternoon in the starter country can reach. Both need a measurement on a reference world before they ship." />}}
+{{< alert context="warning" text="Balancing is open. Stats have no cap, so very high VIT and WIL keep widening the window. At 100 each they add about 18 °C, which does not make the ice sheet safe for a master on its own." />}}
 
 ## Outside the Window
 
 Every 5 seconds the server checks each entity. For every degree outside the window it loses `0.6` stamina, at least
 `1`. When stamina is at `0`, the same cost hits HP at half the amount. An entity can die of exposure. Wild mobs can too.
 
-Example: a Snowcap in a 20 °C meadow is 15 °C outside its window. It loses `9` stamina every 5 seconds, `108` per
+Example: a Snowcap whose window ends at 5 °C stands in a 20 °C meadow. It is 15 °C outside its window. It loses `9` stamina every 5 seconds, `108` per
 minute.
 
 Before that, low stamina already slows the bestia down. The [stamina rules](/docs/mechanics/combat/statusvalues/#stamina---sta)
@@ -75,8 +75,9 @@ exhausted bestia falls behind its master, so the player sees the problem before 
 
 # Weather Likes and Dislikes
 
-Each species likes some weather kinds and dislikes others. This only changes its
-[stamina recovery](/docs/mechanics/combat/statusvalues/#stamina-recovery). It is added to `STARMod`:
+Some species like some weather kinds and dislike others. This only changes its
+[stamina recovery](/docs/mechanics/combat/statusvalues/#stamina-recovery), and that only happens while the bestia
+rests. It is added to `STARMod`:
 
 | Situation                                | `STARMod` |
 | ---------------------------------------- | --------- |
@@ -88,35 +89,22 @@ Each species likes some weather kinds and dislikes others. This only changes its
 - Under a roof the weather does not count, neither liked nor disliked. A mana storm ignores the roof here too.
 - Masters have no likes or dislikes.
 
-## Defaults by Element
+There are no defaults. Each species that has likes or dislikes names them in its mob file:
 
-Most species take their likes and dislikes from their element. A species can override them in `data/bestias.yaml`
-with `weather: { likes: [...], dislikes: [...] }`.
+```yaml
+weather:
+  likes: [RAIN, HEAVY_RAIN, FOG]
+  dislikes: [SANDSTORM]
+```
 
-| Element               | Likes                 | Dislikes                                       |
-| --------------------- | --------------------- | ---------------------------------------------- |
-| Fire                  | Clear                 | Rain, heavy rain, thunderstorm, snow, blizzard |
-| Water                 | Rain, heavy rain, fog | Sandstorm                                      |
-| Earth                 | Sandstorm             | Heavy rain                                     |
-| Wind                  | Thunderstorm          | -                                              |
-| Poison                | Fog                   | -                                              |
-| Holy                  | Clear                 | Fog                                            |
-| Shadow, Ghost, Undead | Fog                   | -                                              |
-| Normal                | -                     | -                                              |
+A species should only get likes that fit its nature, for example a fire species that dislikes rain. Most species have
+none.
 
-**Every bestia likes a mana storm.** Bestia are born from mana, while a mana storm is a threat to masters. On top of
-the element defaults, this makes a mana storm a moment where the bestia carry the team.
+# Picking the Team
 
-The defaults match the [rain modifiers](/docs/mechanics/world/environment/#rain) on damage: fire and earth are weaker in the
-rain, wind and water are not.
-
-# Bestia in the Bag
-
-A bestia in the bag is out of the weather. It takes no exposure, and likes and dislikes do not count. It recovers
-stamina at the resting rate, which is double the normal rate.
-
-This is the main counter-play. A player who crosses a cold pass sends the fire bestia into the bag and calls out the
-snow bestia, and swaps back on the other side.
+The answer to harsh weather is the team. A player who crosses a cold pass takes the bestia that bear the cold, gives the
+others Warm Fur or a camp, or leaves them in the [storage](/docs/mechanics/bestias/bestia-storage/) at home. A stored
+bestia is not in the world, so the weather cannot reach it.
 
 # What the Player Sees
 
