@@ -63,7 +63,7 @@ The local loss falls on the witness first and reaches the settlement later, as d
 Guild structures, such as a Stronghold's Empyrite or a War Banner, can only be damaged by guilds with Official Guild
 Approval, and doing so costs no honor. See [Guild Strongholds](/docs/mechanics/society/guild-strongholds/#who-may-attack).
 
-Abandoning a commission means dropping an assigned contract, letting it expire without a serious attempt, or dumping the cargo — not merely failing at it. The local honor loss falls on the **broker NPC** who held the contract, and brokers talk to each other like every other witness, so a player who makes a habit of it finds the boards of a whole town closed to them. The forfeited [collateral](/docs/mechanics/world/questing/#collateral) is a separate, purely financial consequence on top.
+Abandoning a commission means dropping an assigned contract from the quest log, or dumping the cargo — not merely failing at it or running out of time. The local honor loss falls on the **town of the board where the contract was signed**: that town is its broker. The forfeited [collateral](/docs/mechanics/world/questing/#collateral) is a separate, purely financial consequence on top.
 
 If no negative honor is received for a full [real-time](/docs/mechanics/world/environment/#in-game-time) day, the accumulated negative honor decays by 1 point per real-time day. The time a Master is offline counts too. Positive honor can be earned on top of that.
 
@@ -108,7 +108,7 @@ A positive honor level leads to very friendly NPCs, which might even give the pl
 - Kill a player with negative honor, which is indicated by certain debuffs visible to other players.
 - Help an NPC, for example by healing or resurrecting a dead NPC.
 - Defend an NPC or a low-level player from an [Aggressor](#self-defense).
-- Complete an NPC's quest, or fulfil a player [commission](/docs/mechanics/world/questing/) held by that NPC as broker.
+- Complete an NPC's quest, or fulfil an assigned player [commission](/docs/mechanics/world/questing/). The local honor goes to the town of the board where you signed it.
 - Return a stolen item to its rightful owner (see the **Thief** mechanic below).
 - Help end a [world event](/docs/mechanics/world/world-events/) that threatens a town, such as an apex bestia or a rift.
   You earn honor in the world and with the town nearest the event, without having to accept anything.

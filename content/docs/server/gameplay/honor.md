@@ -44,8 +44,9 @@ Every offence and every good deed is a row in `honor.yml`, with its global and l
 numbers come from the [offence table](/docs/mechanics/society/pvp/#negative-honor). Zone multipliers,
 thresholds, decay and the cap live there too, so balancing never touches code.
 
-The catalog also holds offences that nothing can commit yet, such as dispelling a ward stone or
-abandoning a commission. Each has one entry point that its future feature calls. Until then a GM
+The catalog also holds offences that nothing can commit yet, such as dispelling a ward stone. Each has
+one entry point that its future feature calls. Abandoning and completing a commission are charged to the
+**settlement** of the board where the master signed, not to a townsperson: the board network has no broker NPC. Until then a GM
 reaches them with `/honor act <ACT>`. That is deliberate: the numbers are tested now, and each
 feature only has to call one method.
 

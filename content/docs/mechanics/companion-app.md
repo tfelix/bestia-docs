@@ -260,12 +260,14 @@ so a commission posted from a phone is real, paid work waiting for whoever is on
 gathering backlog gets done while you are at your desk job, and somebody who is logged in gets a job that
 was worth doing.
 
-- **Post** Gather, Transport, Bounty and Escort commissions, funded from gold you already deposited with a
-  broker in person.
-- **Read** the boards of towns you have visited, and hear from brokers you hold local honor with. The news
-  travels at courier pace, so it is always a little out of date. There is still no global quest finder, and
-  a phone does not quietly become one.
-- **Sign** a contract from wherever you are.
+- **Post** Gather, Bounty and Bodyguard commissions. The pot and the fee come from your master's bag, like the
+  postage of a letter sent from the app. A Transport cannot be posted from the phone: its goods must be packed
+  at a board.
+- **Read** the board list. All [boards share one list](/docs/mechanics/towns-trade/blackboard/#one-network), so the
+  app shows what any board would show you, and nothing more.
+- **Sign** a contract from wherever you are, **withdraw** your own postings, and **abandon** what you signed.
+
+{{< alert context="info" text="**Being built** on the bestia-behemoth branch `commission/10`." />}}
 
 That last one deserves a warning rather than a footnote. Signing an assigned contract still posts
 [collateral](/docs/mechanics/world/questing/#collateral) the moment you put your name to it. Sign something you
