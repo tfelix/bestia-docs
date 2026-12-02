@@ -598,7 +598,12 @@ one of their houses.
 
 {{< skill name="Honorable Citizen" maxLevel="5" requires="Minting Lv. 2 and Trade Agreement Lv. 1"
     type="Passive"
-    description="A quiet ledger of who's been caught with sticky fingers. Anyone caught stealing from this Trader's stock, mint or linked auction listings suffers a steeper honor penalty than they otherwise would." >}}
+    description="A quiet ledger of who's been caught with sticky fingers. Whoever takes the goods of this Trader's fallen chests, stations, mint or auction house till, or of a parcel the Trader sent, loses more honor than they otherwise would." >}}
+
+It counts for every [theft](/docs/mechanics/society/pvp/#negative-honor) of the Trader's goods: the contents of a
+knocked-down chest or station, the till of a destroyed auction house, and the goods of a parcel the Trader sent when its
+mail sack is robbed. Auction listings cannot be stolen, so it does not cover them. The level counts as it was when the
+goods fell.
 
 | Lv. | Honor Penalty for Robbers |
 | --- | ------------------------- |
