@@ -156,8 +156,8 @@ listeners of the same shape:
 
 - `KillFact` also carries the **damage share** of every master who hit the bestia, so an open bounty can split its
   pot. The share is the one `TakenDamage` already keeps for experience.
-- A `PlayerKillObserver` port, called from the honor system, reports a player killed by a player. An outlaw bounty
-  listens there.
+- An `OutlawKillObserver` port, called from the honor system, reports a master killed while it carried the
+  Dishonored or the Thief mark. An outlaw bounty listens there.
 
 # Reaching the Clients
 

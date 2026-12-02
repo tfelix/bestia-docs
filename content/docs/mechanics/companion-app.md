@@ -260,7 +260,8 @@ so a commission posted from a phone is real, paid work waiting for whoever is on
 gathering backlog gets done while you are at your desk job, and somebody who is logged in gets a job that
 was worth doing.
 
-- **Post** Gather, Bounty and Bodyguard commissions. The pot and the fee come from your master's bag, like the
+- **Post** Gather, Bounty, Outlaw and Bodyguard commissions, as if you stood at the board of your
+  [home town](/docs/mechanics/towns-trade/postal/). The pot and the fee come from your master's bag, like the
   postage of a letter sent from the app. A Transport cannot be posted from the phone: its goods must be packed
   at a board.
 - **Read** the board list. All [boards share one list](/docs/mechanics/towns-trade/blackboard/#one-network), so the
