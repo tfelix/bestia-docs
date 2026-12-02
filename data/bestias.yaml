@@ -1252,7 +1252,6 @@
   essence: {group: tool, effect: digging_speed}
   habitat:
   - DESERT
-  - DRYLAND
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Rolls balls of dung across the dunes and buries them with lost coins inside. Dig where it digs.
@@ -1310,7 +1309,6 @@
   essence: {group: weapon, effect: rider, target: POISON}
   habitat:
   - DESERT
-  - DRYLAND
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A sand viper that moves sideways and leaves strange tracks on the dunes. Its venom slows the heart, so a cure
@@ -1579,7 +1577,6 @@
   essence: {group: weapon, effect: element_hunter, target: SHADOW}
   habitat:
   - TROPICAL_SEASONAL_FOREST
-  - DRYLAND
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A lion with a mane that glows like dawn, leading its pride over the savanna. Shadow creatures avoid its land,
@@ -1813,7 +1810,6 @@
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - DESERT
-  - DRYLAND
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A cactus that walks to new water at night. It fires needles when touched, and its flesh holds water for thirsty
@@ -2337,7 +2333,6 @@
   essence: {group: weapon, effect: element_hunter, target: EARTH}
   habitat:
   - DESERT
-  - COLD_DESERT
   ai: aggressive_melee
   jobs: [GUARD, MINE, FOLLOW, REST]
   description: A sand serpent that hunts by feeling footsteps through the dunes. Stand still and it may pass you by.
@@ -2572,7 +2567,6 @@
     text: "8% chance on hit to inflict Burning."
   habitat:
   - TROPICAL_SEASONAL_FOREST
-  - DRYLAND
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A tiger whose stripes burn like coals. The savanna burns where it hunts, and it waits for prey in the smoke.
