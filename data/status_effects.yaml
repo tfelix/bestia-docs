@@ -663,3 +663,19 @@
   resist: []
   effect: WIL +5 a level for 10 min, from an Alchemist's elixir. A stronger one replaces a weaker one.
   dispellable: true
+
+- id: 327
+  identifier: FREEZING
+  name: Freezing
+  polarity: DEBUFF
+  resist: []
+  effect: The air is colder than the body's comfort window. It loses stamina, and health once that is gone. Fades soon after it is warm enough again. See Weather and Bestia.
+  dispellable: false
+
+- id: 328
+  identifier: OVERHEATING
+  name: Overheating
+  polarity: DEBUFF
+  resist: []
+  effect: The air is hotter than the body's comfort window. It loses stamina, and health once that is gone. Fades soon after it is cool enough again. See Weather and Bestia.
+  dispellable: false
