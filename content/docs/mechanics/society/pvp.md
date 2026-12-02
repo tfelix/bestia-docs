@@ -73,6 +73,8 @@ If no negative honor is received for a full [real-time](/docs/mechanics/world/en
 
 If a player steals something that belongs to an NPC or another player, they lose honor for each item taken, depending on the item level. Stealing means picking up an item from a storage space that does not belong to the player. The owner can also grant certain players access rights to a chest; in this case, removing items is not considered stealing.
 
+Goods that fall out of somebody's keeping count as theirs too: what a knocked-down chest or crafting station held (such as a mint's gold bars or the egg on a breeding farm), the till of a destroyed auction house, and the goods of a robbed mail sack. Picking them up is stealing, unless they are your own. A Trader with [Honorable Citizen](/docs/mechanics/master/scholar-tree/#skill-honorable-citizen) makes thieves of their goods lose up to twice as much honor.
+
 **Note**
 
 Looting a dead NPC or player, however, does not lead to a reduction of honor.

@@ -44,7 +44,7 @@ Every offence and every good deed is a row in `honor.yml`, with its global and l
 numbers come from the [offence table](/docs/mechanics/society/pvp/#negative-honor). Zone multipliers,
 thresholds, decay and the cap live there too, so balancing never touches code.
 
-The catalog holds offences that nothing can commit yet: stealing, dispelling a ward stone,
+The catalog also holds offences that nothing can commit yet, such as dispelling a ward stone or
 abandoning a commission. Each has one entry point that its future feature calls. Until then a GM
 reaches them with `/honor act <ACT>`. That is deliberate: the numbers are tested now, and each
 feature only has to call one method.
@@ -59,6 +59,26 @@ feature only has to call one method.
 3. Apply the global amount if anybody saw it (or the ward did).
 4. Apply the local amount as a personal grudge on each townsperson who saw it. An offence inside a
    settlement footprint with no townsperson in range goes straight to the settlement.
+
+## Stolen goods
+
+Goods that fall out of somebody's keeping lie on the ground as `SpilledProperty`:
+
+- the contents of a knocked-down chest;
+- what a knocked-down or burned-out station holds: queued ingredients (a mint's gold bars), a farm's
+  bundle and egg, an incubator's egg;
+- the till of a destroyed auction house;
+- the goods of a mail sack whose seal was broken.
+
+Taking such a pile records the `STEAL_*` offence of the pile's item level, and the Thief effect if
+somebody saw it. The owner takes their own back for nothing. Robbed parcel goods have no owner, because
+the post already paid the senders back.
+
+Each pile also carries its owner's [Honorable Citizen](/docs/mechanics/master/scholar-tree/#skill-honorable-citizen)
+level: the master who placed the chest, station or house, or the sender of the parcel. It raises the
+loss by 20% a level. `PropertySpill` reads the level off the tick when the goods spill, because the
+pickup runs on the tick and the owner may be offline. Spilled goods are not stored, so after a restart
+they are plain loot.
 
 ## The Aggressor flag
 
