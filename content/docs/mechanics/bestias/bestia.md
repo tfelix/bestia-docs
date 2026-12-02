@@ -190,7 +190,8 @@ two parents' levels. An unevenly matched pair breeds at the pace of its average.
 An egg is an item. It can be carried, stored, sold and traded. It knows its species, its sex and its individual values
 already, and the [IV grades](#individual-values) show on it.
 
-An egg only hatches inside an Incubator. The owner of the incubator puts it in, and the hatch timer runs:
+An egg only hatches inside an Incubator. The owner clicks the incubator and puts the egg in from their bag, in the same
+window a Mana Harvester uses, which also shows what the egg holds and how long it has left. The hatch timer runs:
 
 <!-- prettier-ignore -->
 {{< katex display >}}
