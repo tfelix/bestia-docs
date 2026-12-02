@@ -373,19 +373,7 @@ reached.
 | 4   | +16%           | {{< item "blackstar_crystal" >}}                                        |
 | 5   | +20%           | {{< item "crystal_of_eternity" >}}, {{< item "primordial_riftborn_crystal" >}} |
 
-| Part                                 | Ingredients                                                                  | Lv. | Base Chance |
-| ------------------------------------ | ---------------------------------------------------------------------------- | --- | ----------- |
-| {{< item "blue_trap_core" >}}        | 1 × {{< item "blue_mana_crystal" >}}, 1 × {{< item "copper_ingot" >}}        | 1   | 85%         |
-| {{< item "red_trap_core" >}}         | 1 × {{< item "red_mana_crystal" >}}, 2 × {{< item "copper_ingot" >}}         | 3   | 65%         |
-| {{< item "blackstar_trap_core" >}}   | 1 × {{< item "blackstar_crystal" >}}, 3 × {{< item "copper_ingot" >}}        | 4   | 50%         |
-| {{< item "blue_altar_focus" >}}      | 2 × {{< item "blue_mana_crystal" >}}, 1 × {{< item "glass" >}}               | 1   | 80%         |
-| {{< item "yellow_altar_focus" >}}    | 2 × {{< item "yellow_mana_crystal" >}}, 1 × {{< item "silver_ingot" >}}      | 2   | 70%         |
-| {{< item "red_altar_focus" >}}       | 2 × {{< item "red_mana_crystal" >}}, 1 × {{< item "gold_bar" >}}             | 3   | 60%         |
-| {{< item "blackstar_altar_focus" >}} | 2 × {{< item "blackstar_crystal" >}}, 1 × {{< item "mithril_ingot" >}}       | 4   | 50%         |
-| {{< item "eternity_altar_focus" >}}  | 1 × {{< item "crystal_of_eternity" >}}, 1 × {{< item "mithril_ingot" >}}     | 5   | 40%         |
-| {{< item "riftborn_altar_focus" >}}  | 1 × {{< item "primordial_riftborn_crystal" >}}, 1 × {{< item "crystal_of_eternity" >}} | 5 | 30% |
-| 2 × {{< item "teleport_rune" >}}     | 1 × {{< item "cut_stone" >}}, 1 × {{< item "blue_mana_crystal" >}}           | 1   | 85%         |
-| {{< item "portal_rune" >}}           | 2 × {{< item "cut_stone" >}}, 1 × {{< item "yellow_mana_crystal" >}}         | 2   | 70%         |
+{{< recipes skill="M_MANAFLOW_EXPERT" >}}
 
 The trap cores go into the [stronger traps](/docs/mechanics/master/survival-tree/#skill-trapping), and the Altar Foci into
 the [Magic Artisan](#skill-magic-artisan)'s bindings.
@@ -466,6 +454,15 @@ base chance before the table above. Points work like an essence's: each enchantm
 | Blackstar | {{< item "blackstar_crystal" >}}, {{< item "blackstar_altar_focus" >}}                     |     11 |     Lv. 41 |         Lv. 7 |         30% |
 | Eternity  | {{< item "crystal_of_eternity" >}}, {{< item "eternity_altar_focus" >}}                    |     15 |     Lv. 61 |         Lv. 9 |         20% |
 | Riftborn  | {{< item "primordial_riftborn_crystal" >}}, {{< item "riftborn_altar_focus" >}}            |  fixed |     Lv. 81 |        Lv. 10 |         15% |
+
+Every binding the Altar knows, with what it takes:
+
+<details>
+<summary>Every binding, and the Altar kit</summary>
+
+{{< recipes skill="M_MAGIC_ARTISAN" >}}
+
+</details>
 
 | Enchantment       | Goes Into                | Signature                         | Per Point                                                     | At Red (8)   |
 | ----------------- | ------------------------ | --------------------------------- | ------------------------------------------------------------- | ------------ |

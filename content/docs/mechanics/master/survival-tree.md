@@ -184,12 +184,7 @@ The plain trap is known from Lv. 1. The three stronger ones are [discovered](/do
 and each is built around a trap core a [Manaflow Expert](/docs/mechanics/master/craftsman-tree/#skill-manaflow-expert)
 shapes from a mana crystal.
 
-| Trap                       | Ingredients                                                                                                  | Lv. |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------ | --- |
-| {{< item "bestia_trap" >}} | 2 × {{< item "plank" >}}, 1 × {{< item "mana_crystal" >}}                                                    | 1   |
-| {{< item "super_trap" >}}  | 1 × {{< item "blue_trap_core" >}}, 2 × {{< item "bronze_ingot" >}}, 2 × {{< item "plank" >}}                 | 2   |
-| {{< item "mega_trap" >}}   | 2 × {{< item "steel_ingot" >}}, 1 × {{< item "silver_ingot" >}}, 1 × {{< item "red_trap_core" >}}            | 3   |
-| {{< item "master_trap" >}} | 2 × {{< item "blackiron_ingot" >}}, 1 × {{< item "mithril_ingot" >}}, 1 × {{< item "blackstar_trap_core" >}} | 4   |
+{{< recipes skill="M_TRAPPING" >}}
 
 | Lv. | Catch Chance |
 | --- | ------------ |

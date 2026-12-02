@@ -71,7 +71,7 @@ The [Item Database](/docs/mechanics/items-crafting/item-database/) has the in-ga
 | {{< item "mana_essence" >}}                                              | Mana    | Raw mana-bearing powder. Fed into a Mana Harvester to grow mana crystals.                 |
 | {{< item "pure_mana_essence" >}}                                         | Mana    | A purer grade of mana powder. Yields higher-quality mana crystals.                        |
 | {{< item "mana_concentrate" >}}                                          | Mana    | Highly concentrated mana powder. Raw material for the finest mana crystals.               |
-| {{< item "mana_dust" >}}                                                 | Mana    | Fine, faintly glowing dust of condensed mana. Empowers Bestia traps and ritual crafting.  |
+| {{< item "mana_dust" >}}                                                 | Mana    | Fine, faintly glowing dust of condensed mana. A Mana Harvester grows crystals from it.   |
 | {{< item "blue_mana_crystal" >}}                                         | Mana    | Used for magic artefacts. Quite a common crystal.                                         |
 | {{< item "yellow_mana_crystal" >}}                                       | Mana    | Used for magic artefacts. Quite rare.                                                     |
 | {{< item "red_mana_crystal" >}}                                          | Mana    | Used for magic artefacts. Very rare.                                                      |
