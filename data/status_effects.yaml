@@ -679,3 +679,19 @@
   resist: []
   effect: The air is hotter than the body's comfort window. It loses stamina, and health once that is gone. Fades soon after it is cool enough again. See Weather and Bestia.
   dispellable: false
+
+- id: 329
+  identifier: IN_ITS_ELEMENT
+  name: In its Element
+  polarity: BUFF
+  resist: []
+  effect: An owned bestia in weather its species likes, inside its comfort window. STARMod +50 while it rests. Not under a roof, except in a mana storm. See Weather and Bestia.
+  dispellable: false
+
+- id: 330
+  identifier: UNEASY
+  name: Uneasy
+  polarity: DEBUFF
+  resist: []
+  effect: An owned bestia in weather its species dislikes. STARMod -50 while it rests. Not under a roof, except in a mana storm. See Weather and Bestia.
+  dispellable: false
