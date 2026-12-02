@@ -203,7 +203,19 @@ examples.
 
 # Item Recycling
 
-For each item there is a list of base resources which the item is roughly based upon (this list is also used when forging or creating the item). When an attempt is made to recycle the item, there is a chance that the item is destroyed and the resources are lost. The skill [Scavenger](/docs/mechanics/master/scholar-tree/#skill-scavenger) can increase the success chance.
+Any master can break a piece of gear down into part of what made it. Pick **Recycle equipment** in the crafting window
+and choose the item from your bag. You recycle at the station that made the item: a sword forged at a forge goes back
+to a forge, a bow made at a workbench to a workbench, and tools made by hand need no station. Worn gear, bound items
+and novice gear cannot be recycled.
+
+What comes back is a share of the inputs of the item's recipe. Gear that no recipe makes breaks down into the base
+stuff of its material instead, by its weight: metal into iron ingots at a forge, wood into planks, leather into leather,
+cloth into cloth and paper into parchment at a workbench. Gold bars never come back: gold worked into an item stays out
+of the [money supply](/docs/server/settlements/money-supply/) for good.
+
+Recycling takes half as long as making the item did. **The item is gone either way.** When the attempt fails, nothing
+comes back. Upgrades, sockets, essences and enchantments are lost with the item and add nothing to what you get. It
+never teaches the item's blueprint.
 
 The base chance for item recycling is:
 
@@ -213,7 +225,9 @@ The base chance for item recycling is:
 | 21 - 60  | 50%                            |
 | > 60     | 30%                            |
 
-The chance can be altered by the player's INT (slightly) and DEX and also by the appropriate skill:
+The chance can be altered by the player's INT (slightly) and DEX and also by the appropriate skill. All numbers are
+percentage points, so INT 40 adds 1%, and [Scavenger](/docs/mechanics/master/scholar-tree/#skill-scavenger) adds
+`10%` a level:
 
 ```kotlin
   P_total = P_base + INT / 40 + DEX / 20 + P_skill
@@ -227,8 +241,11 @@ If a recycling attempt is performed successfully, the amount of captured resourc
 | 21 - 60  | 50%                   |
 | > 60     | 30%                   |
 
-The amount reclaimed is driven by the care taken while stripping the item apart rather than by raw knowledge, so `DEX` carries the most weight, `WIL` (steady focus) contributes a little, and no skill adds to it:
+The amount reclaimed is driven by the care taken while stripping the item apart rather than by raw knowledge, so `DEX` carries the most weight, `WIL` (steady focus) contributes a little, and no skill adds to it. It never passes `100%`:
 
 ```kotlin
   R_total = R_base + DEX / 15 + WIL / 30
 ```
+
+The share is taken of each input, and a fraction comes back by chance. A sword of 2 iron ingots and 1 leather at `70%`
+gives 1.4 ingots and 0.7 leather: one ingot, a `40%` chance of a second, and a `70%` chance of the leather.

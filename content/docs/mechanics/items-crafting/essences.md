@@ -248,8 +248,8 @@ undone.
 - **An essence is permanent.** It cannot be taken out again.
 - **It does not change the item level.** The socket already raised it.
 - **A broken item keeps its essences.** It cannot be worn until it is [repaired](/docs/mechanics/items-crafting/items/#damaging-of-items).
-- **A destroyed item loses them.** A failed refine or a failed socket cut can destroy an item, and its essences go with
-  it.
+- **A destroyed item loses them.** A failed refine or a failed socket cut can destroy an item, and so does
+  [recycling](/docs/mechanics/items-crafting/natural-resources/#item-recycling). Its essences go with it.
 - **An essence is not an [enchantment](/docs/mechanics/items-crafting/items/#enchantments).** Dispel cannot touch it.
 
 A tamed Bestia wears equipment too, so its gear can carry essences in the same way.

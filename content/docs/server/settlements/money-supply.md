@@ -208,7 +208,9 @@ voxels, and three hundred players will get there.
 **This is an open question and the honest thing to do is say so.** The candidates, none yet chosen:
 
 - **Recycling.** Gold recovered from destroyed items returns to the reserve, so the supply is finite but circulates
-  indefinitely. Closest to the rest of the design, since nothing is burned already.
+  indefinitely. Closest to the rest of the design, since nothing is burned already. Not the
+  [item recycling](/docs/mechanics/items-crafting/natural-resources/#item-recycling) players do: that never gives
+  gold bars back and leaves the reserve alone.
 - **Slow replenishment.** Deposits refill far below the rate they are worked. Preserves scarcity, weakens the fiction.
 - **New ground.** The world grows, and new territory arrives with its own deposits.
 - **Accept it.** Exhaustion is an intended late-game condition, and a world where gold cannot be made any more is a

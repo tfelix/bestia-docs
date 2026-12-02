@@ -380,8 +380,9 @@ level, they slowly lose their properties (armor loses its defense value, weapons
 **A broken item is not lost.** It drops from the hand or body into the bag and keeps everything it had: its rolled
 stats, its upgrade level, its sockets and the [essences](/docs/mechanics/items-crafting/essences/) in them.
 [Equipment Repair](/docs/mechanics/master/craftsman-tree/#skill-equipment-repair) makes it whole again. Only a failed
-[refine](#weapon-refinement) or a failed [socket cut](#item-customization) destroys an item for good, and its essences
-with it.
+[refine](#weapon-refinement), a failed [socket cut](#item-customization) or
+[recycling](/docs/mechanics/items-crafting/natural-resources/#item-recycling) destroys an item for good, and its
+essences with it.
 
 Gear wears in a fight, in work, and when its wearer [is defeated](/docs/mechanics/bestias/bestia/#death-penalty): each
 defeat takes `10%` of the maximum off every worn piece.
