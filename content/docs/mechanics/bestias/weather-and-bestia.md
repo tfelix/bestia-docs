@@ -29,6 +29,10 @@ Each species has a window in °C in which it feels fine. The window is set per s
 95% of the year at the places where its dens are. A Snowcap feels fine on the ice sheet, a Magma Titan in a volcanic
 field.
 
+Desert and fire species love the heat. Their window reaches up to the hottest air they could spawn in, so they never
+overheat. In exchange they feel the cold sooner: about one day in ten at home is too cold for them, and more of the
+nights.
+
 The comfort window is not the spawn window. The spawner uses `temperature-min` and `temperature-max`, which describe
 the **mean** temperature of a whole year. The comfort window is checked against the air **right now**, with its cold
 nights, hot afternoons and storms, so it has to be wider.
