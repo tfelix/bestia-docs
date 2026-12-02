@@ -16,7 +16,7 @@ in the world, and you complete it by acting in the world. Your [quest log](/docs
 only remembers what you agreed to. This keeps questing aligned with the
 [consistent fantasy simulation](/docs/mechanics/overview/#consistent-fantasy-simulation) principle.
 
-{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are being built on the bestia-behemoth branches `quest/01..07`. Not built yet: Transport, Bounty and Escort commissions, collateral, experience from commissions, NPC commissions and world events. Each section below says what is built. The server side is on the [Questing](/docs/server/gameplay/quests/) server page." />}}
+{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions, collateral and experience from commissions are being built on the bestia-behemoth branches `commission/01..10`. NPC commissions are not built. Each section below says what is built. The server side is on the [Questing](/docs/server/gameplay/quests/) server page." />}}
 
 # Player Commissions
 
@@ -26,10 +26,10 @@ like this:
 
 ```mermaid
 graph LR
-    A[Open] -->|"all N units handed in"| B[Completed]
+    A[Open] -->|"the work is done"| B[Completed]
     A -->|"deadline passes"| C[Expired]
     A -->|"issuer withdraws"| D[Closing]
-    D -->|"all N units handed in"| B
+    D -->|"the work is done"| B
     D -->|"1 h notice is over"| E[Withdrawn]
 ```
 
@@ -37,14 +37,14 @@ graph LR
 
 The issuer pays **everything up front**, at the moment of posting:
 
-- the **pot**: the amount times the coins offered per unit, and
-- the **posting fee**: a share of the pot that depends on how long the commission runs.
+- the **pot**: everything the commission can pay out, and
+- the **posting fee**: a share of the pot that depends on how long the commission stays on the boards.
 
-The board holds the pot until it is paid out for hand-ins or sent back. This single rule is the backbone of trust in
-the system: **every commission a player sees on a board is already paid for.**
+The board holds the pot until it is paid out or sent back. This single rule is the backbone of trust in the system:
+**every commission a player sees on a board is already paid for.**
 
-| Duration | Posting fee   |
-| -------- | ------------- |
+| Duration | Posting fee     |
+| -------- | --------------- |
 | 1 day    | `3%` of the pot |
 | 3 days   | `5%` of the pot |
 | 7 days   | `8%` of the pot |
@@ -61,28 +61,84 @@ serious order, but papering the boards with dozens of trivial ones has a running
 
 {{< alert context="warning" text="The three durations and their fees are **server settings and first drafts for balancing**." />}}
 
-The issuer chooses the coins per unit freely. The reward is **gold only**; items as a reward are not built. A
-server-wide bound on rewards, watched by the [World Treasury Director](/docs/server/settlements/economy/), is not built either.
+The issuer chooses the pay freely. **Players pay in gold only.** Items as a reward come only from quests the world
+makes, see [NPC Commissions](#npc-commissions). A server-wide bound on rewards, watched by the
+[World Treasury Director](/docs/server/settlements/economy/), is not built.
 
-## Objective Types
+## Commission Types
 
-Every objective is verifiable from **physical world state** — never from self-reporting. Gather commissions ask for
-[natural resources](/docs/mechanics/items-crafting/natural-resources/) or crafted
-[items](/docs/mechanics/items-crafting/items/).
+Every objective is verifiable from **physical world state**, never from self-reporting.
 
-| Type          | Description                                                                                         | Status    |
-| ------------- | --------------------------------------------------------------------------------------------------- | --------- |
-| **Gather**    | Hand in _N_ units of one item at any blackboard. Any copy of the item counts.                       | Built     |
-| **Transport** | Move a sealed cargo item from A to B. Weight and the deadline make this a genuine logistics puzzle. | Not built |
-| **Bounty**    | Deactivate a specific Bestia guardian or clear a named threat.                                      | Not built |
-| **Escort**    | Accompany an NPC or player-Bestia safely to a destination.                                          | Not built |
+| Type          | The work                                                                                     | How it runs | Status        |
+| ------------- | -------------------------------------------------------------------------------------------- | ----------- | ------------- |
+| **Gather**    | Hand in _N_ units of one item at any blackboard. Any copy of the item counts.                | Open        | Built         |
+| **Transport** | Carry a sealed crate of goods from one board to the board or post office of another town.    | Assigned    | Being built   |
+| **Bounty**    | Kill a named bestia, _N_ bestias of a species in an area, or a marked outlaw.                | Either      | Being built   |
+| **Bodyguard** | Keep the issuer alive on their own trip to another town.                                     | Assigned    | Being built   |
+
+Escorting an NPC is not built. No NPC travels between towns yet, so a Bodyguard guards the issuer.
+
+### Gather
 
 For a Gather commission, **any copy of the item** counts. Its stats, its sockets and its
 [level](/docs/mechanics/items-crafting/items/#item-level) are ignored. An issuer who wants a better copy buys it at the
-[auction house](/docs/mechanics/towns-trade/economy-trade/#how-auctions-work) instead.
+[auction house](/docs/mechanics/towns-trade/economy-trade/#how-auctions-work) instead. The issuer sets the coins per
+unit, and each unit is paid when it is handed in.
 
-Transport commissions will be bounded by the carrier's
-[weight limit](/docs/mechanics/items-crafting/items/#weight-limit).
+### Transport
+
+The issuer **packs the goods at a board**. The board takes them from the issuer's bag and seals them into a **crate**.
+The crate weighs what the goods weigh, so the carrier's [weight limit](/docs/mechanics/items-crafting/items/#weight-limit)
+decides who can take a heavy load. The issuer names the **destination town** and the reward.
+
+The accepter picks the crate up at the board where it was packed. They deliver it at the **board or the post office**
+of the destination town. The goods are then in the issuer's mailbox at once, and the accepter is paid.
+
+The crate lives in the world:
+
+- When the accepter dies, the crate **drops** where they fell. The accepter may pick it up again and go on.
+- Anybody else who picks it up **steals** it: they get the Thief mark and lose honor, as for any
+  [theft](/docs/mechanics/society/pvp/#negative-honor). A thief may break the crate open, and the goods spill to the
+  ground.
+- When the accepter breaks the crate open, that is dumping the cargo: the commission is
+  [abandoned](#collateral).
+- When the job time runs out and the crate is still in the accepter's bag, the goods go back to the issuer by post.
+
+So a courier with valuable goods on a dangerous road has a reason to hire a Bodyguard.
+
+A Transport cannot be posted from the [companion app](/docs/mechanics/companion-app/), because the goods must be packed
+at a board.
+
+### Bounty
+
+A bounty names one of three kinds of target:
+
+- **A named bestia.** A [world boss](/docs/mechanics/world/world-events/) in its lair, or an alpha, apex or rare bestia.
+  The issuer can only name a target they **know about**: a lair boss they have seen in their
+  [Compendium](/docs/mechanics/bestias/bestia/#bestia-compendium), or a bestia that a board's event notice names right
+  now. The board never reveals a boss nobody has found.
+- **_N_ bestias of a species in an area.** "Kill 20 wolves around Eastholm." The area is the town of the board or a
+  circle around it. The issuer can only pick a species they have seen. Each kill is paid when it happens.
+- **A marked outlaw.** A player who carries the **Dishonored** or the **Thief** mark, named by the issuer. The target
+  must carry the mark when the bounty is posted, and again when they die. One kill completes the bounty. The bounty
+  does not replace the [honor bounty](/docs/mechanics/society/pvp/#negative-honor): the killer gets both.
+
+The bounty pays to whoever dealt **the most damage** of the masters who signed it. An open bounty on a named bestia
+splits the pot instead, see [Open vs. Assigned](#open-vs-assigned). Catching the named bestia counts like killing it.
+
+When a named target is gone without the accepter's fault (somebody else killed it, it was caught, or it vanished), the
+bounty ends. The unspent pot goes back to the issuer, and the collateral of an assigned bounty is returned in full.
+
+### Bodyguard
+
+The issuer posts a Bodyguard commission for **their own trip** to another town. The accepter's job is to keep the
+issuer alive on the road:
+
+- The job starts when the accepter signs. The issuer then travels as they like.
+- It is **completed** when the issuer arrives in the destination town alive, before the job time runs out, with the
+  bodyguard within `50 m`.
+- When the issuer dies, the job has **failed after a genuine attempt**: half of the
+  [collateral](#collateral) goes to the issuer.
 
 ## Difficulty and Level Range
 
@@ -99,46 +155,40 @@ The level is fixed when the commission is posted. The board and the quest log co
 from grey (far below you) to red (far above you), as in other MMOs. The board shows a
 ["!" marker](/docs/mechanics/towns-trade/blackboard/#the-board-marker) when at least one open commission fits your level.
 
-### Danger and effort for later types
+### Danger and effort
 
-{{< alert context="warning" text="**Not built.** This is the design for Transport, Bounty and Escort commissions." />}}
+{{< alert context="warning" text="**Being built.** This is the design for the types after Gather." />}}
 
-The later types derive their level from the world, along two separate axes:
+The other types derive their level from the world, along two separate axes:
 
 - **Danger** is expressed as a **Contract Danger Level (CDL)**, on the same scale as player levels. It is the suggested
   level of the commission.
-- **Effort** measures how much work the task is. It decides how large the experience may be.
+- **Effort** measures how much work the task is. It decides how much experience the task is worth.
 
-Every region carries a **threat level** — the average level of the hostile Bestia the simulation currently sustains
-there, which rises with the region's [mana concentration](/docs/mechanics/world/environment/#mana-concentration) because
-that is what [Bestia spawn from](/docs/mechanics/bestias/bestia/):
+The danger of a road is the **highest level of the wild bestias** that may live along it. The world generator already
+decides that level for every spot, from the biome, the
+[mana concentration](/docs/mechanics/world/environment/#mana-concentration) and the corruption of the land.
 
 ```text
-CDL(bounty)    = target_level + 5 (if boss) + 2 per elemental level of the target
-CDL(gather)    = threat_level of the region holding the nearest viable deposit
-CDL(transport) = highest threat_level along the shortest viable route
-CDL(escort)    = highest threat_level along the route, +5 if the escortee is more
-                 than 10 levels below that threat level
+CDL(gather)    = the suggested level above
+CDL(transport) = danger of the road between the two towns
+CDL(bodyguard) = danger of the road between the two towns
+CDL(bounty)    = target level (+5 for a boss)
 ```
 
-The `+5 / +2` terms on a bounty mirror the boss and elemental modifiers used in the
-[experience calculation](/docs/mechanics/bestias/bestia/#killing-enemies), so a contract's danger and the experience the fight
-actually yields cannot drift apart.
-
 ```text
-effort(gather)    = N * resource_level
-effort(transport) = distance_km * weight_kg   (the same term as the postal freight fee)
-effort(escort)    = distance_km
-effort(bounty)    = 4 * target_level + 5      (the base experience of the kill)
+effort(gather)    = units handed in
+effort(transport) = road distance in km, more for a heavy crate
+effort(bodyguard) = road distance in km
+effort(bounty)    = kills
 ```
 
 A commission never stops a master from signing. The post's
-[route boards](/docs/mechanics/towns-trade/postal/#taking-a-sack) reuse the same danger level, and they do keep masters
-below `CDL - 5` off a route.
+[route boards](/docs/mechanics/towns-trade/postal/#taking-a-sack) are meant to reuse the same danger level.
 
 ## Open vs. Assigned
 
-You **sign** a commission at a board before your work counts. A Gather commission is **open**:
+You **sign** a commission at a board before your work counts. Gather is **open**:
 
 - **Many players may sign it.** Each signer hands in units at any board and is **paid per unit at once**, from the pot,
   at the price the issuer set.
@@ -147,48 +197,56 @@ You **sign** a commission at a board before your work counts. A Gather commissio
 - When _N_ units are in, the commission is **completed for everybody** and leaves every board.
 - A signer may **abandon** it at any time, from the quest log. Nothing is at stake, and what was already paid stays paid.
 
-{{< alert context="warning" text="**Not built.** Assigned commissions and open bounties below are design." />}}
+**Assigned** commissions (Transport and Bodyguard) **lock to a single accepter** on signing. A sealed crate and a
+person on the road cannot be split across several couriers. The accepter posts [collateral](#collateral) when they
+sign, so that a contract cannot be blocked by somebody who signs and then stalls.
 
-**Assigned commissions** (used for **Transport** and **Escort**) **lock to a single accepter** on signing, with a
-deadline, and the accepter posts [collateral](#collateral). Sealed cargo and a named escortee cannot be split across
-several couriers, and time-critical deliveries must not be blocked by someone who signs and then stalls.
+An assigned commission has **two clocks**:
 
-**Bounty** commissions may be posted either way. An assigned bounty pays its single accepter. An **open bounty splits the
-pot in proportion to damage dealt** to the target, exactly as [kill experience](/docs/mechanics/bestias/bestia/#killing-enemies)
-is already distributed among damage dealers, and the kill itself is credited to whoever dealt the most damage. Because
-both the experience and the gold follow the same proportional rule, there is nothing for a last-hit thief to steal.
+- **Board time**: how long it waits on the boards for an accepter, 1, 3 or 7 days, as for every commission.
+- **Job time**: how long the accepter has, from the moment they sign. The issuer sets it when posting. The board
+  suggests twice the walking time of the road.
+
+So nobody signs a 7-day posting on its last day and finds that only an hour is left.
+
+A **Bounty** may be posted either way. An assigned bounty pays its single accepter if they deal the most damage of all
+masters, or catch the target. An **open bounty on a named bestia splits the pot among the signers in proportion to the
+damage they dealt**, scaled up so that the whole pot is paid. Damage by players who did not sign counts for nobody.
+Because the gold follows the damage, there is nothing for a last-hit thief to steal. Bounties on a species and on an
+outlaw are always open: each kill pays the signer who dealt the most damage.
 
 ## Collateral
 
-{{< alert context="warning" text="**Not built.** Collateral belongs to assigned commissions, which do not exist yet. An open Gather commission needs none." />}}
+{{< alert context="warning" text="**Being built.** Gather needs no collateral, because it is open." />}}
 
 An assigned contract is a promise to be somewhere with something. To make that promise cost something, the accepter
 posts **collateral** in gold when they sign:
 
 ```text
-collateral = max(20 * subject_level, 25% of the reward's value)
+collateral = max(20 * subject_level, 25% of the reward)
 ```
 
-where `subject_level` is the [item level](/docs/mechanics/items-crafting/items/#item-level) of the cargo for a **Transport**, the level
-of the escortee for an **Escort**, and the resource level for an assigned **Gather**. Hauling a Legendary crate is
-therefore a serious financial commitment, and the stake is meant to be felt: walking away from the job must be the
-expensive option, not the convenient one.
+where `subject_level` is the [item level](/docs/mechanics/items-crafting/items/#item-level) of the cargo for a
+**Transport**, the level of the target for a **Bounty**, and the level of the issuer for a **Bodyguard**. Hauling a
+Legendary crate is therefore a serious financial commitment. Walking away from the job must be the expensive option,
+not the convenient one.
 
 This does mean a fresh player cannot immediately take the high-value hauls, and that is intended. Those contracts are
 trusted work, and the trust is bought with gold you already have.
 
 On settlement:
 
-- **Completed on time** — collateral is returned in full, on top of the reward.
-- **Failed after a genuine attempt** (the courier was killed en route, the escortee died to something that outmatched
-  the team) — **half** the collateral goes to the issuer as compensation, half returns to the accepter. This mirrors the
-  [post's couriers](/docs/mechanics/towns-trade/postal/#the-deadline), where being killed on the road is a real outcome of the world
-  rather than cheating.
-- **Abandoned** — the accepter drops the contract, lets it expire without a serious attempt, or dumps the cargo — the
-  **full** collateral goes to the issuer, **and the accepter loses honor**. Brokers keep a ledger and they talk: an
-  abandoned contract costs `-5` global honor and `-20` local honor with the broker who held it, on the same scale as the
-  other breaches of trust in the [honor system](/docs/mechanics/society/pvp/#negative-honor). Repeat offenders find the boards
-  of a whole town closed to them long before their gold runs out.
+- **Completed in time.** The collateral is returned in full, on top of the reward.
+- **Job time ran out.** Whatever the reason, death on the road included: **half** the collateral goes to the issuer as
+  compensation, half returns to the accepter. This mirrors the
+  [post's couriers](/docs/mechanics/towns-trade/postal/#the-deadline), where being killed on the road is a real outcome
+  of the world rather than cheating.
+- **Abandoned.** The accepter presses *Abandon* in the quest log, or breaks the crate open. The **full** collateral goes
+  to the issuer, **and the accepter loses honor**: `-5` global honor and `-20` local honor with the **town of the board
+  where they signed**. That town is the broker of the contract, and towns
+  [remember](/docs/mechanics/society/pvp/#negative-honor).
+
+The money moves by post: what the issuer gets and what the accepter gets back are in their mailboxes at once.
 
 ## Withdrawing a Commission
 
@@ -196,15 +254,16 @@ The issuer withdraws a commission **at a board**, in the *My postings* tab. Escr
 issuer could pull a commission out from under people mid-haul, so a withdrawal gives notice:
 
 - The commission is flagged as **closing** on every board for **1 real hour**.
-- During that hour **hand-ins are still paid** from the pot. Work already in flight is always paid for.
+- During that hour **work is still paid** from the pot. Work already in flight is always paid for.
 - When the hour is over, the commission is **withdrawn**. The unspent pot is in the issuer's mailbox at once, like
   [auction mail](/docs/mechanics/towns-trade/postal/#auction-mail).
 - The posting fee is **not** refunded.
 
+Once somebody signed an **assigned** commission, the issuer can only **cancel** it by paying the accepter the **full
+reward**. The accepter also gets their collateral back. Somebody is already on the road.
+
 A commission whose deadline passes **expires** the same way, without the notice hour: it leaves the boards, and the
 unspent pot goes back to the issuer's mailbox the same way.
-
-{{< alert context="warning" text="**Not built.** An **assigned** contract will only be cancelled with the accepter's agreement, or by paying out the reward in full. Somebody is already on the road." />}}
 
 ## Rewards, Experience and Settlement
 
@@ -216,43 +275,41 @@ travel back to the board where it was posted.
   [auction mail](/docs/mechanics/towns-trade/postal/#auction-mail). They need no coach and no freight, the issuer
   collects them at any post office, and the issuer does not need to be online.
 
-{{< alert context="warning" text="**Not built.** Commissions pay no experience yet. The rules below are the design for when they do." />}}
+A completed assigned commission pays its reward into your bag where you complete it. It also earns you `+1` global and
+`+5` local honor with the town of the board where you signed.
 
-Experience deserves special care. Player commissions **do not let issuers mint experience**. The server decides the
-whole experience reward from the derived difficulty of the task, and it is drawn from a **capped NPC/world pool**:
+{{< alert context="warning" text="**Being built.** Commissions pay no experience yet. The rules below are the design." />}}
 
-- The **accepter** earns experience scaled to the contract's CDL and effort, in the same order of magnitude as doing the
-  equivalent work uncommissioned — a haul is worth roughly what
-  [gathering that resource](/docs/mechanics/bestias/bestia/#environment-interaction) is worth, a bounty roughly what
-  [the kill](/docs/mechanics/bestias/bestia/#killing-enemies) is worth.
-- The **issuer** earns a flat `5` experience for posting a funded commission, plus `10%` of the experience paid to the
-  accepter once the contract settles successfully. Writing good work into the world is worth rewarding — but a flat
-  posting bonus is insignificant to anyone past the first few levels, and the completion share only ever arrives if a
-  real player really did the job.
+Player commissions **do not let issuers mint experience**. The server decides the experience from the danger and the
+effort of the work, never from the pay:
 
-{{< alert context="info" text="Player commissions move gold and items between players and pay a bounded, system-granted XP reward — they can never manufacture experience on demand, which closes the door on funnelling XP from throwaway alt characters into a main." />}}
+- The **accepter** earns **half** the experience that the same time spent fighting at the commission's danger level
+  would earn. Commissions are a steady income of gold, and a side income of experience. Levelling is faster in the
+  wild.
+- The **issuer** earns no experience.
+- A commission whose effort is trivial pays **no** experience at all, only its gold.
 
-### Why Big Contracts Beat Many Small Ones
+### Weariness
 
-Gold and items only ever move between players, so trading favours back and forth costs both sides the posting fee and
-gains nobody anything. Experience is the part worth protecting, because it comes from the world pool rather than from a
-player's pocket. Three rules make a wall of tiny contracts strictly worse than one real one:
+Experience from commissions wears off when you do many of them. Every commission that paid you experience in the last
+**24 real hours** counts:
 
-1. **Experience follows the objective, not the paperwork.** Splitting a 500-unit order into ten 50-unit orders yields
-   the same total effort and therefore the same total experience, minus ten posting fees instead of one.
-2. **Diminishing returns per role, per day.** For the `n`-th contract a player settles within a
-   [Bestia day](/docs/mechanics/world/environment/#in-game-time), counted separately as issuer and as accepter, the world-pool
-   experience is multiplied by `1 / (1 + 0.5 * n)`. The first contract of the day pays full, the third about half, the
-   tenth barely registers. Gold and items are untouched — a dedicated hauler can run all day for pay, they simply cannot
-   grind levels off the contract board.
-3. **The same two names, again and again, stop paying.** Contracts between the same issuer–accepter pair decay much
-   harder: `1 / (1 + n_pair)` over a rolling 7 Bestia days. A guild's regular courier is mildly affected. Two accounts
-   cycling ten-metre escort contracts at each other are earning nothing within minutes.
+| Commission in the last 24 h | Experience |
+| --------------------------- | ---------- |
+| 1st to 3rd                  | full       |
+| 4th                         | `-33%`     |
+| 5th                         | `-66%`     |
+| 6th and later               | none       |
 
-On top of that, a contract whose CDL and effort both fall below the trivial floor pays **no** world experience at all —
-only the gold its issuer chose to attach. Work has to be work.
+You see it as the **Weary** status on your master, with the number of commissions it counts. A commission counts once,
+however many hand-ins it took. **Gold is never reduced**: a dedicated hauler can run all day for pay, they simply
+cannot grind levels off the boards.
 
-{{< alert context="warning" text="The `1 / (1 + 0.5n)` and `1 / (1 + n_pair)` curves, and the trivial floor, are **first drafts for balancing**. The design goal they encode is fixed: one substantial contract must always be worth more experience than the same work chopped into pieces, and a closed loop of two players must trend to zero." />}}
+Because experience follows the work, chopping one big order into many small ones gains nothing: the total effort stays
+the same, every piece costs a posting fee, and every piece counts towards weariness. Two players who trade small
+contracts back and forth hit the weariness after three of them.
+
+{{< alert context="warning" text="The weariness steps and the factor of one half are **first drafts for balancing**." />}}
 
 ## The Text of a Commission
 
