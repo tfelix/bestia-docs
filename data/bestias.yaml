@@ -11,6 +11,8 @@
 # handTuned keeps the stats of an existing mob YAML and only writes its learnset.
 # worldBoss marks one of the five world bosses: the history decides where and whether it lives, and no den spawns it.
 # battlefield marks a species that only rises on old battlefields at night: no ordinary den spawns it.
+# comfort is [min, max], the live air in degrees Celsius a species bears without losing stamina. The numbers come from
+# zone-server's SpeciesComfortCalibrationTest; a species without it bears what a master bears.
 # jobs are the orders a tamed one can take, see Bestia Orders. Every species can FOLLOW and REST. Only bodies with
 # hands CRAFT and BUILD, only strong diggers MINE, and fliers, small and water-bound ones do not TRANSPORT.
 
@@ -32,6 +34,7 @@
   - RIPARIAN
   - BEACH
   - TEMPERATE_FOREST
+  comfort: [-4, 26]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A quivering lump of jelly that rolls through grass and dunes. It is harmless unless provoked, and leaves sticky
@@ -64,6 +67,7 @@
   habitat:
   - GRASSLAND
   - DRYLAND
+  comfort: [-4, 21]
   ai: passive_wanderer
   jobs: [GATHER, FOLLOW, REST]
   description: A plump brown rat that lives in the furrows at the edge of fields. It bolts at the first footstep, so approach
@@ -97,6 +101,7 @@
   habitat:
   - GRASSLAND
   - TEMPERATE_FOREST
+  comfort: [-3, 27]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
   description: Roots up fields with its broad snout and charges whoever bothers it. Its thick hide shrugs off stones, but
@@ -130,6 +135,7 @@
   habitat:
   - GRASSLAND
   - TEMPERATE_FOREST
+  comfort: [-3, 27]
   ai: passive_wanderer
   jobs: [GATHER, FOLLOW, REST]
   description: A long-eared hopper that comes out to graze at dusk. Tailors in every start town want its soft pelt.
@@ -165,6 +171,7 @@
   habitat:
   - TEMPERATE_FOREST
   - GRASSLAND
+  comfort: [-3, 27]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: Buries itself so only its leaves show, then screams when stepped on. Watch for grass that grows in odd tufts.
@@ -197,6 +204,7 @@
   habitat:
   - TEMPERATE_FOREST
   - TEMPERATE_RAINFOREST
+  comfort: [1, 27]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A fat green caterpillar that chews leaves all day. It spits sticky silk that slows the legs of anyone who bothers
@@ -230,6 +238,7 @@
   habitat:
   - GRASSLAND
   - RIPARIAN
+  comfort: [-6, 22]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A fly that swarms around anything that smells of fruit. Alone it is a nuisance; in a cloud it is a problem.
@@ -261,6 +270,7 @@
   habitat:
   - DRYLAND
   - GRASSLAND
+  comfort: [1, 38]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A chick that hatches in sun-baked sand and still wears half its eggshell. Its pecks are warm, so it fears water
@@ -294,6 +304,7 @@
   habitat:
   - BEACH
   - OCEAN
+  comfort: [-4, 30]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Scuttles sideways along the tideline and snaps at bare toes. Its shell turns blows from the front; strike it
@@ -330,6 +341,7 @@
   - RIPARIAN
   - LAKE
   - BOG
+  comfort: [-3, 24]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A round frog whose belly swirl hypnotises flies. It croaks loudest just before rain.
@@ -361,6 +373,7 @@
   - LAKE
   - RIPARIAN
   - GEOTHERMAL_BASIN
+  comfort: [-3, 27]
   ai: passive_wanderer
   jobs: [FOLLOW, REST]
   description: A golden fish that leaps out of the water for no reason anyone can name. On land it only splashes, and it is
@@ -395,6 +408,7 @@
   habitat:
   - TUNDRA
   - TAIGA
+  comfort: [-16, 6]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A white fox cub that dives head-first into snowdrifts to catch mice. Its fur keeps it warm in deep frost, but
@@ -430,6 +444,7 @@
   habitat:
   - ICE_SHEET
   - TUNDRA
+  comfort: [-14, 7]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A proud penguin that slides on its belly faster than most can run. It guards the colony's ice holes and pecks
@@ -461,6 +476,7 @@
   habitat:
   - DESERT
   - BADLANDS
+  comfort: [16, 48]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Hides under hot stones and stings whatever steps near. Carry an antidote before you lift a rock in the desert.
@@ -489,6 +505,7 @@
   habitat:
   - TROPICAL_SEASONAL_FOREST
   - TROPICAL_RAINFOREST
+  comfort: [8, 29]
   ai: passive_wanderer
   jobs: [GATHER, CRAFT, BUILD, FOLLOW, REST]
   description: A cheeky monkey that snatches shiny things and flees into the canopy. Keep a hand on your purse under the trees.
@@ -525,6 +542,7 @@
   habitat:
   - BOG
   - SWAMP
+  comfort: [4, 28]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A slow snail that leaves a toxic slime trail across the peat. Do not walk where the moss glistens.
@@ -558,6 +576,7 @@
   habitat:
   - TROPICAL_RAINFOREST
   - TROPICAL_SEASONAL_FOREST
+  comfort: [8, 30]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A butterfly with wings like stained glass. The dust it sheds makes eyes heavy, so do not fight it in a clearing
@@ -591,6 +610,7 @@
   habitat:
   - TEMPERATE_RAINFOREST
   - BOG
+  comfort: [-1, 27]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A walking mushroom that puffs out spores when hit. Fire makes short work of it, and of the spores too.
@@ -629,6 +649,7 @@
   - COLD_DESERT
   - BADLANDS
   - VOLCANIC_FIELD
+  comfort: [-12, 27]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, MINE, BUILD, FOLLOW, REST]
   description: A rock with arms that rolls downhill on purpose. It looks like any other stone until it gets up.
@@ -663,6 +684,7 @@
   habitat:
   - BOG
   - SWAMP
+  comfort: [5, 34]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A pale flame that bobs over the marsh at night and leads travellers astray. Plain blows pass through it; magic
@@ -702,6 +724,7 @@
   habitat:
   - TEMPERATE_FOREST
   - GRASSLAND
+  comfort: [-5, 27]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Curls into a spiky ball when threatened and rolls at its attacker. Hit it before it curls up.
@@ -734,6 +757,7 @@
   habitat:
   - TEMPERATE_FOREST
   - TEMPERATE_RAINFOREST
+  comfort: [-1, 29]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, CRAFT, FOLLOW, REST]
   description: A raccoon that balances a leaf on its head and swears it is a disguise. It hoards mushrooms and trinkets in
@@ -770,6 +794,7 @@
   - GRASSLAND
   - DRYLAND
   - ALPINE
+  comfort: [-12, 23]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A ragged hawk that dives on anything smaller than itself, and some things that are not. It strikes out of the
@@ -804,6 +829,7 @@
   - GRASSLAND
   - DRYLAND
   - TROPICAL_SEASONAL_FOREST
+  comfort: [-7, 29]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: Grazes in great herds that stamp the plains flat. Harm one calf and the whole herd turns on you.
@@ -837,6 +863,7 @@
   habitat:
   - TAIGA
   - TEMPERATE_FOREST
+  comfort: [-2, 30]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: Grey wolves that hunt in packs under the pines. They circle before they bite; keep your back to a tree.
@@ -868,6 +895,7 @@
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - TAIGA
+  comfort: [-13, 3]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: Looks like a pine cone on a branch until it drops on your head. It throws cones that burst into splinters.
@@ -894,6 +922,7 @@
   habitat:
   - TEMPERATE_FOREST
   - TAIGA
+  comfort: [-7, 29]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
   description: A huge bear that raids bee nests and sleeps it off in the sun. Wake it at your own risk; it is far quicker
@@ -927,6 +956,7 @@
   habitat:
   - ALPINE
   - BADLANDS
+  comfort: [-7, 22]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: Leaps from ledge to ledge where no path exists. It charges from above and tries to knock climbers off the cliff.
@@ -961,6 +991,7 @@
   habitat:
   - ALPINE
   - BADLANDS
+  comfort: [-12, 28]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Half woman, half vulture, all temper. Harpies nest on cliff tops and shriek to call the flock.
@@ -992,6 +1023,7 @@
   - COLD_DESERT
   - TUNDRA
   - ALPINE
+  comfort: [-15, 15]
   ai: passive_wanderer
   jobs: [GATHER, TRANSPORT, FOLLOW, REST]
   description: A shaggy yak whose wool never freezes. Nomads follow its herds, and its wool sells well in the warm south.
@@ -1028,6 +1060,7 @@
   habitat:
   - TUNDRA
   - ICE_SHEET
+  comfort: [-16, 5]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A snowman that came alive in a blizzard and never thawed. Fire melts its grin off fast, and it knows to keep
@@ -1062,6 +1095,7 @@
   - ICE_SHEET
   - OCEAN
   - BEACH
+  comfort: [-17, 7]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A walrus that dozes on ice floes in big groups. Mothers with pups attack anything that comes near.
@@ -1098,6 +1132,7 @@
   habitat:
   - OCEAN
   - BEACH
+  comfort: [-4, 30]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A see-through jellyfish that washes up after storms. Its threads sting and numb the limbs, so do not wade in
@@ -1164,6 +1199,7 @@
   - RIPARIAN
   - SWAMP
   - LAKE
+  comfort: [-8, 28]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
   description: 'Lies as still as a log in shallow water. River folk say: if a log has eyes, walk the other way.'
@@ -1198,6 +1234,7 @@
   habitat:
   - SWAMP
   - BOG
+  comfort: [10, 30]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A swollen toad with poison sacs in its cheeks. It puffs up before it spits; that is your moment to move.
@@ -1225,6 +1262,7 @@
   - BOG
   - SWAMP
   - LAKE
+  comfort: [-2, 31]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A peat-soaked corpse that crawls out of the bog when the mist is thick. Holy light and fire send it back down.
@@ -1252,6 +1290,7 @@
   essence: {group: tool, effect: digging_speed}
   habitat:
   - DESERT
+  comfort: [16, 48]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Rolls balls of dung across the dunes and buries them with lost coins inside. Dig where it digs.
@@ -1282,6 +1321,7 @@
   habitat:
   - DESERT
   - BADLANDS
+  comfort: [13, 48]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A wrapped corpse that guards tombs long after its masters turned to dust. Its loose bandages burn well.
@@ -1309,6 +1349,7 @@
   essence: {group: weapon, effect: rider, target: POISON}
   habitat:
   - DESERT
+  comfort: [11, 48]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A sand viper that moves sideways and leaves strange tracks on the dunes. Its venom slows the heart, so a cure
@@ -1340,6 +1381,7 @@
   habitat:
   - DRYLAND
   - BADLANDS
+  comfort: [-10, 21]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A spotted scavenger whose laugh carries far. Where the cackling starts, something weak is about to die; make
@@ -1376,6 +1418,7 @@
   - BADLANDS
   - DESERT
   - VOLCANIC_FIELD
+  comfort: [7, 60]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A lizard that soaks up sun on hot rocks until its scales glow. Hunt it in the cold morning, before it has warmed
@@ -1409,6 +1452,7 @@
   habitat:
   - BADLANDS
   - ALPINE
+  comfort: [-13, 27]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
   description: A walking hill of stone, slow to anger and slower to stop. Wind cuts into its cracks; blades just ring.
@@ -1443,6 +1487,7 @@
   habitat:
   - VOLCANIC_FIELD
   - BADLANDS
+  comfort: [11, 60]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A pup with an ember for a nose. Wild ones guard hot vents in packs; tamed ones make the best watchdogs alive.
@@ -1478,6 +1523,7 @@
   habitat:
   - VOLCANIC_FIELD
   - GEOTHERMAL_BASIN
+  comfort: [6, 60]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A blob of living lava that oozes over cooling rock. It leaves a burning trail, so never follow it in light
@@ -1512,6 +1558,7 @@
   habitat:
   - GEOTHERMAL_BASIN
   - LAKE
+  comfort: [1, 41]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A turtle that sleeps in hot springs with only its nose above water. Startle it and it shoots a jet of scalding
@@ -1543,6 +1590,7 @@
   habitat:
   - GEOTHERMAL_BASIN
   - VOLCANIC_FIELD
+  comfort: [0, 60]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, BUILD, FOLLOW, REST]
   description: A little horned trickster that smells of rotten eggs. It plays pranks on travellers by the vents, and some
@@ -1577,6 +1625,7 @@
   essence: {group: weapon, effect: element_hunter, target: SHADOW}
   habitat:
   - TROPICAL_SEASONAL_FOREST
+  comfort: [0, 24]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A lion with a mane that glows like dawn, leading its pride over the savanna. Shadow creatures avoid its land,
@@ -1613,6 +1662,7 @@
   habitat:
   - TROPICAL_SEASONAL_FOREST
   - TROPICAL_RAINFOREST
+  comfort: [8, 30]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A mantis with sickle arms that waits motionless in tall grass. It is fast but light; heavy blows knock it flat.
@@ -1642,6 +1692,7 @@
   habitat:
   - TROPICAL_RAINFOREST
   - SWAMP
+  comfort: [15, 31]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A rooted flytrap that bites anything in reach. It cannot move, so fight it from afar.
@@ -1670,6 +1721,7 @@
   habitat:
   - TEMPERATE_RAINFOREST
   - TAIGA
+  comfort: [-5, 30]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A stag with ferns growing in its antlers. It is gentle, but in rutting season it fights anything with horns,
@@ -1706,6 +1758,7 @@
   - COLD_DESERT
   - ALPINE
   - BADLANDS
+  comfort: [-9, 18]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, FOLLOW, REST]
   description: Small dog-faced miners that dig for ore and fight over every scrap. Their camps are full of stolen tools.
@@ -1740,6 +1793,7 @@
   habitat:
   - GRASSLAND
   - DRYLAND
+  comfort: [-16, 20]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A huge flightless bird that runs fastest in a thunderstorm. Riders dream of taming one; most only ever see
@@ -1774,6 +1828,7 @@
   - RIPARIAN
   - SWAMP
   - TEMPERATE_RAINFOREST
+  comfort: [9, 31]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: An old willow that drags its branches through the water and drowns what it catches. Fire is the only thing
@@ -1810,6 +1865,7 @@
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - DESERT
+  comfort: [13, 48]
   ai: passive_wanderer
   jobs: [GUARD, FOLLOW, REST]
   description: A cactus that walks to new water at night. It fires needles when touched, and its flesh holds water for thirsty
@@ -1843,6 +1899,7 @@
   habitat:
   - TAIGA
   - TEMPERATE_FOREST
+  comfort: [-6, 30]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A black lynx that hunts only in darkness and vanishes into its own shadow. Carry a light; it will not attack
@@ -1878,6 +1935,7 @@
   habitat:
   - TROPICAL_RAINFOREST
   - SWAMP
+  comfort: [14, 31]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A giant snake the colour of jungle vines. It drops from the canopy and squeezes; a friend nearby is the best
@@ -1908,6 +1966,7 @@
   - TUNDRA
   - ALPINE
   - ICE_SHEET
+  comfort: [-20, 4]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A shaggy giant whose roar starts avalanches. It hurls blocks of ice, so never let it take the high ground.
@@ -1942,6 +2001,7 @@
   habitat:
   - GEOTHERMAL_BASIN
   - VOLCANIC_FIELD
+  comfort: [-9, 34]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A slender drake that sleeps in boiling pools and breathes steam. Its scales stay warm long after it dies.
@@ -1978,6 +2038,7 @@
   habitat:
   - BEACH
   - OCEAN
+  comfort: [-23, 27]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, BUILD, TRANSPORT, FOLLOW, REST]
   description: Fish-folk with tridents who raid the coast at high tide. They flee to the sea when hurt, so finish the fight
@@ -2011,6 +2072,7 @@
   habitat:
   - COLD_DESERT
   - DESERT
+  comfort: [-22, 15]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A whirl of dust and an old grudge drifting over cold dunes. Ordinary weapons pass through it; enchanted ones
@@ -2040,6 +2102,7 @@
   - GRASSLAND
   - BADLANDS
   - ALPINE
+  comfort: [-21, 28]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A huge brute that clubs first and thinks never. Its swings are wide; stay close and keep moving.
@@ -2074,6 +2137,7 @@
   habitat:
   - LAKE
   - RIPARIAN
+  comfort: [-8, 26]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A water horse that waits by the shore, calm and saddled. Whoever climbs on is dragged into the lake.
@@ -2106,6 +2170,7 @@
   habitat:
   - TEMPERATE_RAINFOREST
   - TEMPERATE_FOREST
+  comfort: [-2, 30]
   ai: passive_wanderer
   jobs: [GATHER, TRANSPORT, FOLLOW, REST]
   description: A pale unicorn seen only on moonlit nights. It flees at the sight of drawn weapons; only a gentle master can
@@ -2142,6 +2207,7 @@
   habitat:
   - TROPICAL_SEASONAL_FOREST
   - TROPICAL_RAINFOREST
+  comfort: [14, 31]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: A silver-backed ape that beats its chest like thunder. It throws whole branches and fights harder when its
@@ -2175,6 +2241,7 @@
   habitat:
   - OCEAN
   - BEACH
+  comfort: [-23, 27]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A sea serpent that rises from the surf during storms. Fishers wait for calm weather for a reason.
@@ -2209,6 +2276,7 @@
   habitat:
   - BOG
   - SWAMP
+  comfort: [6, 32]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A weeping ghost whose wail freezes the blood. Cover your ears and close in fast.
@@ -2242,6 +2310,7 @@
   habitat:
   - SWAMP
   - BOG
+  comfort: [6, 32]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
   description: A many-headed swamp lizard that bites with each head in turn. Burn the stumps, or the heads grow back.
@@ -2272,6 +2341,7 @@
   habitat:
   - ICE_SHEET
   - ALPINE
+  comfort: [-24, -1]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A white wyvern that nests in glacier cracks and breathes freezing wind. It must land to breathe again; that
@@ -2300,6 +2370,7 @@
   essence: {group: headgear, effect: wisdom}
   habitat:
   - VOLCANIC_FIELD
+  comfort: [-14, 60]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A lizard of pure flame that swims through lava. Water hurts it badly; getting close enough to splash it is
@@ -2333,6 +2404,7 @@
   essence: {group: weapon, effect: element_hunter, target: EARTH}
   habitat:
   - DESERT
+  comfort: [13, 48]
   ai: aggressive_melee
   jobs: [GUARD, MINE, FOLLOW, REST]
   description: A sand serpent that hunts by feeling footsteps through the dunes. Stand still and it may pass you by.
@@ -2365,6 +2437,7 @@
   habitat:
   - BADLANDS
   - ALPINE
+  comfort: [-19, 28]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A wyvern that rides the hot winds out of the canyons. Its screech knocks climbers off the walls.
@@ -2397,6 +2470,7 @@
   size: BIG
   essence: {group: garment, effect: mist_veil, drawback: def}
   habitat: []
+  comfort: [-10, 30]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A tangle of limbs from the other side of the Rift. It flickers between worlds; strike when it is solid.
@@ -2429,6 +2503,7 @@
   size: MEDIUM
   essence: {group: shield, effect: ward, target: UNDEAD}
   habitat: []
+  comfort: [-11, 30]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, MINE, BUILD, TRANSPORT, FOLLOW, REST]
   description: Empty armour still holding the line it swore to hold before the Rift. It never retreats and never tires; holy
@@ -2457,6 +2532,7 @@
   size: BIG
   essence: {group: headgear, effect: wisdom}
   habitat: []
+  comfort: [-20, 29]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, BUILD, FOLLOW, REST]
   description: An angel the corruption twisted into a mockery of itself. Its halo has turned black, and it hates light.
@@ -2492,6 +2568,7 @@
   habitat:
   - GRASSLAND
   - RIPARIAN
+  comfort: [-12, 16]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: When enough blobs gather they merge into a quivering queen with a jelly crown. She splits off blobs when hurt,
@@ -2602,6 +2679,7 @@
   habitat:
   - TEMPERATE_FOREST
   - GRASSLAND
+  comfort: [-10, 29]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: Queen of a hive the size of a house. She never fights alone; a cloud of guards follows her.
@@ -2743,6 +2821,7 @@
   habitat:
   - TEMPERATE_FOREST
   - ALPINE
+  comfort: [-3, 30]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A fox with nine flaming tails who jumps between old shrines. Each tail is a spell; count them as they go out.
@@ -2885,6 +2964,7 @@
   habitat:
   - SWAMP
   - TROPICAL_RAINFOREST
+  comfort: [16, 31]
   ai: aggressive_melee
   jobs: [GUARD, FOLLOW, REST]
   description: A giant flower whose stench carries for miles. Its pollen poisons the air around it; fight upwind.
@@ -2920,6 +3000,7 @@
     autocast: miasma
   habitat:
   - GEOTHERMAL_BASIN
+  comfort: [-8, 33]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A dragon that sleeps in sulphur vents and breathes poison gas. Where the hot springs turn yellow, it is near.
@@ -2994,6 +3075,7 @@
   habitat:
   - TUNDRA
   - TAIGA
+  comfort: [-19, 3]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
   description: A giant wolf of ice whose howl brings blizzards. The wolf packs of the north follow it.
@@ -3066,6 +3148,7 @@
     text: "+100% max HP, −50% DEF."
   habitat:
   - ICE_SHEET
+  comfort: [-23, 1]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
   description: A mammoth older than the ice it walks on. It sleeps frozen for years and wakes up hungry.
@@ -3133,6 +3216,7 @@
   habitat:
   - VOLCANIC_FIELD
   - GEOTHERMAL_BASIN
+  comfort: [-1, 60]
   ai: aggressive_melee
   jobs: [GUARD, MINE, FOLLOW, REST]
   description: A walking volcano that sleeps under the lava fields. When it wakes, the ground cracks and new vents open.
@@ -3170,6 +3254,7 @@
     text: "25% chance to bounce a single-target spell back to its caster."
   habitat:
   - TROPICAL_RAINFOREST
+  comfort: [17, 30]
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
   description: A green dragon that circles above the rain clouds and rarely lands. It only comes down when the jungle burns.
@@ -3203,6 +3288,7 @@
     name: "Dread Court"
     text: "Wild Undead and Demons never attack you first."
   habitat: []
+  comfort: [-17, 29]
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, BUILD, TRANSPORT, FOLLOW, REST]
   description: The king who ruled before the Rift and refused to die with his kingdom. He holds the corrupted land with an
