@@ -16,7 +16,7 @@ in the world, and you complete it by acting in the world. Your [quest log](/docs
 only remembers what you agreed to. This keeps questing aligned with the
 [consistent fantasy simulation](/docs/mechanics/overview/#consistent-fantasy-simulation) principle.
 
-{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions, collateral and experience from commissions are being built on the bestia-behemoth branches `commission/01..10`. NPC commissions are not built. Each section below says what is built. The server side is on the [Questing](/docs/server/gameplay/quests/) server page." />}}
+{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions, collateral and experience from commissions are being built on the bestia-behemoth branches `commission/01..17`. NPC commissions are not built. Each section below says what is built. The server side is on the [Questing](/docs/server/gameplay/quests/) server page." />}}
 
 # Player Commissions
 
@@ -123,10 +123,12 @@ A bounty names one of three kinds of target:
   completes the bounty. The bounty does not replace the [honor bounty](/docs/mechanics/society/pvp/#negative-honor):
   the killer gets both.
 
-The bounty pays to whoever dealt **the most damage** of the masters who signed it. An open bounty on a world boss
-splits the pot instead, see [Open vs. Assigned](#open-vs-assigned).
+A bounty pays like an **MVP**: the signer who dealt **the most damage** takes the coins, not whoever landed the last
+hit. Damage by players who did not sign counts for nobody. **Catching** a target in a trap ends it like a kill, for a
+world boss and for a species alike; the one who set the trap is not special.
 
-{{< alert context="warning" text="**Not built.** Bounties on alpha, apex and rare bestias: these have no name yet that outlives the creature. Catching a world boss does not count for its bounty yet." />}}
+Alpha, apex and rare bestias take no bounties. A world event already posts them as a
+[public contract](/docs/mechanics/world/world-events/) that pays loot and honor, so nobody needs to pay for them.
 
 When a named target is gone without the accepter's fault (somebody else killed it, it was caught, or it vanished), the
 bounty ends. The unspent pot goes back to the issuer, and the collateral of an assigned bounty is returned in full.
@@ -206,16 +208,35 @@ sign, so that a contract cannot be blocked by somebody who signs and then stalls
 An assigned commission has **two clocks**:
 
 - **Board time**: how long it waits on the boards for an accepter, 1, 3 or 7 days, as for every commission.
-- **Job time**: how long the accepter has, from the moment they sign. The issuer sets it when posting. A suggestion
-  from the length of the road is not built yet.
+- **Job time**: how long the accepter has, from the moment they sign. The issuer sets it when posting. Picking a town
+  asks the board for a **quote**: the road, its danger, the collateral, the experience, and a suggested job time of
+  twice the walk. The board refuses a job time **shorter than the walk**, so no issuer can post a job nobody can do
+  to pocket the collateral.
 
 So nobody signs a 7-day posting on its last day and finds that only an hour is left.
 
-A **Bounty** on a world boss may be posted either way. An assigned bounty pays its single accepter if they deal the
-most damage of all masters. An **open bounty on a named bestia splits the pot among the signers in proportion to the
-damage they dealt**, scaled up so that the whole pot is paid. Damage by players who did not sign counts for nobody.
-Because the gold follows the damage, there is nothing for a last-hit thief to steal. Bounties on a species and on an
-outlaw are always open: each kill pays the signer who dealt the most damage.
+A **Bounty** on a world boss may be posted either way. An assigned bounty pays its single accepter if they hit the
+boss at all. An **open** one pays the whole reward to the signer who dealt the most damage, and every signer who hit
+the boss earns **experience by its share** of the damage. Bounties on a species and on an outlaw are always open:
+each kill pays the signer who dealt the most damage.
+
+## Bestias at Work
+
+A master's bestia can work commissions like the master: it posts, signs, hands in, carries a crate, guards a trip and
+hunts bounties. It has to **stand at a board** to post or sign there, the same as its master.
+
+- **One purse.** It pays from its own coins first and from its master's after them, the way it buys from an NPC.
+- **Its own pay.** The reward and the experience of a job it did go to the bestia. A bestia carries no honor: its
+  master gains or loses it, and the town that brokered the job remembers even while only the bestia is out.
+- **One log, one weariness.** Its commissions show in its master's quest log with its name, under the master's limit
+  of 25, and count towards the master's [weariness](#weariness).
+- **Its own hits.** A bestia that signed a bounty itself earns by its own damage; any other bestia's damage counts for
+  its master.
+- **Arriving.** The player routes it, from the [companion app](/docs/mechanics/companion-app/) or the game. Once a
+  bestia with a Transport crate stands in the town the crate is for, it walks to the board there and hands it over
+  by itself.
+
+A bestia that dies with a crate drops it where it fell, like a master; its master's side may take it on again.
 
 ## Collateral
 

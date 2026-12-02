@@ -5,7 +5,7 @@ aliases: ["/docs/server/gameplay/quests/"]
 description: "Bestia's quest system on the server — runtime quest records, objective kinds and scopes, event-driven tracking, updates to the clients, the blackboard source, and the design for generated quests."
 ---
 
-{{< alert context="info" text="**Partly built.** The quest core, kill tracking and the blackboard source with Gather are built. Reward kinds, assigned commissions, collateral, commission EXP and the Transport, Bounty and Bodyguard types are being built on the bestia-behemoth branches `commission/01..10`. See the [Quest Manager](/docs/server/quest-manager/) for generated quests." />}}
+{{< alert context="info" text="**Partly built.** The quest core, kill tracking and the blackboard source with Gather are built. Reward kinds, assigned commissions, collateral, commission EXP and the Transport, Bounty and Bodyguard types are being built on the bestia-behemoth branches `commission/01..17`. See the [Quest Manager](/docs/server/quest-manager/) for generated quests." />}}
 
 The game will be more or less an Open World game. But the declared goal will be to try out new ways of storytelling in
 order to present a credible world with developing history to the players. You have to say goodbye to the idea that every
@@ -158,6 +158,16 @@ listeners of the same shape:
   pot. The share is the one `TakenDamage` already keeps for experience.
 - An `OutlawKillObserver` port, called from the honor system, reports a master killed while it carried the
   Dishonored or the Thief mark. An outlaw bounty listens there.
+- A `CatchObserver` port, called by the trap system before a caught bestia leaves the world, reports the catch as
+  the kill fact it would be. Bounties listen there; quest kill counts and world events do not.
+
+A log entry may name a **worker**: the master's bestia that took the quest on. It pays and earns through a purse it
+shares with its master, its bestia's bag first. An owned bestia's AI has a goal for every job that hands a
+Transport crate over: a sense notices it stands in the crate's town, and the action walks to the board and calls the
+board's own interaction, as a client click would.
+
+The road length between every two towns with a post office is kept in a `town_road` table, measured after boot and
+measured again only for the ways across a road edge that broke or was repaired. The board quotes job times from it.
 
 # Reaching the Clients
 

@@ -9,7 +9,7 @@ is where [player commissions](/docs/mechanics/world/questing/#player-commissions
 signed and how they pay is on the [Questing](/docs/mechanics/world/questing/) page. This page is about the board
 itself, its window, and how a player keeps track of what they signed.
 
-{{< alert context="info" text="**Partly built.** The board, Gather commissions, the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions are being built on the bestia-behemoth branches `commission/01..10`. The board uses a placeholder model, and the window layouts are not final." />}}
+{{< alert context="info" text="**Partly built.** The board, Gather commissions, the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions are being built on the bestia-behemoth branches `commission/01..17`. The board uses a placeholder model, and the window layouts are not final." />}}
 
 # The Board
 
@@ -67,6 +67,10 @@ collateral it asks for. Once somebody signed it, it shows as taken.
 | **Bodyguard** | The destination town of your trip, the job time and the reward.                                    |
 
 A Transport and a Bodyguard start in the board's own town, so a board out in the wilds offers neither.
+
+Picking the town of a Transport or a Bodyguard asks the board for a quote: the road, its danger, the collateral a
+signer pledges and the experience the job pays. The job time starts at twice the walk and may not be set below the
+walk itself.
 
 When you hand in, the board takes as many copies of the item as you carry, up to what is still missing. Any copy
 counts. The coins go into your bag, and the goods are in the issuer's mailbox at once, like

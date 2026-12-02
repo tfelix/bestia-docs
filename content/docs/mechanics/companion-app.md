@@ -260,13 +260,16 @@ so a commission posted from a phone is real, paid work waiting for whoever is on
 gathering backlog gets done while you are at your desk job, and somebody who is logged in gets a job that
 was worth doing.
 
-- **Post** Gather, Bounty, Outlaw and Bodyguard commissions, as if you stood at the board of your
-  [home town](/docs/mechanics/towns-trade/postal/). The pot and the fee come from your master's bag, like the
-  postage of a letter sent from the app. A Transport cannot be posted from the phone: its goods must be packed
-  at a board.
+- **Post** commissions, as if you stood at the board of your [home town](/docs/mechanics/towns-trade/postal/).
+  The pot and the fee come from your master's bag, like the postage of a letter sent from the app. A Transport
+  packs its goods from the bag at that board, where a courier picks the crate up.
+- **Work through a bestia.** A bestia you walked to a board posts and signs there in its own name, and
+  [works the job](/docs/mechanics/world/questing/#bestias-at-work). A job it carries offers **Plan route**, which
+  opens the map with that bestia picked and the way to the destination begun.
 - **Read** the board list. All [boards share one list](/docs/mechanics/towns-trade/blackboard/#one-network), so the
   app shows what any board would show you, and nothing more.
-- **Sign** a contract from wherever you are, **withdraw** your own postings, and **abandon** what you signed.
+- **Sign** a contract from your home town or through a bestia at a board, **withdraw** your own postings, and
+  **abandon** what you signed.
 
 {{< alert context="info" text="**Being built** on the bestia-behemoth branch `commission/10`." />}}
 
