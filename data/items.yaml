@@ -588,7 +588,7 @@
   name: Gold Coin
   game_id: 43
   type: Etc
-  categories: [material, drop]
+  categories: [material]
   weight: 0.0
   item_level: 1
   material: Metal
@@ -1878,7 +1878,7 @@
   name: Rough Diamond
   game_id: 135
   type: Etc
-  categories: [gem]
+  categories: [gem, drop]
   weight: 0.2
   item_level: 100
   material: Crystal
@@ -2268,14 +2268,13 @@
 - id: javelin
   name: Javelin
   game_id: 161
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.6
   item_level: 10
   material: Wood
-  min_level: 5
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 9
   attack: 24
   value: 6
   description: A light spear made to be thrown. Each throw spends one.
@@ -3866,7 +3865,7 @@
   slot: Weapon
   weapon_type: Fist
   attack: 174
-  stats: {STR: 8, VIT: 6, HP_REGEN: 4}
+  stats: {STR: 8, STUN_CHANCE: 4, VIT: 6, HP_REGEN: 4}
   durability: 380
   value: 1244
   description: |
@@ -6518,14 +6517,13 @@
 - id: throwing_knife
   name: Throwing Knife
   game_id: 435
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 8
   material: Metal
-  min_level: 4
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 8
   attack: 20
   value: 201
   description: |
@@ -6533,14 +6531,13 @@
 - id: darts
   name: Darts
   game_id: 436
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 14
   material: Metal
-  min_level: 7
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 8
   attack: 31
   value: 196
   description: |
@@ -6548,14 +6545,13 @@
 - id: throwing_axe
   name: Throwing Axe
   game_id: 437
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 22
   material: Metal
-  min_level: 11
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 9
   attack: 46
   value: 308
   description: |
@@ -6563,14 +6559,13 @@
 - id: bolas
   name: Bolas
   game_id: 438
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 28
   material: Leather
-  min_level: 14
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 10
   attack: 56
   value: 29
   description: |
@@ -6578,14 +6573,13 @@
 - id: weighted_javelin
   name: Weighted Javelin
   game_id: 439
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 34
   material: Wood
-  min_level: 17
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 10
   attack: 67
   value: 217
   description: |
@@ -6593,14 +6587,13 @@
 - id: star_darts
   name: Star Darts
   game_id: 440
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 42
   material: Metal
-  min_level: 21
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 10
   attack: 82
   value: 14692
   description: |
@@ -6608,14 +6601,13 @@
 - id: caustic_flask
   name: Caustic Flask
   game_id: 441
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 48
   material: Glass
-  min_level: 24
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 11
   attack: 92
   value: 130
   description: |
@@ -6623,14 +6615,13 @@
 - id: steel_chakram
   name: Steel Chakram
   game_id: 442
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 58
   material: Metal
-  min_level: 29
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 11
   attack: 110
   value: 481
   description: |
@@ -6638,14 +6629,13 @@
 - id: fire_flask
   name: Fire Flask
   game_id: 443
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.2
   item_level: 66
   material: Glass
-  min_level: 33
-  slot: Weapon
-  weapon_type: Thrown
+  ammo_type: Thrown
+  range: 12
   attack: 125
   value: 805
   description: |
@@ -6653,16 +6643,14 @@
 - id: philosophers_orb
   name: Philosopher's Orb
   game_id: 444
-  type: Equip
-  categories: [weapon]
+  type: Ammo
+  categories: [ammo]
   weight: 0.3
   item_level: 86
   material: Crystal
-  min_level: 64
-  slot: Weapon
-  weapon_type: Thrown
-  attack: 172
-  stats: {DEX: 6, INT: 5}
+  ammo_type: Thrown
+  range: 13
+  attack: 190
   durability: 380
   value: 9004
   description: |
@@ -11990,11 +11978,11 @@
   weight: 0.05
   item_level: 40
   material: Crystal
+  value: 45
   description: |
     Grey salt scraped from the lip of a rift. A temple's Quartermaster sells it to the Order's members.
 
     Kindle and Temper each use up one.
-  value: 45
 - id: sigil_shard
   name: Sigil Shard
   game_id: 802
@@ -12003,11 +11991,11 @@
   weight: 0.1
   item_level: 50
   material: Stone
+  value: 88
   description: |
     A chip of stone cut with the Order's sign, still warm from the temple's altar. A temple's Quartermaster sells it to the Order's members.
 
     Unbind and Bulwark each use up one.
-  value: 88
 - id: seers_candle
   name: Seer's Candle
   game_id: 803
@@ -12016,11 +12004,11 @@
   weight: 0.05
   item_level: 40
   material: Plant
+  value: 45
   description: |
     A thin candle that burns without smoke. Its flame leans toward the mana. A temple's Quartermaster sells it to the Order's members.
 
     Read the Flux, Vigil, World Gauge and True Hour each burn one.
-  value: 45
 - id: temple_road_scroll
   name: Temple Road Scroll
   game_id: 804
@@ -12029,11 +12017,11 @@
   weight: 0.1
   item_level: 40
   material: Paper
+  value: 45
   description: |
     A scroll with your Order's road drawn on it. A temple's Quartermaster sells it to the Order's members.
 
     Read it, and it takes you to the nearest standing temple of your Order, once.
-  value: 45
 - id: blackstar_crystal
   name: Blackstar Crystal
   game_id: 805
@@ -12207,3 +12195,16 @@
     A carved stone slab, a short pillar and a Blue Altar Focus wrapped in wool, roped together for carrying.
 
     Set it down and it becomes an Enchantment Altar, where a Magic Artisan binds a permanent enchantment into an item.
+- id: commission_crate
+  name: Commission Crate
+  game_id: 820
+  type: Usable
+  categories: [consumable]
+  weight: 0.5
+  item_level: 1
+  material: Wood
+  value: 3
+  description: |
+    A nailed crate with a board's seal on every side. Somebody paid to have it carried.
+
+    Bring it to the town written on the seal before the job time runs out. Breaking it open spills the goods.

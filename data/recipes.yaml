@@ -6414,7 +6414,7 @@
   station: "FORGE"
   output:
     item: "throwing_knife"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.52
     INTEGRITY: 0.38
@@ -7058,7 +7058,7 @@
   station: "FORGE"
   output:
     item: "darts"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.72
     INTEGRITY: -0.06
@@ -7960,7 +7960,7 @@
   station: "FORGE"
   output:
     item: "throwing_axe"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.7
     INTEGRITY: 0.3
@@ -8710,7 +8710,7 @@
   station: "WORKBENCH"
   output:
     item: "bolas"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.52
     INTEGRITY: 0.02
@@ -9468,7 +9468,7 @@
   station: "WORKBENCH"
   output:
     item: "weighted_javelin"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.48
     INTEGRITY: 0.16
@@ -10472,7 +10472,7 @@
   station: "FORGE"
   output:
     item: "star_darts"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.9
     INTEGRITY: 0.74
@@ -11026,7 +11026,7 @@
   station: "WORKBENCH"
   output:
     item: "caustic_flask"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.34
     INTEGRITY: -0.54
@@ -12180,7 +12180,7 @@
   station: "FORGE"
   output:
     item: "steel_chakram"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.2
     INTEGRITY: 0.18
@@ -13016,7 +13016,7 @@
   station: "WORKBENCH"
   output:
     item: "fire_flask"
-    amount: 1
+    amount: 10
   point:
     STATE: 0.8
     INTEGRITY: -0.46
@@ -14465,8 +14465,8 @@
   effect: "PRODUCE"
   skill: "M_FORGE_WEAPON"
   level: 10
-  chance: -0.33
-  seconds: 10156.8
+  chance: -0.435
+  seconds: 11761.2
   known: "discover"
   inputs:
   - item: "wyrm_bone"
@@ -14544,12 +14544,12 @@
 - id: "PHILOSOPHERS_ORB"
   effect: "PRODUCE"
   skill: "M_FORGE_WEAPON"
-  level: 10
-  chance: -0.33
-  seconds: 10156.8
+  level: 9
+  chance: -0.24
+  seconds: 8875.2
   known: "discover"
   inputs:
-  - item: "star_core"
+  - item: "blackstar_crystal"
     amount: 3
   - item: "feather"
     amount: 1
@@ -14558,13 +14558,13 @@
     item: "philosophers_orb"
     amount: 1
   point:
-    STATE: 0.65
-    INTEGRITY: 0.42
-    HEFT: 0.22
-    EDGE: 0.05
-    VITALITY: 0.0
-    ARCANE: 0.75
-    COMPLEXITY: 0.33
+    STATE: 0.88
+    INTEGRITY: 0.28
+    HEFT: -0.3
+    EDGE: 0.2
+    VITALITY: -0.45
+    ARCANE: 0.68
+    COMPLEXITY: 0.25
 - id: "DEEPFORGED_HAUBERK"
   effect: "PRODUCE"
   skill: "M_FORGE_ARMOR"
@@ -15156,11 +15156,11 @@
   known: "discover"
   inputs:
   - item: "star_core"
-    amount: 3
+    amount: 4
   - item: "stick"
-    amount: 2
+    amount: 1
   - item: "mana_dust"
-    amount: 2
+    amount: 1
   - item: "blackstar_crystal"
     amount: 1
   station: "WORKBENCH"
@@ -15168,13 +15168,13 @@
     item: "starfall_wand"
     amount: 1
   point:
-    STATE: 0.56
-    INTEGRITY: 0.35
-    HEFT: -0.09
+    STATE: 0.64
+    INTEGRITY: 0.44
+    HEFT: 0.16
     EDGE: 0.03
-    VITALITY: -0.07
-    ARCANE: 0.71
-    COMPLEXITY: 0.14
+    VITALITY: -0.09
+    ARCANE: 0.83
+    COMPLEXITY: 0.29
 - id: "SKYRENDER_HALBERD"
   effect: "PRODUCE"
   skill: "M_FORGE_WEAPON"
