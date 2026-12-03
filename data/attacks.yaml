@@ -1848,9 +1848,9 @@
   skillId: 2002
   script: Gather
   cooldown: 600
-  yields: [{ item: clay, chance: 5000 }, { item: gold_coin, chance: 3000 }, { item: rough_gem, chance: 800 }]
+  yields: [{ item: clay, chance: 5000 }, { item: rough_gem, chance: 1500 }]
   description: |
-    Digs where it smells something buried: clay, a lost coin, now and then a rough gem.
+    Digs where it smells something buried: clay, and now and then a rough gem.
 
 - id: gather_herbs
   name: Gather Herbs
