@@ -287,24 +287,24 @@ the tests can cite them.
 | I6 | Every unit a player buys leaves the ledger; every unit sold enters it          |
 | I7 | Coins paid out equal coins removed from the treasury, exactly                  |
 | I8 | The treasury never goes negative — a shop that cannot pay refuses              |
-| I9 | The treasury is not capped — what it holds above its target drains to the world reserve in about ten game-days |
+| I9 | The treasury is not capped — what it holds above its fair share spreads to other towns and the reserve over weeks |
 
 {{< /table >}}
 
 NPC-to-NPC trade is internal to the ledger and moves no money: simulating per-NPC purses buys
 nothing and costs exactly the state this design refuses to keep. But a treasury that *only* moves on
 player trades is a one-way ratchet, because players are net sellers early and net buyers late. So
-the treasury mean-reverts to what a settlement of that size and wealth ought to hold, over about
-sixty game-days. The target shrinks with what the town still produces, so a town that lost its
-workshops is poor as well as idle. A surplus goes the other way much faster, over about ten
-game-days, so coin players paid into one town soon reaches the reserve and the other towns. A shop
-never refuses to sell because its town is rich; only the goods on offer limit a purchase.
+once a game-day the [Treasury Director](/docs/server/settlements/economy/#the-treasury-director)
+evens the treasuries out: the world reserve refills towns that are short over about sixty game-days
+and takes back a surplus over about thirty, and the towns move toward the world's average over about
+thirty more. A shop never refuses to sell because its town is rich; only the goods on offer limit a
+purchase.
 
 That is not a second faucet. A player who dumps ten thousand apples drives the treasury below its
-reference, it refills slowly, and their *second* load sells into a thinner purse. The fiction is
-taxes and trade with the un-simulated world beyond the map — which is what a 128 km world is
-embedded in. The coin for that refill comes out of the world reserve, and a town cannot gain more
-than the reserve holds. See [Money Supply](/docs/server/settlements/money-supply/#the-three-tier-purse).
+fair share. The town's prices fall with it, so the rest of the load sells cheaper, and it refills
+slowly. The fiction is taxes and trade along the roads and with the un-simulated world beyond the
+map — which is what a 128 km world is embedded in. Every coin of it moves between purses that
+already held it. See [Money Supply](/docs/server/settlements/money-supply/#where-the-coin-sits).
 
 ## Structure and time
 
