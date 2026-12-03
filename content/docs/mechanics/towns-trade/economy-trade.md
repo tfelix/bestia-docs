@@ -21,24 +21,28 @@ denominations: everything in the game is priced in whole **gold**.
 Because coins cannot be split, every calculated fee on this page is **rounded up to the next whole gold**, and a fee
 that works out below `1` still costs `1`.
 
-To give a fresh world something to trade with, **half of all the coin the world's gold can ever make is already minted
-and in NPC hands** the day it opens. The other half is still in the ground, and the only way it becomes money is a
-player digging it up. How that number is worked out — from the gold the world generator actually places, and from how
-many players the world is meant to hold — is on the [Money Supply](/docs/server/settlements/money-supply/) page.
+A world's money is its gold, and it is split in two halves the day the world opens. **Half is gold ore in the
+ground**, and the only way it becomes money is a player digging it up and minting it. **The other half is coin in NPC
+hands**, so a fresh world has something to trade with. How large the two halves are — from the gold the world
+generator actually places, and from how many players the world is meant to hold — is on the
+[Money Supply](/docs/server/settlements/money-supply/) page.
 
-Every day that NPC wealth is **redistributed across the settlements, weighted by population**, so a city receives a
-larger share than a hamlet. This one mechanic deliberately ignores real-world economic logic; it exists so that coin
-keeps circulating into player hands through NPC purchases and quest brokers instead of pooling wherever it happened to
-land.
+NPC coin sits in the town treasuries and in a world reserve. Once a day it is **evened out between the towns**, slowly,
+as if by trade along the roads: a town that holds more than its fair share passes some on, and the reserve refills
+towns that run short. A town's fair share follows its population, so a city holds more than a hamlet.
 
-What a settlement does with its share of that gold — stocking its shops, paying for imports along the roads, and
-rebuilding what a player knocks down — is covered under [Settlements & Townsfolk](/docs/mechanics/towns-trade/settlements/).
+What a settlement does with its coin — stocking its shops, paying for imports along the roads, and rebuilding what a
+player knocks down — is covered under [Settlements & Townsfolk](/docs/mechanics/towns-trade/settlements/).
 
-That NPC gold is a **closed pool**, not a second faucet: whenever an NPC pays a player — a quest reward, a purchase, a
-world-event payout — the gold must have been earned by some other NPC first. The server-side
-[World Treasury Director](/docs/server/settlements/economy/) owns that pool, budgets every NPC payout against it, and adjusts what
-NPCs pay and charge as the pool drifts from its 10% target. It is the reason no NPC in the world can conjure money, and
-the reason prices need no manual intervention to stay sane.
+**A town's prices follow its purse.** A rich town charges more for its goods and pays more for yours. A town that is
+short of coin pays little and sells cheap. So a trader who buys where coin is short and sells where it is plentiful
+earns a margin of up to about half, and moves coin to where it was missing.
+
+That NPC coin is a **closed pool**, not a second faucet: whenever an NPC pays a player — a quest reward or a purchase
+— the coin comes out of a purse that already held it. A town with an empty purse refuses to buy. Everything a player
+pays an NPC in fees and services goes back into the pool. The server-side
+[Treasury Director](/docs/server/settlements/economy/#the-treasury-director) runs these rules. It is the reason no NPC
+in the world can conjure money, and the reason prices need no manual intervention to stay sane.
 
 # Postal System
 

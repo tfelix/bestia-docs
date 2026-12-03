@@ -62,8 +62,7 @@ serious order, but papering the boards with dozens of trivial ones has a running
 {{< alert context="warning" text="The three durations and their fees are **server settings and first drafts for balancing**." />}}
 
 The issuer chooses the pay freely. **Players pay in gold only.** Items as a reward come only from quests the world
-makes, see [NPC Commissions](#npc-commissions). A server-wide bound on rewards, watched by the
-[World Treasury Director](/docs/server/settlements/economy/), is not built.
+makes, see [NPC Commissions](#npc-commissions). A server-wide bound on rewards is not built.
 
 ## Commission Types
 

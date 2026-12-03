@@ -257,8 +257,8 @@ See [Weariness](/docs/mechanics/world/questing/#weariness) for the steps.
 
 The issuer chooses the pay. The posting fee depends on the duration: `3%` of the pot for 1 day, `5%` for 3
 days, `8%` for 7 days. It goes to the [world reserve](/docs/server/settlements/money-supply/#nothing-is-burned) and is never
-refunded. The rates are server settings. A server-wide bound on rewards, and payouts on NPC-issued quests budgeted by
-the [World Treasury Director](/docs/server/settlements/economy/), are not built.
+refunded. The rates are server settings. NPC-issued quests pay from their town's treasury, so a poor town pays
+little; see [Treasuries](/docs/server/settlements/economy/#treasuries). A server-wide bound on rewards is not built.
 
 The level of a quest is only a suggestion, see
 [Difficulty and Level Range](/docs/mechanics/world/questing/#difficulty-and-level-range). Any master may accept any

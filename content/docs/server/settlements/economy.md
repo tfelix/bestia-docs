@@ -2,42 +2,40 @@
 weight: 620
 title: Economy Simulation
 aliases: ["/docs/server/settlements/economy/"]
-description: "Design document for an NPC-side economy — the World Treasury Director, the NPC gold pool, and the conservation invariant. Partly implemented in zone-server."
+description: "Design document for the NPC side of the economy — the Treasury Director, town treasuries and prices, coin sinks, and the conservation invariant. Partly implemented in zone-server."
 ---
 
-{{< alert context="warning" text="Partly implemented. The conservation invariant holds in the running code: settlement ledgers, treasuries, stock and price movement run, and every coin a settlement gains without a player trade comes out of the world reserve. See [Townsfolk &amp; Settlement Simulation](/docs/server/settlements/settlement-simulation/) and [Money Supply](/docs/server/settlements/money-supply/). The 'World Treasury Director' does not exist yet: there is no payout budget, no `payout_modifier` and no price or wage feedback from the pool ratio. The only NPC payout today is a shop buying from a player, and the settlement treasury limits it." />}}
+{{< alert context="warning" text="Partly implemented. Running today: settlement ledgers, treasuries, stock and price movement, the world reserve as counterparty, and the coin sinks listed below as built. Designed on this page and being built: the daily treasury pass, town prices that follow the treasury, the coin census, and the new one-time sinks." />}}
 
 Bestia's economy is [entirely player-driven](/docs/mechanics/towns-trade/economy-trade/): players find the gold, mint the coins and
 set the prices. That works right up to the point where **NPCs** start handing out money — quest rewards, purchases,
 world-event payouts — because an NPC that pays out gold it never earned is an inflation faucet with no bottom.
 
-The **World Treasury Director** is the server-side system that closes that hole. It is a single authority per world
-incarnation that owns the NPC side of the money supply, and it exists to enforce one rule.
+The **Treasury Director** is the server-side system that closes that hole. It owns the NPC side of the money supply,
+and it exists to enforce one rule.
 
 # The Conservation Invariant
 
 > If an NPC pays out gold, some other NPC must have earned it first.
 
-There is exactly **one** faucet in the world — a player turning raw gold into coins with the
+There is exactly **one** faucet in the world — a player turning gold dug from the ground into coins with the
 [Minting](/docs/mechanics/master/scholar-tree/#skill-minting) skill — and everything else is a transfer or a sink. NPCs are not a
-faucet. They hold a share of the money supply, they move it around, and the Director makes sure the share only grows
-because players sold them something, never because a payout was invented.
+faucet. They hold a share of the money supply and move it around, and every coin an NPC pays out came out of an NPC
+purse that already held it.
 
-Concretely, the Director maintains a single **NPC gold pool** for the world — the _world reserve_ — and every NPC-side
-payment is an entry against it. How large that pool is, and why, is derived from the world's own gold deposits on the
-[Money Supply](/docs/server/settlements/money-supply/) page: **half the supply is minted into NPC hands when a world is created**,
-and the rest is still in the ground waiting to be mined.
+The NPC side has two kinds of purse: the **world reserve** and one **treasury per settlement**. How much they hold, and
+why, is derived from the world's own gold deposits on the [Money Supply](/docs/server/settlements/money-supply/) page:
+**the NPC side starts with as much coin as there is gold in the ground**, half of it in the reserve and half in the
+towns.
 
 {{< table >}}
 
-| Direction  | Flow                                                                                                        |
-| ---------- | ----------------------------------------------------------------------------------------------------------- |
-| **Into**   | Players selling resources, items and services to NPCs                                                       |
-| **Into**   | The NPC share of [auction owner fees](/docs/mechanics/towns-trade/economy-trade/#building-an-auction-house) |
-| **Into**   | Paid NPC services, such as the [skill respec](/docs/mechanics/master/basics/#respec) at a town priest       |
-| **Out of** | Rewards on NPC-issued commissions                                                                           |
-| **Out of** | World-event payouts from settlement, faction and world treasuries                                           |
-| **Out of** | NPCs paying players for goods and labour                                                                    |
+| Direction  | Flow                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| **Into**   | Players selling resources, items and services to NPCs                                                     |
+| **Into**   | Fees, services such as the [skill respec](/docs/mechanics/master/basics/#respec), blessings and donations |
+| **Out of** | Rewards on NPC-issued commissions                                                                         |
+| **Out of** | NPCs paying players for goods and labour                                                                  |
 
 {{< /table >}}
 
@@ -53,65 +51,134 @@ the finite gold in the ground, a world that burns has an ending it was never des
 
 # Treasuries
 
-A "treasury" is a named sub-account of the NPC gold pool, not a separate pot of magic money:
+A "treasury" is a purse of the NPC side, not a separate pot of magic money:
 
-- **Settlement treasuries** collect the NPC share of local trade and fund local work — town commissions, clearing the
-  roads. [World events](/docs/mechanics/world/world-events/#rewards) pay no coin, so they draw on no treasury. Treasuries are also what a settlement
-  pays its imports and its rebuilding with; see
-  [Townsfolk & Settlement Simulation](/docs/server/settlements/settlement-simulation/#the-settlement-ledger).
-- **Faction treasuries** collect sacrifices and temple income and fund faction-aligned work.
-- The **world treasury** is the remainder.
+- **Settlement treasuries** pay for what a town buys from players, its quest rewards and deliveries, and its imports
+  along the roads; see [Townsfolk & Settlement Simulation](/docs/server/settlements/settlement-simulation/#the-settlement-ledger).
+  Each town has a **fair share** `R`, set at world creation from its population, tilted by wealth. Together the fair
+  shares are half of the NPC side.
+- The **world reserve** holds the other half at creation, and everything players pay in fees and services after that.
+  It pays treasure caches, stronghold drops, courier pay and exports, and it refills towns that run short.
 
 A treasury can run **low**, and when it does the world reacts honestly: a poor village genuinely cannot afford a big
-bounty. This is a feature. It gives regional wealth a visible consequence and it means players who have been trading
-with a settlement have made that settlement better able to pay them later.
+bounty, and it pays little for what players sell it. This is a feature. It gives regional wealth a visible consequence,
+and it means players who have been buying from a settlement have made it able to pay them later.
 
-# Budgeting Payouts
+[World events](/docs/mechanics/world/world-events/#rewards) pay no coin, so they draw on no treasury, and no treasury
+can be farmed by players who manufacture the emergency they then get paid to resolve.
 
-The Director does not simply pay whatever a quest generator asks for. Each payout is checked against a budget derived
-from the pool's health:
+# The Treasury Director
+
+The Director is not a decision maker. It is three fixed rules, run once per game-day for the whole world. Each rule
+moves coin between purses and never creates or destroys any.
+
+## 1. The reserve refills and drains the towns
 
 ```text
-pool_ratio      = npc_held_gold / configured_supply
-payout_modifier = clamp(pool_ratio / 0.50, 0.25, 1.5)
+gap = ΣR − ΣT                                   T: what the towns hold now
+gap > 0:  reserve pays  min(reserve, gap × (1 − e^(−1/60)))
+gap < 0:  towns return  −gap × (1 − e^(−1/30))
 ```
 
-`0.50` is the target share — the half the pool is seeded with. A pool that has drifted above target pays generously and
-drains back toward it; a depleted pool tightens up until player trade refills it. The clamp keeps both ends survivable:
-NPC work never dries up completely, and a flush treasury cannot triple wages.
+The coin is split between the towns by their fair share. A world whose players have drained the towns is refilled
+over about two months, as far as the reserve can pay. A world whose players have spent heavily in the towns, typically
+with freshly minted coin, hands the surplus back to the reserve over about a month.
 
-**The modifier is a preference; the reserve is a constraint.** `payout_modifier` shades what NPCs are _willing_ to pay,
-but nothing may pay out coin the reserve does not hold, whatever the modifier says. An empty reserve means settlements
-stop being topped up and shops start refusing to buy — which is not a failure state, it is the pressure that makes
-mining worth doing.
+## 2. The towns trade with each other
 
-Two further throttles apply on top:
+```text
+r̄  = ΣT / ΣR                                    the world's ratio
+T_i += (r̄ × R_i − T_i) × (1 − e^(−1/30))
+```
 
-- **Daily redistribution.** The reserve pays out to settlement treasuries once a game-day, weighted by population, so a
-  city receives more than a hamlet. This deliberately ignores real-world economics; it exists so coin keeps circulating
-  into player hands instead of pooling wherever it happened to land. Weighting by population rather than splitting
-  evenly is the one concession to realism: a city of twenty thousand does more trade in a day than a hamlet does in a
-  season.
-- **World events pay no coin.** They reward loot and honor and stay rare per province, see
-  [World Events](/docs/mechanics/world/world-events/#rewards). So no treasury can be farmed by players who manufacture
-  the emergency they then get paid to resolve.
+Every town moves a thirtieth of the way toward the world's ratio each day. This stands in for the NPC long-distance
+trade the map does not simulate. A game-day is eight real hours, so half a gap between two towns closes in about a
+week of real time. Players who carry goods between towns do the same thing faster and get paid for it.
 
-# Price and Wage Feedback
+## 3. Prices follow the treasury
 
-The same pool ratio feeds what NPCs are willing to pay and charge, which is the mechanism that keeps inflation in check
-without an invisible hand:
+```text
+r_i = T_i / R_i
+m_i = clamp(r_i ^ 0.5, 0.7, 1.4)
+```
 
-- **What NPCs pay** for resources and items scales with `payout_modifier`. When money is abundant on the NPC side,
-  selling to NPCs is attractive and gold flows back out of the pool.
-- **What NPCs charge** scales inversely. When the pool is thin, NPC goods get expensive, players buy from each other
-  instead, and NPC coin is conserved.
-- Per-NPC [honor](/docs/mechanics/society/pvp/#negative-honor) modifiers are applied afterwards, so a player's reputation still
-  moves their personal prices on top of the world-wide baseline.
+A town's multiplier `m` scales **both** what it charges and what it pays, on top of the price its stock sets:
 
-The result is a soft, self-correcting band rather than fixed price tables — and, importantly, no scripted "gold sink
-event" is ever needed to rescue the currency.
+| Treasury against fair share | `r` | `m`  |
+| --------------------------- | --- | ---- |
+| Half                        | 0.5 | 0.71 |
+| Exactly                     | 1.0 | 1.00 |
+| Double                      | 2.0 | 1.41 |
 
-{{< alert context="warning" text="The `0.50` target, the `[0.25, 1.5]` clamp and the shape of the price feedback are **initial values for balancing**. What is not negotiable is the invariant: NPC payouts must be backed by NPC earnings, and minting must remain the only faucet." />}}
+A rich town charges more and pays more, so selling to it is attractive and coin flows out of it. A poor town pays
+little for what players sell it, which protects the last of its coin, and its goods are cheap, so players buy there and
+refill it. The spread between buying and selling is untouched, so a round trip in one town still loses `24%`.
+
+Between towns, the band is a hauling margin. Bought in a town at `0.7` and sold in one at `1.4`, a good returns up to
+`57%` before the price impact of the load itself. Every haul moves coin from the rich town to the poor one, which is
+exactly the balance rule 2 is after.
+
+**The band shows local imbalance, not minting.** Minted coin that players spend in the towns lifts every `r` at once,
+and rule 1 drains it into the reserve within weeks. So prices across the world stay near `1.0`, while a hamlet a
+player has just sold a cartload to visibly pays less.
+
+**What one player can do.** An average Genesis town holds about 4.2 M coins. Selling it 3,500 coins of goods moves its
+`r` by less than a tenth of a percent. A hamlet's treasury is a hundredth of a city's, so the same cartload is a shock
+there and nothing in the city, which is the difference a trader is meant to notice.
+
+## Settings
+
+Every number above is a starting value for balancing, set in `application.yml` under `economy`:
+
+| Setting                                     | Start     | Meaning                                             |
+| ------------------------------------------- | --------- | --------------------------------------------------- |
+| `reserve-share`                             | 0.5       | Share of the NPC side that starts in the reserve    |
+| `reserve-refill-tau-days`                   | 60        | Game-days for the reserve to refill a drained world |
+| `reserve-drain-tau-days`                    | 30        | Game-days for a surplus to return to the reserve    |
+| `balance-tau-days`                          | 30        | Game-days for towns to even out between each other  |
+| `price-band.exponent`                       | 0.5       | How strongly prices follow `r`                      |
+| `price-band.min` / `max`                    | 0.7 / 1.4 | Limits of the price multiplier                      |
+| `shopkeeper-drop-share`                     | 0.0003    | Share of the treasury a killed shopkeeper drops     |
+| `mint.recovery-base` / `recovery-per-level` | 0.5 / 0.1 | Minting recovery rate                               |
+
+What is not negotiable is the invariant: NPC payouts must be backed by NPC coin, and minting must remain the only
+faucet.
+
+# Coin sinks
+
+Every coin a player pays to the NPC side returns to it; see
+[Nothing is burned](/docs/server/settlements/money-supply/#nothing-is-burned). A sink takes coin out of player hands,
+which is what keeps prices from rising with every bar minted. Bestia's sinks share one rule: **a sink is a one-time
+payment for something the player wants right now.** There is no rent, no daily upkeep and no fee that runs while the
+player is away. A recurring charge is a tax on being busy elsewhere, and players forget it until it has cost them
+something.
+
+| Sink                                         | Goes to       | Status  |
+| -------------------------------------------- | ------------- | ------- |
+| Auction listing fee                          | Reserve       | Built   |
+| Commission posting fee                       | Reserve       | Built   |
+| Postage and freight                          | Reserve       | Built   |
+| Inn lodging (tending bestias)                | Reserve       | Built   |
+| Temple services: cleanse, guards, fortifying | Reserve       | Built   |
+| Shrine of Atonement                          | Reserve       | Built   |
+| Stronghold planting, steps, steward          | Reserve       | Built   |
+| Mint waste                                   | Reserve       | Planned |
+| Paid blessings at a temple priest            | Reserve       | Planned |
+| Town works, paid by donation                 | Town treasury | Planned |
+| Repair by an NPC blacksmith                  | Reserve       | Planned |
+| Skill respec at a trainer, dearer each time  | Reserve       | Planned |
+| Coach fare between towns                     | Reserve       | Planned |
+
+- **Paid blessings.** A temple priest's blessing stays free. Stronger, timed blessings cost coin.
+- **Town works.** A town lists one-time projects with a coin goal, such as a better post office: faster parcels and
+  cheaper freight. Players donate at the town board, and the coin goes to that town's treasury. A finished project
+  stays built until the town is destroyed, and its biggest donors are named on a plaque. A donation is a sink for
+  players, not for the NPC side: it makes the town richer, and rule 2 spreads that to the other towns.
+- **NPC repair.** A blacksmith repairs gear for coin, at about one and a half times what the iron and coal cost in that
+  town. It is for the master without Equipment Repair, and it stays dearer than doing it yourself.
+- **Respec.** A trainer resets a master's skill tree. Each respec costs more than the last.
+- **Coach fare.** A master rides the parcel coach to another town for a fare, along the road, and can be ambushed on
+  the way.
 
 # Prior art
 
@@ -145,8 +212,9 @@ dumped them on shops, and shop buy prices collapsed to nothing. The fix was to p
 **The lesson is not that the price model was wrong.** It was that a progression system elsewhere in the game fed the
 economy an input it was never designed to absorb. Our defence is in three parts, and all three are already built:
 prices move per unit rather than per transaction, so a large dump moves the price against itself; a warehouse ceiling
-caps what a town can physically hold; and a town refuses rather than paying with coin it does not have. What is still
-missing is Wurm's per-player payout cap, and it should land with the first NPC that buys anything.
+caps what a town can physically hold; and a town refuses rather than paying with coin it does not have. Wurm adds a
+per-player payout cap. Bestia uses the town's price band instead: a town that is being sold to drains, and pays less
+with every coin it loses, so the cap is a slope rather than a wall and needs no per-player bookkeeping.
 
 The same retrospective records the other failure mode, and it is the one that actually threatens a closed supply. UO's
 currency _was_ closed and held its value for three years. What eventually broke it was not inflation but **hoarding** —
@@ -160,6 +228,7 @@ closed currency at scale, and the three-tier purse on the [Money Supply](/docs/s
 Two details are what make it survivable rather than merely closed: an NPC trader holds a **finite purse that refills
 over time**, and a player can only earn so much from one **per hour**. The first makes "the shop is out of coin" an
 ordinary event instead of a crisis; the second is what stops the whole reserve draining into whoever grinds hardest.
+Bestia keeps the first at town level, one purse per town, and gets the second from the price band.
 
 ## The smaller borrowings
 
@@ -203,44 +272,41 @@ will. So every row here is instrumented before anything is tuned.
 
 {{< table "table-sm" >}}
 
-| #       | Danger                 | Symptom                                                            | What we measure                                       | Lever if it fires                                                               |
-| ------- | ---------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **D1**  | NPC resale collapse    | Shops fill with player junk; buy prices pinned at the floor        | NPC stock by source; share of stock at the floor      | Per-player payout cap; per-source stock ceilings                                |
-| **D2**  | Reserve exhaustion     | Every shop permanently out of coin; nothing can be sold            | Reserve balance; days of cover at current payout      | Raise supply; boost the mining faucet; lower treasury size                      |
-| **D3**  | Hoarding               | Trade volume falls while the supply is unchanged                   | Gini of player-held gold; coin velocity               | Upkeep, fees, anything that forces circulation                                  |
-| **D4**  | Deflation              | Prices fall, players stop spending, newcomers cannot afford basics | Price level against supply; time to first purchase    | Supply scales with world size — an explicit dial                                |
-| **D5**  | Arbitrage printer      | A route or recipe returns more than it costs at the price bounds   | The boot check on crafting loops, extended to minting | Widen the spread; re-price; refuse the recipe at boot                           |
-| **D6**  | Bot farming            | Minting concentrated in few accounts; bots parked at deposits      | Coins minted per account; mining concentration        | Per-player mint cap; per-player shop stock as OSRS did                          |
-| **D7**  | Item saturation        | Crafted gear accumulates; player crafting stops paying             | Items per capita; decay rate against production       | Tune decay; weaken repair; loss on death                                        |
-| **D8**  | Elder monopoly         | A few veterans corner a good and set its price                     | Concentration of listings per item                    | Quality caps; push veterans toward differentiated goods                         |
-| **D9**  | Intervention backfires | A tax or sink produces the opposite of its intent                  | Everything above, recorded _before_ the change        | None — this is why the rest of the table exists                                 |
-| **D10** | Terminal exhaustion    | The world is mined out; no new coin can ever enter                 | Unmined gold as a share of supply                     | Unresolved — see [Money Supply](/docs/server/settlements/money-supply/#the-end-of-the-gold) |
+| #       | Danger                 | Symptom                                                            | What we measure                                       | Lever if it fires                                                                         |
+| ------- | ---------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **D1**  | NPC resale collapse    | Shops fill with player junk; buy prices pinned at the floor        | NPC stock by source; share of stock at the floor      | Narrow the price band; per-source stock ceilings                                          |
+| **D2**  | Reserve exhaustion     | Every shop permanently out of coin; nothing can be sold            | Reserve balance; days of cover at the current refill  | Lower `reserve-refill-tau-days`; more sinks; more gold per world                          |
+| **D3**  | Hoarding               | Trade volume falls while the supply is unchanged                   | Gini of player-held gold; coin velocity               | One-time sinks players want: blessings, town works, services                              |
+| **D4**  | Deflation              | Prices fall, players stop spending, newcomers cannot afford basics | Price level against supply; time to first purchase    | Supply scales with world size — an explicit dial                                          |
+| **D5**  | Arbitrage printer      | A route or recipe returns more than it costs at the price bounds   | The boot check on crafting loops, extended to minting | Widen the spread; re-price; refuse the recipe at boot                                     |
+| **D6**  | Bot farming            | Minting concentrated in few accounts; bots parked at deposits      | Coins minted per account; mining concentration        | Per-player mint cap; per-player shop stock as OSRS did                                    |
+| **D7**  | Item saturation        | Crafted gear accumulates; player crafting stops paying             | Items per capita; decay rate against production       | Tune decay; weaken repair; loss on death                                                  |
+| **D8**  | Elder monopoly         | A few veterans corner a good and set its price                     | Concentration of listings per item                    | Quality caps; push veterans toward differentiated goods                                   |
+| **D9**  | Intervention backfires | A tax or sink produces the opposite of its intent                  | Everything above, recorded _before_ the change        | None — this is why the rest of the table exists                                           |
+| **D10** | Terminal exhaustion    | The world is mined out; no new coin can ever enter                 | Unmined gold as a share of supply                     | Accepted — see [Money Supply](/docs/server/settlements/money-supply/#the-end-of-the-gold) |
 
 {{< /table >}}
 
-Three of these deserve more weight than the others. **D1** is the failure that actually killed a shipped game. **D2** is
+Two of these deserve more weight than the others. **D1** is the failure that actually killed a shipped game. **D2** is
 new — it is created by closing the loop, and no game we borrowed from has it in this form, because none of them ration
-NPC income against a world-level pool. **D10** is not a bug at all but an unmade decision, and it has to be made before
-mining ships.
+NPC income against a world-level pool. **D10** was an unmade decision and is now made: a mined-out world is an
+intended late state, and the sinks exist to make it arrive late.
 
 # Observability
 
-Because the whole economy hangs off one invariant, it has to be measurable at runtime. The Director exposes, per world:
-
-- Total money supply, and the amount minted, still unmined, and held by NPCs
-- Pool ratio and the current `payout_modifier`
-- World reserve balance, and its days of cover at the current payout rate
-- Flow rates per category (NPC purchases, broker cuts, quest payouts, fees recovered)
-- Per-region treasury balances and event-decay counters
-- The metric named against each entry in [Dangers to watch](#dangers-to-watch)
-
-A drift in the money supply that minting does not account for is a **bug**, and this is where it becomes visible.
-
-Part of this exists today, on the Zone World dashboard in Grafana:
+Because the whole economy hangs off one invariant, it has to be measurable at runtime. On the Zone World dashboard in
+Grafana:
 
 - `zone_economy_coin_held{holder}`: coin held by the reserve, by the settlement treasuries, and by players. The
-  players' share is the rest of the fixed supply, not counted from their bags, so on its own it cannot reveal a leak.
-- `zone_economy_coins_total{flow, source}`: coin leaving the reserve (`minted`) and returning (`returned`), by
-  `settlement`, `mint` or `auction_fee`.
-- `zone_economy_settlements_disturbed`: towns whose stock, price or treasury is away from their reference.
+  players' share is **counted** by the coin census: every `gold_coin` item in every container, auction bids and tills,
+  commission escrow, and coin lying on the ground.
+- `zone_economy_coin_drift`: the census against I23 — the NPC side at creation plus 10,000 coins per minted bar, minus
+  everything counted. Anything but zero is a bug, and the census logs a warning above a small tolerance for coin that
+  is in flight between the tick and the database.
+- `zone_economy_gold_released`: coins' worth of gold that minting has taken out of the ground.
+- `zone_economy_coins_total{flow, source}`: coin leaving the reserve and returning to it, by source.
+- `zone_economy_town_ratio`: the distribution of `r` over the towns, and the price multiplier it gives.
+- `zone_economy_settlements_disturbed`: towns whose stock or price is away from their reference.
 - `zone_economy_shop_*`: merchant trades, coin and goods moved, and refusals by reason.
+
+Still to add: the metric named against each entry in [Dangers to watch](#dangers-to-watch).
