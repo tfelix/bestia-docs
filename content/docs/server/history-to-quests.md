@@ -120,9 +120,13 @@ api-server, in the player's language.
 | Text job with the language model, English and German                 | Built                                     |
 | Town shortage, town damage, carried news                             | Built                                     |
 | Client: steps in the quest log, the decide dialog, the paper sheet   | Built                                     |
+| Quest level from the route, a level band per town, a cap per province | Built                                    |
+| The keeper's grave as a giver, for masters who heard of the quest    | Built                                     |
+| The home town buys its relic from anybody; losers learn its fate     | Built                                     |
+| Temple treasury boxes, theft, a destroyed relic lost again           | Built                                     |
+| A temple guard who fights a thief                                    | Posted, does not fight yet                |
 | Quests from the other seven kinds of open thread                     | Not built                                 |
-| Found things (a letter, an epitaph) as quest givers                  | Not built                                 |
-| A follow-up quest for those who lost a race                          | Not built                                 |
+| Letters and other found things as quest givers                       | Not built                                 |
 | A window that shows what a player has learned                        | Not built                                 |
 | Books and long prose                                                 | Not built                                 |
 | Quest lines that branch, more quests for many players                | Ideas, see [Quest Ideas](/docs/server/quest-ideas/) |
