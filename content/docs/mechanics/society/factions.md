@@ -176,6 +176,7 @@ A site where nobody works or delivers for `72` hours crumbles away.
 - The temple rites: Flux Rite, Quiet Rite and Counterweight.
 - A recall point for Temple Road.
 - A one-hour **Blessing** for members who pray there, at the priest: `+2%` of the Order's [signature strength](#signature-strengths).
+- Stronger blessings the priest sells, see [Paid Blessings](#paid-blessings).
 - Its own people: a priest, a Quartermaster and the guards the members pay for, see [The Temple's People](#the-temples-people).
 
 {{< alert context="info" text="**Not built yet.** A temple's ritual circle is still the ordinary ritual." />}}
@@ -187,6 +188,7 @@ A finished temple has a **priest** and a **Quartermaster** of its Order. Both ca
 The **priest** serves the members of the Order. A member clicks the priest and picks a service:
 
 - **Pray** for the Blessing.
+- **Buy a blessing**, see [Paid Blessings](#paid-blessings).
 - **Fortify** the temple: pay the next step, see [Fortify and Destroy](#fortify-and-destroy).
 - **Bind** their respawn point to the temple, for free. After a death the Master gets up in front of the priest. A Base Camp the Master set up still comes first. The binding ends when the temple falls or the Master leaves the Order.
 - **Cleanse** harmful spells that can be dispelled, for `500` coins. Honor marks and Blessings stay.
@@ -206,6 +208,21 @@ The **Quartermaster** sells to members, at fixed prices. Buying never changes th
 **Temple guards** are hired at the priest for `20,000` coins each and stay until they are killed. A temple keeps at most `2 + fortification level ÷ 2` guards, twice that at the citadel. A guard's level is `50 + 3 × fortification level`. Guards attack whoever harms the temple, its people or a member near it, the wild that comes close, and every member of an opposing Order inside an open war zone around the temple.
 
 All coins paid to the temple's people go back to the world reserve.
+
+### Paid Blessings
+
+The priest sells two blessings beside the free prayer. Each is paid once, when it is bought. Nothing about them is paid again over time.
+
+| Blessing          | Price | Lasts   | Effect                                          |
+| ----------------- | ----: | ------- | ----------------------------------------------- |
+| Pilgrim's Insight | 2,500 | 1 hour  | `+10%` EXP gained                               |
+| Last Rites        | 4,000 | 2 hours | The next death costs no EXP, then the rites end |
+
+Both are the same at every temple, for every Order. They fit beside the free Blessing and stack with it: the free Blessing strengthens a member in a fight, the paid ones guard and speed up its progress. Buying one again while it lasts starts its time anew; the coins paid for the rest of the old time are gone.
+
+They are rites, not spells: a Dispel does not end them, and the priest's Cleanse leaves them. A member can still drop one from its buff icon.
+
+Prices and durations are server settings.
 
 ## Fortify and Destroy
 
