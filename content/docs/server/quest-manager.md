@@ -135,7 +135,8 @@ The parts are multiplied.
 | Novelty        | Things that no other plan points at                                         |
 | Walk           | A short way from step to step                                               |
 
-The level of a plan is the level of its prize. A fit of the level to the region is not part of the score yet.
+The level of a plan is the highest level of the wild bestias at the places its steps point at. The prize does
+not count: a relic of level 80 that lies in a meadow is a quest for a beginner.
 
 ## The plan
 
@@ -165,8 +166,12 @@ ahead.
 The **director** runs off the tick, every five minutes and once at start. It decides which plans are offered now:
 
 - A budget per town by its size: one quest, and one more for every 400 people. The best plans go first.
+- A town offers a quest only up to 10 levels above the wild bestias around it. A start town offers nothing
+  above level 15. A plan that is too hard for its town waits; it is not offered elsewhere, because a plan starts
+  with one giver.
+- A province holds at most 2 races for a unique prize at once, so the races spread over the world. A town's own
+  requests do not count against it.
 - A plan nobody took is withdrawn when its cause is gone.
-- Not built yet: a cap per region and a spread of levels around the start towns.
 
 ## A town with destroyed buildings
 
@@ -210,11 +215,17 @@ unique prize is one quest and a race.
 | Giver       | How it offers                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Townsfolk   | A new topic in the [conversation](/docs/server/npcs/dialog/) with an action option to accept. Built. A player the town gives the cold shoulder never sees it       |
-| Found thing | A **carrier**: a prop or an item with a text, such as an epitaph or a letter. Reading it teaches a fact and puts the lead into the quest log                  |
+| Found thing | A **carrier**: a prop or an item with a text, such as an epitaph or a letter. Built for the grave of a relic's keeper, see below                              |
 | Blackboard  | A town's request in the same list as the player postings, shown first. Built for shortages and repairs                                                        |
 
 When the first step of a plan is "hear the giver out", it is done as the master accepts: they stand before the
-giver. Found things do not offer generated quests yet.
+giver.
+
+**The keeper's grave.** Hearing a giver tell of a quest teaches a clue, whether the master takes the quest or not.
+A master with that clue who reads the grave of the relic's keeper sees "Follow this lead" on the paper sheet.
+Following it joins the same race at the epitaph step: the steps before count as done, and the epitaph is read as
+the master joins. A stranger reads only the name on the stone, and a master already in the race is not offered it
+again. Letters and other found things do not offer quests yet.
 
 # Changes to the Quest Core
 
@@ -243,8 +254,10 @@ rewards and the superseded state are not.
   The source decides what the last stage is worth.
 - **Rewards.** The source pays them, not the quest core: coins from a town treasury, experience and honor are
   built. An item or a fact as a reward is not.
-- **Superseded.** An end state for the losers of a race. It is built: the log entry says who was there first. The
-  next lead is not built yet.
+- **Superseded.** An end state for the losers of a race. The log entry says who was there first, and the losers
+  learn what became of the prize.
+- **Joining later.** A master may join a quest at a later stage, such as at a grave on its way. The stages before
+  count as done. No decide may lie before it.
 
 Escort and guard steps come later. They need NPC travel and rules for failing.
 
@@ -273,10 +286,16 @@ now" and "is this thread still open".
 A world fact uses the event kinds of the generated chronicle, so it reads like the history before it. It holds the
 actors, the place, the master who did it and the game day. Today the living chronicle understands two kinds:
 
-| World fact           | Meaning for the artifact                                        |
-| -------------------- | --------------------------------------------------------------- |
-| `ARTIFACT_TAKEN`     | A master holds it. It is no longer lost                         |
-| `ARTIFACT_ENSHRINED` | A town keeps it. It is away until its home temple is that town  |
+| World fact           | Meaning for the artifact                                                      |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `ARTIFACT_TAKEN`     | A master dug it up. It is no longer lost                                      |
+| `ARTIFACT_ENSHRINED` | A town keeps it in its temple box. It is away until that town is its home     |
+| `ARTIFACT_PLUNDERED` | A master took it out of a temple box                                          |
+| `ARTIFACT_LOST`      | Its relic was destroyed. It lies in its old site again, and the search is open |
+
+A relic changes hands without a world fact: by trade, by post, as loot. So "who holds it now" is read from the
+relic itself, from the bag that holds it. A relic that nobody carries, such as one in storage, counts as with the
+master who had it last.
 
 The endings of quests write these facts.
 
@@ -304,9 +323,12 @@ This part is built for the lost artifact:
 - **The last step.** The master who does the last step of the plan finishes the quest and the plan.
 - **The deadline.** A quest nobody finished in time ends. Its plan is offered anew while its cause is real.
 
-- **Bringing it home.** While the quest runs, the head of each household in the artifact's home town takes it from
-  the master who carries it. The artifact leaves the bag for good, and the world fact `ARTIFACT_ENSHRINED` says
-  where it rests.
+- **Bringing it home.** The head of each household in the artifact's home town takes it from any master who
+  carries it, bought, traded or stolen. A master on the way home in the quest finishes it, and its ending pays. Anybody
+  else is paid by the town at once, by the same rule. The relic goes into the town's temple box, and the world fact
+  `ARTIFACT_ENSHRINED` says where it rests.
+- **The losers.** The losers of a race learn what became of the artifact. They can buy it from whoever holds it
+  and sell it to its home town. There is no follow-up quest.
 
 | Ending | The master gets                                                             | The home town                    |
 | ------ | --------------------------------------------------------------------------- | -------------------------------- |
@@ -315,7 +337,22 @@ This part is built for the lost artifact:
 
 The numbers are settings of the zone (`questgen.*`).
 
-Not built yet: a rumour about the ending, a fact as a reward, and a follow-up quest for the losers.
+## The temple box
+
+Every temple has a treasury box at its door. The artifacts the town keeps lie in it as real relics: the ones the
+history left in the temple are laid in once when the world starts, and every artifact brought home goes in too.
+
+- **Theft.** Any master can take an artifact out of a box. It is theft at the highest tier of
+  [honor](/docs/server/gameplay/honor/): witnesses cry out and hold a grudge. The world fact `ARTIFACT_PLUNDERED`
+  names the thief, and the town talks of it. Townsfolk who saw it name the thief in the rumour.
+- **Away again.** A theft from the home temple makes the town want its artifact back, so its heads of household
+  offer to buy it again.
+- **Lost again.** When a relic is destroyed, it burns on the ground or breaks while worn, the artifact lies in its
+  old site again. Its cache is closed and holds the relic alone, and a new race can start.
+- **The guard.** The first guard household of a town keeps watch at the temple door through the day shift. It does
+  not fight a thief yet.
+
+Not built yet: a rumour about the ending, and a fact as a reward.
 
 # Example: The Lost Artifact Race
 
