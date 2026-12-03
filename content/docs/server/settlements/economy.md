@@ -34,6 +34,7 @@ and the rest is still in the ground waiting to be mined.
 | ---------- | ----------------------------------------------------------------------------------------------------------- |
 | **Into**   | Players selling resources, items and services to NPCs                                                       |
 | **Into**   | The NPC share of [auction owner fees](/docs/mechanics/towns-trade/economy-trade/#building-an-auction-house) |
+| **Into**   | Paid NPC services, such as the [skill respec](/docs/mechanics/master/basics/#respec) at a town priest       |
 | **Out of** | Rewards on NPC-issued commissions                                                                           |
 | **Out of** | World-event payouts from settlement, faction and world treasuries                                           |
 | **Out of** | NPCs paying players for goods and labour                                                                    |
@@ -43,7 +44,8 @@ and the rest is still in the ground waiting to be mined.
 Sinks return to the reserve rather than deleting money: the
 [auction listing fees](/docs/mechanics/towns-trade/economy-trade/#how-auctions-work) and the commission
 [posting fee](/docs/mechanics/world/questing/#funding-and-escrow) take coin **out of circulation** and put it back in the
-world reserve, where it re-enters slowly through the settlements.
+world reserve, where it re-enters slowly through the settlements. So does the price of a
+[skill respec](/docs/mechanics/master/basics/#respec), which rises with each respec of a master.
 
 In the short run that is indistinguishable from burning — the coin is gone from player hands and stops pushing prices
 up. Over a world's lifetime it is not. A burn makes the supply monotonically decreasing, and since minting is bounded by
