@@ -35,8 +35,8 @@ What a settlement does with its coin — stocking its shops, paying for imports 
 player knocks down — is covered under [Settlements & Townsfolk](/docs/mechanics/towns-trade/settlements/).
 
 **A town's prices follow its purse.** A rich town charges more for its goods and pays more for yours. A town that is
-short of coin pays little and sells cheap. So a trader who buys where coin is short and sells where it is plentiful
-earns a margin of up to about half, and moves coin to where it was missing.
+short of coin pays little for what you sell it, but never sells cheaper than its shelves say. So a trader who sells
+where coin is plentiful earns more, and moves coin to where it was missing.
 
 That NPC coin is a **closed pool**, not a second faucet: whenever an NPC pays a player — a quest reward or a purchase
 — the coin comes out of a purse that already held it. A town with an empty purse refuses to buy. Everything a player
