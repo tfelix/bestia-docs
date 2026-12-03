@@ -5,7 +5,7 @@ aliases: ["/docs/server/settlements/money-supply/"]
 description: "How much gold exists in a Bestia world, where it comes from, and where the coin sits so that the total stays constant. Derives the coin supply from a target player population and the generator's own ore tonnage."
 ---
 
-{{< alert context="warning" text="Partly implemented. Running today: the configured supply (`economy.coin-supply`, half of it in settlement treasuries at world creation), the world reserve, settlement income drawn from the reserve, minting out of the reserve, and auction listing fees paid back into it. Not built yet: the NPC float, the Minting skill's recovery rate, and the other sinks (repairs, upkeep). The commission posting fee is being built on the `quest` branches. The numbers are derived rather than invented, and the derivation is the part worth reviewing." />}}
+{{< alert context="warning" text="Partly implemented. Running today: a configured supply (`economy.coin-supply`) with half of it in settlement treasuries, the world reserve as counterparty, minting out of the reserve, and the fee sinks. This page describes the design being built: the supply counted from the generated gold, the new gold layout, minting from the ground at a recovery rate, and the coin census. The numbers are derived rather than invented, and the derivation is the part worth reviewing." />}}
 
 The [Economy Simulation](/docs/server/settlements/economy/) page states the rule: NPCs never conjure money. This page answers the
 question that rule implies but does not settle — **how much money is there in the first place?**
@@ -227,21 +227,21 @@ These continue the numbering used by the [settlement simulation](/docs/server/se
 # The end of the gold
 
 A finite supply mined out of finite deposits has a terminal state. Once the last gold voxel in the world is broken, no
-new coin can ever enter, and the economy becomes purely redistributive. At Genesis scale that is thirty thousand
+new coin can ever enter, and the economy becomes purely redistributive. At Genesis scale that is fifteen thousand
 voxels, and three hundred players will get there.
 
-**This is an open question and the honest thing to do is say so.** The candidates, none yet chosen:
+**This is accepted.** A mined-out world is an intended late state, and a world where gold cannot be made any more is a
+world where gold is genuinely precious. Nothing refills the deposits, and the world does not grow new ground.
 
-- **Recycling.** Gold recovered from destroyed items returns to the reserve, so the supply is finite but circulates
-  indefinitely. Closest to the rest of the design, since nothing is burned already. Not the
-  [item recycling](/docs/mechanics/items-crafting/natural-resources/#item-recycling) players do: that never gives
-  gold bars back and leaves the reserve alone.
-- **Slow replenishment.** Deposits refill far below the rate they are worked. Preserves scarcity, weakens the fiction.
-- **New ground.** The world grows, and new territory arrives with its own deposits.
-- **Accept it.** Exhaustion is an intended late-game condition, and a world where gold cannot be made any more is a
-  world where gold is genuinely precious.
+What the design does is make that state arrive late:
 
-The choice has to be made before mining ships, because it is the one decision that becomes permanent in the data.
+- **Sinks slow the faucet down.** Coin that players pay in fees and services goes to the reserve and comes back
+  through the towns, so a busy economy needs less new coin than a static one.
+- **Small veins are worth finding.** Most of the gold is in three motherlodes, but the veins and the river gold spread
+  the last of it over the map, so the final tons are a search rather than a queue.
+
+How fast a world gets there is a question for playtesting, and the dial is the sinks, not the deposits. The
+[gold released](/docs/server/settlements/economy/#observability) by minting is measured from day one.
 
 # Prior art
 
