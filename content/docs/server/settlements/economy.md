@@ -80,9 +80,10 @@ gap > 0:  reserve pays  min(reserve, gap × (1 − e^(−1/60)))
 gap < 0:  towns return  −gap × (1 − e^(−1/30))
 ```
 
-The coin is split between the towns by their fair share. A world whose players have drained the towns is refilled
-over about two months, as far as the reserve can pay. A world whose players have spent heavily in the towns, typically
-with freshly minted coin, hands the surplus back to the reserve over about a month.
+A refill is split between the towns by their fair share. A surplus is returned by every town giving up the same
+fraction of what it holds, so no town is driven below nothing. A world whose players have drained the towns is
+refilled over about two months, as far as the reserve can pay. A world whose players have spent heavily in the towns,
+typically with freshly minted coin, hands the surplus back to the reserve over about a month.
 
 ## 2. The towns trade with each other
 
@@ -122,6 +123,10 @@ exactly the balance rule 2 is after.
 and rule 1 drains it into the reserve within weeks. So prices across the world stay near `1.0`, while a hamlet a
 player has just sold a cartload to visibly pays less.
 
+**Damage and the band pull against each other.** A town whose fields burnt pays for imports out of its treasury, so
+its `r` falls while its shelves make bread dearer. With a real town's millions the import bill barely moves `r`; a
+hamlet's purse is small enough that the band visibly softens the shortage price.
+
 **What one player can do.** An average Genesis town holds about 4.2 M coins. Selling it 3,500 coins of goods moves its
 `r` by less than a tenth of a percent. A hamlet's treasury is a hundredth of a city's, so the same cartload is a shock
 there and nothing in the city, which is the difference a trader is meant to notice.
@@ -130,16 +135,18 @@ there and nothing in the city, which is the difference a trader is meant to noti
 
 Every number above is a starting value for balancing, set in `application.yml` under `economy`:
 
-| Setting                                     | Start     | Meaning                                             |
-| ------------------------------------------- | --------- | --------------------------------------------------- |
-| `reserve-share`                             | 0.5       | Share of the NPC side that starts in the reserve    |
-| `reserve-refill-tau-days`                   | 60        | Game-days for the reserve to refill a drained world |
-| `reserve-drain-tau-days`                    | 30        | Game-days for a surplus to return to the reserve    |
-| `balance-tau-days`                          | 30        | Game-days for towns to even out between each other  |
-| `price-band.exponent`                       | 0.5       | How strongly prices follow `r`                      |
-| `price-band.min` / `max`                    | 0.7 / 1.4 | Limits of the price multiplier                      |
-| `shopkeeper-drop-share`                     | 0.0003    | Share of the treasury a killed shopkeeper drops     |
-| `mint.recovery-base` / `recovery-per-level` | 0.5 / 0.1 | Minting recovery rate                               |
+| Setting                                     | Start     | Meaning                                                  |
+| ------------------------------------------- | --------- | -------------------------------------------------------- |
+| `reserve-share`                             | 0.5       | Share of the NPC side that starts in the reserve         |
+| `treasuries.reserve-refill-tau-days`        | 60        | Game-days for the reserve to refill a drained world      |
+| `treasuries.reserve-drain-tau-days`         | 30        | Game-days for a surplus to return to the reserve         |
+| `treasuries.balance-tau-days`               | 30        | Game-days for towns to even out between each other       |
+| `price-band.exponent`                       | 0.5       | How strongly prices follow `r`                           |
+| `price-band.min` / `price-band.max`         | 0.7 / 1.4 | Limits of the price multiplier                           |
+| `mint.recovery-base` / `recovery-per-level` | 0.5 / 0.1 | Minting recovery rate                                    |
+| `shopkeeper-drop-share`                     | 0.0003    | Share of the treasury a killed shopkeeper drops          |
+| `census.interval-seconds`                   | 600       | How often the coin census counts                         |
+| `census.drift-tolerance`                    | 0.0001    | Drift, as a share of all coin, logged as a warning above |
 
 What is not negotiable is the invariant: NPC payouts must be backed by NPC coin, and minting must remain the only
 faucet.
@@ -305,8 +312,8 @@ Grafana:
   is in flight between the tick and the database.
 - `zone_economy_gold_released`: coins' worth of gold that minting has taken out of the ground.
 - `zone_economy_coins_total{flow, source}`: coin leaving the reserve and returning to it, by source.
-- `zone_economy_town_ratio`: the distribution of `r` over the towns, and the price multiplier it gives.
 - `zone_economy_settlements_disturbed`: towns whose stock or price is away from their reference.
 - `zone_economy_shop_*`: merchant trades, coin and goods moved, and refusals by reason.
 
-Still to add: the metric named against each entry in [Dangers to watch](#dangers-to-watch).
+Still to add: the distribution of `r` over the towns, and the metric named against each entry in
+[Dangers to watch](#dangers-to-watch).
