@@ -124,7 +124,7 @@ api-server, in the player's language.
 | The keeper's grave as a giver, for masters who heard of the quest    | Built                                     |
 | The home town buys its relic from anybody; losers learn its fate     | Built                                     |
 | Temple treasury boxes, theft, a destroyed relic lost again           | Built                                     |
-| A temple guard who fights a thief                                    | Posted, does not fight yet                |
+| A temple guard who fights a thief it saw                             | Built                                     |
 | Quests from the other seven kinds of open thread                     | Not built                                 |
 | Letters and other found things as quest givers                       | Not built                                 |
 | A window that shows what a player has learned                        | Not built                                 |

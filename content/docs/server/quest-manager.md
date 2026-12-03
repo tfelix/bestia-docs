@@ -349,8 +349,10 @@ history left in the temple are laid in once when the world starts, and every art
   offer to buy it again.
 - **Lost again.** When a relic is destroyed, it burns on the ground or breaks while worn, the artifact lies in its
   old site again. Its cache is closed and holds the relic alone, and a new race can start.
-- **The guard.** The first guard household of a town keeps watch at the temple door through the day shift. It does
-  not fight a thief yet.
+- **The guard.** The first guard household of a town keeps watch at the temple door through the day shift. A
+  guard who saw a theft goes after the thief while the thief is in town, for up to ten minutes. It strikes the
+  thief's bestia first, and the thief only where no ward protects them: a ward keeps a master safe on purpose.
+  Guards are as strong as the wild around their town.
 
 Not built yet: a rumour about the ending, and a fact as a reward.
 
