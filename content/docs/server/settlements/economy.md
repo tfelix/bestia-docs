@@ -103,7 +103,9 @@ r_i = T_i / R_i
 m_i = clamp(r_i ^ 0.5, 0.7, 1.4)
 ```
 
-A town's multiplier `m` scales **both** what it charges and what it pays, on top of the price its stock sets:
+A town's multiplier `m` works on top of the price its stock sets. Above `1.0` it raises **both** what the town charges
+and what it pays. Below `1.0` it lowers **only what the town pays**: a poor town never sells cheaper than its shelves
+say.
 
 | Treasury against fair share | `r` | `m`  |
 | --------------------------- | --- | ---- |
@@ -112,20 +114,20 @@ A town's multiplier `m` scales **both** what it charges and what it pays, on top
 | Double                      | 2.0 | 1.41 |
 
 A rich town charges more and pays more, so selling to it is attractive and coin flows out of it. A poor town pays
-little for what players sell it, which protects the last of its coin, and its goods are cheap, so players buy there and
-refill it. The spread between buying and selling is untouched, so a round trip in one town still loses `24%`.
+little for what players sell it, which protects the last of its coin, while players who buy there refill it at the
+ordinary price. A round trip in one town loses at least the `24%` spread, and more in a poor town.
 
-Between towns, the band is a hauling margin. Bought in a town at `0.7` and sold in one at `1.4`, a good returns up to
-`57%` before the price impact of the load itself. Every haul moves coin from the rich town to the poor one, which is
-exactly the balance rule 2 is after.
+Between towns, a rich town is a market worth hauling to. Bought at an ordinary price and sold where `m` is `1.4`, a good
+returns up to `10%` before the price impact of the load itself, on top of whatever the two towns' shelves differ by.
+Every such haul moves coin out of the rich town, which is what rule 2 is after.
 
 **The band shows local imbalance, not minting.** Minted coin that players spend in the towns lifts every `r` at once,
 and rule 1 drains it into the reserve within weeks. So prices across the world stay near `1.0`, while a hamlet a
 player has just sold a cartload to visibly pays less.
 
-**Damage and the band pull against each other.** A town whose fields burnt pays for imports out of its treasury, so
-its `r` falls while its shelves make bread dearer. With a real town's millions the import bill barely moves `r`; a
-hamlet's purse is small enough that the band visibly softens the shortage price.
+**A thin purse never softens a shortage.** A town whose fields burnt pays for its imports out of its treasury, so its
+`r` falls. Its shelves still decide what it charges, so bread stays as dear as the shortage makes it; only what the
+town pays for goods players bring in goes down.
 
 **What one player can do.** An average Genesis town holds about 4.2 M coins. Selling it 3,500 coins of goods moves its
 `r` by less than a tenth of a percent. A hamlet's treasury is a hundredth of a city's, so the same cartload is a shock
@@ -174,7 +176,6 @@ something.
 | Town works, paid by donation                 | Town treasury | Planned |
 | Repair by an NPC blacksmith                  | Reserve       | Planned |
 | Skill respec at a trainer, dearer each time  | Reserve       | Planned |
-| Coach fare between towns                     | Reserve       | Planned |
 
 - **Paid blessings.** A temple priest's blessing stays free. Stronger, timed blessings cost coin.
 - **Town works.** A town lists one-time projects with a coin goal, such as a better post office: faster parcels and
@@ -184,8 +185,6 @@ something.
 - **NPC repair.** A blacksmith repairs gear for coin, at about one and a half times what the iron and coal cost in that
   town. It is for the master without Equipment Repair, and it stays dearer than doing it yourself.
 - **Respec.** A trainer resets a master's skill tree. Each respec costs more than the last.
-- **Coach fare.** A master rides the parcel coach to another town for a fare, along the road, and can be ambushed on
-  the way.
 
 # Prior art
 
