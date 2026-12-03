@@ -2,7 +2,7 @@
 weight: 630
 title: Money Supply
 aliases: ["/docs/server/settlements/money-supply/"]
-description: "How much gold exists in a Bestia world, where it comes from, and the three-tier purse that keeps the total constant. Derives the coin supply from a target player population and the generator's own ore tonnage."
+description: "How much gold exists in a Bestia world, where it comes from, and where the coin sits so that the total stays constant. Derives the coin supply from a target player population and the generator's own ore tonnage."
 ---
 
 {{< alert context="warning" text="Partly implemented. Running today: the configured supply (`economy.coin-supply`, half of it in settlement treasuries at world creation), the world reserve, settlement income drawn from the reserve, minting out of the reserve, and auction listing fees paid back into it. Not built yet: the NPC float, the Minting skill's recovery rate, and the other sinks (repairs, upkeep). The commission posting fee is being built on the `quest` branches. The numbers are derived rather than invented, and the derivation is the part worth reviewing." />}}
@@ -131,90 +131,98 @@ this".
 
 {{< /table >}}
 
-# The three-tier purse
+# Where the coin sits
 
-Gold is not a single global number. It sits in three places, and it only ever moves between them.
+Coin sits in three places, and gold ore in a fourth. It only ever moves between them.
 
 ```mermaid
 graph TD
-    Reserve["World reserve<br/>(un-minted gold + everything recovered)"]
-    Settlement["Settlement treasury<br/>(SettlementLedger.treasury)"]
-    Float["NPC float<br/>(one merchant's working purse)"]
-    Player["Player wallets<br/>(gold_coin items)"]
+    Ground["Gold in the ground<br/>(ore voxels, ore, bars)"]
+    Reserve["World reserve<br/>(WorldTreasury.reserve)"]
+    Settlement["Settlement treasuries<br/>(one per town)"]
+    Player["Player coin<br/>(gold_coin items, bids, escrow)"]
 
-    Reserve -->|"daily, by population key"| Settlement
-    Settlement -->|"hourly"| Float
-    Float -->|"hourly"| Settlement
-    Float -->|"sells goods"| Player
-    Player -->|"buys goods"| Float
-    Player -->|"fees, upkeep, repairs"| Reserve
-    Reserve -->|"mining and minting"| Player
+    Ground -->|"minting: the coin"| Player
+    Ground -->|"minting: the waste"| Reserve
+    Reserve <-->|"daily treasury pass"| Settlement
+    Settlement <-->|"daily, town to town"| Settlement
+    Settlement -->|"buys goods, pays rewards"| Player
+    Player -->|"buys goods, donates"| Settlement
+    Player -->|"fees, services, blessings"| Reserve
+    Reserve -->|"treasure, stronghold drops, courier pay"| Player
 ```
 
-- **The world reserve** holds gold that has not been minted yet, plus everything the world has taken back. It is the
-  counterparty that makes the loop closed rather than notional.
-- **Settlement treasuries** drift back toward what a town of that size ought to hold. The reserve pays every coin of
-  that drift, and takes back every coin a town loses by it. A town can never gain more than the reserve still holds,
-  so an empty reserve leaves a drained town drained.
-- **The NPC float** is what one merchant carries. It is refilled from the town's treasury and returned to it, so a
-  shopkeeper can genuinely run out of coin on a busy afternoon while the town behind them is still solvent.
+- **The world reserve** holds the NPC coin that no town holds: half of the NPC side at world creation, plus every fee
+  players pay and the waste of every mint. It is the counterparty that makes the loop closed rather than notional,
+  and it is the buffer that refills towns players have drained.
+- **Settlement treasuries** hold the other half, split by a fair share: population, tilted by wealth. A town's
+  treasury is what its shops pay players with, and what its prices follow. The
+  [daily treasury pass](/docs/server/settlements/economy/#the-treasury-director) moves coin between the towns and
+  the reserve.
+- **Player coin** is every `gold_coin` a player holds, wherever it is: in a bag, a chest, a parcel, an auction bid or a
+  commission's escrow.
 
-**Big settlements get more.** The daily distribution is weighted by population rather than split evenly, because a city
-of twenty thousand does more trade in a day than a hamlet of forty does in a season.
+There is no per-merchant purse. A shopkeeper pays out of the town's treasury, and a town that is out of coin refuses to
+buy. When a shopkeeper is killed, the town loses a little: `0.03%` of its treasury, times a random 50% to 100%, drops
+where they fell. On Genesis that is about 600 to 1,300 coins. The shopkeeper is back three game-days later, and the
+killer loses honor.
 
 ## Nothing is burned
 
-This is a change from the earlier design, and it is the point of the whole structure. Auction listing fees, the
-commission posting fee, repair costs, the gold on a merchant who is killed — **all of it returns to the world reserve**.
-Nothing is deleted from the world.
+Auction listing fees, the commission posting fee, services, blessings, the waste of a mint — **all of it returns to the
+world reserve**. Nothing is deleted from the world.
 
 The effect is the same as burning in the short run: the coin leaves circulation and stops pushing prices up. The
 difference is that it comes back, slowly, through the settlements, which means a busy economy is also a liquid one. A
 burn would make the supply monotonically decreasing, and a world whose money supply only ever shrinks has a very
 specific ending.
 
+## Minting does not draw on the reserve
+
+The gold in a bar is already part of the supply: it was put into the ground when the world was created. Minting only
+changes its form, from ore to coin. So a mint takes nothing from the reserve, and the reserve running empty never stops
+a mint.
+
 ## Minting yield is a recovery rate, not a bonus
 
-The [Minting](/docs/mechanics/master/scholar-tree/#skill-minting) skill sets how much of a bar's gold becomes coin: `60%` at Lv. 1
-and `100%` at Lv. 5. A multiplier on the coins a bar produces **would create gold out of nothing** and break the
-invariant this page exists to state.
+The [Minting](/docs/mechanics/master/scholar-tree/#skill-minting) skill sets how much of a bar's gold becomes coin:
 
-So it is not a multiplier. A bar contains a fixed amount of gold, and minting recovers a _share_ of it: an unskilled
-master wastes most of the bar, and Minting Lv. 5 wastes almost none. The waste goes back to the world reserve rather
-than vanishing. The skill therefore makes a player better at extracting value from gold they already hold, which is
-what the skill is _for_, without letting them print.
+```text
+coins = 10,000 × (0.5 + 0.1 × level)        Lv. 1 = 6,000   Lv. 5 = 10,000
+waste = 10,000 − coins                      goes to the world reserve
+```
 
-Today the mint recipe needs Minting Lv. 1 and a Mint, but the recovery rate is not built yet. Every mint turns one `gold_bar` into
-exactly 10,000 coins, and it never fails. A
-failed mint would spend the bar outside the reserve. When the reserve cannot cover the coins, the craft is refused
-before the bar is spent.
+A multiplier on the coins a bar produces **would create gold out of nothing** and break the invariant this page exists
+to state. So it is not a multiplier. A bar holds 10,000 coins of gold, and minting recovers a _share_ of it. The waste
+is not lost: it goes to the world reserve, and from there into the towns. The skill makes a player better at extracting
+value from gold they already hold, which is what the skill is _for_, without letting them print.
+
+A mint never fails. A failed mint would spend the bar without accounting for its gold.
 
 # Invariants
 
 These continue the numbering used by the [settlement simulation](/docs/server/settlements/settlement-simulation/).
 
-- **I23 — Conservation.** The world reserve, every settlement treasury, every NPC float and every `gold_coin` item held
-  by a player sum to a constant, and that constant is the configured supply. A drift is a bug, not a balance issue.
+- **I23 — Conservation.** The world reserve, every settlement treasury and every coin held by a player sum to the NPC
+  side at world creation plus 10,000 coins for every bar ever minted. The server counts every term and reports the
+  difference; a drift is a bug, not a balance issue.
 - **I24 — Minting is one way.** No path converts a `gold_coin` back into a `gold_bar`. A coin is money for good.
-- **I25 — Surpluses go home.** A settlement treasury takes any amount of coin, but what it holds above its target
-  drains back to the reserve over about ten game-days rather than accumulating where it landed. A shop never refuses
-  to sell because its town is rich.
-- **I26 — A float is bounded.** Killing a merchant yields pocket change, never a payday, because a float is a working
-  purse and not a bank.
+- **I25 — Coin spreads out.** A town that holds more than its fair share passes the surplus to poorer towns and back
+  to the reserve over a few weeks. A town takes any amount of coin, and a shop never refuses to sell because its town
+  is rich.
+- **I26 — A shopkeeper is not a bank.** Killing one yields a small share of the town's treasury, never a payday.
 
-## Two places the arithmetic can quietly leak
+## Places the arithmetic can quietly leak
 
-Both are in code that already runs, and both are easy to get wrong while changing something else.
-
-- **Long catch-ups discard time.** A settlement left alone for a year is simulated as thirty days, deliberately. With a
-  reserve as counterparty, the discarded interval must not silently create or destroy gold — the reserve has to be
-  reconciled against what was actually simulated, not against what was skipped. _Handled:_ the reserve is charged with
-  the treasury change of the simulated days only.
-- **Ledger rows delete themselves.** A settlement's row disappears once it has decayed back to its reference, which is
-  what keeps the table small. That stays correct only if the same reversion that erases the row has already made the
-  reserve whole. _Still open:_ a row is dropped while its treasury is within 5% of the reference, and the next
-  catch-up starts again from the exact reference without charging the reserve. Up to 5% of one treasury appears or
-  disappears each time this happens.
+- **Long catch-ups discard time.** A settlement left alone for a year is simulated as thirty days, deliberately. The
+  daily treasury pass catches up the same way, and every one of its steps conserves coin exactly, so the skipped time
+  creates or destroys nothing.
+- **Ledger rows delete themselves.** A settlement's stock and price row disappears once it has decayed back to its
+  reference, which keeps the table small. The treasury is not in that row: every town keeps its own treasury row for
+  the life of the world, so dropping a ledger row cannot move coin.
+- **Coin that is not an item.** Auction bids, an auction house's till and commission escrow are numbers in their own
+  tables, and coin on the ground is an entity. The coin census counts all of them, so a leak shows up as drift instead
+  of hiding in "whatever the rest of the supply is".
 
 # The end of the gold
 
@@ -237,12 +245,12 @@ The choice has to be made before mining ships, because it is the one decision th
 
 # Prior art
 
-The three-tier purse is taken almost directly from **Wurm Online**, which is the one MMO to have shipped a genuinely
-closed currency at scale. Gold flows from players into kingdom coffers through purchases and settlement upkeep, and the
+The closed loop is taken almost directly from **Wurm Online**, which is the one MMO to have shipped a genuinely closed
+currency at scale. Gold flows from players into kingdom coffers through purchases and settlement upkeep, and the
 coffers periodically [distribute money to NPC traders](https://www.wurmonline.com/2013/09/20/money-distribution/),
-which is the only route back to players. A Wurm trader has a finite purse that refills over time, and there is a hard
-cap on how much a single player can earn from one per hour. Both mechanisms are here: the float is the purse, and the
-payout cap is what stops a closed loop being drained by whoever grinds hardest.
+which is the only route back to players. Wurm adds a purse per trader and a cap on what one player can earn from a
+trader per hour. Bestia leaves both out: the town treasury is the purse, and the town's prices fall as it drains, so
+a player who grinds one town dry is paid less and less for it.
 
 A fuller comparison against Ultima Online, RuneScape, EVE, Albion and Star Wars Galaxies — and the failure modes each
 of them found — lives on the [Economy Simulation](/docs/server/settlements/economy/#prior-art) page.
