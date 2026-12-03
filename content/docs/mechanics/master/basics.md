@@ -59,6 +59,47 @@ leaves about **85 points** for professions. Some builds that fit:
 A master who spreads over three sub-trees still has only two professions, see below: the third one gives its skills
 but not its equipment.
 
+## Respec
+
+A master can forget every skill and get all the points back. Every town has a temple, and any town priest performs
+this **rite of forgetting**. Ask the priest *"Can you help me forget what I have learned?"*. The priest names the points
+you get back and the price, and the rite happens when you agree.
+
+- **All or nothing.** Every level of every skill in the five trees goes back to 0, Basic Skill and the Novice tree
+  included. The master starts over from the first step, so the Novice tree is open again.
+- **Every point comes back.** The master gets exactly the points that were invested. Status points are not touched.
+- **Not part of it:** Order skills (they come from the Order), guild skills (the guild learns them), essence tricks and
+  bestia skills.
+- **The price rises with each respec** and never goes down. It is paid in coins from the bag and goes back to the world
+  reserve, see [Economy](/docs/server/settlements/economy/). The prices are in the server config
+  (`economy.respec.prices`), and the last one repeats:
+
+| Respec     | Price        |
+| ---------- | ------------ |
+| 1st        | 1,000 coins  |
+| 2nd        | 5,000 coins  |
+| 3rd        | 10,000 coins |
+| 4th        | 25,000 coins |
+| 5th and on | 50,000 coins |
+
+{{< alert context="info" text="The count belongs to the master and stays when the world ends. A respec is meant to fix a build, not to switch it for each task." />}}
+
+### What Stays After a Respec
+
+One rule decides it: **what a skill made stays, but doing it again needs the skill again.**
+
+| What                                                                 | After a respec                                                                                 |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Professions](#professions) and the gear they allow                  | Follow the points at once. Gear the master may no longer use goes back to the bag              |
+| A second weapon in the left hand                                     | Goes back to the bag without [Dual Wield](/docs/mechanics/master/warrior-tree/#skill-dual-wield) |
+| Passive skills                                                       | Stop at once, for the master and its bestias. A bag over its new carry limit is overweight     |
+| Buffs, songs, wards and areas already cast                           | Run out as usual, at the level they were cast at                                               |
+| Crafted items, known recipes, charts, spell scrolls                  | Stay. Crafting a recipe again needs its skill level again                                      |
+| Placed structures: stations, the Mint, shafts, harvesters, outposts  | Stay. A station whose owner lacks the skill pauses its queue until the skill is back           |
+| Warp marks, spell bindings, trade links, stall listings, a town      | Stay. A new one follows the new level                                                          |
+| Running jobs: etching, binding, breeding, incubating                 | Finish with the chance they started with                                                       |
+| Hotbar entries                                                       | Stay, greyed out, until the skill is learned again                                             |
+
 # Skill Experience
 
 A master does not have to fight to level. A successful craft, a structure built, a chart drawn or a resource gathered pays experience for the time it took, on the same curve that fighting levels on, at no more than `75 %` of a fighter's pace (`50 %` for gathering); the formulas, the effort bank and a table per level are under [Work Experience](/docs/mechanics/bestias/bestia/#work-experience). Not every skill is meant to pay, because what pays is a work product that took time, never a cast that can simply be repeated:
