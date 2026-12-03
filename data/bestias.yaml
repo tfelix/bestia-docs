@@ -526,7 +526,7 @@
     chance: 20
   - item: grape
     chance: 20
-  - item: gold_coin
+  - item: rough_gem
     chance: 5
   learnset:
     replace:
@@ -780,7 +780,7 @@
     chance: 15
   - item: wild_herb
     chance: 15
-  - item: gold_coin
+  - item: rough_gem
     chance: 8
   learnset:
     replace:
@@ -1310,12 +1310,12 @@
   weather: {likes: [CLEAR, SANDSTORM], dislikes: [RAIN, HEAVY_RAIN]}
   ai: passive_wanderer
   jobs: [GUARD, GATHER, FOLLOW, REST]
-  description: Rolls balls of dung across the dunes and buries them with lost coins inside. Dig where it digs.
+  description: Rolls balls of dung across the dunes and buries them with rough stones inside. Dig where it digs.
   inspiredBy: RO Thief Bug, Dwebble
   loot:
   - item: chitin
     chance: 30
-  - item: gold_coin
+  - item: rough_gem
     chance: 15
   learnset:
     replace:
@@ -1349,7 +1349,7 @@
     chance: 40
   - item: cloth
     chance: 15
-  - item: gold_coin
+  - item: rough_gem
     chance: 10
   look:
     colour: '#d9cbb0'
@@ -2075,7 +2075,7 @@
   loot:
   - item: raw_fish
     chance: 30
-  - item: gold_coin
+  - item: rough_gem
     chance: 15
   - item: sea_pearl
     chance: 6
@@ -2141,7 +2141,7 @@
     chance: 30
   - item: log
     chance: 20
-  - item: gold_coin
+  - item: rough_gem
     chance: 15
   - item: iron_ore
     chance: 10
@@ -2446,10 +2446,8 @@
   loot:
   - item: reptile_scale
     chance: 35
-  - item: gold_coin
-    chance: 15
   - item: rough_gem
-    chance: 8
+    chance: 22
   learnset:
     replace:
     - slot: 4
@@ -2760,7 +2758,7 @@
   description: Warlord of the forest clans, in armour made of trophies. His war horn calls every orc nearby.
   inspiredBy: RO Orc Lord, Orc Hero
   loot:
-  - item: gold_coin
+  - item: rough_gem
     chance: 60
   - item: iron_ingot
     chance: 40
@@ -3689,7 +3687,7 @@
     chance: 80
   - item: void_essence
     chance: 40
-  - item: gold_coin
+  - item: rough_diamond
     chance: 100
   eventOnly: true
   learnset:
@@ -3748,7 +3746,7 @@
   description: A present with a bow that hops through the snow at midwinter. Open it gently; sometimes it bites.
   inspiredBy: RO Antonio and Mimic, Delibird
   loot:
-  - item: gold_coin
+  - item: rough_diamond
     chance: 60
   - item: apple
     chance: 30
