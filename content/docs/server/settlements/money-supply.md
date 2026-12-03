@@ -20,8 +20,7 @@ A fixed money supply has to be sized against something, and the honest anchor is
 meant to hold**. Everything else follows from that.
 
 Genesis — the 128 km world `zone-server` ships with — targets **300 concurrent players**. That sets a total supply of
-**300,000,000 coins**, half of it minted into NPC hands when the world is created. The calibration constant is
-therefore:
+**300,000,000 coins**. The calibration constant is:
 
 ```text
 1,000,000 coins of supply per concurrent player
@@ -31,17 +30,29 @@ Working from a player count rather than toward one matters. Sizing the supply fi
 players it supports is how a world ends up with either five players' worth of coin or a thousand times more than it
 will ever need.
 
-## What the generator already fixes
+## Half in the ground, half in NPC hands
 
-Three numbers come out of `worldgen` and are not ours to choose:
+The supply is split in two equal halves the day a world is created:
+
+- **The ground** holds half as gold ore. It becomes coin only when a player digs it up, smelts it and mints it.
+- **The NPC side** holds the other half as coin: the world reserve and the settlement treasuries.
+
+The ground is the half that is counted, not chosen. When a world is created, the server counts the gold the generator
+actually placed and gives the NPC side exactly as much. The split is therefore always 50/50, and the total is
+"about 300 M" on Genesis rather than a round number, because no generator hits a tonnage exactly.
+
+So Genesis needs **150,000,000 coins of gold in the ground**: 500,000 coins of ground gold per player.
+
+## What the generator fixes
+
+Two numbers come out of `worldgen` and are not ours to choose:
 
 {{< table >}}
 
-| Quantity                        | Value                | Source                                        |
-| ------------------------------- | -------------------- | --------------------------------------------- |
-| `GOLD_LODE` abundance           | 0.49 t per 1,000 km² | `MinableOre` in `resource/Deposits.kt`        |
-| Guaranteed deposits, floored at | 3 × 8 t              | `guaranteedDeposits`, `MIN_DEPOSIT_TONS`      |
-| Metal per ore voxel             | 1.1667 kg            | `GradeMix.meanYieldKg`, `resource/OreBody.kt` |
+| Quantity              | Value                | Source                                        |
+| --------------------- | -------------------- | --------------------------------------------- |
+| `GOLD_LODE` abundance | 0.49 t per 1,000 km² | `MinableOre` in `resource/Deposits.kt`        |
+| Metal per ore voxel   | 1.1667 kg            | `GradeMix.meanYieldKg`, `resource/OreBody.kt` |
 
 {{< /table >}}
 
@@ -49,70 +60,76 @@ That last figure is the important one: **857 ore voxels make a ton of metal**, a
 relationship to within 0.1% (`Invariants.kt`, the tonnage tolerance check). A deposit's stated tonnage and the number
 of ore blocks a player can dig out of it are the same fact expressed twice.
 
-Genesis holds roughly **35 t** of gold — 24 t of lode, because the three-deposit floor dominates the 8 t the abundance
-alone would give, plus about 11 t of placer traced downstream of those lodes. That is **~30,000 ore voxels**.
+## How the gold is laid out
+
+A world's gold comes in three kinds of place, so there is always something worth searching for:
+
+- **Three motherlodes.** Guaranteed on every world. They share three quarters of the lode gold, about 3 t each on
+  Genesis. A motherlode is a mining site, worth a guild's attention.
+- **Veins.** Six to ten smaller lodes share the last quarter. The smallest is about 0.2 t, some 170 voxels: an
+  afternoon's work for whoever finds it first.
+- **River gold.** Placer bars traced downstream of the lodes. They hold 45% on top of the lode total, shared out
+  along the rivers.
+
+The lode total is the abundance, but never less than **12.07 t**. That floor is what Genesis gets, because at
+128 km the abundance alone asks for only 8 t. With river gold on top, Genesis holds **~17.5 t of gold, about
+15,000 ore voxels**.
+
+The floor binds below about 157 km. Above that, the abundance decides.
 
 ## The one free parameter
 
-Thirty thousand voxels have to mint three hundred million coins. That fixes everything else:
+Fifteen thousand voxels have to mint a hundred and fifty million coins. That fixes everything else:
 
 ```text
+1 gold ore voxel      ≈ 2 gold_ore items      (the mean of the three ore grades)
+2 gold_ore + 1 coal  -> 1 gold_bar           (mirrors the existing IRON_INGOT recipe)
+1 gold_bar            = 10,000 gold_coin     (at Minting Lv. 5; one way only)
 1 gold ore voxel      = 10,000 coins
-1 gold_ore item       = one voxel's yield
-2 gold_ore + 1 coal  -> 1 gold_bar          (mirrors the existing IRON_INGOT recipe)
-1 gold_bar            = 20,000 gold_coin    (one way only)
 ```
 
-30,000 × 10,000 = 300,000,000. The chain is a recipe rather than a special case precisely so that it is inspectable by
-the same boot checks as every other recipe.
+15,000 × 10,000 = 150,000,000. The chain is a recipe rather than a special case precisely so that it is inspectable by
+the same boot checks as every other recipe. `MintChainValidator` refuses to boot when the grade yields, the ore per
+bar, the coin per bar and `economy.coins-per-ore-voxel` stop agreeing.
 
 ## What that gives at each world size
 
 {{< table "table-sm" >}}
 
-| World             | Area          | Gold in ground | Coin supply | NPC share at creation | Players |
-| ----------------- | ------------- | -------------- | ----------- | --------------------- | ------- |
-| 128 km (Genesis)  | 16,384 km²    | ~35 t          | ~298 M      | ~149 M                | **298** |
-| 512 km (target)   | 262,144 km²   | ~186 t         | ~1.60 G     | ~798 M                | ~1,600  |
-| 1024 km (ceiling) | 1,048,576 km² | ~745 t         | ~6.39 G     | ~3.19 G               | ~6,385  |
+| World             | Area          | Gold in ground | Ground value | Coin supply | Players  |
+| ----------------- | ------------- | -------------- | ------------ | ----------- | -------- |
+| 128 km (Genesis)  | 16,384 km²    | ~17.5 t        | ~150 M       | ~300 M      | **~300** |
+| 512 km (target)   | 262,144 km²   | ~186 t         | ~1.60 G      | ~3.19 G     | ~3,190   |
+| 1024 km (ceiling) | 1,048,576 km² | ~745 t         | ~6.39 G      | ~12.8 G     | ~12,770  |
 
 {{< /table >}}
 
-**Small worlds are over-provisioned, and deliberately so.** Genesis gets 24 t of lode gold against an abundance that
-asks for 8 t, because the three guaranteed deposits are each floored at 8 t. Any function that derives a world size
-from a player count has to model that floor rather than assume gold scales linearly with area — below roughly 375 km
-it does not.
-
-Genesis comes out at 298 rather than a round 300, and that two-player gap is the honest width of the model: placer
-gold is counted as a share of the lode total rather than traced down the rivers it actually follows. 300 is the design
-target, 298 is what the estimate returns, and the difference sits far inside the error on the placer term.
+**Small worlds are over-provisioned, and deliberately so.** Below about 157 km the lode floor hands a world more gold
+than its area asks for. Any function that derives a world size from a player count has to model that floor rather
+than assume gold scales linearly with area.
 
 At 300 players holding around 100,000 coins each, players circulate about 30 M, a tenth of the supply, with some
-120 M still unmined. That headroom is the room the world has to grow into.
+120 M still in the ground. That headroom is the room the world has to grow into.
 
 ## Sizing the next world from a player count
 
 The relation runs backwards too, which is how a later world gets its dimensions: a target population fixes a coin
-supply, that fixes a tonnage, and that fixes an area. `WorldSizing` searches the forward model rather than inverting
-it, because the guaranteed deposits make the gold total **flat across every world below about 375 km** - three
-deposits that may not be drawn empty already hold more than the abundance asks for at that size. An algebraic inverse
-would answer confidently in exactly the range where the true answer is "gold is not what decides this".
+supply, half of it fixes a tonnage, and that fixes an area. `WorldSizing` searches the forward model rather than
+inverting it, because the lode floor makes the gold total **flat across every world below about 157 km**. An
+algebraic inverse would answer confidently in exactly the range where the true answer is "gold is not what decides
+this".
 
 {{< table "table-sm" >}}
 
-| Target players | Suggested world | Carries |
-| -------------- | --------------- | ------- |
-| 300            | 222 km          | 300     |
-| 1,000          | 406 km          | 1,003   |
-| 1,600          | 513 km          | 1,602   |
-| 5,000          | 907 km          | 5,009   |
-| 10,000         | 1,282 km        | 10,009  |
+| Target players | Gold in ground | Suggested world  |
+| -------------- | -------------- | ---------------- |
+| 300            | 17.5 t         | any up to 157 km |
+| 1,000          | 58 t           | 287 km           |
+| 1,600          | 93 t           | 363 km           |
+| 5,000          | 292 t          | 641 km           |
+| 10,000         | 583 t          | 907 km           |
 
 {{< /table >}}
-
-Genesis is smaller than the 222 km its own target suggests, and is not wrong to be: below the crossover the floor
-hands a small world the gold a much larger one would get, so 128 km already carries very nearly the 300 it was sized
-for. Past the crossover the suggestion is the binding one.
 
 # The three-tier purse
 
