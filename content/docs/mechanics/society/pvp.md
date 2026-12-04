@@ -110,6 +110,8 @@ A positive honor level leads to very friendly NPCs, which might even give the pl
 - Defend an NPC or a low-level player from an [Aggressor](#self-defense).
 - Complete an NPC's quest, or fulfil an assigned player [commission](/docs/mechanics/world/questing/). The local honor goes to the town of the board where you signed it.
 - Return a stolen item to its rightful owner (see the **Thief** mechanic below).
+- Donate to a [town work](/docs/mechanics/towns-trade/settlements/#town-works): every 10,000 gold given to one work earns
+  `+1` global honor and `+5` with that town, up to ten times per work. No witness is needed.
 - Help end a [world event](/docs/mechanics/world/world-events/) that threatens a town, such as an apex bestia or a rift.
   You earn honor in the world and with the town nearest the event, without having to accept anything.
 - Trade fairly and repeatedly with the same NPC over time.

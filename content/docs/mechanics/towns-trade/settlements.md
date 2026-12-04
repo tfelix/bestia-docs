@@ -241,6 +241,28 @@ purse you can permanently empty.
 
 {{< alert context="info" text="Where a settlement's coin comes from in the first place, and why NPCs can never conjure it, is covered under [Currency](/docs/mechanics/towns-trade/economy-trade/#currency) and the [World Treasury Director](/docs/server/settlements/economy/)." />}}
 
+# Town Works
+
+A town can ask its visitors for help with a bigger project: a **town work**. Each work has a coin goal, and players
+fund it together by donating at the **town sign** in the town's centre. Click the sign to see the town's works, their
+goals, how much is given and the leading donors.
+
+- **Give any amount** from 100 gold up to what the work still needs. A donation is final.
+- **The coin goes to that town's treasury.** The town gets a little richer, so it pays a little more for what you sell
+  it, and charges a little more too.
+- **A finished work stays built** until the town falls, when all its buildings are destroyed.
+- **Donors earn honor** with the town and in the world: one honor act for every 10,000 gold given to one work, up to
+  10 per work. See [Positive Honor](/docs/mechanics/society/pvp/#positive-honor).
+- **The five biggest donors** are named on the work's plaque, on the town sign.
+
+| Work                 | Goal    | What it does                                                                                            |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| Post office upgrade  | 500,000 | One [office level](/docs/mechanics/towns-trade/postal/#office-levels) more, and 25% cheaper freight from there |
+
+Only generated towns have works. A [player town](/docs/mechanics/towns-trade/player-settlements/) has no treasury and
+builds up its own buildings. How the coin moves behind the scenes is on the
+[economy](/docs/server/settlements/economy/#town-works) page.
+
 # The Roads Between Them
 
 How good a road is depends on how much trade runs along it, and you can tell the three kinds apart

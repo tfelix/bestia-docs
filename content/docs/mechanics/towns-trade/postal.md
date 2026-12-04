@@ -108,7 +108,8 @@ freight_fee = 10 * road_km * weight_kg
 ```
 
 `road_km` is the length of the way along the roads, not the straight line. Where the way leaves the road, every km
-counts double. Like every fee, it is rounded up to the next whole gold, and it is at least `1`.
+counts double. An office whose town funded the [post office upgrade](/docs/mechanics/towns-trade/settlements/#town-works)
+takes 75% of this. Like every fee, it is rounded up to the next whole gold, and it is at least `1`.
 
 The post holds the fee until the parcel arrives. Then **60%** goes to the player courier who carried it, and **40%**
 returns to the world reserve. When the coach carries it, the whole fee returns to the world reserve. No gold is made
@@ -268,9 +269,11 @@ The coach drives to every post office, also off the road. There every km
 | ----- | ----------- | --------------------------------------------- |
 | 1     | 6 h         | A new post office in a player city            |
 | 2     | 3 h         | Generated villages and towns                  |
-| 3     | 2 h         | Start towns, and a player city that builds up |
+| 3     | 2 h         | Start towns, a player city that builds up, and a generated town that funded the [post office upgrade](/docs/mechanics/towns-trade/settlements/#town-works) |
 
-An upgrade costs materials, like the building itself. A higher level shortens the latest arrival time of every parcel
+In a player city, an upgrade costs materials, like the building itself. A generated town's office is upgraded by a
+[town work](/docs/mechanics/towns-trade/settlements/#town-works) that players fund with coin. That work also makes
+freight from the office 25% cheaper. A higher level shortens the latest arrival time of every parcel
 sent from that office.
 
 It does not make a courier's work harder. The coach is still twice as slow as a walking master, so a courier always
