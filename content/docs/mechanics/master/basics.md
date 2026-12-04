@@ -138,7 +138,7 @@ are listed in [Weapon Type](/docs/mechanics/items-crafting/items/#weapon-type).
 | Profession                                                      | Tree      | Armor  | Weapon Types                                                   |
 | --------------------------------------------------------------- | --------- | ------ | -------------------------------------------------------------- |
 | [Blacksmith](/docs/mechanics/master/craftsman-tree/#blacksmith) | Craftsman | Medium | Mace, Hammer, Axe, Greataxe                                    |
-| [Alchemist](/docs/mechanics/master/craftsman-tree/#alchemist)   | Craftsman | Light  | Dagger, Mace, Thrown                                           |
+| [Alchemist](/docs/mechanics/master/craftsman-tree/#alchemist)   | Craftsman | Light  | Dagger, Mace                                                    |
 | [Artificer](/docs/mechanics/master/craftsman-tree/#artificer)   | Craftsman | Medium | Dagger, Wand, Staff, Crossbow                                  |
 | [Forester](/docs/mechanics/master/survival-tree/#forester)      | Survival  | Medium | Axe, Greataxe, Spear, Bow                                      |
 | [Prospector](/docs/mechanics/master/survival-tree/#prospector)  | Survival  | Medium | Sword, Spear, Crossbow                                         |
@@ -147,10 +147,10 @@ are listed in [Weapon Type](/docs/mechanics/items-crafting/items/#weapon-type).
 | [Sage](/docs/mechanics/master/scholar-tree/#sage)               | Scholar   | Cloth  | Wand, Staff, Tome                                              |
 | [Priest](/docs/mechanics/master/scholar-tree/#priest)           | Scholar   | Medium | Mace, Staff, Tome                                              |
 | [Wizard](/docs/mechanics/master/warrior-tree/#wizard)           | Warrior   | Cloth  | Wand, Staff, Tome                                              |
-| [Assassin](/docs/mechanics/master/warrior-tree/#assassin)       | Warrior   | Light  | Dagger, Fist, Sword, Thrown                                    |
+| [Assassin](/docs/mechanics/master/warrior-tree/#assassin)       | Warrior   | Light  | Dagger, Fist, Sword                                             |
 | [Knight](/docs/mechanics/master/warrior-tree/#knight)           | Warrior   | Heavy  | Sword, Greatsword, Axe, Greataxe, Mace, Hammer, Spear, Polearm |
 | [Brawler](/docs/mechanics/master/warrior-tree/#brawler)         | Warrior   | Light  | Fist, Staff                                                    |
-| [Hunter](/docs/mechanics/master/warrior-tree/#hunter)           | Warrior   | Light  | Spear, Bow, Crossbow, Thrown                                   |
+| [Hunter](/docs/mechanics/master/warrior-tree/#hunter)           | Warrior   | Light  | Spear, Bow, Crossbow                                            |
 | [Bard](/docs/mechanics/master/warrior-tree/#bard)               | Warrior   | Light  | Whip, Bow, Instrument                                          |
 
 Heavy armor comes from the Knight alone, so a master who wants plate gives one of their two professions to it. Every

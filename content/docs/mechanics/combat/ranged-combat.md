@@ -35,6 +35,20 @@ Double click an entry to take it out.
 
 Every master and every player Bestia has a quiver of its own.
 
+# Throwing
+
+Throwing knives, darts, javelins, flasks and the like are ammunition too: they go in the quiver like arrows. An
+empty right hand throws them, so no weapon is needed and every master may throw. A shield or a tome may stay in the
+left hand.
+
+- **Thrown ammunition and a weapon exclude each other.** Putting something to throw in the quiver takes the weapon out
+  of the hand, and putting a weapon on takes the thrown ammunition out of the quiver. Both stay in the bag.
+- **A throw reaches as far as the piece thrown:** 8 tiles for a throwing knife up to 13 for the Philosopher's Orb,
+  about as far as a sling. Vulture's Eye adds to it.
+- **Each throw spends one piece,** with its own attack, element and effect, so a Fire Flask strikes as Fire. The
+  Philosopher's Orb is the one that comes back: it wears a point per throw instead, and breaks at zero.
+- **One craft makes ten pieces,** which costs more per piece than arrows.
+
 # Shooting
 
 Each shot takes one piece of ammunition out of the bag. Nothing is spent while the target is out of range, so stepping

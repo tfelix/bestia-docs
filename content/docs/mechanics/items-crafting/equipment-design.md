@@ -25,7 +25,7 @@ see [Designing a Bestia](/docs/mechanics/bestias/bestia-design/#10-equipment).
 | Profession | Heaviest armor | Weapon types                                               |
 | ---------- | -------------- | ---------------------------------------------------------- |
 | Blacksmith | Medium         | Mace, Hammer, Axe, Greataxe                                |
-| Alchemist  | Light          | Dagger, Mace, Thrown                                       |
+| Alchemist  | Light          | Dagger, Mace                                               |
 | Artificer  | Medium         | Dagger, Wand, Staff, Crossbow                              |
 | Forester   | Medium         | Axe, Greataxe, Spear, Bow                                  |
 | Prospector | Medium         | Sword, Spear, Crossbow                                     |
@@ -34,13 +34,15 @@ see [Designing a Bestia](/docs/mechanics/bestias/bestia-design/#10-equipment).
 | Sage       | Cloth          | Wand, Staff, Tome                                          |
 | Priest     | Medium         | Mace, Staff, Tome                                          |
 | Wizard     | Cloth          | Wand, Staff, Tome                                          |
-| Assassin   | Light          | Dagger, Fist, Sword, Thrown                                |
+| Assassin   | Light          | Dagger, Fist, Sword                                        |
 | Knight     | Heavy          | Sword, Greatsword, Axe, Greataxe, Mace, Hammer, Spear, Polearm |
 | Brawler    | Light          | Fist, Staff                                                |
-| Hunter     | Light          | Spear, Bow, Crossbow, Thrown                               |
+| Hunter     | Light          | Spear, Bow, Crossbow                                       |
 | Bard       | Light          | Whip, Bow, Instrument                                      |
 
 A heaviest armor type allows everything lighter as well: a Knight wears heavy, medium, light and cloth.
+
+Thrown weapons are on no list: they are ammunition, and every master may throw.
 
 ## Spreading Gear Evenly
 
@@ -161,7 +163,8 @@ Weight scales with the type and grows slowly with the item level: `typeWeight ·
 
 `max-durability` is about `100 + 3 · i`, plus 60 for heavy armor. A light source's durability is its burn time
 instead: ten seconds per point, from four hours for a tin lantern to thirty for the Lantern of the Lost Saint.
-Stackable thrown weapons do not wear; each throw spends one.
+Thrown ammunition does not wear; each throw spends one piece. The Philosopher's Orb is the exception: it comes back
+and loses a point of durability per throw instead.
 
 # Sockets and Rolls
 
@@ -189,7 +192,7 @@ Affixes, by item kind. The first affix always rolls; the others roll with the ch
 | Cloth armor                                     | Arcane, Resist 40%      | + Arcane 25%                 | Arcane            | Arcane, Resist        |
 | Face, accessory, light source                   | Attribute, Attribute 50%, Resist 30% | (same)          | Attribute, Resist 30% | Attribute, Resist |
 
-Stackable thrown weapons roll nothing: copies in one pile must be identical.
+Thrown ammunition rolls nothing: copies in one pile must be identical.
 
 Tools (pickaxe, hatchet, shovel and fishing rod) roll sockets by the table above, but no affixes. Their sockets take
 [tool essences](/docs/mechanics/items-crafting/essences/#tool-essences).
@@ -246,17 +249,55 @@ time is `1.2 * level^2` seconds.
 No two blueprints of one skill sit closer than 0.20 in the feature space, so at skill 1 (radius 0.18) the nearest recipe
 to a mix is the one it was meant for. `GearRecipesTest` checks this for the whole catalogue.
 
+# Special Effects
+
+About one item in twenty does something its stats cannot say. The item's card shows the effect in gold and, for a
+cursed piece, the price in red. An effect is the piece's own, so it works in either hand or ring slot and stops the
+moment the piece comes off.
+
+Chances are rolled per landed weapon blow, a weapon skill's blow included. A spell never sets one off.
+
+### What the Text Promised
+
+| Item | Effect |
+|---|---|
+| Miner's Lamp Helm | Glows 6 m around its wearer in the dark |
+| Boots of the Seven Leagues | +10% movement speed |
+| Band of a Thousand Bargains | 4% better prices at every shop, within the bounds every shop keeps; **5% less EXP** |
+| Philosopher's Orb, Caustic and Fire Flask, Bolas | See the thrown table above |
+
+### Procs
+
+| Item | Effect |
+|---|---|
+| Whisper of the Veil | 4% to blind the target |
+| Fists of the Mountain King | 4% to stun the target |
+| Tongue of the Tempest | 4% to cast Thunder Bolt (Lv. 1) at the target |
+| Dawnbringer | 5% to cast Holy Light (Lv. 1) at the target |
+| Staff of the Seventh Ember | 5% to answer a melee blow taken with Fire Bolt (Lv. 1) |
+| Heartwood Cleaver | A kill heals 3% of max HP |
+| Treads of the Last Stand | Cannot be knocked back |
+| Hood of the Silent Hunt | Wild creatures notice the wearer 25% later |
+
+### Cursed Pieces
+
+Stronger than their level, and now and then they bite the hand that holds them. A bite is a price, not an attack:
+no immunity to debuffs keeps it off, and it is not resisted.
+
+| Item | Upside | Bite |
+|---|---|---|
+| Wyrmbone Greatsword | Strikes as Fire, +10% attack | 2%: burning for 3 s |
+| Runeblade | +15% attack | 1.5%: confused for 2 s |
+| Skyrender Halberd | 4% to cast Thunder Bolt at the target | 1%: stunned for 1 s |
+| Veinsplitter | +15% attack | 2%: the axe loses 5 durability |
+| Ring of the Hollow King | 2% of damage dealt comes back as HP | 1%: lose a tenth of the current mana |
+| Onyx Ring | +2 CRIT | 1%: blinded for 2 s |
+
 # Not Built Yet
 
-{{< alert context="warning" text="Every piece can be crafted, but several items have effects, icons and models still to come." />}}
+{{< alert context="warning" text="Every piece can be crafted, but icons and models are still to come." />}}
 
 - The five hardest items still have no learnable blueprint drop; they are discovered like the rest for now.
-- Some items describe an effect their stats do not cover. They work as plain stat items until a script exists:
-  - the Miner's Lamp Helm's light;
-  - the Boots of the Seven Leagues' extra move speed;
-  - the Philosopher's Orb returning to the hand;
-  - the elemental damage of the Caustic and Fire Flasks, and the slow of the Bolas;
-  - the Band of a Thousand Bargains' better shop prices.
 - No catalogue item has an icon, a ground model or a worn model yet.
 
 # Catalogue
@@ -292,7 +333,7 @@ at its actual value. Resistances are written `R.FIRE` and so on.
 | Brass Gauntlet | Rare | 52 | 26 | 102 | STR 3, VIT 2 | Bw |
 | Monk's Iron Bands | Rare | 60 | 30 | 116 | AGI 3, FLEE 4 | Bw |
 | Stonefist Gauntlet | Rare | 72 | 36 | 138 | STR 4, VIT 3 | Bw |
-| **Fists of the Mountain King** | Legendary | 92 | 64 | 174 | STR 8, VIT 6, HP_REGEN 4 | Bw |
+| **Fists of the Mountain King** | Legendary | 99 | 64 | 174 | STR 8, VIT 6, HP_REGEN 4, STUN 4% | Bw |
 
 ### Whip, 1H (Bd)
 
@@ -519,20 +560,24 @@ at its actual value. Resistances are written `R.FIRE` and so on.
 | Hurdy-Gurdy of Hours | Rare | 72 | 36 | 58 / 138 | WIL 4, MANA_REGEN 4 | Bd |
 | **Lyre of the Last Verse** | Legendary | 93 | 66 | 74 / 175 | WIL 7, DEX 5, MANA_REGEN 6 | Bd |
 
-### Thrown, 1H, stackable (Al, As, Hu)
+### Thrown ammunition, quiver (everyone)
 
-| Item | Rarity | ilvl | Min Lv | ATK / MATK | Fixed stats | For |
-|---|---|---|---|---|---|---|
-| Throwing Knife | Mundane | 8 | 4 | 20 | — | As |
-| Darts | Mundane | 14 | 7 | 31 | — | As |
-| Throwing Axe | Superior | 22 | 11 | 46 | — | Hu |
-| Bolas | Superior | 28 | 14 | 56 | — | Hu |
-| Weighted Javelin | Superior | 34 | 17 | 67 | — | Hu |
-| Star Darts | Superior | 42 | 21 | 82 | — | As |
-| Caustic Flask | Superior | 48 | 24 | 92 | — | Al |
-| Steel Chakram | Rare | 58 | 29 | 110 | — | As |
-| Fire Flask | Rare | 66 | 33 | 125 | — | Al |
-| **Philosopher's Orb** | Legendary | 92 | 64 | 172 | DEX 6, INT 5 | Al |
+Thrown with an empty right hand from the quiver, like an arrow from a bow. One craft makes ten. The range is the
+thrown piece's own, since no weapon sets it.
+
+| Item | Rarity | ilvl | ATK | Range | Effect |
+|---|---|---|---|---|---|
+| Javelin | Mundane | 10 | 24 | 9 | — |
+| Throwing Knife | Mundane | 8 | 20 | 8 | — |
+| Darts | Mundane | 14 | 31 | 8 | — |
+| Throwing Axe | Superior | 22 | 46 | 9 | — |
+| Bolas | Superior | 28 | 56 | 10 | 25% to slow |
+| Weighted Javelin | Superior | 34 | 67 | 10 | — |
+| Star Darts | Superior | 42 | 82 | 10 | — |
+| Caustic Flask | Superior | 48 | 92 | 11 | Poison; 20% to poison |
+| Steel Chakram | Rare | 58 | 110 | 11 | — |
+| Fire Flask | Rare | 66 | 125 | 12 | Fire; 15% to set burning |
+| **Philosopher's Orb** | Legendary | 86 | 190 | 13 | Returns and wears instead; 3% to start turning to stone |
 
 ### Sling, 1H, stones (everyone)
 

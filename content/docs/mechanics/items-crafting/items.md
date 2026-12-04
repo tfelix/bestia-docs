@@ -76,7 +76,7 @@ its species.
 | Ranged | Bow         | Two      | Short bow, long bow. Shoots arrows.           |
 |        | Crossbow    | Two      | Light and heavy crossbow. Shoots bolts.       |
 |        | Sling       | One      | Sling. Shoots stones.                         |
-|        | Thrown      | One      | Throwing knife, shuriken, javelin, bomb flask |
+|        | Thrown      | —        | Throwing knife, javelin, flask. Ammunition. |
 | Song   | Instrument  | Two      | Lute, harp, flute                             |
 | Work   | Tool        | One      | Pickaxe, hatchet, shovel, fishing rod         |
 
@@ -84,8 +84,8 @@ its species.
 - The shield slot holds a shield or a tome. A second weapon in the shield slot needs
   [Dual Wield](/docs/mechanics/master/warrior-tree/#skill-dual-wield). Only a one-handed melee weapon or a wand goes
   there.
-- Bows, crossbows and slings shoot from the [quiver](/docs/mechanics/combat/ranged-combat/#the-quiver). A thrown weapon is its
-  own ammunition: each throw uses up one piece of the stack in hand.
+- Bows, crossbows and slings shoot from the [quiver](/docs/mechanics/combat/ranged-combat/#the-quiver). Thrown weapons are
+  ammunition in the quiver too, [thrown with an empty hand](/docs/mechanics/combat/ranged-combat/#throwing).
 - Tools hit weakly. Their real job is gathering, which is why every master can hold one.
 - There are no firearms in the world of Bestia.
 
