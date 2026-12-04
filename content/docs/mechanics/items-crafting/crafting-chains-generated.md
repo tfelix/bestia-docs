@@ -158,6 +158,31 @@ graph LR
     quicksilver -->|1| clockwork_core
     blue_mana_crystal[/"Blue Mana Crystal (Lv. 20)"/]
     blue_mana_crystal -->|1| clockwork_core
+    throwing_knife["Throwing Knife (Lv. 8)"]
+    iron_ingot -->|3| throwing_knife
+    feather[/"Feather (Lv. 1)"/]
+    feather -->|1| throwing_knife
+    lamp_oil["Lamp Oil (Lv. 5)"]
+    lamp_oil -->|1| throwing_knife
+    darts["Darts (Lv. 14)"]
+    bronze_ingot -->|2| darts
+    feather -->|2| darts
+    salt[/"Salt (Lv. 1)"/]
+    salt -->|1| darts
+    throwing_axe["Throwing Axe (Lv. 22)"]
+    steel_ingot -->|2| throwing_axe
+    feather -->|3| throwing_axe
+    star_darts["Star Darts (Lv. 42)"]
+    steel_ingot -->|2| star_darts
+    feather -->|1| star_darts
+    cut_diamond["Cut Diamond (Lv. 100)"]
+    cut_diamond -->|2| star_darts
+    steel_chakram["Steel Chakram (Lv. 58)"]
+    steel_ingot -->|2| steel_chakram
+    feather -->|1| steel_chakram
+    lamp_oil -->|1| steel_chakram
+    mana_essence[/"Mana Essence (Lv. 5)"/]
+    mana_essence -->|1| steel_chakram
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
@@ -211,7 +236,7 @@ graph LR
 | `CRESTED_WARHELM` | 2 x Mithril Ingot (Lv. 85), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Feather (Lv. 1) | 1 x Crested Warhelm (Lv. 74) | forge armor 8 | -12% | 7300.8 | discover |
 | `CROWN_OF_THE_ECLIPSE` | 2 x Adamantium Ingot (Lv. 100), 2 x Void Essence (Lv. 30) | 1 x Crown of the Eclipse (Lv. 81) | forge armor 10 | -31% | 9937.2 | discover |
 | `DAGGER` | 3 x Iron Ingot (Lv. 20), 2 x Flint (Lv. 1) | 1 x Dagger (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `DARTS` | 2 x Bronze Ingot (Lv. 15), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 1 x Darts (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `DARTS` | 2 x Bronze Ingot (Lv. 15), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 10 x Darts (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
 | `DAWNBRINGER` | 2 x Mithril Ingot (Lv. 85), 4 x Loose Stone (Lv. 1), 2 x Ember Core (Lv. 45) | 1 x Dawnbringer (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
 | `DEEPDELVERS_BOOTS` | 3 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Obsidian (Lv. 50) | 1 x Deepdelver's Boots (Lv. 75) | forge armor 8 | -9% | 6931.2 | discover |
 | `DEEPFORGED_HAUBERK` | 5 x Adamantium Ingot (Lv. 100), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Obsidian (Lv. 50) | 1 x Deepforged Hauberk (Lv. 77) | forge armor 10 | -33% | 10156.8 | discover |
@@ -316,10 +341,10 @@ graph LR
 | `SMITHS_HEWING_AXE` | 2 x Iron Ingot (Lv. 20), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Smith's Hewing Axe (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
 | `SPIKED_KNUCKLES` | 2 x Steel Ingot (Lv. 32), 2 x Leather (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Spiked Knuckles (Lv. 26) | forge weapon 3 | 66% | 811.2 | discover |
 | `SPLINT_MAIL` | 5 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Coal (Lv. 5) | 1 x Splint Mail (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
-| `STAR_DARTS` | 2 x Steel Ingot (Lv. 32), 1 x Feather (Lv. 1), 2 x Cut Diamond (Lv. 100) | 1 x Star Darts (Lv. 42) | forge weapon 5 | 42% | 2116.8 | discover |
+| `STAR_DARTS` | 2 x Steel Ingot (Lv. 32), 1 x Feather (Lv. 1), 2 x Cut Diamond (Lv. 100) | 10 x Star Darts (Lv. 42) | forge weapon 5 | 42% | 2116.8 | discover |
 | `STEEL_ARBALEST` | 4 x Steel Ingot (Lv. 32), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Steel Arbalest (Lv. 39) | forge weapon 4 | 45% | 1920.0 | discover |
 | `STEEL_BREASTPLATE` | 4 x Steel Ingot (Lv. 32), 4 x Leather (Lv. 5), 4 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Mana Essence (Lv. 5) | 1 x Steel Breastplate (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
-| `STEEL_CHAKRAM` | 2 x Steel Ingot (Lv. 32), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Steel Chakram (Lv. 58) | forge weapon 6 | 18% | 4036.8 | discover |
+| `STEEL_CHAKRAM` | 2 x Steel Ingot (Lv. 32), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 10 x Steel Chakram (Lv. 58) | forge weapon 6 | 18% | 4036.8 | discover |
 | `STEEL_GREATBLADE` | 3 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 1 x Salt (Lv. 1) | 1 x Steel Greatblade (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
 | `STEEL_HALBERD` | 3 x Steel Ingot (Lv. 32), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Resin (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Steel Halberd (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
 | `STEEL_KITE_SHIELD` | 4 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Salt (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Steel Kite Shield (Lv. 48) | forge armor 5 | 33% | 2764.8 | discover |
@@ -330,8 +355,8 @@ graph LR
 | `SURVEYORS_BACKSWORD` | 2 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Surveyor's Backsword (Lv. 42) | forge weapon 5 | 33% | 2764.8 | discover |
 | `TEMPLARS_PLATE` | 4 x Palladium Ingot (Lv. 70), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 2 x Sun Herb (Lv. 80) | 1 x Templar's Plate (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
 | `TEMPLARS_WARHAMMER` | 4 x Palladium Ingot (Lv. 70), 4 x Cut Stone (Lv. 10), 2 x Sun Herb (Lv. 80) | 1 x Templar's Warhammer (Lv. 71) | forge weapon 8 | -6% | 6571.2 | discover |
-| `THROWING_AXE` | 2 x Steel Ingot (Lv. 32), 3 x Feather (Lv. 1) | 1 x Throwing Axe (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
-| `THROWING_KNIFE` | 3 x Iron Ingot (Lv. 20), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Throwing Knife (Lv. 8) | forge weapon 1 | 90% | 76.8 | discover |
+| `THROWING_AXE` | 2 x Steel Ingot (Lv. 32), 3 x Feather (Lv. 1) | 10 x Throwing Axe (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
+| `THROWING_KNIFE` | 3 x Iron Ingot (Lv. 20), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5) | 10 x Throwing Knife (Lv. 8) | forge weapon 1 | 90% | 76.8 | discover |
 | `TIGERCLAW_KATAR` | 2 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Tigerclaw Katar (Lv. 35) | forge weapon 5 | 39% | 2323.2 | discover |
 | `TIGERS_EYE_RING` | 1 x Silver Ingot (Lv. 38), 1 x Cut Tiger's Eye (Lv. 37) | 1 x Tiger's-Eye Ring (Lv. 37) | forge armor 4 | 45% | 1920.0 | discover |
 | `TINKERS_SPARK_ROD` | 2 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 2 x Mana Dust (Lv. 15), 1 x Yellow Mana Crystal (Lv. 40), 1 x Clockwork Core (Lv. 75) | 1 x Tinker's Spark Rod (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
@@ -501,6 +526,31 @@ graph LR
     mithril_ingot -->|1| master_trap
     blackstar_trap_core["Blackstar Trap Core (Lv. 80)"]
     blackstar_trap_core -->|1| master_trap
+    bolas["Bolas (Lv. 28)"]
+    fine_leather["Fine Leather (Lv. 35)"]
+    fine_leather -->|2| bolas
+    feather -->|2| bolas
+    salt -->|1| bolas
+    weighted_javelin["Weighted Javelin (Lv. 34)"]
+    yew_billet[/"Yew Billet (Lv. 20)"/]
+    yew_billet -->|2| weighted_javelin
+    feather -->|2| weighted_javelin
+    mana_essence[/"Mana Essence (Lv. 5)"/]
+    mana_essence -->|1| weighted_javelin
+    caustic_flask["Caustic Flask (Lv. 48)"]
+    glass["Glass (Lv. 8)"]
+    glass -->|2| caustic_flask
+    feather -->|1| caustic_flask
+    deathcap -->|2| caustic_flask
+    fire_flask["Fire Flask (Lv. 66)"]
+    glass -->|3| fire_flask
+    feather -->|1| fire_flask
+    ember_core[/"Ember Core (Lv. 45)"/]
+    ember_core -->|1| fire_flask
+    philosophers_orb["Philosopher's Orb (Lv. 86)"]
+    blackstar_crystal["Blackstar Crystal (Lv. 80)"]
+    blackstar_crystal -->|3| philosophers_orb
+    feather -->|1| philosophers_orb
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
@@ -528,7 +578,7 @@ graph LR
 | `BLACKBOARD_KIT` | 4 x Log (Lv. 1), 8 x Plank (Lv. 5), 2 x Coal (Lv. 5) | 1 x Blackboard Kit (Lv. 10) | carpentry 2 | 100% | 30.0 | yes |
 | `BLANK_SPELL_SCROLL` | 1 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35) | 1 x Blank Spell Scroll (Lv. 40) | spell inscription 1 | 90% | 8.0 | discover |
 | `BOILED_LEATHER_CUIRASS` | 5 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Boiled Leather Cuirass (Lv. 32) | forge armor 4 | 56% | 1228.8 | discover |
-| `BOLAS` | 2 x Fine Leather (Lv. 35), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 1 x Bolas (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `BOLAS` | 2 x Fine Leather (Lv. 35), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 10 x Bolas (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
 | `BONE_CHARM` | 2 x Bone Shard (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Bone Charm (Lv. 13) | forge armor 2 | 84% | 235.2 | discover |
 | `BONE_WAND` | 3 x Bone Shard (Lv. 5), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 2 x Blue Mana Crystal (Lv. 20) | 1 x Bone Wand (Lv. 25) | forge weapon 3 | 66% | 811.2 | discover |
 | `BOOK_OF_PSALMS` | 5 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 1 x Blue Mana Crystal (Lv. 20), 1 x Holy Water (Lv. 5) | 1 x Book of Psalms (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
@@ -538,7 +588,7 @@ graph LR
 | `BREEDING_FARM_KIT` | 12 x Plank (Lv. 5), 6 x Reed Stalk (Lv. 1), 4 x Soft Fur (Lv. 3) | 1 x Breeding Farm Kit (Lv. 20) | carpentry 2 | 100% | 12.0 | yes |
 | `BULLWHIP` | 3 x Fine Leather (Lv. 35), 2 x Rope (Lv. 3), 1 x Cloth (Lv. 5) | 1 x Bullwhip (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
 | `CARAVAN_GUARD_CROSSBOW` | 4 x Ironwood (Lv. 45), 3 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Bone Shard (Lv. 5) | 1 x Caravan Guard Crossbow (Lv. 46) | forge weapon 5 | 33% | 2764.8 | discover |
-| `CAUSTIC_FLASK` | 2 x Glass (Lv. 8), 1 x Feather (Lv. 1), 2 x Deathcap (Lv. 15) | 1 x Caustic Flask (Lv. 48) | forge weapon 5 | 33% | 2764.8 | discover |
+| `CAUSTIC_FLASK` | 2 x Glass (Lv. 8), 1 x Feather (Lv. 1), 2 x Deathcap (Lv. 15) | 10 x Caustic Flask (Lv. 48) | forge weapon 5 | 33% | 2764.8 | discover |
 | `CESTUS` | 3 x Hardened Leather (Lv. 22), 2 x Leather (Lv. 5), 1 x Horn (Lv. 10) | 1 x Cestus (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
 | `CHUM_BALL` | 2 x Mudgill Loach (Lv. 6), 1 x Tidecrawler Prawn (Lv. 12), 1 x Fish Oil (Lv. 12) | 5 x Chum Ball (Lv. 12) | fishing 2 | 100% | 4.0 | discover |
 | `CLOTH_FACE_MASK` | 1 x Cloth (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Cloth Face Mask (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
@@ -562,9 +612,9 @@ graph LR
 | `FIDDLE` | 3 x Ironwood (Lv. 45), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 1 x Soft Fur (Lv. 3), 1 x Mana Essence (Lv. 5) | 1 x Fiddle (Lv. 41) | forge weapon 5 | 42% | 2116.8 | discover |
 | `FIELD_HERBARIUM` | 3 x Fine Leather (Lv. 35), 2 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 1 x Blue Mana Crystal (Lv. 20), 1 x Glowcap (Lv. 45) | 1 x Field Herbarium (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
 | `FIGHTERS_FOOT_WRAPS` | 2 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Fighter's Foot Wraps (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
-| `FIRE_FLASK` | 3 x Glass (Lv. 8), 1 x Feather (Lv. 1), 1 x Ember Core (Lv. 45) | 1 x Fire Flask (Lv. 66) | forge weapon 7 | 6% | 5227.2 | discover |
+| `FIRE_FLASK` | 3 x Glass (Lv. 8), 1 x Feather (Lv. 1), 1 x Ember Core (Lv. 45) | 10 x Fire Flask (Lv. 66) | forge weapon 7 | 6% | 5227.2 | discover |
 | `FIRE_HARDENED_SPEAR` | 2 x Plank (Lv. 5), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 2 x Ember Core (Lv. 45) | 1 x Fire-Hardened Spear (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `FISTS_OF_THE_MOUNTAIN_KING` | 2 x Wyrm Bone (Lv. 75), 2 x Leather (Lv. 5), 1 x Cut Stone (Lv. 10) | 1 x Fists of the Mountain King (Lv. 81) | forge weapon 10 | -33% | 10156.8 | discover |
+| `FISTS_OF_THE_MOUNTAIN_KING` | 2 x Wyrm Bone (Lv. 75), 2 x Leather (Lv. 5), 1 x Cut Stone (Lv. 10) | 1 x Fists of the Mountain King (Lv. 81) | forge weapon 10 | -43% | 11761.2 | discover |
 | `FORESTERS_WEATHERCLOAK` | 3 x Drake Hide (Lv. 55), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Cut Stone (Lv. 10) | 1 x Forester's Weathercloak (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
 | `FORGE_SOLED_BOOTS` | 3 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Ember Core (Lv. 45) | 1 x Forge-Soled Boots (Lv. 60) | forge armor 7 | 12% | 4612.8 | discover |
 | `FORKED_SLINGSHOT` | 2 x Yew Billet (Lv. 20), 2 x Rope (Lv. 3), 1 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Forked Slingshot (Lv. 38) | forge weapon 4 | 48% | 1732.8 | discover |
@@ -620,7 +670,7 @@ graph LR
 | `PADDED_GAMBESON` | 4 x Cloth (Lv. 5), 1 x Leather (Lv. 5) | 1 x Padded Gambeson (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
 | `PARCHMENT` | 2 x Reed Stalk (Lv. 1) | 1 x Parchment (Lv. 5) | basic skill 1 | 100% | 4.0 | yes |
 | `PERFORMERS_HALF_CAPE` | 4 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5) | 1 x Performer's Half-Cape (Lv. 46) | forge armor 5 | 33% | 2764.8 | discover |
-| `PHILOSOPHERS_ORB` | 3 x Star Core (Lv. 80), 1 x Feather (Lv. 1) | 1 x Philosopher's Orb (Lv. 86) | forge weapon 10 | -33% | 10156.8 | discover |
+| `PHILOSOPHERS_ORB` | 3 x Blackstar Crystal (Lv. 80), 1 x Feather (Lv. 1) | 1 x Philosopher's Orb (Lv. 86) | forge weapon 9 | -24% | 8875.2 | discover |
 | `PILGRIMS_SHAWL` | 3 x Cloth (Lv. 5), 2 x Sun Herb (Lv. 80) | 1 x Pilgrim's Shawl (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
 | `PILGRIMS_SLIPPERS` | 2 x Silk Cloth (Lv. 35), 2 x Silver Ingot (Lv. 38) | 1 x Pilgrim's Slippers (Lv. 35) | forge armor 4 | 51% | 1555.2 | discover |
 | `PILGRIMS_STAFF` | 3 x Yew Billet (Lv. 20), 2 x Stick (Lv. 1), 1 x Blue Mana Crystal (Lv. 20), 1 x Silver Ingot (Lv. 38) | 1 x Pilgrim's Staff (Lv. 31) | forge weapon 4 | 56% | 1228.8 | discover |
@@ -672,7 +722,7 @@ graph LR
 | `SQUID_INK` | 1 x Inkhorn Squid (Lv. 60), 3 x Empty Bottle (Lv. 1) | 3 x Ink (Lv. 1) | basic skill 1 | 100% | 5.0 | discover |
 | `STAFF_OF_MENDING_LIGHT` | 4 x Heartwood (Lv. 80), 2 x Stick (Lv. 1), 1 x Red Mana Crystal (Lv. 60), 1 x Silver Ingot (Lv. 38) | 1 x Staff of Mending Light (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
 | `STAFF_OF_THE_SEVENTH_EMBER` | 3 x Heartwood (Lv. 80), 4 x Stick (Lv. 1), 1 x Blackstar Crystal (Lv. 80), 1 x Ember Core (Lv. 45) | 1 x Staff of the Seventh Ember (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
-| `STARFALL_WAND` | 3 x Star Core (Lv. 80), 2 x Stick (Lv. 1), 2 x Mana Dust (Lv. 15), 1 x Blackstar Crystal (Lv. 80) | 1 x Starfall Wand (Lv. 75) | forge weapon 10 | -48% | 12484.8 | discover |
+| `STARFALL_WAND` | 4 x Star Core (Lv. 80), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 1 x Blackstar Crystal (Lv. 80) | 1 x Starfall Wand (Lv. 75) | forge weapon 10 | -48% | 12484.8 | discover |
 | `STARWALKER_SLIPPERS` | 3 x Starweave (Lv. 80), 2 x Star Core (Lv. 80) | 1 x Starwalker Slippers (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
 | `STIRRUP_CROSSBOW` | 4 x Yew Billet (Lv. 20), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Salt (Lv. 1), 1 x Coal (Lv. 5) | 1 x Stirrup Crossbow (Lv. 24) | forge weapon 3 | 69% | 691.2 | discover |
 | `STONEFIST_GAUNTLET` | 5 x Obsidian (Lv. 50), 2 x Leather (Lv. 5) | 1 x Stonefist Gauntlet (Lv. 69) | forge weapon 8 | -3% | 6220.8 | discover |
@@ -692,7 +742,7 @@ graph LR
 | `WALKING_STICK` | 3 x Plank (Lv. 5), 4 x Stick (Lv. 1), 1 x Coal (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Walking Stick (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
 | `WARBAND_DRUM` | 4 x Drake Hide (Lv. 55), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5) | 1 x Warband Drum (Lv. 49) | forge weapon 5 | 30% | 3000.0 | discover |
 | `WEAPON_BLUEPRINT` | 2 x Clay (Lv. 1), 1 x Mana Dust (Lv. 15) | 1 x Weapon Blueprint (Lv. 15) | carpentry 2 | 55% | 10.0 | discover |
-| `WEIGHTED_JAVELIN` | 2 x Yew Billet (Lv. 20), 2 x Feather (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Weighted Javelin (Lv. 34) | forge weapon 4 | 54% | 1387.2 | discover |
+| `WEIGHTED_JAVELIN` | 2 x Yew Billet (Lv. 20), 2 x Feather (Lv. 1), 1 x Mana Essence (Lv. 5) | 10 x Weighted Javelin (Lv. 34) | forge weapon 4 | 54% | 1387.2 | discover |
 | `WICKER_BUCKLER` | 4 x Reed Stalk (Lv. 1), 1 x Leather (Lv. 5), 1 x Coal (Lv. 5) | 1 x Wicker Buckler (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
 | `WILLOW_STAFF` | 3 x Yew Billet (Lv. 20), 4 x Stick (Lv. 1), 1 x Coal (Lv. 5) | 1 x Willow Staff (Lv. 16) | forge weapon 2 | 81% | 307.2 | discover |
 | `WINDRUNNERS_LONGBOW` | 3 x Heartwood (Lv. 80), 2 x Rope (Lv. 3), 2 x Feather (Lv. 1), 2 x Storm Feather (Lv. 65) | 1 x Windrunner's Longbow (Lv. 72) | forge weapon 10 | -36% | 10603.2 | discover |
@@ -1442,6 +1492,94 @@ graph LR
 | `ETCH_PYRELITH` | 1 x Cut Pyrelith (Lv. 80), 1 x Red Mana Crystal (Lv. 60) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
 | `ETCH_RUBY` | 1 x Cut Ruby (Lv. 60) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
 
+## Enchantment Altar
+
+| Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
+| --- | --- | --- | --- | --- | --- | --- |
+| `BIND_BOUNTIFUL_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_PRIMORDIAL_AEGIS_RIFTBORN` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Riftborn Altar Focus (Lv. 120), 1 x Star Core (Lv. 80) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_RIFTSTEP_RIFTBORN` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Riftborn Altar Focus (Lv. 120), 1 x Tempest Ray (Lv. 74) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
+| `BIND_RIFT_SIPHON_RIFTBORN` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Riftborn Altar Focus (Lv. 120), 1 x Shadow Shard (Lv. 55) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_THORNWARD_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_THORNWARD_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_THORNWARD_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_THORNWARD_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_THORNWARD_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+
 ## Gem Cut Station
 
 ```mermaid
@@ -1895,7 +2033,7 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Reptile Scale | 15 | yes | mobs |
 | Resin | 1 | yes | props |
 | Rough Amethyst | 20 | no | props, mining |
-| Rough Diamond | 100 | no | mining |
+| Rough Diamond | 100 | no | mobs, mining |
 | Rough Emerald | 40 | no | fishing, mining |
 | Rough Garnet | 30 | no | mining |
 | Rough Jade | 33 | no | mining |
