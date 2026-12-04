@@ -147,6 +147,7 @@ Every number above is a starting value for balancing, set in `application.yml` u
 | `price-band.min` / `price-band.max`         | 0.7 / 1.4 | Limits of the price multiplier                           |
 | `mint.recovery-base` / `recovery-per-level` | 0.5 / 0.1 | Minting recovery rate                                    |
 | `shopkeeper-drop-share`                     | 0.0003    | Share of the treasury a killed shopkeeper drops          |
+| `repair.price-factor`                       | 1.5       | A smith's repair price over the forge materials          |
 | `census.interval-seconds`                   | 600       | How often the coin census counts                         |
 | `census.drift-tolerance`                    | 0.0001    | Drift, as a share of all coin, logged as a warning above |
 
@@ -171,10 +172,10 @@ something.
 | Temple services: cleanse, guards, fortifying    | Reserve       | Built   |
 | Shrine of Atonement                             | Reserve       | Built   |
 | Stronghold planting, steps, steward             | Reserve       | Built   |
+| Repair by an NPC blacksmith                     | Reserve       | Built   |
 | Mint waste                                      | Reserve       | Planned |
 | Paid blessings at a temple priest               | Reserve       | Planned |
 | Town works, paid by donation                    | Town treasury | Planned |
-| Repair by an NPC blacksmith                     | Reserve       | Planned |
 | Skill respec at a town priest, dearer each time | Reserve       | Planned |
 
 - **Paid blessings.** A temple priest's blessing stays free. Stronger, timed blessings cost coin; see
@@ -183,8 +184,9 @@ something.
   cheaper freight. Players donate at the town board, and the coin goes to that town's treasury. A finished project
   stays built until the town is destroyed, and its biggest donors are named on a plaque. A donation is a sink for
   players, not for the NPC side: it makes the town richer, and rule 2 spreads that to the other towns.
-- **NPC repair.** A blacksmith repairs gear for coin, at about one and a half times what the iron and coal cost in that
-  town. It is for the master without Equipment Repair, and it stays dearer than doing it yourself.
+- **NPC repair.** A town blacksmith repairs gear for coin, at one and a half times what an iron ingot and a charcoal
+  cost in that town, and never more than a repair kit there. It is for the master without Equipment Repair, and it
+  stays dearer than doing it yourself; see [Blacksmith Repair](/docs/mechanics/items-crafting/items/#blacksmith-repair).
 - **Respec.** A town priest resets a master's skill tree. Each respec costs more than the last; see
   [Respec](/docs/mechanics/master/basics/#respec).
 
