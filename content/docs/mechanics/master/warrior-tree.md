@@ -712,11 +712,10 @@ can each mark the same target. The mark is a debuff, so a dispel can lift it, an
     type="Active" manaCost="14" castTime="Instant" cooldown="3s" range="7" target="Enemy"
     description="Not every hunt is won with a bow." >}}
 
-Needs a spear or a thrown weapon. Hurls it at an enemy up to `7` tiles away for `150% + 30%/Lv.` ATK. It hits as a
-ranged attack: DEX gives its power, as for a bow, and a [Pneuma](/docs/mechanics/master/scholar-tree/#skill-pneuma)
-stops it. A spear comes back to hand. A thrown weapon is used up like ammunition: each throw takes one more of the
-stack from the bag, and the last one stays in hand. Without a spear or a thrown weapon, or with none left to throw, the
-skill is refused at the button.
+Needs a spear in hand, or an empty hand and something to throw in the quiver. Hurls it at an enemy up to `7` tiles
+away for `150% + 30%/Lv.` ATK. It hits as a ranged attack: DEX gives its power, as for a bow, and a
+[Pneuma](/docs/mechanics/master/scholar-tree/#skill-pneuma) stops it. A spear comes back to hand. Thrown ammunition
+is used up like an arrow, one piece per throw. Without a spear and nothing to throw, the skill is refused at the button.
 
 {{< /skill >}}
 
@@ -747,9 +746,9 @@ bonus is a damage modifier of its own, so it multiplies with the others. The mas
     type="Passive"
     description="Patience on the draw, until the shot lands where the eye already is." >}}
 
-Works while a ranged weapon is in hand: a bow, a crossbow, a sling or a thrown weapon. The range of a bow, crossbow or
-sling grows, and with it the reach of a basic shot and of every bow skill. A thrown weapon has no range of its own, so
-its tiles go to [Javelin](#skill-javelin) instead. A spear is not a ranged weapon: a Javelin with a spear gains nothing.
+Works while a ranged weapon is in hand, a bow, a crossbow or a sling, or while an empty hand throws from the quiver.
+The range grows, and with it the reach of a basic shot or throw and of every bow skill; a throw's tiles also go to
+[Javelin](#skill-javelin). A spear is not a ranged weapon: a Javelin with a spear gains nothing.
 
 | Lv. | Range    | HIT |
 | --- | -------- | --- |
