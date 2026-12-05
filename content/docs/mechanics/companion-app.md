@@ -169,8 +169,8 @@ The try spends one {{< item "chart_blank" >}} and one Ink from your master's bag
 master may not be in the world at all. A won game starts the 10 minutes of work, which still needs you or one of
 your bestias standing at the theodolite. The chart is collected in the game.
 
-Ground charted this way is the same ground, on the same
-[collective map](/docs/mechanics/world/world-exploration/#explored-world-map), as anything charted at a keyboard.
+A chart drawn this way is the same as one charted at a keyboard, and shows on the same
+[map](/docs/mechanics/world/world-exploration/#explored-world-map).
 
 ## Mana Work
 
@@ -340,18 +340,16 @@ you what already happened. A muster tells you something is happening now, and as
 
 # The Charthouse
 
-[World Exploration](/docs/mechanics/world/world-exploration/) promises this outright: the world "is meant to be
-mapped collectively by the playerbase, and anyone can check that collective progress by viewing the shared
-world map online."
+The charthouse is your map and your charts, in your pocket:
 
-The charthouse is that promise, in your pocket:
-
-- Your own charted ground, drawn over the collective map of everything the server's players have explored
-  between them.
+- Your own charted ground, the same [map](/docs/mechanics/world/world-exploration/#explored-world-map) as in the game.
 - Somewhere to plan a route, mark what you want to look at next, and start a survey at one of your
-  theodolites, [from the app](#charting-from-the-app).
-- Chart fragments traded with other players. Maps are items, [Cartography](/docs/mechanics/master/survival-tree/#skill-cartography)
-  merges them and the post moves them — so the trade happens in the world, and the app only arranges it.
+  theodolites, [from the app](#charting-from-the-app). The stops of a route have to lie on ground your charts show.
+- Your charts in the bag. Open one to join it with another chart, or to copy it onto empty paper if your master
+  knows [Copy Chart](/docs/mechanics/master/survival-tree/#skill-copy-chart). Both follow the
+  [rules of the game](/docs/mechanics/world/world-exploration/#merging-and-copying-charts), but there is no cast,
+  because your master may not be in the world. Charts are items, and the post moves them, so a chart is traded in
+  the world; the app only arranges it.
 
 # The Compendium
 

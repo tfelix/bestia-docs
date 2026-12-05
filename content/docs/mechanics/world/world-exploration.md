@@ -7,25 +7,26 @@ description: Explains how players explore and map the game world, including cart
 
 Most of **Bestia**'s world is generated automatically, but very little of it starts explored. That gap is the point:
 charting new territory is how players uncover unique resources, stumble on new items, and piece together the stories
-behind how those items came to be. Over time the entire world is meant to be mapped collectively by the playerbase, and
-anyone can check that collective progress by viewing the shared world map online.
+behind how those items came to be.
 
 {{< alert context="info" text="This page covers the player-facing exploration and mapping loop. For how the underlying terrain, biomes and navigation graph are generated in the first place, see the server-side [World Generation](/docs/server/world/world-generation/) page." />}}
 
-A charted map isn't just a picture of the world — it unlocks concrete gameplay:
+A charted map isn't just a picture of the world. Three things need charted ground:
 
-1. Most spells can only be targeted at locations inside an already-charted area.
-2. AI-assisted movement for a controlled Bestia only works within charted territory.
-3. [Public world events](/docs/mechanics/world/questing/#world-events) are only announced on, and synced across, the maps players own.
-4. Mineral prospecting with the [Mining](/docs/mechanics/master/survival-tree/#skill-mining) skill only works inside charted areas.
+1. **Spells aimed at a spot on the map.** [Scry](/docs/mechanics/master/scholar-tree/#skill-scry) can only look at
+   a spot your charts show. Senses that only point somewhere, such as
+   [Resource Sense](/docs/mechanics/master/survival-tree/#skill-resource-sense), point at the nearest find whether
+   its ground is charted or not.
+2. **Routes planned on the map.** Every stop you set on the map, in the game or in the
+   [companion app](/docs/mechanics/companion-app/), and every stop of a saved route has to lie on ground your charts
+   show. The way between two stops may cross uncharted ground. Walking by hand needs no chart: clicking the ground
+   in front of you always works, so you can walk out of your charts, one click at a time.
+3. **World events.** [Public world events](/docs/mechanics/world/questing/#world-events) show on your map only where
+   your charts show the ground.
 
-A few ground rules govern how maps work:
+Prospecting and mining work everywhere, charted or not.
 
-- Every player can create their own world map in-game.
-- Players with the [Cartography](/docs/mechanics/master/survival-tree/#skill-cartography) skill can merge several maps into one, combining everyone's explored area.
-- At high skill levels, a cartographer can craft magical maps that go further still — sharing custom markers with friends, or surfacing known resource locations directly on the map.
-
-Copying someone else's map is technically possible, but without training in Cartography it's extremely difficult and most likely to fail.
+Charts are items, so they can be traded, merged and copied. See [Merging and Copying Charts](#merging-and-copying-charts).
 
 To generate the visuals of the player map, **Bestia** uses the algorithm described in
 [Terrain Map Generation](http://mewo2.com/notes/terrain/) and its
@@ -87,6 +88,21 @@ The server draws a single base map of the whole world, and each player's map is 
 1. Ground no chart covers is never sent, not even as an empty picture, so nothing about it reaches the client.
 2. Ground that is fully charted is the same picture for everyone and can be cached for good.
 3. At the edge of a chart, the map fades out over the last 160 m instead of stopping at a hard line.
+
+## Merging and Copying Charts
+
+**Merging** joins two charts into one. Anyone can do it, no skill needed. Use a chart in the inventory: a window
+opens with a slot for a second chart. Drag a chart into the slot, or pick one from the list, and press Merge. After
+a 3 s cast both charts are used up and you hold one new chart that shows the ground of both. Moving or being hit
+during the cast stops it, and nothing is lost.
+
+**Copying** makes a second chart of the same ground on empty paper, so a chart can be sold without giving up what
+it shows. It needs [Copy Chart](/docs/mechanics/master/survival-tree/#skill-copy-chart), which every master learns by
+itself on reaching Cartography Lv. 2. The skill asks which chart to copy, takes a 5 s cast and spends one
+{{< item "chart_blank" >}} and one Ink.
+
+The [companion app](/docs/mechanics/companion-app/#the-charthouse) merges and copies too, by the same rules but
+without a cast, because your master may not be in the world.
 
 ## What a Map Shows
 
