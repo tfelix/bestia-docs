@@ -281,6 +281,7 @@ The Prospector has two routes. The **Cartographer** charts the land, reads the w
 graph TD
     ResourceSense[/"Resource Sense (Survival Tree)"/]
     Cartography["Cartography (1-5)"]
+    CopyChart["Copy Chart (1, learned by itself)"]
     WeatherSense["Weather Sense (1-3)"]
     Founder["Founder (1)"]
     BaseCamp["Base Camp (1-3)"]
@@ -290,6 +291,7 @@ graph TD
     Excavation["Excavation (1-3)"]
 
     ResourceSense -->|Lv.1| Cartography
+    Cartography -.->|Lv.2| CopyChart
     Cartography -->|Lv.2| WeatherSense
     Cartography -->|Lv.3| Founder
     WeatherSense -->|Lv.1| BaseCamp
@@ -306,7 +308,15 @@ graph TD
     type="Active" manaCost="50" castTime="3s" cooldown="None" range="0" target="Self"
     description="Enables the player to chart unexplored land, revealing terrain that can be shared, traded on, or built on. Used at your own theodolite; see [World Exploration](/docs/mechanics/world/world-exploration/#cartography) for the survey and its needle game." >}}
 Each try spends one {{< item "chart_blank" >}} and one Ink. Each level reduces the difficulty of a survey by `10`. Level 3 opens the
-3 km survey and level 5 the 5 km survey.
+3 km survey and level 5 the 5 km survey. Level 2 teaches [Copy Chart](#skill-copy-chart).
+{{< /skill >}}
+
+{{< skill name="Copy Chart" maxLevel="1" requires="Cartography Lv. 2"
+    type="Active" manaCost="0" castTime="5s" cooldown="None" range="0" target="Self"
+    description="Copies a chart onto empty paper, so it can be sold without giving up the ground it shows." >}}
+Learned by itself on reaching Cartography Lv. 2; it takes no skill point. Using it asks which chart to copy. The copy
+spends one {{< item "chart_blank" >}} and one Ink, and shows the same ground as the original, which you keep. Anyone can
+merge two charts without a skill, see [Merging and Copying Charts](/docs/mechanics/world/world-exploration/#merging-and-copying-charts).
 {{< /skill >}}
 
 {{< skill name="Weather Sense" maxLevel="3" requires="Cartography Lv. 2"
