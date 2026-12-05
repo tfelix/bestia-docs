@@ -173,20 +173,85 @@ something.
 | Stronghold planting, steps, steward             | Reserve       | Built   |
 | Mint waste                                      | Reserve       | Planned |
 | Paid blessings at a temple priest               | Reserve       | Planned |
-| Town works, paid by donation                    | Town treasury | Planned |
+| Town works, paid by donation                    | Town treasury | Being built |
 | Repair by an NPC blacksmith                     | Reserve       | Planned |
 | Skill respec at a town priest, dearer each time | Reserve       | Planned |
 
 - **Paid blessings.** A temple priest's blessing stays free. Stronger, timed blessings cost coin; see
   [Paid Blessings](/docs/mechanics/society/factions/#paid-blessings).
 - **Town works.** A town lists one-time projects with a coin goal, such as a better post office: faster parcels and
-  cheaper freight. Players donate at the town board, and the coin goes to that town's treasury. A finished project
-  stays built until the town is destroyed, and its biggest donors are named on a plaque. A donation is a sink for
-  players, not for the NPC side: it makes the town richer, and rule 2 spreads that to the other towns.
+  cheaper freight. Players donate at the town sign, and the coin goes to that town's treasury. See
+  [Town works](#town-works).
 - **NPC repair.** A blacksmith repairs gear for coin, at about one and a half times what the iron and coal cost in that
   town. It is for the master without Equipment Repair, and it stays dearer than doing it yourself.
 - **Respec.** A town priest resets a master's skill tree. Each respec costs more than the last; see
   [Respec](/docs/mechanics/master/basics/#respec).
+
+## Town works
+
+A **town work** is a one-time project of one town, with a coin goal. Players fund it together, and once the goal is
+reached it is built for good.
+
+**Which towns.** Every generated town with a treasury lists its works. A player town has no treasury, so it lists
+none; it improves its buildings with materials, as before. A work only shows where it makes sense: the post office
+upgrade needs a post office.
+
+**Where players donate.** At the **town sign** in the town's centre. A player town grows around its
+[city sign](/docs/mechanics/towns-trade/player-settlements/#the-city-sign), but a generated town had nothing like it. So every
+generated town with a work gets a sign at boot, on the first free spot near its centre, outside every building. Like
+the start-town boards it is never stored. A sign shows the works of its own town only, so a player funds a town by
+going there.
+
+**Where the coin goes.** To that town's treasury, not to the reserve:
+
+1. The board takes the coin from the bag on the tick, then from the database, as every paid service does.
+2. Once the database agrees, the coin is added to the town's treasury. If the town fell in between, it goes to the
+   reserve instead.
+3. A donation never takes more than the work still needs. The rest stays in the bag.
+
+So a donation is a sink for players, but not for the NPC side. I23 holds: the coin moves from a player to a town. The
+town gets richer, its `r` rises and its [prices](#3-prices-follow-the-treasury) follow a little. Rules 1 and 2 of the
+daily pass then spread the surplus to the reserve and the other towns over the following weeks.
+
+**Built until the town falls.** A finished work stays built until the town falls: every one of its buildings
+destroyed, by players, by a world event or at the [end of the world](/docs/server/doomsday/). A fallen town loses its works and the donors' names. The coin it was
+given stays in its treasury and leaves through the daily pass, like the rest of a fallen town's purse. A work that was
+still being funded is lost the same way: donations are never paid back.
+
+**Honor.** For every full `coins-per-honor` a master gave to one work, they earn the honor act **Donate to a town**:
+`+1` global honor and `+5` with that town. The board keeps the book, so it needs no witness. A master earns this at
+most `max-honor-per-work` times per work, so a rich master cannot buy unlimited honor.
+
+**The plaque.** The `plaque-names` biggest donors of a work are named on it, with the coin they gave. While the work is
+being funded, the town sign shows them as the leading donors. Once it is built, the same list is its plaque. Ties go to
+whoever donated first. The town sign is the plaque: it already stands in the town and opens the work, so the names
+need no prop of their own.
+
+### The post office upgrade
+
+The first work. A town's [post office](/docs/mechanics/towns-trade/postal/#office-levels) gets:
+
+- **One office level more**, up to level 3. A generated town's office goes from level 2 to 3, so its coach leaves every
+  2 h instead of every 3 h. A start town's office is already at level 3, so there only the freight changes.
+- **Cheaper freight.** Parcels sent from this office cost `post-office.freight-factor` of the usual fee. A courier's
+  60% share is of the lower fee.
+
+### Settings
+
+Set in `application.yml` under `economy.town-works`:
+
+| Setting                         | Start   | Meaning                                                |
+| ------------------------------- | ------- | ------------------------------------------------------ |
+| `min-donation`                  | 100     | The smallest donation a board takes                    |
+| `coins-per-honor`               | 10,000  | Coin given to one work per **Donate to a town** act    |
+| `max-honor-per-work`            | 10      | The most of those acts one master earns per work       |
+| `plaque-names`                  | 5       | Donors named on a work's plaque                        |
+| `post-office.goal`              | 500,000 | Coin the post office upgrade needs                     |
+| `post-office.level-bonus`       | 1       | Office levels the upgrade adds, up to level 3          |
+| `post-office.freight-factor`    | 0.75    | Share of the usual freight fee a parcel from there pays |
+
+The goal is about half of what the supply stretches to per player, so a work is a group effort: ten masters giving
+50,000 each. Playtesting decides the real numbers.
 
 # Prior art
 
