@@ -243,6 +243,9 @@ What the design does is make that state arrive late:
 How fast a world gets there is a question for playtesting, and the dial is the sinks, not the deposits. The
 [gold released](/docs/server/settlements/economy/#observability) by minting is measured from day one.
 
+The same rule holds for every ore, not only gold: a deposit dug out is gone for good, see
+[Iron dug out](/docs/server/settlements/settlement-simulation/#iron-dug-out).
+
 # Prior art
 
 The closed loop is taken almost directly from **Wurm Online**, which is the one MMO to have shipped a genuinely closed

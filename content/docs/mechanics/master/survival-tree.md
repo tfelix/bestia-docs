@@ -83,6 +83,9 @@ Each cast points to the nearest thing of each kind within the detection distance
 [herbs](/docs/mechanics/items-crafting/natural-resources/#herbs) grow, a forest, and a wild bestia. The marks show on
 the compass for 60 seconds, with a line in the chat. Nothing is put on the map.
 
+A deposit dug out to its last ore block no longer registers: the sense passes it over and points to the next one
+that still holds ore. Deposits never refill.
+
 Without accuracy a shown spot can be off by up to 40% of its distance. The accuracy takes that share away: at level 5
 a spot 1 km away is off by at most 200 m.
 
