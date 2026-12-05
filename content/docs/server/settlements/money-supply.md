@@ -205,16 +205,13 @@ A finite supply mined out of finite deposits has a terminal state. Once the last
 new coin can ever enter, and the economy becomes purely redistributive. At Genesis scale that is thirty thousand
 voxels, and three hundred players will get there.
 
-**This is an open question and the honest thing to do is say so.** The candidates, none yet chosen:
+**Decided: exhaustion is accepted.** It is an intended late-game condition, and a world where gold cannot be made any
+more is a world where gold is genuinely precious. No deposit refills, and the money supply stays the amount the
+generator put in the ground when the world was created: what is mined is mined, and what is not stays there.
+Recycling gold out of destroyed items, slow replenishment and new ground were considered and turned down.
 
-- **Recycling.** Gold recovered from destroyed items returns to the reserve, so the supply is finite but circulates
-  indefinitely. Closest to the rest of the design, since nothing is burned already.
-- **Slow replenishment.** Deposits refill far below the rate they are worked. Preserves scarcity, weakens the fiction.
-- **New ground.** The world grows, and new territory arrives with its own deposits.
-- **Accept it.** Exhaustion is an intended late-game condition, and a world where gold cannot be made any more is a
-  world where gold is genuinely precious.
-
-The choice has to be made before mining ships, because it is the one decision that becomes permanent in the data.
+The same rule holds for every ore, not only gold: a deposit dug out is gone for good, see
+[Iron dug out](/docs/server/settlements/settlement-simulation/#iron-dug-out).
 
 # Prior art
 

@@ -223,16 +223,29 @@ Catchments overlap, and the generator shares contested land out by a distance-fa
 weight must be reproduced, or burning a contested field hurts one village for free and the two
 settlements' books stop adding up.
 
-## Two traps
+## A trap
 
 **A regrown prop lingers in the divergence map** until somebody walks past its column, because
 eviction only runs on materialised columns. The damage sweep must therefore apply the regrowth
 deadline itself, read-only — and must *not* evict, which would make the economy a third writer of a
 map whose contract names exactly two.
 
-**Ore deposits cannot be exhausted and this will not be half-built.** Ore is voxels: no prop and no
-durable identity. Carved voxels are saved (`chunk_edit`), but nothing knows a deposit as a whole. The
-later mechanism is a mine-head prop at the deposit, which slots into the felled-prop channel unchanged.
+## Iron dug out
+
+Ore is voxels, with no prop to fell, so a deposit is known as a whole through a ledger instead
+(`OreDepositLedger`, table `ore_deposit`). Every carve that takes an ore voxel out whole adds one to
+the body it lies over, whoever made the carve and whether or not anybody was paid for it. The first
+time a body is touched, a background thread counts its ore voxels in the generated chunks, so caves
+and cellars that cut through it are allowed for. A body nobody digs into is never counted and costs
+nothing. Once its last voxel is gone it is exhausted for good: no deposit refills.
+
+The `smelting` trade, kept by the `smelter` business, works the iron within the 14 km resource range
+the way the farm works its fields: it has `land: IRON_ORE` and no material input. Its capacity is
+the share of that iron still in the ground, each deposit weighted by the catchment falloff. Unlike
+the other channels it has no ceiling, because dug-out ore never comes back. A mined-out town still
+gets ingots by trade, at its own price, so it ends up paying more for ingots and nails rather than
+going without. Bodies whose rock is corrupted yield aetherite rather than iron, so they never count.
+Marble, clay and obsidian are not tracked at all, because their block is ordinary rock as well.
 
 # Stability invariants
 
@@ -445,5 +458,5 @@ Two of these are live bugs in shipped code and must be fixed before any of this 
    account — so a city's worth of townsfolk would be written to the database and rehydrated at boot
    as ownerless mobs, growing every restart. A separate spawner, sharing the component set.
 5. **Fifteen of the thirty-one trades cannot produce anything** until their output item exists.
-6. **Ore deposits cannot be exhausted** — no prop and no identity; carved voxels are saved, a deposit is not.
+6. **Ore deposits are counted per body** — solved by the ledger in [Iron dug out](#iron-dug-out).
 7. **Monster loot is an unbounded item faucet**, and the economy is only as bounded as its faucets.

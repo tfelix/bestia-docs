@@ -213,14 +213,13 @@ will. So every row here is instrumented before anything is tuned.
 | **D7**  | Item saturation        | Crafted gear accumulates; player crafting stops paying             | Items per capita; decay rate against production       | Tune decay; weaken repair; loss on death                                        |
 | **D8**  | Elder monopoly         | A few veterans corner a good and set its price                     | Concentration of listings per item                    | Quality caps; push veterans toward differentiated goods                         |
 | **D9**  | Intervention backfires | A tax or sink produces the opposite of its intent                  | Everything above, recorded _before_ the change        | None — this is why the rest of the table exists                                 |
-| **D10** | Terminal exhaustion    | The world is mined out; no new coin can ever enter                 | Unmined gold as a share of supply                     | Unresolved — see [Money Supply](/docs/server/settlements/money-supply/#the-end-of-the-gold) |
+| **D10** | Terminal exhaustion    | The world is mined out; no new coin can ever enter                 | None: accepted as the end state                       | Accepted — see [Money Supply](/docs/server/settlements/money-supply/#the-end-of-the-gold) |
 
 {{< /table >}}
 
 Three of these deserve more weight than the others. **D1** is the failure that actually killed a shipped game. **D2** is
 new — it is created by closing the loop, and no game we borrowed from has it in this form, because none of them ration
-NPC income against a world-level pool. **D10** is not a bug at all but an unmade decision, and it has to be made before
-mining ships.
+NPC income against a world-level pool. **D10** is not a bug at all: it is accepted as the world's end state.
 
 # Observability
 

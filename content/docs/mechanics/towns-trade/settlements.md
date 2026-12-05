@@ -154,6 +154,7 @@ the map that you can walk to and damage.
 | ---------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------- |
 | Burn the fields in a town's catchment | Grain output falls; flour follows; bread gets scarce and dear                 | Rain, then regrowth                    |
 | Fell the woods around it           | Timber and charcoal dry up; the smiths lose their fuel                          | Regrows from the trees left standing, over three weeks or more |
+| Dig out the iron near a town      | Its smelter slows, then stops; ingots and nails are carted in and cost more     | Never: a mined-out deposit stays empty |
 | Burn down the mill                 | Grain no longer becomes flour at all, however much grain there is               | The town rebuilds it — when it can pay |
 | Kill the baker                     | The bakery shuts                                                                | An apprentice takes over in a few days |
 
@@ -165,7 +166,8 @@ the failure travel.
 
 **Almost none of it is permanent.** Scorched ground heals when it rains, and nobody can stop it raining.
 Woods regrow from the trees left standing, but a wood cut down to the last tree stays gone (see
-[Felling Trees](/docs/mechanics/items-crafting/natural-resources/#felling-trees)). A destroyed building is rebuilt out of the settlement's own treasury, which means a
+[Felling Trees](/docs/mechanics/items-crafting/natural-resources/#felling-trees)). Ore never comes back: every deposit holds a fixed amount, and a town whose iron is dug out
+buys its ingots in for good. A destroyed building is rebuilt out of the settlement's own treasury, which means a
 rich city puts its mill back up in a day and a poor hamlet takes a season — and a hamlet whose
 treasury you keep draining stays a ruin for as long as you keep at it.
 
@@ -218,7 +220,3 @@ Honest about what this does not do, at least at first:
   [honor](/docs/mechanics/society/pvp/#negative-honor), heavily.
 - **There are no interiors.** Buildings have doors and no insides. Townsfolk go in and out of them;
   you cannot follow.
-- **Ore deposits cannot be exhausted yet.** Fields and forests can. Mines are still a fixture of
-  the landscape rather than a thing you can use up — which also means the gold that backs the
-  world's [money supply](/docs/server/settlements/money-supply/) is not minable yet either. Both change
-  together or neither does.
