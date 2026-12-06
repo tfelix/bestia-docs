@@ -81,7 +81,7 @@ Each Order has one verb for a [rift](/docs/mechanics/world/world-events/#rifts).
 - Seal and Kindle fail while the stasis holds.
 - The stasis lasts **8 real hours** and can be renewed.
 - A rival's Dispel can lift it.
-- A rift that was ever tempered dissolves quietly at its end, also when its stasis ran out before. It does not spill, and Chaos gets no collapse bonus for it.
+- A rift that was ever tempered dissolves quietly at its end, also when its stasis ran out before. It brings no storm: its mana flows back thinly over all the land it drew from, not into the dense spill around a collapse. Chaos gets no collapse bonus for it.
 
 The Temper itself is a deed of the Master who cast it. Every further real hour the stasis holds is a deed of the whole Order, worth double when another Order did deeds in the same province that week.
 
