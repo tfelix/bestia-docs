@@ -86,7 +86,7 @@ began. So everything players do with it counts for weeks.
 
 - **Mana Harvesters.** They turn the mana around them into crystals. The more mana, the more crystals. See
   [Mana Harvester](/docs/mechanics/master/craftsman-tree/#skill-mana-harvester).
-- **Wards.** An [Eternity](/docs/mechanics/society/factions/#the-order-of-eternity) ward soaks up mana into its charge. A full ward must be emptied into crystals, or it breaks
+- **Wards.** An [Eternity ward](/docs/mechanics/society/factions/#wards) soaks up mana into its charge. A full ward must be emptied into crystals, or it breaks
   and spills.
 - **Seal rituals.** They bind mana into a **seal stone**.
 - **Crafting.** A crystal used in a recipe takes its mana out of the world for good.
@@ -108,8 +108,8 @@ and either gets sealed or bursts.
 
 ```mermaid
 graph LR
-    Knot["Knot<br/>2.5 - 4.5 Bestia days"] --> Opening
-    Knot -->|"drained below 0.6"| Gone["Dissolves"]
+    Seed["Rift seed<br/>2.5 - 4.5 Bestia days"] --> Opening
+    Seed -->|"drained below 0.6"| Gone["Dissolves"]
     Opening --> Open["Open, stages 1 - 5"]
     Open --> Anchor["Anchor boss<br/>stage 3"]
     Anchor -->|"killed"| Window["Seal window<br/>30 min"]
@@ -118,8 +118,8 @@ graph LR
     Open -->|"full or 1 day"| Collapse["Collapse<br/>spill"]
 ```
 
-1. **Knot.** Where the mana stays at Event level for a while, a knot forms. It slowly pulls the mana around it into
-   itself. Close to it the omens fade: an eerie calm in the middle of an uneasy land. A knot lasts 2.5 to 4.5 Bestia
+1. **Rift seed.** Where the mana stays at Event level for a while, a rift seed forms. It slowly pulls the mana around it into
+   itself. Close to it the omens fade: an eerie calm in the middle of an uneasy land. A rift seed lasts 2.5 to 4.5 Bestia
    days. If players drain the area below 0.6 in that time, it dissolves, and the rift never comes.
 2. **Opening.** A gate tears open, the sky above it changes colour and a sound carries far. A public call goes out
    to the towns nearby.
@@ -138,7 +138,7 @@ graph LR
    rises again at the next stage.
 
 **Collapse.** A rift that is full, or that stays open for about a real day, collapses. All its mana spills out in a
-few hundred metres, which can start mana storms or a Mana Burn, and sometimes a new knot forms nearby. The ground
+few hundred metres, which can start mana storms or a Mana Burn, and sometimes a new rift seed forms nearby. The ground
 where the gate stood always keeps a scar. Still planned: a last burst of bestia. Two rifts that pull from the same land merge into one. In a world
 whose doomsday is [The Void Tear](/docs/mechanics/world/doomsday/#the-void-tear), this is how it begins.
 
@@ -161,6 +161,10 @@ The same rift means something different to each Order:
 Each of these is a deed for the Order and moves its influence in the province, see
 [Seal, Kindle and Temper](/docs/mechanics/society/factions/#seal-kindle-and-temper). Kindle, Temper and the deeds wait
 for the factions. Today anyone can seal a rift.
+
+The Orders' highest ranks meet one step earlier, at the rift seed: Chaos can tear it open at once, Eternity can seal
+it before it opens, and the Circle can stop its clock. See
+[At the Rift Seed](/docs/mechanics/society/factions/#at-the-rift-seed).
 
 # Other World Events
 

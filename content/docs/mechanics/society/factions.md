@@ -87,6 +87,36 @@ The Temper itself is a deed of the Master who cast it. Every further real hour t
 
 **Eternity holds the window.** **Bulwark**, an Eternity rank skill cast at the gate, keeps an open seal window open `15` real minutes longer, once per window.
 
+# At the Rift Seed
+
+Before a rift opens, it is a [rift seed](/docs/mechanics/world/world-events/#rifts): a spot that gathers mana for a few Bestia days, wrapped in an eerie calm. The rank-5 skills of the three Orders meet there, one step before the gate. Each is cast within `60` m of a rift seed, with the charge of a [ritual](/docs/mechanics/combat/spell-potency/#rituals).
+
+**Chaos quickens.** **Quicken the Seed** tears the rift open at once. It starts at stage 1 with the mana the seed gathered so far: a smaller rift, but one that comes before anybody is ready for it.
+
+**Eternity seals.** **Seal the Seed** ends the seed before it opens. Its gathered mana goes into a seal stone, as if a grown rift had been sealed. The stone is a store like any other: Chaos can [Unbind](#order-rank) it later.
+
+**The Circle holds.** **Hold the Seed** stops the seed's clock for **8 real hours** and can be renewed:
+
+- The seed neither opens nor pulls more mana while the hold lasts.
+- Quicken and Seal fail while it holds.
+- A rival's Dispel can lift it.
+- When the hold ends, the seed goes on where it stopped.
+
+A rift seed is hard to find. Chaos sees them with Scent the Wound, Eternity with Vigil, and the Circle's Measure tells when one lies within `300` m.
+
+# Wards
+
+**Raise a Ward** is Eternity's rank-1 skill. It is how the Order holds the land before a rift ever gathers. The Master sets a **ward stone** on the ground:
+
+- The ward soaks the mana within `300` m into its charge, slowly over a few Bestia days. It never draws a spot below Stirring (`0.35`).
+- It is **full** when it holds as much mana as lowering its whole circle by `0.10` would give.
+- A Master keeps one ward at a time. No ward stands within `300` m of another ward or inside a rift's pull.
+- Any Eternity member can **empty** a full ward at its stone. The charge comes out as mana crystals, and the ward starts over.
+- A ward left full for one Bestia day breaks and spills its charge on the spot.
+- Unbind breaks a ward as it breaks a seal stone.
+
+A ward only holds mana it drew from the land itself. Nobody can feed it crystals to farm the deed for emptying it.
+
 # Deeds
 
 Every Order keeps one **ledger of deeds**. A deed is an act that serves the Order's conviction. The [Covenant](#the-covenant), [influence](#sphere-of-influence), [war zones](#war-zones) and [rank](#order-rank) all read from this ledger.
@@ -100,11 +130,15 @@ A deed counts in three places at once:
 | Deed              | Order    | Points | When it counts                                                                       |
 | ----------------- | -------- | :----: | ------------------------------------------------------------------------------------ |
 | Rift sealed       | Eternity |   10   | A Dispel seals a rift in its seal window                                             |
-| Seal stone raised | Eternity |   5    | A sealed rift leaves its seal stone                                                  |
+| Seal stone raised | Eternity |   5    | A sealed rift or rift seed leaves its seal stone                                     |
+| Seed sealed       | Eternity |   10   | Seal the Seed ends a rift seed                                                       |
+| Ward emptied      | Eternity |   3    | A member empties a full ward                                                         |
 | Rift kindled      | Chaos    |   4    | A Kindle feeds a rift                                                                |
 | Kindled collapse  | Chaos    |   10   | A rift that was kindled collapses. It counts for the Order, not for one Master       |
-| Store broken      | Chaos    |   5    | Unbind breaks a seal stone                                                           |
+| Seed quickened    | Chaos    |   6    | Quicken the Seed tears a rift open                                                   |
+| Store broken      | Chaos    |   5    | Unbind breaks a seal stone or a ward                                                 |
 | Rift tempered     | Circle   |   3    | The Temper, and every further hour it holds; double where rivals did deeds that week |
+| Seed held         | Circle   |   3    | Hold the Seed, and every further hour it holds; double as for Rift tempered          |
 | Temple rite       | all      |   8    | A rite at the Order's temple moves the province's mana the Order's way               |
 | Temple built      | all      |   50   | A temple of the Order is finished                                                    |
 | Temple razed      | all      |   60   | A member strikes the last blow on a rival Order's temple                             |
@@ -112,9 +146,9 @@ A deed counts in three places at once:
 | Citadel standing  | all      |   60   | Once a week, while the Order's citadel stands                                        |
 | Rival slain       | all      |   —    | A member of an opposing Order is killed in a war zone; capped per victim per day     |
 
-The points are server settings. The Circle has no deeds for sealing or kindling: it scores with Temper and its temple rite.
+The points are server settings. The Circle has no deeds for sealing or kindling: it scores with Temper, Hold the Seed and its temple rite.
 
-A rival kill is not counted as a deed yet. Only ground [crystals](/docs/mechanics/world/mana/) are another kind of mana store, and anyone could drop and burn them to farm the deed, so Unbind breaks seal stones only.
+A rival kill is not counted as a deed yet. Ground [crystals](/docs/mechanics/world/mana/) are another kind of mana store, and anyone could drop and burn them to farm the deed, so Unbind breaks only seal stones and wards. Both hold mana taken from the land, never mana a player put in.
 
 # Sphere of Influence
 
@@ -198,11 +232,11 @@ The priest also takes the pilgrimage step of the [Novitiate](#the-novitiate): a 
 
 The **Quartermaster** sells to members, at fixed prices. Buying never changes the price, and the Quartermaster buys nothing back.
 
-| Item               | Price | Use                                                        |
-| ------------------ | ----: | ---------------------------------------------------------- |
-| Rift Salt          |   400 | Used up by Kindle and Temper                               |
-| Sigil Shard        | 1,500 | Used up by Unbind and Bulwark                              |
-| Seer's Candle      |   150 | Used up by Read the Flux, Vigil, World Gauge and True Hour |
+| Item               | Price | Use                                                         |
+| ------------------ | ----: | ----------------------------------------------------------- |
+| Rift Salt          |   400 | Used up by Kindle, Temper and Raise a Ward                  |
+| Sigil Shard        | 1,500 | Used up by Unbind, Bulwark and the rank-5 skills            |
+| Seer's Candle      |   150 | Used up by Read the Flux, Vigil, World Gauge and True Hour  |
 | Temple Road Scroll | 2,000 | Recalls the reader to the nearest temple of their Order    |
 
 **Temple guards** are hired at the priest for `20,000` coins each and stay until they are killed. A temple keeps at most `2 + fortification level ÷ 2` guards, twice that at the citadel. A guard's level is `50 + 3 × fortification level`. Guards attack whoever harms the temple, its people or a member near it, the wild that comes close, and every member of an opposing Order inside an open war zone around the temple.
@@ -430,29 +464,33 @@ The rank is **permanent**. It stays from world to world. It drops back to zero w
 
 Each rank unlocks **rank skills**. They come on top of the [Master skill trees](/docs/mechanics/master/basics/#skill-trees) and cost no skill points. No spell, class or craft is locked behind an Order. What the Orders give is rituals, temple services, buffs and their own knowledge.
 
-| Skill           | Order    | Rank | Where             | Effect                                                                                 |
-| --------------- | -------- | :--: | ----------------- | -------------------------------------------------------------------------------------- |
-| Read the Flux   | all      |  1   | temple, citadel   | Shows the exact mana at the temple                                                     |
-| Temple Road     | all      |  2   | anywhere          | Recalls you to the nearest temple of your Order. Cooldown 60 minutes                   |
-| Rally           | all      |  3   | anywhere          | Marks your spot on every member's map for one hour, until another member rallies       |
-| World Gauge     | all      |  4   | citadel           | Shows `T` and all three Covenant bars                                                  |
-| Kindle          | Chaos    |  1   | rift gate, ritual | Feeds a rift, see [Seal, Kindle and Temper](#seal-kindle-and-temper)                   |
-| Flux Rite       | Chaos    |  2   | temple, ritual    | Raises the mana within `1.5 km` of the temple                                          |
-| Scent the Wound | Chaos    |  3   | anywhere          | Shows every seal stone and rift knot in the province for two minutes                   |
-| Unbind          | Chaos    |  4   | anywhere          | Breaks the seal stone it is aimed at. The stone spills its mana                        |
-| Quiet Rite      | Eternity |  2   | temple, ritual    | Lowers the mana within `1.5 km` of the temple                                          |
-| Vigil           | Eternity |  3   | temple            | Shows the open rifts of the province for two minutes, and how often each was kindled   |
-| Bulwark         | Eternity |  4   | rift gate         | Keeps the seal window open `15` minutes longer, once per window                        |
-| Temper          | Circle   |  1   | rift gate, ritual | Puts a rift into stasis                                                                |
-| Measure         | Circle   |  2   | anywhere          | Reads the exact mana on the spot                                                       |
-| Counterweight   | Circle   |  3   | temple, ritual    | Moves the mana within `1.5 km` of the temple toward the band, `45%` to `55%`           |
-| True Hour       | Circle   |  4   | anywhere          | The World Gauge away from the citadel                                                  |
+| Skill            | Order    | Rank | Where             | Effect                                                                                           |
+| ---------------- | -------- | :--: | ----------------- | ------------------------------------------------------------------------------------------------ |
+| Read the Flux    | all      |  1   | temple, citadel   | Shows the exact mana at the temple                                                               |
+| Temple Road      | all      |  2   | anywhere          | Recalls you to the nearest temple of your Order. Cooldown 60 minutes                             |
+| Rally            | all      |  3   | anywhere          | Marks your spot on every member's map for one hour, until another member rallies                 |
+| World Gauge      | all      |  4   | citadel           | Shows `T` and all three Covenant bars                                                            |
+| Kindle           | Chaos    |  1   | rift gate, ritual | Feeds a rift, see [Seal, Kindle and Temper](#seal-kindle-and-temper)                             |
+| Flux Rite        | Chaos    |  2   | temple, ritual    | Raises the mana within `1.5 km` of the temple                                                    |
+| Scent the Wound  | Chaos    |  3   | anywhere          | Shows every seal stone and rift seed in the province for two minutes                             |
+| Unbind           | Chaos    |  4   | anywhere          | Breaks the seal stone or ward it is aimed at. It spills its mana                                 |
+| Quicken the Seed | Chaos    |  5   | rift seed, ritual | Tears the rift open now, see [At the Rift Seed](#at-the-rift-seed)                               |
+| Raise a Ward     | Eternity |  1   | anywhere          | Sets a ward stone that soaks up the mana around it, see [Wards](#wards)                          |
+| Quiet Rite       | Eternity |  2   | temple, ritual    | Lowers the mana within `1.5 km` of the temple                                                    |
+| Vigil            | Eternity |  3   | temple            | Shows the open rifts and rift seeds of the province for two minutes, and how often each rift was kindled |
+| Bulwark          | Eternity |  4   | rift gate         | Keeps the seal window open `15` minutes longer, once per window                                  |
+| Seal the Seed    | Eternity |  5   | rift seed, ritual | Ends a rift seed in a seal stone                                                                 |
+| Temper           | Circle   |  1   | rift gate, ritual | Puts a rift into stasis                                                                          |
+| Measure          | Circle   |  2   | anywhere          | Reads the exact mana on the spot, and tells whether a rift seed lies within `300` m              |
+| Counterweight    | Circle   |  3   | temple, ritual    | Moves the mana within `1.5 km` of the temple toward the band, `45%` to `55%`                     |
+| True Hour        | Circle   |  4   | anywhere          | The World Gauge away from the citadel                                                            |
+| Hold the Seed    | Circle   |  5   | rift seed, ritual | Stops a rift seed's clock for 8 real hours                                                       |
 
-Some rank skills use up a reagent from the [Quartermaster](#the-temples-people): Kindle and Temper a Rift Salt, Unbind and Bulwark a Sigil Shard, and Read the Flux, Vigil, World Gauge and True Hour a Seer's Candle.
+Some rank skills use up a reagent from the [Quartermaster](#the-temples-people): Kindle, Temper and Raise a Ward a Rift Salt; Unbind, Bulwark and the three rank-5 skills a Sigil Shard; and Read the Flux, Vigil, World Gauge and True Hour a Seer's Candle.
 
-Eternity has no rank-1 verb of its own: sealing is the ritual Dispel, open to everybody. "At a temple" means within `20` m of a temple of your own Order.
+Every Order gets its own verb at rank 1: Chaos kindles, the Circle tempers and Eternity raises wards. Sealing a rift stays the ritual Dispel, open to everybody. "At a temple" means within `20` m of a temple of your own Order.
 
-The rank-4 skills need the Order's [citadel](#the-citadel) standing. While it stands in ruins, nobody of the Order can cast them.
+The rank-4 and rank-5 skills need the Order's [citadel](#the-citadel) standing. While it stands in ruins, nobody of the Order can cast them.
 
 The skills are also on the [Attack List](/docs/mechanics/combat/attack-database/).
 
@@ -506,3 +544,4 @@ Some of what an Order achieves should outlast the world it achieved it in, perma
 - Envoys stand in every larger town. Whether a town's [patron god](/docs/mechanics/world/pantheon/) should decide which Envoys stand there is open.
 - A rift that was ever tempered dissolves at its end, also after its stasis ran out. That takes Chaos's collapse bonus away from it. It may be enough that only a rift in stasis at its end dissolves.
 - The rank thresholds, the temple distances, the deed points and the material lists are first guesses.
+- A ward's size and how much it holds are first guesses too. A ring of wards could keep a whole province below the Event step, and so stop its rifts before they gather. That may be exactly Eternity's job, or it may be too strong.

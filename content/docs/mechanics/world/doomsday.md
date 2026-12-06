@@ -370,7 +370,7 @@ everyday mechanic. How a single rift forms, grows, is sealed or collapses is des
 
 The Void Tear begins at the strongest Wound of the world:
 
-- **Omens.** Rift knots form more often around the Wound, and Observation feels them from far away.
+- **Omens.** Rift seeds form more often around the Wound, and Observation feels them from far away.
 - **Onset.** A permanent **Tear** opens at the Wound. It pours mana into the land around it and seeds new rifts in a
   ring that grows with the stage. Every rift that merges into the Tear makes it stronger. The waves of its rifts march
   on the nearest towns.

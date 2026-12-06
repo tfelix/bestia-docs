@@ -82,7 +82,7 @@ it. It finds creatures only: a [Spell Binding](#skill-spell-binding) stays hidde
     type="Active" manaCost="20" castTime="5s" cooldown="60s" range="0" target="Observation Outpost"
     description="The Scholar's ear to the ground - a sense for the direction and distance of world-changing events long before word of them travels." >}}
 
-Senses what is about to happen in the land around an outpost: a rift knot gathering, an alpha growing, an old seal
+Senses what is about to happen in the land around an outpost: a rift seed gathering, an alpha growing, an old seal
 cracking, raiders massing. It reads **events**, not things: a [Resource Sense](/docs/mechanics/master/survival-tree/#skill-resource-sense) finds the ore vein, a [Scry](#skill-scry) looks at a
 place you are not standing in, and [Weather Sense](/docs/mechanics/master/survival-tree/#skill-weather-sense) reads the
 mana where you stand. Observation is the only one that notices something is about to happen. See
