@@ -75,6 +75,17 @@ Every cache has one **top slot**. It holds a piece of random-stat gear of the ca
 **25%**. The [Excavation](/docs/mechanics/master/survival-tree/#skill-excavation) skill adds 5% per level, so a
 Lv. 3 excavator gets the top item 40% of the time.
 
+The tier sets the item level of the piece, and the top of that band caps what it rolls:
+
+| Tier     | Item level |
+| -------- | ---------: |
+| Poor     |     1 - 10 |
+| Modest   |    11 - 25 |
+| Rich     |    26 - 45 |
+| Splendid |    46 - 70 |
+
+Tools, bound gear and novice gear never lie in a cache.
+
 A cache with a relic always gives the relic. Its top slot is an extra roll on top.
 
 ## Coins

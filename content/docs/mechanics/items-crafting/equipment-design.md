@@ -6,7 +6,9 @@ description: How equipment is designed and balanced, and the catalogue of every 
 
 This page is the rulebook for designing gear: which numbers a new weapon or piece of armor gets, which level a
 player needs to wear it, and how it fits the crafting game. The [catalogue](#catalogue) at the end lists every
-piece of gear designed by these rules. The catalogue in `items.yml` (ids 500 and up) is generated from it.
+piece of gear designed by these rules. The catalogue in `items.yml` (ids 266 to 611) was generated once from it;
+since then `items.yml` is the source, and a new piece is written there by hand, see
+[Designing a New Weapon](#designing-a-new-weapon).
 
 How a forged copy rolls its stats, and how stats turn into an item level, is on the [Forging](/docs/mechanics/items-crafting/crafting/#forging-and-random-stats)
 page. This page only says what a designer puts into an item's template.
@@ -239,6 +241,15 @@ Every piece of the catalogue has one recipe, generated from `items.yml` by `./gr
   for a whip or a sling. Without it a sword, a mace and a hammer of one metal would be the same point.
 - A **signature** for what the name promises: a poison dagger takes deathcap, an ember staff an ember core, a sapphire
   pendant a cut sapphire. Plain pieces take a quiet extra, which is what tells them apart.
+- A **mana crystal** for a staff, a wand, a tome, or a piece whose name promises magic (rune, ley, arcane, ...) above
+  item level 20: blue up to 40, yellow up to 60, red up to 80 and blackstar above. Below level 20, mana dust or
+  essence carries the promise instead.
+
+So the generator reads a piece's **name**, its weapon type and its `material`. A name that says "bronze", "ember" or
+"rune" changes the recipe; pick it knowing that.
+
+Every EQUIP item from id 266 on gets a recipe, a new one appended at the end of `items.yml` included. A recipe keeps
+its id when the file is generated again, and a new piece takes the next id after every recipe there is.
 
 Weapons, bows, crossbows and tomes included, are **Forge Weapon**. Armour, cloth included, and accessories and
 lanterns are **Forge Armor**. The rank is the item level divided by ten, rounded up, at most 10. Metal is worked at a
@@ -292,6 +303,105 @@ no immunity to debuffs keeps it off, and it is not resisted.
 | Veinsplitter | +15% attack | 2%: the axe loses 5 durability |
 | Ring of the Hollow King | 2% of damage dealt comes back as HP | 1%: lose a tenth of the current mana |
 | Onyx Ring | +2 CRIT | 1%: blinded for 2 s |
+
+# Designing a New Weapon
+
+A new weapon takes two steps: work out its numbers from the rules above, then write it into the game and run the
+generators. Armor works the same way, with the armor curve in place of the weapon curve.
+
+## The Numbers
+
+The example is a weapon that is not in the game: a **Wayfinder's Sabre**, a one-handed sword for the Prospector.
+
+| Step | Rule | Example |
+| --- | --- | --- |
+| 1. Type and owner | The [profession table](#equipment-per-profession) says who may hold the type. The type also sets the [size modifiers](/docs/mechanics/combat/statusvalues/#size). | Sword, one-handed. Prospectors hold swords. |
+| 2. Item level | Pick the level with fixed stats, before rolls. It sets the [rarity](#item-level-and-base-level). Look at the type's catalogue table for a gap. | 44, Superior. The swords jump from 40 to 48. |
+| 3. Fixed stats | What the owner's profession leans on. A plain piece has none. Keep them clearly under a third of the item level in points. | DEX 2, HIT 3: 5 points. |
+| 4. Base level | `base = √(itemLevel² − (3 · points)²)`, rounded. Check it backwards with the [calculator](/docs/mechanics/items-crafting/crafting/#item-level-calculator). | √(44² − 15²) = 41.4, so 41. |
+| 5. ATK / MATK | The [weapon curve](#weapons) at the item level. A hybrid splits the total. | 2 · 44 + 8 = 96 |
+| 6. Min level | The [guideline](#min-level): about half up to item level 80. Never 41 to 59. | 22 |
+| 7. Weight, durability | `typeWeight · (1 + i/200)` and `100 + 3 · i`, see [Weight and Durability](#weight-and-durability). | 146 and 232 |
+| 8. Rolls | The [Sockets and Rolls](#sockets-and-rolls) tables, by item kind and level. Not a choice per item. | Offense, Attribute 40%; sockets 20%, 5% |
+| 9. Range | Only for a ranged weapon: `attack-range` in tiles and the `ammo-type` it fires. | — |
+
+A drawback such as `AGI: -2` is allowed. It lowers the points, so the base level rises to keep the item level.
+
+## Putting It in the Game
+
+**Server data.** Append the item at the end of `zone-server/src/main/resources/items.yml`, with the next id (the
+last id in the file plus one). Never fill a gap or hold ids back, see the game repo's `CLAUDE.md`.
+
+```yaml
+  - id: 823 # the last id in the file + 1
+    item-db-name: wayfinders_sabre
+    base-level: 41
+    min-level: 22
+    weight: 146
+    type: EQUIP
+    material: METAL
+    equip-slot: RIGHT_HAND
+    weapon-type: SWORD
+    max-durability: 232
+    attack: 96
+    stats:
+      DEX: 2
+      HIT: 3
+    random-stats:
+      affixes:
+        - pool: OFFENSE
+        - pool: ATTRIBUTE
+          chance: 40
+      sockets: [20, 5]
+    description: |
+      What it looks like, in one sentence.
+
+      What it is for.
+```
+
+| Key | Note |
+| --- | --- |
+| `item-db-name` | Words joined by `_`. The recipe generator reads them, see [How a Piece is Made](#how-a-piece-is-made). |
+| `min-level` | Required on every EQUIP item, and refused on anything else. |
+| `material` | Required. It picks the main material ladder of the recipe, and whether a forge or a workbench makes it. |
+| `two-handed` | Set `true` for a two-handed type. Equipping reads this flag, not the weapon type. |
+| `ammo-type`, `attack-range` | Bows, crossbows and slings only. |
+| `element` | Read only on ammunition. A weapon that strikes as an element needs a script, as the Wyrmbone Greatsword has. |
+| `script`, `effect`, `drawback` | Only for a [special effect](#special-effects). The script is a Kotlin class that extends `StatBonusEquipmentScript` and calls `super.apply`; `effect` and `drawback` are the text on the item card. A script name with no class refuses the boot. |
+| `random-stats` | Only on EQUIP items that do not stack. Leave it out and every copy is the same. |
+
+**Generators.** Run these in the game repo, in this order:
+
+1. `./gradlew :zone-server:syncItemDb` creates the client's `<id>_<name>.tres` stub and puts the `description` into
+   `items.csv`. The name row (`WAYFINDERS_SABRE`) gets a placeholder: write the display name there by hand.
+2. `./gradlew :zone-server:genGearRecipes` writes the piece's recipe into `gear_recipes.yml`. Never edit that file by
+   hand. Read the line it prints: the pieces closest to a neighbour come first.
+3. `./gradlew :zone-server:test`. `GearRecipesTest` fails if the recipes are stale or two blueprints sit too close.
+   `ItemStatImportTest` counts the catalogue (337 pieces today) and checks every min level: raise the count by one.
+
+**Client art.** Optional, and the item works without it: an icon next to the `.tres` as `<id>_<name>.png`, a large
+illustration in `Game/Item/Art/`, and an `item_visual` scene for the ground model. Assign them in the Godot
+inspector.
+
+**Docs.** Add a row to the type's table in the [catalogue](#catalogue), run `tools/sync_items.py` in this repo for
+the [Item Database](/docs/mechanics/items-crafting/item-database/), and run `./gradlew :zone-server:craftGraph
+-PdocsDir=<docs>/content/docs/mechanics/items-crafting -PdocsDataDir=<docs>/data` in the game repo for the recipe
+tables.
+
+## What Else Rolls the Template
+
+The forge is not the only place a copy is made. A template with `random-stats` is also rolled by:
+
+- a bestia that has the item in its loot table, capped at the bestia's level;
+- the top slot of a [treasure cache](/docs/mechanics/world/treasure-caches/#the-top-item), which picks from the items
+  with `random-stats` whose item level fits the cache's tier;
+- a [sunken strongbox](/docs/mechanics/items-crafting/fishing/#sunken-strongboxes), which picks from gear whose item
+  level fits the water.
+
+Both go by the item level with fixed stats, not the base level, and both leave out tools, bound and novice gear.
+
+So giving an item `random-stats` puts it into the treasure and strongbox pools as well. The caps are on the
+[Forging](/docs/mechanics/items-crafting/crafting/#other-sources) page.
 
 # Not Built Yet
 
