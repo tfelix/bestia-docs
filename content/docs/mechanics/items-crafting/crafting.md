@@ -397,9 +397,10 @@ The item data (`items.yml` on the server) describes what a copy may roll. An ite
 fixed stats. An item without any stats is fine too.
 
 ```yaml
-- id: 19
+- id: 18
   item-db-name: iron_sword
   base-level: 20
+  min-level: 10
   stats:
     STR: 4
     DEX: 1
@@ -460,6 +461,7 @@ cost the same, and a derived stat costs what the attribute behind it would cost:
 | HP, mana and stamina recovery  | +5%        | Recovery grows with VIT ÷ 5.                                               |
 | Resistance against one element | +3%        | It only helps against one of ten elements.                                 |
 | Cast time                      | −1%        | No attribute gives it. A cast never gets shorter than a fifth of its time. |
+| Stun chance on a hit           | +1%        | Only as a fixed stat: no pool rolls it.                                    |
 
 Sockets are worth points too. **One socket is 5 points**, about what a typical essence brings.
 
@@ -568,11 +570,26 @@ has 13 points. The socket (10%) does not open. The attribute slot rolls STR with
 gives +3 STR. The offense slot (30%) does not roll. The copy has its fixed `+4 STR +1 DEX` and a rolled `+3 STR`.
 That is 8 points, and its item level is 31.
 
-### Loot
+### Gloria
 
-Equipment that drops from a bestia rolls the same way, with the bestia's level as the cap: a level 70 boss drops a
-better copy than a level 40 one. The roll is made when the bestia dies and lies on the ground with the item, so
-whoever picks it up gets that copy.
+Under [Gloria](/docs/mechanics/master/scholar-tree/#skill-gloria), every slot and every socket gets 15 percentage points
+more chance to roll, for each craft started within its 90 seconds. The cap stays the same: Gloria makes more stats
+roll, not bigger ones.
+
+### Other Sources
+
+Every other copy with random stats rolls the same template in the same way. Only the cap differs:
+
+| Source                                                                   | Cap                                                                  |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Bestia loot                                                              | The bestia's level                                                   |
+| [Treasure cache](/docs/mechanics/world/treasure-caches/#the-top-item) top slot | The top of the tier's item level band: poor 10, modest 25, rich 45, splendid 70 |
+| [Sunken strongbox](/docs/mechanics/items-crafting/fishing/#sunken-strongboxes) | The top of the box's level range, at most 80                    |
+| [Relic](/docs/mechanics/world/treasure-caches/#relics)                   | 45, plus 10 for every event in its history, at most 75, less what its fixed stats already use |
+
+Equipment that drops from a bestia rolls when the bestia dies, and the roll lies on the ground with the item, so
+whoever picks it up gets that copy: a level 70 boss drops a better copy than a level 40 one. A strongbox is rolled
+when it comes up and keeps its copy sealed inside.
 
 ## Sockets and Essences
 
