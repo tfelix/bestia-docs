@@ -34,6 +34,9 @@
             <span class="badge text-bg-success">In game</span>
             {{- end }}
           </p>
+          {{- with .flavor }}
+          <p class="card-text small fst-italic mb-1">{{ . | strings.TrimSpace }}</p>
+          {{- end }}
           <div class="card-text small">
             {{ .description | strings.TrimSpace | markdownify }}
           </div>
