@@ -157,8 +157,13 @@ def skill_rows():
     return [row for _, row in exported_attacks()]
 
 
+# A number and its unit (`1,5 s`, `30 %`) must not be split over two lines in the narrow skill pane.
+UNIT_SPACE = re.compile(r"(\d) (%|min|s|m|h)(?!\w)")
+
+
 def with_flavor(flavor, technical_text):
     """The shape of every skill description: the flavor in italics, a blank line, the technical section."""
+    technical_text = UNIT_SPACE.sub("\\1\u00a0\\2", technical_text or "")
     if not flavor:
         return technical_text
     if not technical_text:
