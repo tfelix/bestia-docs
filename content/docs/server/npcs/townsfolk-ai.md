@@ -64,6 +64,7 @@ Calibrated against the existing creature goal scale, so the two domains could co
 | Sleep         | 90   | Tired, or it is the resting phase                    |
 | Eat           | 85   | Hunger over threshold                                |
 | Restock shop  | 82   | It is my shop, the shelves are thin, and I am on shift |
+| Celebrate     | 80   | The town keeps a feast, 10:00 to 22:00, not yet done today, the feast spot known |
 | Work shift    | 70   | On shift, not yet done today, workplace known        |
 | Socialise     | 45   | Dusk, not yet done today, an inn is known            |
 | Go home       | 40   | Off shift and away from home                         |
@@ -79,6 +80,10 @@ NPC's urge to shop, so nobody buys bread at eleven at night. At noon work beats 
 Eating becomes *eligible* well before it becomes *preferable*, which reads as getting peckish,
 carrying on, and eventually giving up and going for lunch — emergent from two numbers rather than
 authored as a lunch break.
+
+Celebrate sits above the work shift, so a feast empties the workshops, and below eating and sleep, so nobody starves
+or stays up for it. `SettlementSense` writes the feast spot: six metres in front of the temple door for the god's
+feast, the town square for the town's own week. The townsperson walks there and stands among the crowd until 22:00.
 
 Loiter is not decoration. Without a floor goal, an NPC between activities selects nothing, has its
 plan cleared, and freezes.
