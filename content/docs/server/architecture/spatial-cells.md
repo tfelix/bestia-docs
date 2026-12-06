@@ -1,7 +1,7 @@
 ---
 weight: 190
 title: Spatial Cells
-aliases: ["/docs/server/architecture/spatial-cells/"]
+aliases: ["/docs/server/spatial-cells/"]
 description: How one world could run on several zone-server nodes - the coordinate partition, who owns an entity, the gateway role, ghost entities, routing by account, and the handoff. Design only; none of it is built.
 ---
 

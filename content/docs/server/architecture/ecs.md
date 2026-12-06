@@ -1,7 +1,7 @@
 ---
 weight: 140
 title: Entity Component System
-aliases: ["/docs/server/architecture/ecs/"]
+aliases: ["/docs/server/ecs/"]
 description: The hand-rolled ECS that runs the game loop — World, component stores, the parallel-wave scheduler, and how component changes reach clients.
 ---
 

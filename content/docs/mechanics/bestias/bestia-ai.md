@@ -1,7 +1,7 @@
 ---
 weight: 305
 title: Bestia AI
-aliases: ["/docs/mechanics/bestias/bestia-ai/"]
+aliases: ["/docs/mechanics/bestias/bestia-orders/"]
 description: "How you tell your Bestias what to do while you are away: a job, the places it needs, how careful they are and how they look after themselves."
 ---
 

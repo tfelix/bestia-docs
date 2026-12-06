@@ -1,7 +1,7 @@
 ---
 weight: 130
 title: Threads and the Tick
-aliases: ["/docs/server/architecture/threading/"]
+aliases: ["/docs/server/threading/"]
 description: Which thread in zone-server does what — the tick thread that owns the World, the per-account inbox with its two lanes, leases, the outbox and the DB executor — and how a message travels from the socket to the client and the database.
 ---
 

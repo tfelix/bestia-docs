@@ -1,7 +1,7 @@
 ---
 weight: 460
 title: Chat Commands
-aliases: ["/docs/server/gameplay/chat-commands/"]
+aliases: ["/docs/server/chat-commands/"]
 description: "Every command a player or GM can type into the chat box: the client's own prefixes, the player commands, and the GM commands with the authority each one needs."
 ---
 

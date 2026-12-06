@@ -1,6 +1,6 @@
 ---
 title: Bestia Database
-aliases: ["/docs/mechanics/bestias/bestia-database/"]
+aliases: ["/docs/mechanics/bestias/bestia-list/"]
 weight: 9050
 description: Every bestia species of the world, from the field rat at the edge of town to the Behemoth.
 ---

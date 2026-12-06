@@ -1,7 +1,7 @@
 ---
 weight: 340
 title: Structure Collision
-aliases: ["/docs/server/world/structure-collision/"]
+aliases: ["/docs/server/structure-collision/"]
 description: How player-built walls, floors and stairs block movement, sight and water on the server - a sparse cell overlay beside the terrain voxels, merged into the walk table. Alternatives, the chosen design, slices and performance targets.
 ---
 

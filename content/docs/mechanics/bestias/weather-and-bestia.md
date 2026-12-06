@@ -1,7 +1,7 @@
 ---
 weight: 308
 title: Weather and Bestia
-aliases: ["/docs/mechanics/bestias/weather-and-bestia/"]
+aliases: ["/docs/mechanics/weather-and-bestia/"]
 description: How temperature and weather wear a bestia down through its stamina, and how picking the right bestia for the trip is the answer.
 ---
 

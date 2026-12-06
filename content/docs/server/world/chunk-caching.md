@@ -1,7 +1,7 @@
 ---
 weight: 330
 title: Chunk Caching
-aliases: ["/docs/server/world/chunk-caching/"]
+aliases: ["/docs/server/chunk-caching/"]
 description: How zone-server keeps terrain chunks in memory - a hot cache of decoded chunks, an encoded cache of wire payloads behind it, and generation as the last resort - explained with examples.
 ---
 

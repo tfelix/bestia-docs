@@ -1,7 +1,7 @@
 ---
 weight: 210
 title: Authentication
-aliases: ["/docs/server/services/authentication/"]
+aliases: ["/docs/server/authentication/"]
 description: How a player signs in with a passkey in the system browser, which tokens login-server issues, how zone-server checks them on its own, and how the login server kicks an account from the zones.
 ---
 

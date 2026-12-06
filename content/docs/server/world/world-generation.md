@@ -1,7 +1,7 @@
 ---
 weight: 310
 title: World Generation
-aliases: ["/docs/server/world/world-generation/"]
+aliases: ["/docs/server/world-generation/"]
 description: "The worldgen pipeline that builds Bestia's terrain - its stages from plate tectonics through settlements, dens and living detail, the parameters, biomes, world size and wrapping, how the seed is kept secret, benchmarks and tooling."
 ---
 

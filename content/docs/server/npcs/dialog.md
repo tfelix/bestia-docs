@@ -1,7 +1,7 @@
 ---
 weight: 540
 title: Dialog & NPC Conversation
-aliases: ["/docs/server/npcs/dialog/", "/docs/server/npcs/dialog/"]
+aliases: ["/docs/server/dialog/", "/docs/server/dialogue/"]
 description: "Design document for talking to NPCs — a stateless conversation derived per request, a knowledge model that hands out the world's history one holder at a time, and a wire that carries translation tokens instead of sentences"
 ---
 

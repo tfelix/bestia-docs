@@ -1,7 +1,7 @@
 ---
 weight: 220
 title: API Server
-aliases: ["/docs/server/services/api-server/", "/docs/server/services/api-server/"]
+aliases: ["/docs/server/api-server/", "/docs/server/api-service/"]
 description: How the companion app's REST API and WebSocket run as their own service next to the zone - the Valkey bus they talk over, how a question reaches the zone and an event reaches a phone, the map it also serves the game, the push notifications and the stores.
 ---
 

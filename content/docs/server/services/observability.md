@@ -1,7 +1,7 @@
 ---
 weight: 230
 title: Metrics and Logs
-aliases: ["/docs/server/services/observability/"]
+aliases: ["/docs/server/observability/"]
 description: What zone-server measures about itself — tick time per system, queues, connections, socket traffic and database jobs — where to scrape it, and how to add a meter.
 ---
 
