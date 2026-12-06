@@ -159,7 +159,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 3, Chaos. Shows every seal stone and rift knot in the province for two minutes.
+    Order rank 3, Chaos. Shows every seal stone and rift seed in the province for two minutes.
 
 - id: unbind
   name: Unbind
@@ -168,7 +168,7 @@
   archetype: strike
   bestia: false
   description: |
-    Order rank 4, Chaos. Aimed at a seal stone within 3 tiles: after an 8 second cast the stone breaks and spills its mana. Cooldown 30 minutes. Needs the citadel standing.
+    Order rank 4, Chaos. Aimed at a seal stone or ward within 3 tiles: after an 8 second cast it breaks and spills its mana. Cooldown 30 minutes. Needs the citadel standing.
 
 - id: quiet_rite
   name: Quiet Rite
@@ -186,7 +186,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 3, Eternity. At your Order's temple: shows the open rifts in the province for two minutes, and how often each was kindled.
+    Order rank 3, Eternity. At your Order's temple: shows the open rifts and rift seeds in the province for two minutes, and how often each rift was kindled.
 
 - id: bulwark
   name: Bulwark
@@ -213,7 +213,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 2, Circle. Reads the exact mana on the spot.
+    Order rank 2, Circle. Reads the exact mana on the spot, and tells whether a rift seed lies within `300` m.
 
 - id: counterweight
   name: Counterweight
@@ -232,6 +232,42 @@
   bestia: false
   description: |
     Order rank 4, Circle. The World Gauge anywhere, away from the citadel. Like every rank-4 skill, it needs the citadel standing.
+
+- id: raise_a_ward
+  name: Raise a Ward
+  level: 40
+  mana: 40
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 1, Eternity. Sets a ward stone that soaks the mana within `300` m into its charge, never below Stirring. A member empties a full ward into mana crystals; a ward left full for a Bestia day breaks and spills. One ward per Master, none within `300` m of another.
+
+- id: quicken_the_seed
+  name: Quicken the Seed
+  level: 40
+  mana: 80
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 5, Chaos. A ritual within `60` m of a rift seed: the rift tears open now at stage 1, with the mana the seed gathered so far. Fails while the seed is held. Needs the citadel standing.
+
+- id: seal_the_seed
+  name: Seal the Seed
+  level: 40
+  mana: 80
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 5, Eternity. A ritual within `60` m of a rift seed: the seed ends before it opens, and its gathered mana goes into a seal stone. Fails while the seed is held. Needs the citadel standing.
+
+- id: hold_the_seed
+  name: Hold the Seed
+  level: 40
+  mana: 80
+  archetype: utility
+  bestia: false
+  description: |
+    Order rank 5, Circle. A ritual within `60` m of a rift seed: its clock stops and it pulls no mana for 8 real hours. Quicken and Seal fail while it holds. A rival's Dispel can lift it. Needs the citadel standing.
 
 # Physical
 - id: headbutt
