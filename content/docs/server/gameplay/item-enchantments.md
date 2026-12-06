@@ -1,7 +1,7 @@
 ---
 weight: 430
 title: Item Enchantments
-aliases: ["/docs/server/gameplay/item-enchantments/"]
+aliases: ["/docs/server/item-enchantments/"]
 description: How zone-server stores and runs enchantments bound to an item, and how the holder sees them.
 ---
 

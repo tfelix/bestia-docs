@@ -1,7 +1,7 @@
 ---
 weight: 350
 title: History Generation
-aliases: ["/docs/server/world/history-generation/"]
+aliases: ["/docs/server/history-generation/"]
 description: How the worldgen history stage simulates a thousand years over the placed settlements - the chronicle it writes, the sites it leaves, how it stays deterministic and versioned, who reads it - and the rework that made it richer.
 ---
 

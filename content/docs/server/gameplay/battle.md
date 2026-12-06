@@ -1,7 +1,7 @@
 ---
 weight: 410
 title: Battle System
-aliases: ["/docs/server/gameplay/battle/"]
+aliases: ["/docs/server/battle/"]
 description: How an attack resolves on the zone server - the strategies, the damage formulas, line of sight, size, ammunition, element heals and how damage modifiers stack.
 ---
 

@@ -1,7 +1,7 @@
 ---
 weight: 520
 title: Long-Distance Travel
-aliases: ["/docs/server/npcs/long-distance-travel/"]
+aliases: ["/docs/server/long-distance-travel/"]
 description: How masters, bestias and NPCs travel far on the server - journeys, what a traveller knows of the routes, the simulation around every bestia, and how a journey ends - and how the game client and the companion app order one.
 ---
 

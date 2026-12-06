@@ -1,7 +1,7 @@
 ---
 weight: 360
 title: Name Generation
-aliases: ["/docs/server/world/name-generation/"]
+aliases: ["/docs/server/name-generation/"]
 description: How the world generator names lands, regions, towns and their former names, people, houses, gods, cults, world bosses, artifacts, sites and wounds - the seeds and salts, the culture styles, how a name stays the same, how it is versioned, the sex of a given name, and the German forms.
 ---
 

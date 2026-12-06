@@ -1,7 +1,7 @@
 ---
 weight: 180
 title: Path to a Cluster
-aliases: ["/docs/server/architecture/cluster-path/"]
+aliases: ["/docs/server/cluster-path/"]
 description: What keeps zone-server on one process today, which seams already help, the two ways to grow (realm shards, spatial cells) and the order of work. Design only; none of it is built.
 ---
 

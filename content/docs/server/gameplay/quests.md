@@ -1,7 +1,7 @@
 ---
 weight: 450
 title: Questing
-aliases: ["/docs/server/gameplay/quests/"]
+aliases: ["/docs/server/quests/"]
 description: "Bestia's quest system on the server — runtime quest records, objective kinds and scopes, event-driven tracking, updates to the clients, the blackboard source, and the design for generated quests."
 ---
 

@@ -1,7 +1,7 @@
 ---
 weight: 240
 title: Releases and Deployment
-aliases: ["/docs/server/services/releases/"]
+aliases: ["/docs/server/releases/"]
 description: How a release is cut with Release Please, what it ships (client downloads, server images, deploy bundle), how to run it on one host, and why the servers run on the JVM and not as native images.
 ---
 

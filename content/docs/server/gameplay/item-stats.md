@@ -1,7 +1,7 @@
 ---
 weight: 420
 title: Item Stats
-aliases: ["/docs/server/gameplay/item-stats/"]
+aliases: ["/docs/server/item-stats/"]
 description: How the zone server stores, rolls and applies item stats and item levels.
 ---
 

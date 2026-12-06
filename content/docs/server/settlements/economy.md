@@ -1,7 +1,7 @@
 ---
 weight: 620
 title: Economy Simulation
-aliases: ["/docs/server/settlements/economy/"]
+aliases: ["/docs/server/economy/"]
 description: "Design document for the NPC side of the economy — the Treasury Director, town treasuries and prices, coin sinks, and the conservation invariant. Partly implemented in zone-server."
 ---
 

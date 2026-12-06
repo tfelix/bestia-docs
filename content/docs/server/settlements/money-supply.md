@@ -1,7 +1,7 @@
 ---
 weight: 630
 title: Money Supply
-aliases: ["/docs/server/settlements/money-supply/"]
+aliases: ["/docs/server/money-supply/"]
 description: "How much gold exists in a Bestia world, where it comes from, and where the coin sits so that the total stays constant. Derives the coin supply from a target player population and the generator's own ore tonnage."
 ---
 

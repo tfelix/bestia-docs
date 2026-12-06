@@ -1,7 +1,7 @@
 ---
 weight: 610
 title: Settlement Simulation
-aliases: ["/docs/server/settlements/settlement-simulation/"]
+aliases: ["/docs/server/townsfolk/"]
 description: "Inhabited settlements on the server: the three simulation tiers, the deviation-based ledger behind stock, prices and treasuries, commodities and trades, player destruction, and the stability invariants that keep it from drifting."
 ---
 

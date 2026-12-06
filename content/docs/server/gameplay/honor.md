@@ -1,7 +1,7 @@
 ---
 weight: 440
 title: Honor
-aliases: ["/docs/server/gameplay/honor/"]
+aliases: ["/docs/server/honor/"]
 description: "How zone-server keeps a Master's honor: the offence catalog, three layers of local honor, lazy decay, the Aggressor flag, and how a grudge travels from a witness to a town and on to its neighbours."
 ---
 

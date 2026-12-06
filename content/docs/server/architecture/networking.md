@@ -1,7 +1,7 @@
 ---
 weight: 150
 title: Networking
-aliases: ["/docs/server/architecture/networking/"]
+aliases: ["/docs/server/networking/"]
 description: zone-server's Netty pipeline, the Envelope protobuf wire format, message dispatch from socket to handler and back, and the dirty-component sync model.
 ---
 

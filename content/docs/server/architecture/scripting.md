@@ -1,7 +1,7 @@
 ---
 weight: 160
 title: Scripting
-aliases: ["/docs/server/architecture/scripting/"]
+aliases: ["/docs/server/scripting/"]
 description: The real script-registry pattern behind skills, status effects, consumable items and equipment — plain Kotlin classes resolved by name and validated at boot.
 ---
 

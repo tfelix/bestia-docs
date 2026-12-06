@@ -1,7 +1,7 @@
 ---
 weight: 510
 title: Artificial Intelligence
-aliases: ["/docs/server/npcs/ai/"]
+aliases: ["/docs/server/ai/"]
 description: The NPC AI pipeline in zone-server — GOAP chooses and sequences goals, behaviour trees carry each step out, and five ECS systems drive perception, senses, drives, planning and execution.
 ---
 
