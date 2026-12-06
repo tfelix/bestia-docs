@@ -148,8 +148,7 @@ A temple is furnished for its god: an **altar** and an **idol** carrying the god
 if the town holds a beast sacred, the **sacred beast in stone**. A ruined town keeps a **fallen idol** of its god. A
 sanctuary in the wild shows its god's idol, or the beast in stone for a beast cult.
 
-The furnishings are placed in the world, but the client still draws a town building as a solid block, so they show
-only once it draws interiors. The bell and the statue are visible now.
+Until temples have art, the client draws a temple as four walls without a roof, so the furnishings inside show.
 
 ## Feasts
 
@@ -163,8 +162,9 @@ explains how the weeks are chosen. During a feast:
 - **The offering contest.** Every offering to the priest scores its worth, twice over if it is what the god favours:
   food for Harvest, Hearth, Revelry, Love and the Sea; arrows and other ammunition for War, the Hunt and the Sky;
   materials for Craft, Trade, Justice, the Sun and Death; potions and other usable things for the rest. When the feast
-  ends, the three most generous are named in town, get the feast blessing for a whole Bestia week and earn `+1` global
-  and `+15` honor with the town. A winner who is away when it ends is named, but gets neither.
+  ends, the three most generous are named in town and earn `+15` honor with it, and `+1` global honor if they are there
+  to hear it. Each is sent the god's **feast laurel** by post: a soulbound item that gives the feast blessing for a
+  whole Bestia week whenever its owner uses it.
 - A master arriving in a feasting town is told which feast it keeps.
 
 ## Customs
