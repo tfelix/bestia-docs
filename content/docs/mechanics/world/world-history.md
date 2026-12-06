@@ -151,7 +151,7 @@ Nobody can prove such a claim. That is where heirloom quests will come from (see
 
 # Gods and Cults
 
-{{< alert context="info" text="**Built** in the history: gods, patron gods, cults and sanctuaries. Customs, festivals and town temples that show their god are planned." />}}
+{{< alert context="info" text="**Built** in the history: gods, patron gods, cults and sanctuaries. In the game every town shows its god: the sacred bestia, the blessing, the temple, the feasts and the customs (see [Gods in Towns](/docs/mechanics/world/pantheon/#gods-in-towns))." />}}
 
 Every world has its own gods. Their domains are fixed (war, the sea, the harvest, death, and others) but their names
 are new in every world, and each people calls them by a name of its own. A small world knows four or five gods, a

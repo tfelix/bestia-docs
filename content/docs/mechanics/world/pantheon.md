@@ -4,7 +4,7 @@ weight: 1060
 description: The catalogue of divine domains every world draws its gods from, how a world names its gods, what worship leaves in the world, and the quests the gods give.
 ---
 
-{{< alert context="warning" text="**Partly built.** The catalogue, a world's gods and their names, patron gods, cults and sanctuaries run in the [world history](/docs/mechanics/world/world-history/). The traces in towns and the quests are design." />}}
+{{< alert context="warning" text="**Partly built.** The catalogue, a world's gods and their names, patron gods, cults and sanctuaries run in the [world history](/docs/mechanics/world/world-history/). In the game every town shows its god: see [Gods in Towns](#gods-in-towns). The domain traces in the wild and the quests are design." />}}
 
 The peoples of every world worship gods. The gods are part of the history: they are chosen when the world is made,
 they gain and lose followers over the centuries, and their temples and shrines are still standing when play begins.
@@ -107,6 +107,76 @@ Each domain leaves its own traces:
 | Justice          | Scales on the court house, judgement stones                                   |
 | Revelry          | Wine cellars under the temple, festival grounds                               |
 | Night and dreams | Star-painted caves, sleep shrines                                             |
+
+# Gods in Towns
+
+Every town keeps its patron god, or its people's god when the town has none of its own. The priest in the temple
+answers "To whom is this temple dedicated?" with the god's name, what the god keeps, the god's day of the week and the
+sacred bestia.
+
+## The Sacred Bestia
+
+A town holds **one species** sacred: a species of the god's sacred kind that lives near the town. The game looks in
+the biomes within 4 km of the town first, then further out. If no such species lives near, the town holds no beast
+sacred. Towns of Hearth and home, Trade and travel and Justice never do, as their gods have no sacred kind.
+
+- Killing the sacred species within 600 m of the town costs `-2` global and `-25` honor with the town. Nobody has to see
+  it: the herders find the carcass.
+- A master who walks into town with a tamed bestia of the sacred species is welcomed. The folk bow to it, the master is
+  blessed once a day, and the town's shops sell to them 5% cheaper while they stay.
+- Townsfolk say it plainly when asked: they do not hunt that species here.
+
+## The Blessing
+
+Once a Bestia day the priest blesses a master for free, unless the town is unfriendly to them. The blessing follows
+the god's domain:
+
+| Blessing | Domains                          | Gives                                  |
+| -------- | -------------------------------- | -------------------------------------- |
+| Valor    | War, The hunt, Sky and thunder   | Attack and hit                         |
+| Vigor    | Healing, Harvest, Hearth, Love   | Health and stamina regeneration        |
+| Insight  | Wisdom, Fate, Moon, Night        | Mana regeneration, status resistance   |
+| Fortune  | Trade, Trickery, Revelry, Craft  | Better shop prices, catching chance    |
+| Ward     | Death, Sun, Sea, Justice         | Resistance to the domain's element, more health and mana |
+
+The everyday blessing lasts an hour. During the god's [feast](#feasts) it is stronger and lasts three hours.
+
+## The Temple
+
+A temple is furnished for its god: an **altar** and an **idol** carrying the god's symbol, two **braziers**, an
+**offering bowl**, pews facing the altar and two **banners** in the god's colour. Outside the door stand a **bell** and,
+if the town holds a beast sacred, the **sacred beast in stone**. A ruined town keeps a **fallen idol** of its god. A
+sanctuary in the wild shows its god's idol, or the beast in stone for a beast cult.
+
+The furnishings are placed in the world, but the client still draws a town building as a solid block, so they show
+only once it draws interiors. The bell and the statue are visible now.
+
+## Feasts
+
+Each town keeps two feasts a year, each one Bestia week long (48 real hours): its god's feast in the god's season, and
+a week of its own past. The [Customs and Festivals](/docs/mechanics/world/history-in-play/#customs-and-festivals) page
+explains how the weeks are chosen. During a feast:
+
+- Townsfolk leave work from 10:00 to 22:00 and gather at the temple door, or on the town square for the town's own
+  week. Every shop but the temple and the healer closes then.
+- The priest keeps a feast stall: a charm of the god's blessing for 800 coins and a feast pie for 80.
+- **The offering contest.** Every offering to the priest scores its worth, twice over if it is what the god favours:
+  food for Harvest, Hearth, Revelry, Love and the Sea; arrows and other ammunition for War, the Hunt and the Sky;
+  materials for Craft, Trade, Justice, the Sun and Death; potions and other usable things for the rest. When the feast
+  ends, the three most generous are named in town, get the feast blessing for a whole Bestia week and earn `+1` global
+  and `+15` honor with the town. A winner who is away when it ends is named, but gets neither.
+- A master arriving in a feasting town is told which feast it keeps.
+
+## Customs
+
+Each town keeps small customs on ordinary days. Keeping one earns `+2` honor with the town; breaking one costs `-5`.
+
+- **The god's day.** Every god keeps one day of the [six-day week](/docs/mechanics/world/history-in-play/#the-calendar).
+  No forge fire burns in town on it: working a crafting station in town that day breaks the custom.
+- **Food at dusk.** Food offered to the priest at dusk keeps the custom, once a day.
+- **The bell for the dead.** In the week a town mourns a disaster, ringing the temple bell for the dead keeps the
+  custom and gives the everyday blessing, once per master. On other days the bell just rings.
+- **The sacred bestia** is not hunted near town (see above).
 
 # Cults
 

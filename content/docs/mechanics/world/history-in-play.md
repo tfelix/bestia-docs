@@ -250,7 +250,8 @@ The ruling houses. For the families of ordinary townsfolk, see [Towns and Famili
 - **Call a god by the right name.** Each people names a god its own way. A prayer with the local name blesses; the
   wrong name is an insult. Learning the names is learning the peoples. _Today:_ `Names.deity` per culture.
 - **Sacred bestia.** A town does not hunt its patron's sacred kind; killing one nearby is an offence. Arriving with a
-  tamed sacred bestia earns a welcome: discounts, a blessing. _Today:_ sacred kind per domain.
+  tamed sacred bestia earns a welcome: discounts, a blessing. _Today:_ one sacred species per town, the offence and
+  the welcome (see [Pantheon](/docs/mechanics/world/pantheon/#the-sacred-bestia)).
 - **Revive a forgotten god.** Restore the last ruined shrine, find a relic of the god, carry offerings to several
   towns. The god returns: a new blessing for everyone in this world, and the player's name in the chronicle. _Today:_
   `FORGOTTEN_GOD`.
@@ -620,9 +621,10 @@ town; a name per discovery in the explorer's culture; vein legends from the reso
 
 ## The calendar
 
-A Bestia year is 4 real months, and a season is one real month. "Once or twice a year" is therefore every 2 to 4 real
-months, and a player sees each feast a few times in a world's life. A feast lasts one or two Bestia days (8 to 16
-real hours), so players in every time zone can join.
+A Bestia day is 8 real hours. A Bestia week is 6 days (2 real days), a season 30 days (10 real days) and a year four
+seasons (40 real days). "Once a year" is therefore every 40 real days, and a player sees each feast many times in a
+world's life. A feast lasts one Bestia week (48 real hours), so players in every time zone can join. The clock shows
+the day of the week: Seedday, Toilday, Marketday, Hearthday, Starday and Restday.
 
 Each town keeps **two feasts a year**:
 
@@ -632,7 +634,13 @@ Each town keeps **two feasts a year**:
    ash buried. The day is fixed from the event in the chronicle. The feast speech tells the story and ends in a
    lead, like every clue: "the gate the defenders held", "the field where we buried them".
 
-Towns of one patron celebrate on the same day. Pilgrims and carts travel between them in the days before.
+Towns of one patron celebrate in the same week; south of the equator the seasons, and so the feast, fall half a year
+later. Pilgrims and carts travel between them in the days before.
+
+_Today:_ both feasts are worked out per town and never stored. The god's feast is one of the five weeks of its
+season, fixed by the god. The town's own week remembers its most important event among its founding, a siege, a sack,
+a flood, a plague, a famine, an eruption, the blight, a ward raised or a monument built. A disaster makes it a week of
+mourning. Pilgrims and carts are not built.
 
 ## What a feast does
 
@@ -640,8 +648,13 @@ Towns of one patron celebrate on the same day. Pilgrims and carts travel between
   Some shops close, festival stalls open.
 - **Festival stock.** Things sold only on the feast: the god's symbol as a charm, a dish, a cosmetic.
 - **A contest.** Prize, title for the year, a place on the town's feats board.
-- **A stronger blessing.** The patron's blessing is stronger and lasts longer on the feast day.
+- **A stronger blessing.** The patron's blessing is stronger and lasts longer during the feast.
 - **Bards earn more.** Crowds pay for songs.
+
+_Today:_ townsfolk gather, every shop but the temple and the healer closes, the priest sells a charm and a feast pie,
+the offering contest names its three winners, and the blessing is stronger (see
+[Pantheon](/docs/mechanics/world/pantheon/#feasts)). The contest gives no title or feats-board place yet, and bards
+earn nothing more. The domain feasts below are still design.
 
 <figure class="figure d-block my-4">
   <a href="/images/artwork/lantern-feast.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/lantern-feast.jpg" alt="Concept art: a lantern feast in the village" loading="lazy"></a>
@@ -682,7 +695,8 @@ Small rules that make each town feel different. Following them earns a little ho
 - A coin in the grave of anyone buried.
 - The town's bell rung on the anniversary of the flood; whoever rings it gets a small blessing.
 
-_Add:_ a calendar day per event; feast days per town from patron and history.
+_Today:_ all but the coin in the grave (see [Pantheon](/docs/mechanics/world/pantheon/#customs)). Any food counts at
+dusk, not only bread; the forge rule covers every crafting station; the bell is rung in the town's mourning week.
 
 # The Future: Cycles and Portents
 

@@ -55,6 +55,8 @@ Due to the presence of multiple factions with differing interests, defining univ
 | Dispelling a ward stone                         |        -5         |       -20        |
 | Destroying a ward stone                         |        -20        |       -100       |
 | Abandoning an accepted commission               |        -5         |       -20        |
+| Killing a town's sacred bestia near it          |        -2         |       -25        |
+| Breaking a town's custom                        |         0         |        -5        |
 
 \* The victim is at least 10 levels below the attacker. Killing an opposing-faction player who is not this far below carries no honor penalty.
 
@@ -114,6 +116,9 @@ A positive honor level leads to very friendly NPCs, which might even give the pl
   `+1` global honor and `+5` with that town, up to ten times per work. No witness is needed.
 - Help end a [world event](/docs/mechanics/world/world-events/) that threatens a town, such as an apex bestia or a rift.
   You earn honor in the world and with the town nearest the event, without having to accept anything.
+- Keep a town's [customs](/docs/mechanics/world/pantheon/#customs): `+2` with that town.
+- Lay one of the three richest offerings at a town's [feast](/docs/mechanics/world/pantheon/#feasts): `+1` global
+  honor and `+15` with that town.
 - Trade fairly and repeatedly with the same NPC over time.
 
 Killing a player with negative honor pays at most what the victim's honor is below 0, and only once per victim per real-time day. A Master cannot farm honor from a second character of their own.

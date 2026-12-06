@@ -133,6 +133,13 @@ town pays for goods players bring in goes down.
 `r` by less than a tenth of a percent. A hamlet's treasury is a hundredth of a city's, so the same cartload is a shock
 there and nothing in the city, which is the difference a trader is meant to notice.
 
+**Prices for one master.** On top of the town's price, a shop asks each master their own: `PersonalPrices` takes the
+master's honor standing with the town and then applies every `PriceAdjustment` bean in turn. The one adjustment today
+is the sacred-bestia welcome (5% off what the master buys while they keep a tamed bestia of the town's sacred species
+with them), within the same cap honor has. **Closed counters.** A counter is open only if every `ShopClosures` bean
+agrees. During a town's [feast](/docs/mechanics/world/pantheon/#feasts) every counter but the temple's and the healer's
+closes from 10:00 to 22:00, and the priest sells the feast goods at fixed prices instead.
+
 ## Settings
 
 Every number above is a starting value for balancing, set in `application.yml` under `economy`:
