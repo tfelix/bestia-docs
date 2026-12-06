@@ -550,7 +550,6 @@ def physical_lines(row, de):
                          f"Physischer Angriff, der {hit_count(m, de)} trifft, je mit {atk}."))
     else:
         lines.append(say(de, f"Physical attack for {atk}.", f"Physischer Angriff mit {atk}."))
-    lines.append(say(de, "Misses and crits like a normal attack.", "Verfehlt und trifft kritisch wie ein normaler Angriff."))
     if m.get("dashBonusPerTile"):
         lines.append(say(de, f"+{pct(m['dashBonusPerTile'] * 100, de)} damage per tile rushed.",
                          f"+{pct(m['dashBonusPerTile'] * 100, de)} Schaden je gestürmtem Feld."))
@@ -569,14 +568,12 @@ def magic_attack(row, de):
     """`magic attack for (BaseLv / 4 + INT + MATK) × 2.5, ...`: BestiaSpellPower at skill level 1, by ElementalSpell."""
     m = mechanics(row)
     formula = f"(BaseLv / 4 + INT + MATK){coefficient(row['power'], de)}"
-    if m.get("ignoreDefense"):
-        defence = say(de, "weighed by element, ignoring MDEF", "nach Element gewichtet, ohne Abzug von MDEF")
-    else:
-        defence = say(de, "weighed by element and reduced by MDEF", "nach Element gewichtet und durch MDEF gemindert")
+    # How element and MDEF shape magic damage is a rule every player knows; only an exception to it is worth a word.
+    defence = say(de, ", ignoring MDEF", ", ohne Abzug von MDEF") if m.get("ignoreDefense") else ""
     if m.get("hitsMax", 1) > 1:
-        return say(de, f"magic attack that hits {hit_count(m, de)}, each for {formula}, {defence}",
-                   f"magischer Angriff, der {hit_count(m, de)} trifft, je für {formula}, {defence}")
-    return say(de, f"magic attack for {formula}, {defence}", f"magischer Angriff für {formula}, {defence}")
+        return say(de, f"magic attack that hits {hit_count(m, de)}, each for {formula}{defence}",
+                   f"magischer Angriff, der {hit_count(m, de)} trifft, je für {formula}{defence}")
+    return say(de, f"magic attack for {formula}{defence}", f"magischer Angriff für {formula}{defence}")
 
 
 def chain_lines(row, de):
@@ -610,10 +607,6 @@ def centre_line(row, de):
     if not mechanics(row).get("selfCentred"):
         return []
     return [say(de, "Centred on itself.", "Um sich selbst zentriert.")]
-
-
-def unweighed(de):
-    return say(de, "Neither MDEF nor the target's element reduces it.", "Weder MDEF noch das Element des Ziels mindern ihn.")
 
 
 def area_lines(row, de, friendly=False, zone_said=False):
@@ -665,7 +658,6 @@ def area_skill_lines(row, de):
     else:
         lines.append(say(de, f"Magic damage of {formula} to every foe in the area.",
                          f"Magischer Schaden von {formula} an jedem Feind in der Fläche."))
-    lines.append(unweighed(de))
     channel, interval = m.get("channelSeconds", 0), m.get("channelInterval", 0)
     if channel > 0 and interval > 0:
         count = max(1, round(channel / interval))
@@ -691,7 +683,6 @@ def dot_lines(row, de):
         say(de, f"Leaves a patch that hits every foe in it every 1.2 s for 9.6 s (8 times), each for {formula} damage.",
             f"Hinterlässt eine Fläche, die jeden Feind darin 9,6 s lang alle 1,2 s trifft (8-mal), je mit {formula} "
             "Schaden."),
-        unweighed(de),
     ]
     if row.get("element") == "FIRE":
         lines.append(say(de, "Sets the grass under the patch alight.", "Setzt das Gras unter der Fläche in Brand."))
@@ -767,10 +758,6 @@ def zone_lines(row, de):
         lines.append(say(de, f"Lays a zone for {secs(seconds, de)} that keeps {name} on every {who} inside",
                          f"Legt für {secs(seconds, de)} eine Zone, die jedem {who} darin den Zustand {name} gibt")
                      + (f": {effect}." if effect else "."))
-        lasting = status_seconds(status, SKILL_LEVEL)
-        if lasting:
-            lines.append(say(de, f"It ends {secs(lasting, de)} after leaving the zone.",
-                             f"Er endet {secs(lasting, de)} nach dem Verlassen der Zone."))
     else:
         lines.append(say(de, f"Lays a zone for {secs(seconds, de)}.", f"Legt für {secs(seconds, de)} eine Zone."))
     return lines + area_lines(row, de, friendly=friendly, zone_said=True)
