@@ -99,19 +99,19 @@ Before a rift opens, it is a [rift seed](/docs/mechanics/world/world-events/#rif
 
 - The seed neither opens nor pulls more mana while the hold lasts.
 - Quicken and Seal fail while it holds.
-- A rival's Dispel can lift it.
+- A Quicken or Seal cast with more [Potency](/docs/mechanics/combat/spell-potency/) than the hold breaks it and goes through.
 - When the hold ends, the seed goes on where it stopped.
 
 A rift seed is hard to find. Chaos sees them with Scent the Wound, Eternity with Vigil, and the Circle's Measure tells when one lies within `300` m.
 
 # Wards
 
-**Raise a Ward** is Eternity's rank-1 skill. It is how the Order holds the land before a rift ever gathers. The Master sets a **ward stone** on the ground:
+**Raise a Ward** is Eternity's rank-1 skill. It is how the Order holds the land before a rift ever gathers. The Master raises a **ward pillar** where they stand. It uses up a Rift Salt, like the other rank-1 skills:
 
 - The ward soaks the mana within `300` m into its charge, slowly over a few Bestia days. It never draws a spot below Stirring (`0.35`).
 - It is **full** when it holds as much mana as lowering its whole circle by `0.10` would give.
-- A Master keeps one ward at a time. No ward stands within `300` m of another ward or inside a rift's pull.
-- Any Eternity member can **empty** a full ward at its stone. The charge comes out as mana crystals, and the ward starts over.
+- A Master keeps one ward at a time: raising a new one takes the old one down. No ward stands within `300` m of another ward or inside a rift's pull.
+- An Eternity member **empties** a full ward by casting Raise a Ward beside its pillar. The charge falls out as `20` mana crystals, and the ward starts over. A ward that is not full yet cannot be emptied.
 - A ward left full for one Bestia day breaks and spills its charge on the spot.
 - Unbind breaks a ward as it breaks a seal stone.
 
@@ -475,7 +475,7 @@ Each rank unlocks **rank skills**. They come on top of the [Master skill trees](
 | Scent the Wound  | Chaos    |  3   | anywhere          | Shows every seal stone and rift seed in the province for two minutes                             |
 | Unbind           | Chaos    |  4   | anywhere          | Breaks the seal stone or ward it is aimed at. It spills its mana                                 |
 | Quicken the Seed | Chaos    |  5   | rift seed, ritual | Tears the rift open now, see [At the Rift Seed](#at-the-rift-seed)                               |
-| Raise a Ward     | Eternity |  1   | anywhere          | Sets a ward stone that soaks up the mana around it, see [Wards](#wards)                          |
+| Raise a Ward     | Eternity |  1   | anywhere          | Raises a ward pillar that soaks up the mana around it, see [Wards](#wards)                       |
 | Quiet Rite       | Eternity |  2   | temple, ritual    | Lowers the mana within `1.5 km` of the temple                                                    |
 | Vigil            | Eternity |  3   | temple            | Shows the open rifts and rift seeds of the province for two minutes, and how often each rift was kindled |
 | Bulwark          | Eternity |  4   | rift gate         | Keeps the seal window open `15` minutes longer, once per window                                  |

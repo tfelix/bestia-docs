@@ -218,7 +218,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 1, Eternity. Sets a ward stone that soaks the mana within `300` m into its charge, never below Stirring. A member empties a full ward into mana crystals; a ward left full for a Bestia day breaks and spills. One ward per Master, none within `300` m of another.
+    Order rank 1, Eternity. Raises a ward pillar that soaks the mana within `300` m into its charge, never below Stirring. Cast beside a full pillar, it empties it into `20` mana crystals; a ward left full for a Bestia day breaks and spills. One ward per Master, none within `300` m of another.
 
 - id: quicken_the_seed
   name: Quicken the Seed
@@ -227,7 +227,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 5, Chaos. A ritual within `60` m of a rift seed: the rift tears open now at stage 1, with the mana the seed gathered so far. Fails while the seed is held. Needs the citadel standing.
+    Order rank 5, Chaos. A ritual within `60` m of a rift seed: the rift tears open now at stage 1, with the mana the seed gathered so far. Fails while the seed is held, unless its Potency beats the hold. Needs the citadel standing.
 
 - id: seal_the_seed
   name: Seal the Seed
@@ -236,7 +236,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 5, Eternity. A ritual within `60` m of a rift seed: the seed ends before it opens, and its gathered mana goes into a seal stone. Fails while the seed is held. Needs the citadel standing.
+    Order rank 5, Eternity. A ritual within `60` m of a rift seed: the seed ends before it opens, and its gathered mana goes into a seal stone. Fails while the seed is held, unless its Potency beats the hold. Needs the citadel standing.
 
 - id: hold_the_seed
   name: Hold the Seed
@@ -245,7 +245,7 @@
   archetype: utility
   bestia: false
   description: |
-    Order rank 5, Circle. A ritual within `60` m of a rift seed: its clock stops and it pulls no mana for 8 real hours. Quicken and Seal fail while it holds. A rival's Dispel can lift it. Needs the citadel standing.
+    Order rank 5, Circle. A ritual within `60` m of a rift seed: its clock stops and it pulls no mana for 8 real hours. Quicken and Seal fail while it holds, unless their Potency beats it. Needs the citadel standing.
 
 # Physical
 - id: headbutt
