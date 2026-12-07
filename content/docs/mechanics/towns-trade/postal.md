@@ -92,6 +92,9 @@ of your start town. You change it at any post office you stand in front of, for 
 You collect at your home office, or at **any post office within 10 km of it**. Your mailbox at any post office shows
 every parcel you have: where it is now, and when it will arrive.
 
+You take a parcel's goods one by one, or all at once, as long as your bag can carry them. What does not fit stays in
+the parcel until you make room. A parcel leaves the mailbox once it is empty.
+
 **When you have moved on**, a parcel may wait in a town you have left. Press **Forward here**, and it is sent on to
 the office you stand at, like any other parcel: with a fee and a latest arrival time. A parcel already on the road
 when you change your home office still goes to the old one.
