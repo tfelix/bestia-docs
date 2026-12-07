@@ -131,7 +131,8 @@ An auction runs for its full time and goes to the highest bid:
 - **A bid takes the coin from your bag at once.** It is held by the auction house.
 - The first bid must be at least the starting bid.
 - **The next bid must be at least 5% higher** than the current one, and at least `1` gold higher.
-- **An outbid player gets the coin back** by [pigeon](/docs/mechanics/towns-trade/postal/#gold-by-pigeon).
+- **An outbid player gets the coin back** as [auction mail](/docs/mechanics/towns-trade/postal/#auction-mail), with no
+  fee.
 - The seller can set a **buyout price**. A bid of that price ends the auction at once.
 - The end time does not move. A bid in the last second wins like any other.
 - An auction with a bid on it cannot be cancelled.

@@ -46,11 +46,20 @@ that was robbed.
 A pigeon cannot carry a bag of coin, so it carries a **post note**. You hand the coin in at a post office, the pigeon
 takes the note, and the recipient cashes it at any post office. The post office keeps the coin in between.
 
+- **Gold goes on the Send tab** of the post office, next to the goods. You can send gold alone, or gold with goods.
+- **Gold alone** needs no coach. It is in the recipient's mailbox at once, and they collect it at **any** post office.
+- **Gold with goods** travels with the parcel and arrives with it.
+- **A robber never gets the gold.** A note is no coin. If a [seal is broken](#breaking-a-seal), the gold goes back
+  to the sender, together with the freight fee.
+- Like every other mail, a note waits [10 days](#uncollected-parcels), then goes back to the sender.
+
 ```text
 note_fee = send_amount * 0.015
 ```
 
-Like every fee, the note fee is rounded up to the next whole gold.
+Like every fee, the note fee is rounded up to the next whole gold, and it is at least `1`. It returns to the world
+reserve. Money the game owes you, such as an outbid auction bid, comes as [auction mail](#auction-mail) and costs no
+note fee.
 
 ## Dispatches
 
