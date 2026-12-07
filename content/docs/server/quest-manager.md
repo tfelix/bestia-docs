@@ -58,10 +58,12 @@ how urgent it is.
 | Damage   | The destroyed buildings of a town                                         | Each director run                          | Local shared repairs               |
 | Rumours  | The [rumour ledger](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger) | Each director run                          | Carry news to the next town        |
 | Families | The fallen soldiers on battlefields and ruins, and the families they left | At world creation                          | Personal heirloom quests           |
+| Seals    | The world boss seals that crack now, from the Old Seal event              | Each director run                          | Personal seal quests               |
 
 A seed from the live world is dropped when its cause is gone: the stock recovered, somebody repaired the building.
 
-Built today: the thread source for lost artifacts, the family source, and the shortage, damage and rumour sources. Worn buildings are
+Built today: the thread source for lost artifacts and world bosses at large, the family and seal sources, and the
+shortage, damage and rumour sources. Worn buildings are
 not a cause yet, only destroyed ones.
 
 ## A town that lacks a good
@@ -238,6 +240,27 @@ town's own people, and his family still lives there.
 - **Once.** Each master brings each family's heirloom home once. Who did hears thanks instead of the offer. The
   quest never ends, so a finished entry leaves the master's log after 3 days.
 
+## A cracking seal
+
+- **Cause.** The [Old Seal event](/docs/server/world-events/#old-seal-weakens) cracks the crystal of a world boss. The
+  event owns the seal; the quest only sends masters there and teaches them how to bind it. A seal stone has no quest.
+- **Plan.** Hear in a town how the boss was bound (a household that tells its true legend), read the grave of whoever
+  sealed it, and take part in a ritual at the seal. When no grave names the sealer, the tale itself teaches the rite.
+- **The rite.** The grave or the tale teaches the rite: the sealer's name and god. A seal held by a ritual rests 7 real
+  days before it can crack again, and 30 when a master who knows the rite took part. Such a master counts double in
+  the event's reward.
+- **Each master alone.** Like news, any number of masters, each for themself.
+- **End.** The quest ends with the event, even while masters are on it: the seal holds or breaks.
+
+## A world boss at large
+
+- **Cause.** A world boss in its lair, or freed when its seal broke. An open thread `BOSS_AT_LARGE`.
+- **Plan.** Hear in a town where the boss is, read the grave of whoever fought it, and kill it. The grave teaches the
+  boss's **bane**; when no grave names a hero, the tale does. A master who knows the bane deals 15 % more to that boss
+  with every blow, and so do their bestias.
+- **A race, once per world.** Everybody in on the killing blow finishes. Once the boss is slain or caught, by anybody,
+  its story closes and the director ends the race for the rest.
+
 A plan becomes a quest of the quest core when the first master accepts it. Later masters join the same quest, so a
 unique prize is one quest and a race.
 
@@ -316,20 +339,26 @@ plus a table of **world facts**: events that happened in play. It answers questi
 now" and "is this thread still open".
 
 A world fact uses the event kinds of the generated chronicle, so it reads like the history before it. It holds the
-actors, the place, the master who did it and the game day. Today the living chronicle understands two kinds:
+actors, the place, the master who did it and the game day. Today the living chronicle understands these kinds:
 
-| World fact           | Meaning for the artifact                                                      |
+| World fact           | Meaning                                                                       |
 | -------------------- | ----------------------------------------------------------------------------- |
 | `ARTIFACT_TAKEN`     | A master dug it up. It is no longer lost                                      |
 | `ARTIFACT_ENSHRINED` | A town keeps it in its temple box. It is away until that town is its home     |
 | `ARTIFACT_PLUNDERED` | A master took it out of a temple box                                          |
 | `ARTIFACT_LOST`      | Its relic was destroyed. It lies in its old site again, and the search is open |
+| `MONSTER_SLAIN`      | Players killed a world boss, in its lair or freed. Its story closes            |
+| `MONSTER_CAUGHT`     | A master caught a world boss in a trap. Its story closes                       |
+| `MONSTER_AWOKE`      | Its seal broke. A sealed boss is now at large                                  |
+| `MONSTER_SEALED`     | A ritual held its seal                                                         |
 
 A relic changes hands without a world fact: by trade, by post, as loot. So "who holds it now" is read from the
 relic itself, from the bag that holds it. A relic that nobody carries, such as one in storage, counts as with the
 master who had it last.
 
-The endings of quests write these facts.
+The endings of quests write the artifact facts; the world bosses write their own. A legend of a boss tells what play
+did to it, at its old place: who brought it down, or that its seal broke. `MONSTER_CAUGHT` is the one kind the
+generated history never writes.
 
 An ending runs a small closed set of effects:
 

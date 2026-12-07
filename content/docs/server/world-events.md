@@ -317,8 +317,11 @@ The species are `event-only`: no den places them, and the compendium leaves them
   least Uneasy. A seal stone counts only once it is 30 Bestia days old. The seal cracks, and towns hear
   `SEAL_CRACKING`.
 - **Reinforce.** `CrackingSeals` is a second `RitualObserver`. A ritual that runs its full time within 60 m of a
-  cracking seal reinforces it and credits each master `30` work. At its next run the director counts the event as the
-  players' win, and towns hear `SEAL_REINFORCED`.
+  cracking seal reinforces it and credits each master `30` work, `60` for a master who knows the rite the boss was
+  bound with (see the [seal quest](/docs/server/quest-manager/#a-cracking-seal)). At its next run the director counts
+  the event as the players' win, and towns hear `SEAL_REINFORCED`.
+- **Rest.** A reinforced seal does not crack again for 7 real days, or 30 when a rite knower took part
+  (`event_seal_rest`).
 - **Break.** Without a ritual the seal breaks after 2 Bestia days, and towns hear `SEAL_BROKEN`. A crystal dies as if
   struck down, which frees its world boss. A seal stone is taken away and spills its motes within 300 m, like a rift
   that collapses.

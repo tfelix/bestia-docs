@@ -210,6 +210,10 @@ the beach nearest to its lair, a gentle shore before a cliff or a marsh.
 hard to break. When it breaks, the boss rises where the crystal stood. This happens only once per world: the crystal
 never comes back, and the boss is not bound again.
 
+What players do to a boss enters the history: slain, caught, freed or sealed again. A freed boss counts like one in
+its lair: killing it ends it for good, and a bounty can name it. Towns offer a race to bring down a boss at large and
+a quest to help hold a cracking seal, see [the Quest Manager](/docs/server/quest-manager/#a-world-boss-at-large).
+
 # Relics
 
 {{< alert context="info" text="**Built.**" />}}
