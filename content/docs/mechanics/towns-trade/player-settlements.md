@@ -62,6 +62,23 @@ Every finished player structure inside the sphere counts:
 A structure counts if it stands inside the current radius. So a town grows outwards: a building on the edge pushes the
 edge a little further.
 
+## Town Levels
+
+A player settlement starts as a **Village**. It rises a level once its buildings are worth enough points **and** its
+people gave the gold for it:
+
+| Level   | Building points | Gold     | What it allows                                                     |
+| ------- | --------------- | -------- | ------------------------------------------------------------------ |
+| Village | -               | -        | A post office, an inn, crafting stations and houses                |
+| Town    | 14              | 100,000  | An auction house and a storage center; post office level 2         |
+| City    | 30              | 250,000  | Post office level 3                                                |
+
+- **Anybody may give gold** at the city sign, as a [town work](/docs/mechanics/towns-trade/settlements/#town-works). The
+  gold returns to the world reserve, and donors earn honor as for any town work.
+- **The gold stays given.** If buildings are lost and the points drop below the level, the town falls back a level
+  until it is built up again. What stands, stays.
+- A settlement that falls loses its level and its gold. If it rises again, it starts as a Village.
+
 **Anybody may build in a player settlement.** The founder does not decide who builds, and nobody needs permission.
 Houses, crafting stations and town buildings only go up in a settlement, within 30 m of the sign or of a building that
 is already there. [Where to Build](/docs/mechanics/towns-trade/where-to-build/) has the rules.

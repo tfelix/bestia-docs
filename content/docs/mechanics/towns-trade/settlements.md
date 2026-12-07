@@ -259,10 +259,11 @@ goals, how much is given and the leading donors.
 
 | Work                 | Goal    | What it does                                                                                            |
 | -------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Post office upgrade  | 500,000 | One [office level](/docs/mechanics/towns-trade/postal/#office-levels) more, and 25% cheaper freight from there |
+| Post office upgrade  | 250,000 | One [office level](/docs/mechanics/towns-trade/postal/#office-levels) more, and 15% cheaper freight from there |
 
-Only generated towns have works. A [player town](/docs/mechanics/towns-trade/player-settlements/) has no treasury and
-builds up its own buildings. How the coin moves behind the scenes is on the
+A [player town](/docs/mechanics/towns-trade/player-settlements/) has no treasury. Its sign lists one work of its own:
+the gold toward its [next level](/docs/mechanics/towns-trade/player-settlements/#town-levels). That gold returns to the
+world reserve. How the coin moves behind the scenes is on the
 [economy](/docs/server/settlements/economy/#town-works) page.
 
 # The Roads Between Them

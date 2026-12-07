@@ -255,12 +255,15 @@ Set in `application.yml` under `economy.town-works`:
 | `coins-per-honor`               | 10,000  | Coin given to one work per **Donate to a town** act    |
 | `max-honor-per-work`            | 10      | The most of those acts one master earns per work       |
 | `plaque-names`                  | 5       | Donors named on a work's plaque                        |
-| `post-office.goal`              | 500,000 | Coin the post office upgrade needs                     |
+| `post-office.goal`              | 250,000 | Coin the post office upgrade needs                     |
 | `post-office.level-bonus`       | 1       | Office levels the upgrade adds, up to level 3          |
-| `post-office.freight-factor`    | 0.75    | Share of the usual freight fee a parcel from there pays |
+| `post-office.freight-factor`    | 0.85    | Share of the usual freight fee a parcel from there pays |
+| `town-level`                    | 100,000 | Coin a player village gives to become a Town           |
+| `city-level`                    | 250,000 | Coin a player town gives to become a City              |
 
-The goal is about half of what the supply stretches to per player, so a work is a group effort: ten masters giving
-50,000 each. Playtesting decides the real numbers.
+The post office goal is about a quarter of what the supply stretches to per player, so a work is a group effort: ten
+masters giving 25,000 each. A player town's level costs about the same, so both kinds of town ask the same of their
+people. A player town has no treasury, so its gold returns to the world reserve. Playtesting decides the real numbers.
 
 # Prior art
 
