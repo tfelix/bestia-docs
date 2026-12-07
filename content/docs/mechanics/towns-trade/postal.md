@@ -61,20 +61,6 @@ Like every fee, the note fee is rounded up to the next whole gold, and it is at 
 reserve. Money the game owes you, such as an outbid auction bid, comes as [auction mail](#auction-mail) and costs no
 note fee.
 
-## Dispatches
-
-A broker, an auction house or a trade post has no mana bond, so a pigeon cannot find it. An order to a place goes as
-a **dispatch**, by road:
-
-- A dispatch travels like a parcel that weighs nothing. It leaves from your home post office, rides the next coach or
-  a courier's sack, and has a latest arrival time.
-- It never arrives at once, even in its own town. It always waits for the next coach.
-- It costs `1` gold. The answer comes back the same way.
-
-Words to a person are instant. Orders to the world are not. Most dispatches come from the
-[companion app](/docs/mechanics/companion-app/#trading-by-dispatch), and this keeps its rule that a player who is
-there always beats a player with a phone.
-
 # Parcels
 
 Items have weight, so they travel by road.

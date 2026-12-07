@@ -15,23 +15,21 @@ way to play **Bestia**. It is a way to stay in correspondence with the place whi
 
 {{< alert context="info" text="**Conventions used on this page.** Unless stated otherwise, every duration is **real time**, and every amount is in whole **gold**, as on the [Economy & Trade](/docs/mechanics/towns-trade/economy-trade/) page." />}}
 
-# Five Rules That Keep It Honest
+# Three Rules That Keep It Honest
 
 The app can act on the world, not merely watch it. That is a dangerous power to hand a phone, because the
 game's principles rule out the obvious version of it — no [global price board](/docs/mechanics/towns-trade/settlements/#shops-and-stock),
 no [global quest finder](/docs/mechanics/world/questing/#discovery), no magical interfaces.
 
-Five rules make the difference. Every feature below obeys all five.
+Three rules make the difference. Every feature below obeys all three.
 
 {{< table >}}
 
 | Rule                                     | What it means                                                                                                                                              |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Instructions, not actions**            | You never do anything yourself. You write an instruction, it goes by road as a [dispatch](/docs/mechanics/towns-trade/postal/#dispatches), it is carried out on arrival, and the answer comes back the same way. Orders to your own Bestia are the exception: see [Standing Orders](#standing-orders) |
+| **Somebody has to be there**             | The app acts in the world only through a Bestia that stands at the place: an auction house, a post office, a board. Your master is not there, so its bag never counts. Three things work from anywhere on purpose: orders to your own Bestias ([Standing Orders](#standing-orders)), your crafting stations' queues, and commissions posted at the board of your home town ([The Broker's Wire](#the-brokers-wire)) |
 | **Reports, not omniscience**             | Every figure in the app carries a source and an age — _"grain at 11 gold in Ashfen, reported six hours ago"_                                               |
-| **Instructions fail, they do not adapt** | An order carries limits. If the price moved, it buys nothing and says so. Acting on stale news costs you, exactly as it should                             |
-| **Standing is earned in person**         | You may only write to brokers, postboxes and trade posts you have already stood in front of                                                                |
-| **The dispatch never beats the body**    | Every instruction is slower than doing the thing yourself, costs a fee, and can fail outright. [Ranging](#ranging) is the one deliberate exception         |
+| **The phone never beats the body**       | A Bestia at a market sees one house and carries what its bag holds; a master who is there sees and does more. [Ranging](#ranging) is the one deliberate exception |
 
 {{< /table >}}
 
@@ -51,8 +49,8 @@ more, and can sell what they know, by pigeon and at once. That is a profession t
 it deletes.
 
 **Nothing teleports.** Your trade post's [owner fees](/docs/mechanics/towns-trade/economy-trade/#building-an-auction-house)
-still have to be collected in person, so the app dispatches a carrier to fetch them — and a carrier can be
-robbed. The rule survives intact, and somebody gets paid for the errand.
+still have to be collected in person, so the app sends a Bestia of yours to fetch them — and a Bestia on the road can
+be killed and robbed. The rule survives intact.
 
 # What Arrives
 
@@ -282,28 +280,28 @@ That last one deserves a warning rather than a footnote. Signing an assigned con
 cannot get to, and the deadline runs out while you sleep: you lose the stake, you lose honor, and the
 brokers talk. The app hands you rope. What you do with it is your business.
 
-# Trading by Dispatch
+# Trading Through a Bestia
 
 Prices in **Bestia** are [local by design](/docs/mechanics/towns-trade/settlements/#shops-and-stock). You see what things
-cost where you are standing and nowhere else, because knowing that grain is cheap in the west is knowledge
-you earn by travelling — and that is the whole basis of playing a merchant. A phone that showed every price
-at once would delete the profession in an afternoon.
+cost where somebody of yours is standing, and nowhere else, because knowing that grain is cheap in the west is knowledge
+you earn by travelling — and that is the whole basis of playing a merchant. A phone that showed every price at once
+would delete the profession in an afternoon.
 
-So the app does not show you prices. It shows you **reports**, and it lets you act on them the way a merchant
-abroad always has: through an agent. Write to a player you trust in Ashfen, and your pigeon reaches them at once.
-Or send a [dispatch](/docs/mechanics/towns-trade/postal/#dispatches) to a broker there, and it goes by road.
+So the app does not reach a market by itself. It reaches it through one of your Bestias that you walked there.
+Pick a Bestia that stands at an [auction house](/docs/mechanics/towns-trade/economy-trade/#auction-house), and the app
+acts as that Bestia would at the house:
 
-- **Limit orders.** _Buy forty sacks of grain at Ashfen, no more than 12 gold the sack._ The dispatch travels,
-  the order is filled at whatever the price turns out to be, and anything above your limit is simply not
-  bought. You find out afterwards.
-- **Relisting.** Items an auction house [posted back to you](/docs/mechanics/towns-trade/economy-trade/#how-auctions-work)
-  wait in your mailbox and can be collected at any post office. Putting them up again costs a fresh listing fee.
-- **Collection.** Send a carrier to empty your trade post's till and send the coin on to you as a
-  [post note](/docs/mechanics/towns-trade/postal/#gold-by-pigeon), for the usual note fee.
+- **Browse and buy.** See what that house shows, its linked houses included, and buy or bid with the coin in the
+  Bestia's bag. What it buys goes into its bag; won auctions and refunds come to your mailbox.
+- **List and take down.** Put up goods from the Bestia's bag, and take your own listings down into it.
+- **Empty the till** of a house you own into the Bestia's bag.
 
-Trading on news six hours old is a real disadvantage, and it is meant to be. A merchant standing in the
-market beats you every time. What you get in exchange is that your capital is not idle for the fourteen
-hours a day you are not playing.
+The same holds at a [post office](/docs/mechanics/towns-trade/postal/#post-offices): a Bestia there takes parcels into
+its bag and sends goods and gold from it. Your master is not there, so its bag never counts. The goods are where the
+Bestia is, and the Bestia has to carry them home, past whatever lives on the road.
+
+A merchant standing in the market still beats you: a Bestia sees only one house and carries only what its bag holds.
+What you get in exchange is that your capital is not idle for the fourteen hours a day you are not playing.
 
 # The Covenant Watch
 
