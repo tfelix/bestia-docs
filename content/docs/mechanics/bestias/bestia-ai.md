@@ -108,7 +108,8 @@ Courage decides as for its own fights: a timid Bestia never comes, and a careful
 When the fight is over, each goes back to its work.
 
 A Bestia sees a fight within its sight. The attacker may stand up to twice as far, so an archer that shoots at you from
-afar is not out of reach.
+afar is not out of reach. Fog and storms shrink that sight, see
+[Fog and Sight](/docs/mechanics/world/environment/#fog-and-sight).
 
 A Bestia that should keep out of harm, for example a soft crafter, can be set to **Stays out of others' fights**. It
 still defends itself. This setting is the Bestia's own: it keeps it when it follows a preset, so one frail Bestia needs
