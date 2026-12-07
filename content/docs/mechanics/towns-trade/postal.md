@@ -32,7 +32,7 @@ It follows the mana bond, like chat, so it only finds masters.
 
 - **Write to a player's name.** You never need to know where they are.
 - **Write and read anywhere.** A letter does not need a post office.
-- **A letter waits.** It reaches a player who is offline and stays in their mailbox for **30 days**. That is the
+- **A letter waits.** It reaches a player who is offline and stays in their mailbox for **10 days**. That is the
   difference to [chat](/docs/mechanics/companion-app/#keeping-in-touch): chat reaches only who is online right now and
   is gone afterwards.
 - **A letter costs `1` gold**, so nobody fills a mailbox with spam.
@@ -117,10 +117,12 @@ and none is lost, see [Currency](/docs/mechanics/towns-trade/economy-trade/#curr
 
 ## Uncollected Parcels
 
-A parcel waits **30 days** at the recipient's home office. Then it goes back to the sender's home office, for free. If
-the sender does not collect it either within another 30 days, the post sells it in the start towns'
-[auction house](/docs/mechanics/towns-trade/economy-trade/#the-start-towns-auction-houses), and the money returns to the world
-reserve.
+A parcel waits **10 days** at the recipient's home office. Then it goes back to the sender's home office, for free. If
+the sender does not collect it either within another 10 days, it is lost: its goods are destroyed, and its coin
+returns to the world reserve.
+
+Mail the post sends on the server's behalf, such as [auction mail](#auction-mail) or a payout, has no sender to go back
+to. It is lost after 10 days. For the same reason, it cannot be refused.
 
 # The Sack and the Coach
 
