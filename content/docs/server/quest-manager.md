@@ -59,11 +59,13 @@ how urgent it is.
 | Rumours  | The [rumour ledger](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger) | Each director run                          | Carry news to the next town        |
 | Families | The fallen soldiers on battlefields and ruins, and the families they left | At world creation                          | Personal heirloom quests           |
 | Seals    | The world boss seals that crack now, from the Old Seal event              | Each director run                          | Personal seal quests               |
+| Temples  | Each temple's stock of its god's good                                     | Each director run                          | Local shared temple requests       |
+| Idols    | The fallen idols of ruined towns whose god a town still keeps             | Each director run                          | Shared restores at the ruin        |
 
 A seed from the live world is dropped when its cause is gone: the stock recovered, somebody repaired the building.
 
-Built today: the thread source for lost artifacts and world bosses at large, the family and seal sources, and the
-shortage, damage and rumour sources. Worn buildings are
+Built today: the thread source for lost artifacts and world bosses at large, the family and seal sources, the
+shortage, damage and rumour sources, and the temple and idol sources. Worn buildings are
 not a cause yet, only destroyed ones.
 
 ## A town that lacks a good
@@ -175,7 +177,10 @@ The **director** runs off the tick, every five minutes and once at start. It dec
 - A province holds at most 2 races for a unique prize at once, so the races spread over the world. A town's own
   requests do not count against it.
 - A plan nobody took is withdrawn when its cause is gone.
-- Heirloom quests are offered outside the budget, see [below](#a-familys-heirloom).
+- Heirloom quests are offered outside the budget, see [below](#a-familys-heirloom). So is a temple's request: a town
+  has one temple, and it asks on its own.
+- A request on the boards counts against the town that asks. For a fallen idol that is not the ruin, see
+  [below](#a-fallen-idol).
 
 ## A town with destroyed buildings
 
@@ -260,6 +265,40 @@ town's own people, and his family still lives there.
   with every blow, and so do their bestias.
 - **A race, once per world.** Everybody in on the killing blow finishes. Once the boss is slain or caught, by anybody,
   its story closes and the director ends the race for the rest.
+
+## A temple that runs low
+
+- **Cause.** Every temple keeps a stock of one good its god favours, by the god's
+  [domain](/docs/mechanics/world/pantheon/#temple-stock): bread, arrows, planks or small health potions. It holds at most
+  80 units, and its priests use 3 every Bestia day. A temple first counted starts somewhere between 20 and full, so the
+  temples of a new world do not ask on the same day. Below 20 the temple asks. That is about once a real week.
+- **Plan.** One shared step, as for a shortage: deliver the good, enough to be full again.
+- **Offer.** On the boards, outside the town's budget. The town pays a little above the good's worth (its reference
+  price, or 10 coins per item level for a good no market prices), from its treasury.
+- **Hand-in.** At the town's own board. The goods go to the priests, not to the market. Each hand-in also pays the
+  master's share of one quest's experience, and 1 honor with the town for every 5 units they gave in all.
+- **Deeds.** While the request is open, a priest counts deeds in place of goods. A deed joins the master to the
+  request and pays the same share, but no coins:
+  - **Hunt.** 5 kills of one pack, close to its den (40 m), at a den within 1.5 km of the town. The master tells the
+    priest, and the hunt counts as 10 units. Each den counts once per request and master.
+  - **Goods to a neighbour.** The priests of the 3 temples nearest the town take its good too. Each unit counts as one
+    for the asking temple, and goes into the neighbour's stock when its god favours the same good.
+  - **A letter.** The priest gives a sealed letter, a bound item. Any other priest takes it, and it counts as 5 units.
+    A master carries one letter per request at a time and gets another one if theirs is lost.
+- **End.** When the counter is full, the god **favours** everyone who helped: its blessing at the feast's strength for
+  24 real hours, kept over a relog. A request that took any work stays up until it is full or runs out of time.
+
+## A fallen idol
+
+- **Cause.** A ruined town keeps a fallen idol of its god. The nearest town that keeps the same god asks for it to be
+  raised. An idol whose god no town keeps any more stays where it fell.
+- **Plan.** Two shared steps: 20 cut stone and 20 of the god's good. They point at the ruin. A chain of shared steps
+  is one stage, as the quest core counts shared counters at once.
+- **Offer.** On the boards, in the asking town's budget. Nobody owns a ruin, so it pays no coins.
+- **Hand-in.** At the idol itself; the boards refuse it. Clicking the idol lays down what the master carries and says
+  what is still missing. Each master is paid a share as at a temple, with honor in the asking town.
+- **End.** The last unit raises the idol for good: it stands as a temple idol, and its god favours everyone who
+  helped. Masters can pray there for the god's blessing, as at a sanctuary.
 
 A plan becomes a quest of the quest core when the first master accepts it. Later masters join the same quest, so a
 unique prize is one quest and a race.

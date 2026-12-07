@@ -141,14 +141,37 @@ the god's domain:
 
 The everyday blessing lasts an hour. During the god's [feast](#feasts) it is stronger and lasts three hours.
 
+A master who helped fill a temple or raise a fallen idol stands in the god's **favour**: the feast's blessing for 24
+real hours, kept over a relog. A priest's everyday blessing does not replace it; the priest says so and keeps the day's
+blessing for later.
+
+A master can also **pray at an idol**. In a town's temple the town's god answers, as its priest would. An idol at a
+sanctuary, or one raised again in a ruin, blesses in the name of the god it shows, once a Bestia day per idol and never
+at the feast's strength.
+
 ## The Temple
 
 A temple is furnished for its god: an **altar** and an **idol** carrying the god's symbol, two **braziers**, an
 **offering bowl**, pews facing the altar and two **banners** in the god's colour. Outside the door stand a **bell** and,
-if the town holds a beast sacred, the **sacred beast in stone**. A ruined town keeps a **fallen idol** of its god. A
-sanctuary in the wild shows its god's idol, or the beast in stone for a beast cult.
+if the town holds a beast sacred, the **sacred beast in stone**. A ruined town keeps a **fallen idol** of its god,
+which masters can [raise again](#quests-for-the-gods). A sanctuary in the wild shows its god's idol, or the beast in
+stone for a beast cult.
 
 Until temples have art, the client draws a temple as four walls without a roof, so the furnishings inside show.
+
+## Temple Stock
+
+Every temple keeps a stock of one good its god favours, by what the god favours in the [offering contest](#feasts):
+
+| Favoured offering | Temple good         |
+| ----------------- | ------------------- |
+| Food              | Bread               |
+| Ammunition        | Arrows              |
+| Materials         | Planks              |
+| Potions           | Small health potion |
+
+A full stock is 80 units, and the priests use 3 every Bestia day. Below 20 the temple asks the town for more on the
+boards, about once a real week. Only that request fills the stock; offerings at the bowl do not.
 
 ## Feasts
 
@@ -187,17 +210,23 @@ revolt, and take towns for itself. It can die out, or, on a world where the Orde
 
 # Quests for the Gods
 
-{{< alert context="warning" text="**Design only.** Nothing makes these quests yet (see the [Quest Manager](/docs/server/quest-manager/))." />}}
+The gods ask for help through their temples. The [Quest Manager](/docs/server/quest-manager/#a-temple-that-runs-low)
+describes how these quests are made.
 
-The gods are a steady source of small quests. Any temple or shrine can ask for an **offering**, and each domain asks
-for **deeds** of its own. These quests are personal: every player can take them, and they come back, so they never run
-out.
+- **A temple that runs low** posts a shared request on the boards for its god's good. Masters bring the good, or do a
+  deed in its place: hunt a pack that troubles the town, bring the good to one of the 3 temples nearest it, or carry the
+  priest's letter to any other temple.
+- **A fallen idol** in a ruin can be raised again. The nearest town that keeps the same god asks for 20 cut stone and 20
+  of the god's good, laid down at the idol.
+
+Whoever helped fill a temple or raise an idol stands in the god's **favour** (see [The Blessing](#the-blessing)), and
+earns experience and honor with the town that asked, by how much they gave.
+
+More ideas for a god's deeds, not built:
 
 | Domain           | Quest ideas                                                                                     |
 | ---------------- | ----------------------------------------------------------------------------------------------- |
-| Any              | Make an offering at the local shrine; restore a ruined shrine                                    |
 | War              | Clear the restless dead from an old battlefield; return a fallen warrior's blade to the temple   |
-| Love             | Carry a letter between two towns through the [postal system](/docs/mechanics/towns-trade/postal/) |
 | Death            | Lay bones found in the wild to rest in a tomb; tend a forgotten grave                           |
 | Sun              | Light the signal fire on a hilltop at dawn                                                       |
 | Moon             | Make an offering at a holy pool on a full-moon night                                             |
@@ -207,14 +236,12 @@ out.
 | Hearth and home  | Bring firewood to keep the temple fire alight                                                    |
 | Wisdom           | Bring a rubbing of an old inscription                                                            |
 | Craft            | Offer a crafted piece of good quality                                                            |
-| Trade and travel | Deliver goods between two towns; repair a milestone                                              |
+| Trade and travel | Repair a milestone                                                                               |
 | Trickery         | Play a harmless trick on a townsperson, without being caught                                     |
 | Healing          | Bring healing herbs to the sick                                                                  |
-| The hunt         | Hunt the predator that threatens the sacred beast                                                |
 | Fate             | Ask the oracle, and do what it says                                                              |
 | Justice          | Return stolen goods to their owner                                                               |
 | Revelry          | Bring wine or ale for the festival                                                               |
 | Night and dreams | Sleep at the shrine and tell the priest the dream                                                |
 
-A god rewards with a small **blessing** (a short buff in the god's domain), standing with the town, and sometimes an
-item. Doing many deeds for one god may earn a lasting title.
+Doing many deeds for one god may earn a lasting title.
