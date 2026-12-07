@@ -176,8 +176,9 @@ Any master can take parcels from a route board, and so can a Bestia that its mas
 - **You see the destination, the weight and the pay.** You do not see what is inside. Every parcel is sealed.
 - **You take as many parcels as you can carry.** The rest stays for the next courier or the coach.
 - **The road must not be far above you.** A route has a
-  [difficulty](/docs/mechanics/world/questing/#difficulty-and-level-range) like a Transport commission, and a master below
-  its lower bound cannot take it.
+  [danger level](/docs/mechanics/world/questing/#danger-and-effort) like a Transport commission: the highest level of
+  the wild Bestias along it. You may take a sack whose road is at most **10 levels** above your own. A Bestia carrying
+  mail counts with its own level. The route board shows each road's danger, coloured against your level.
 - **A sack cannot be dropped, traded or stored.** It goes to its destination or back to the post.
 
 A Bestia can run the mail on its own, as a [standing order](/docs/mechanics/companion-app/#standing-orders). Its
