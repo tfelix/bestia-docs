@@ -97,6 +97,11 @@ till is posted to the owner.
 
 ## How Auctions Work
 
+**Whoever stands at the house trades.** Your master, or one of your Bestias you walked there, lists from its own bag,
+pays fees and prices from its own bag, and takes goods into its own bag. The other bags are not there, so they do not
+count. Outbid refunds, won auctions and the coin of a sale still come to your master's mailbox as
+[auction mail](/docs/mechanics/towns-trade/postal/#auction-mail).
+
 Items can be listed either at a **fixed price** for a direct sale, or as a timed **auction**:
 
 | Listing type        | Listing fee |
