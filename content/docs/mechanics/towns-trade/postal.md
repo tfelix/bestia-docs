@@ -288,7 +288,7 @@ The coach drives to every post office, also off the road. There every km
 
 In a player city, an upgrade costs materials, like the building itself. A generated town's office is upgraded by a
 [town work](/docs/mechanics/towns-trade/settlements/#town-works) that players fund with coin. That work also makes
-freight from the office 25% cheaper. A higher level shortens the latest arrival time of every parcel
+freight from the office 15% cheaper. A higher level shortens the latest arrival time of every parcel
 sent from that office.
 
 It does not make a courier's work harder. The coach is still twice as slow as a walking master, so a courier always
