@@ -89,6 +89,10 @@ none of it hands an absent player anything a present one does not already have.
 - **Whispers**, both directions, to anybody in the game or with the app open. Tap a whisper to answer it.
 - **Letters**, read and written, by [pigeon](/docs/mechanics/towns-trade/postal/#letters). Unlike a whisper, a letter waits for
   a player who is offline.
+- **Parcels**, watched on their way. To take or send one, the app needs one of your Bestias standing at a
+  [post office](/docs/mechanics/towns-trade/postal/#post-offices). Pick it as the one who acts: it takes parcel goods
+  into its own bag, and sends goods and [gold](/docs/mechanics/towns-trade/postal/#gold-by-pigeon) from it. Your master
+  is not there, so its bag does not count.
 - **Local say**, does not work via the app as the master is gone.
 
 The skill gates hold. Chat and whispers still want
