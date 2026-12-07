@@ -90,8 +90,9 @@ latest arrival time.
 - A parcel to a player whose home office is the office you stand at arrives at once.
 - **Coach only.** Tick it, and the parcel never rides with a player courier. It cannot be
   [robbed](#breaking-a-seal), but it never arrives before the coach. Use it for something you cannot afford to lose.
-- **Cash on delivery.** Set a price, and the recipient pays it when they collect. The payment comes back to you by
-  pigeon, minus the note fee. If the recipient refuses, the parcel comes back to you at no extra cost.
+- **Cash on delivery.** Set a price, and the recipient pays it before they take the first item. The payment comes back
+  to you as a [post note](#gold-by-pigeon), minus the note fee. If the recipient refuses, the parcel comes back to you
+  at no extra cost.
 
 ## Your Home Post Office
 
