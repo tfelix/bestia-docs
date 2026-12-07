@@ -171,7 +171,9 @@ when you send. If the road breaks after you sent, the [seal](#the-seal) still ke
 
 ## Taking a Sack
 
-Any master can take parcels from a route board, and so can a Bestia that its master sends. You need no deposit.
+Any master can take parcels from a route board, and so can a Bestia that stands there. You need no deposit. Whoever
+stands at the counter carries: the sack goes into its own bag, and so does its pay. The same holds for everything else
+at a post office. A Bestia sends, pays and collects from its own bag.
 
 - **You see the destination, the weight and the pay.** You do not see what is inside. Every parcel is sealed.
 - **You take as many parcels as you can carry.** The rest stays for the next courier or the coach.
@@ -187,7 +189,7 @@ master is paid, and its master answers for it.
 ## The Deadline
 
 Your deadline is the latest arrival time of the parcels you carry. Deliver them before it, and you are paid your 60%
-of their fees at once. A Bestia also earns its usual
+of their fees at once, into the bag of whoever carried them. A Bestia also earns its usual
 [experience for travelling](/docs/mechanics/bestias/bestia/#environment-interaction).
 
 **If you miss the deadline**, the seal sends the parcels on, and they arrive on time anyway. You are paid nothing, and
