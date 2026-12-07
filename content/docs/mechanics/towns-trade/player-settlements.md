@@ -55,6 +55,7 @@ Every finished player structure inside the sphere counts:
 | Structure                                  | Building points |
 | ------------------------------------------ | --------------- |
 | Post office, auction house, storage center, inn | 5          |
+| Each level a post office was raised by     | 1               |
 | Crafting station (workbench, forge, ...)   | 1               |
 | Wall, floor or stairs piece                | 0.1             |
 | Campfire, war banner                       | 0               |

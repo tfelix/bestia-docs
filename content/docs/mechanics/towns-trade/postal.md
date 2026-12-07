@@ -282,14 +282,29 @@ The coach drives to every post office, also off the road. There every km
 
 | Level | Coach every | Who has it                                    |
 | ----- | ----------- | --------------------------------------------- |
-| 1     | 6 h         | A new post office in a player city            |
-| 2     | 3 h         | Generated villages and towns                  |
-| 3     | 2 h         | Start towns, a player city that builds up, and a generated town that funded the [post office upgrade](/docs/mechanics/towns-trade/settlements/#town-works) |
+| 1     | 6 h         | A new post office in a player settlement      |
+| 2     | 3 h         | Generated villages and towns, and a player office raised once |
+| 3     | 2 h         | Start towns, a player office raised twice, and a generated town that funded the [post office upgrade](/docs/mechanics/towns-trade/settlements/#town-works) |
 
-In a player city, an upgrade costs materials, like the building itself. A generated town's office is upgraded by a
-[town work](/docs/mechanics/towns-trade/settlements/#town-works) that players fund with coin. That work also makes
-freight from the office 15% cheaper. A higher level shortens the latest arrival time of every parcel
-sent from that office.
+A higher level shortens the latest arrival time of every parcel sent from that office. An office at level 3 that got
+there by work or by a town work also makes freight from it 15% cheaper. A start town's office is born at level 3 and
+charges the full fee until its town funds the upgrade.
+
+**A generated town's office** is upgraded by a [town work](/docs/mechanics/towns-trade/settlements/#town-works) that
+players fund with coin.
+
+**A player town's office** is raised like a [repair](/docs/mechanics/towns-trade/player-settlements/#repairing):
+anybody in the town pays in what the next level needs, and once everything is in, works on it. A Bestia standing at the
+office can pay in from its own bag and work too. Each level needs the settlement to have grown first:
+
+| To level | Settlement needs                                                                 | Materials                                                    | Gold   | Work    |
+| -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------ | ------- |
+| 2        | [Town](/docs/mechanics/towns-trade/player-settlements/#town-levels)             | 40 Log, 30 Loose Stone, 10 Iron Ingot                        | 5,000  | 60 min  |
+| 3        | [City](/docs/mechanics/towns-trade/player-settlements/#town-levels)             | 60 Log, 40 Loose Stone, 20 Iron Ingot, 20 Copper Ingot, 20 Glass | 20,000 | 120 min |
+
+The gold returns to the world reserve. Every level above 1 is worth one more
+[building point](/docs/mechanics/towns-trade/player-settlements/#the-sphere-of-influence) to the town. An office keeps
+its level until it is destroyed, even if the town later shrinks.
 
 It does not make a courier's work harder. The coach is still twice as slow as a walking master, so a courier always
 has one full walking time to spare. Only the wait for the next coach gets shorter, so a sack hangs on the route board
