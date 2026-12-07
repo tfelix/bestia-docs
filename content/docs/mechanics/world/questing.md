@@ -187,7 +187,8 @@ effort(bounty)    = kills
 ```
 
 A commission never stops a master from signing. The post's
-[route boards](/docs/mechanics/towns-trade/postal/#taking-a-sack) are meant to reuse the same danger level.
+[route boards](/docs/mechanics/towns-trade/postal/#taking-a-sack) use the same danger level, but there it is a limit: a
+courier may not carry mail on a road more than 10 levels above its own.
 
 ## Open vs. Assigned
 
