@@ -72,7 +72,7 @@ world**.
 | Quest core | Tracks the steps: talk, examine, bring, deliver, kill, decide                                            |
 | Endings    | Write a **world fact**, move the thing, repair the building, change standing, pay the reward             |
 
-The five quest shapes that exist:
+The seven quest shapes that exist:
 
 | Shape           | Cause                                  | Who                                   | What changes                                    |
 | --------------- | -------------------------------------- | ------------------------------------- | ----------------------------------------------- |
@@ -81,6 +81,8 @@ The five quest shapes that exist:
 | Town damage     | Buildings of the town are destroyed    | All comers fill one counter           | The buildings are repaired                      |
 | Carried news    | A town nearby has not heard a rumour   | Up to 100 masters, each for themself  | The other town now tells the news               |
 | Heirloom        | A soldier of a family fell nearby      | Everyone, each their own copy         | The family has it back and gives gear           |
+| Cracking seal   | A world boss's seal cracks now         | Everyone, each for themself           | Rite knowers make the seal rest a month         |
+| World boss      | A world boss is at large               | A race: everybody on the killing blow | The boss is gone; legends name who did it       |
 
 A world fact is an event after year 1000. Together with the generated chronicle it is the **living chronicle**. A
 new world fact is a new cause, so the end of one quest can start the next one. This is how history and play join:
@@ -128,7 +130,8 @@ api-server, in the player's language.
 | Temple treasury boxes, theft, a destroyed relic lost again           | Built                                     |
 | A temple guard who fights a thief it saw                             | Built                                     |
 | Fallen soldiers, their families, heirloom quests, help on the map    | Built                                     |
-| Quests from the other seven kinds of open thread                     | Not built                                 |
+| World boss facts, the seal quest, the bane, the race for a boss      | Built                                     |
+| Quests from the other kinds of open thread                           | Not built                                 |
 | Letters and other found things as quest givers                       | Not built                                 |
 | A window that shows what a player has learned                        | Not built                                 |
 | Books and long prose                                                 | Not built                                 |
