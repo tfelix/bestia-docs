@@ -5,7 +5,7 @@ aliases: ["/docs/server/structure-collision/"]
 description: How player-built walls, floors and stairs block movement, sight and water on the server - a sparse cell overlay beside the terrain voxels, merged into the walk table. Alternatives, the chosen design, slices and performance targets.
 ---
 
-{{< alert context="info" text="Slice 1 (walls, floors and stairs block movement) is being built. Everything after it is design only." />}}
+{{< alert context="info" text="Built: the collision core (slice 1), line of sight through pieces, pieces as chunk data with damage from targeted and area hits, roofs as shelter, and town buildings made of the same pieces (slice 9, see [Building Prefabs & Interiors](/docs/server/world/building-prefabs/)). Collapsing unsupported pieces and the rest is still design." />}}
 
 Players build houses, towers and castles from **modular pieces**: walls, floors, stairs, ramps, ladders,
 roofs, pillars and beams. The server must respect these pieces. A wall stops a player, a mob and an arrow.
@@ -25,7 +25,7 @@ needs the collision data to predict its own steps.
 | Step height | 0.5 m onto or between built pieces. Terrain keeps its slope rule. |
 | Destruction | Each piece has HP. A piece without support collapses. Digging away the ground under a piece destroys it. |
 | Scale | Castles and sieges: thousands of pieces in a small area, destroyed often. |
-| Later | Roofs give shelter, walls hold back flood water, wooden pieces burn, town buildings get real walls, mobs break walls they cannot path around, big mobs do not fit through 1 m gaps. |
+| Later | Walls hold back flood water, wooden pieces burn, mobs break walls they cannot path around, big mobs do not fit through 1 m gaps. |
 | Out of scope | Doors. The design leaves room for public and owner-only doors. |
 
 ## Why a separate step height
@@ -70,13 +70,15 @@ A quarter turn turns a piece the way the client turns a model by the same yaw: x
 keeps its own copy of the pieces and the rasterizer, to predict steps. Both are checked against one golden
 file, `structure-cells.golden.json`.
 
-The first pieces, from `structure-pieces.yml`:
+The pieces, from `structure-pieces.yml`:
 
 | Piece | Cells |
 |---|---|
 | Wall | 2 m wide, 3 m high, on the x+ border of its cells. |
 | Floor | 2 × 2 m, half a cell thick. On the ground it is a half step up. |
 | Stairs | 1 m wide, 6 tiles long, rising 0.5 m per tile to 3 m. |
+| Doorway | A wall frame 2 m wide with a 1 m gap at y = 0 that runs its full height: a body on a half-metre floor reaches 2.5 m, so a lintel would bar it. |
+| Roof | 2 × 2 m, a quarter of a cell thick: cover overhead, and thin enough to see across. |
 
 A storey is 3 m: a floor stands at 0.5, the next one at 3.5, and six tiles of stairs connect them.
 
@@ -163,12 +165,12 @@ Each slice is one branch and one pull request, stacked on the previous.
 3. **AI perception** through line of sight, cached per observer and target for a few ticks.
 4. **HP, support, undermining.** Pieces take damage and die. Support is a search down to the ground. A piece
    whose ground is dug away collapses. Collapses have a budget per tick.
-5. **Siege performance.** Rescan only touched columns. Decide if a piece is one entity, or a whole structure
-   is.
+5. **Siege performance.** Rescan only touched columns. Whether a piece is an entity is decided: it is not, see
+   [Pieces are chunk data](/docs/server/world/building-prefabs/#pieces-are-chunk-data).
 6. **Ladders.** A vertical link between two surfaces in one column.
 7. **Big mobs.** A clearance value per surface, or one walk table per body size.
 8. **Water, shelter, fire** read the overlay.
-9. **Town buildings** are made of the same pieces.
+9. **Town buildings** are made of the same pieces. Done: [Building Prefabs & Interiors](/docs/server/world/building-prefabs/).
 10. **Doors and wall breaking.** A mob may plan through a breakable edge at a high cost, and then attacks it.
 
 # Performance targets

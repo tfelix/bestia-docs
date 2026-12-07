@@ -161,7 +161,8 @@ wall. Use an orientation-free projection against both half-extents.
 An NPC's durable identity is `(settlement, household, member)` packed into a long — the analogue of a
 prop's identity, and for the same reason: a re-materialised entity gets a fresh entity id, so nothing
 durable may be keyed on one. Occupation comes from the household expander; workplace and home are
-assigned by stable index into the settlement's buildings in feature order.
+assigned by stable index into the settlement's buildings in feature order, and the spot inside each comes from
+its prefab — see [Going inside](#going-inside).
 
 One join failure must be handled rather than asserted away: business placement stops at a ceiling, so
 a household can be assigned a trade with no building placed for it. That household's head becomes a
@@ -169,15 +170,21 @@ labourer. Left unhandled it is a crash on roughly one seed in ten, found by a pl
 
 ## Going inside
 
-Buildings have doors and no interiors. A townsfolk that reaches a door **despawns**, and
-re-materialises at the door when it is due out.
+Buildings are real rooms now, built from prefabs — see
+[Building Prefabs & Interiors](/docs/server/world/building-prefabs/#who-lives-inside). A prefab names spots
+inside it, and `HouseholdPlacement` puts people on them:
 
-That is chosen over standing them asleep in the street — which reads as a plague rather than as
-bedtime — and over faking an inside. It is the only option that becomes *correct* once interiors
-exist, rather than being replaced: the despawn point becomes a zone transition. It is also one
-mechanism for both "the baker is inside between customers" and "everyone is indoors at night", and it
-makes the night nearly free, which is when a player is most likely to be standing in a city with
-nothing else drawing.
+- **Home is a bed.** Each resident has one in their house, shared round when the household outnumbers the beds.
+  They are spawned there, walk there at night, and wander from there by day. A house with no beds sends its
+  people to the doorstep, as before.
+- **Work is a counter or a workbench** inside the workplace, turned with the building. Shops, inns and post
+  offices follow their keeper, so they need nothing of their own.
+- **The doorstep** stays: it is where a townsperson presses in during a fight, and where an inn's guests wake.
+
+Going to bed is still how a town costs nothing at night. A townsperson who reaches their bed with **no player
+within 24 m** is taken off the map and remembered in `IndoorRegistry`, and comes back in the bed when the rest
+window is over. With a player near, they lie down in the bed instead and sleep the night through, so nobody
+watches a person vanish. That is decided once, when they lie down: a player arriving at midnight wakes nobody.
 
 ## Level of detail
 

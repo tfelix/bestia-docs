@@ -282,6 +282,18 @@ None of them runs dead straight: they swing round whatever was in the way when t
 walked. And a road does not stop at the edge of town. It carries on as the high street to the
 market, and the town grew up along it.
 
+# Inside the Buildings
+
+Every house, shop, inn and temple in a town is a real building you can walk into. You go in through its door, and
+its walls stop you, a thrown stone and a spell alike. Step under its roof and the roof opens, with the storeys
+above you, so you see the room you are standing in.
+
+The people who live there sleep in their own beds upstairs. The baker works the counter inside the bakery, the
+smith the bench inside the smithy, and you trade with them there. At night a town's houses fill up and its streets
+empty; walk into a house and you find its people asleep.
+
+The roof keeps the weather off you as well, so a building is shelter from rain, snow and a storm.
+
 # Limits
 
 Honest about what this does not do, at least at first:
@@ -290,5 +302,6 @@ Honest about what this does not do, at least at first:
   townsfolk like it protects players, see [Protected Zones](/docs/mechanics/society/pvp/#protected-zones).
   Everywhere else they flee a fight, and they can die in one. That costs
   [honor](/docs/mechanics/society/pvp/#negative-honor), heavily.
-- **There are no interiors.** Buildings have doors and no insides. Townsfolk go in and out of them;
-  you cannot follow.
+- **A town's buildings come down whole.** You cannot break one wall of a house to get in; a building is destroyed
+  all at once, and rebuilt the same way.
+- **Doors do not close.** A doorway is an open gap. Doors you can shut and lock are still to come.
