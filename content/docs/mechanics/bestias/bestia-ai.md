@@ -40,6 +40,7 @@ earlier or haul sooner, but it cannot teach it a new trick.
 | **Mine**      | Works a [Mining Shaft](/docs/mechanics/master/survival-tree/#miner) | Mining Shaft, chest   |
 | **Build**     | Builds your construction sites and repairs your structures          | Area, chest           |
 | **Transport** | Carries goods from one chest to another and brings food back        | Route: two chests     |
+| **Courier**   | Takes [mail sacks](/docs/mechanics/towns-trade/postal/#carrying-the-mail) at the post office in its area and brings them to their office | Area with a post office |
 | **Follow**    | Stays close to you while you play                                   | Area, for when you go |
 | **Rest**      | Stays at home, eats and recovers stamina                            | Home                  |
 

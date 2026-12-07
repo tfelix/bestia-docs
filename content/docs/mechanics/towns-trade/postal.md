@@ -169,8 +169,10 @@ at a post office. A Bestia sends, pays and collects from its own bag.
   mail counts with its own level. The route board shows each road's danger, coloured against your level.
 - **A sack cannot be dropped, traded or stored.** It goes to its destination or back to the post.
 
-A Bestia can run the mail on its own, as a [standing order](/docs/mechanics/companion-app/#standing-orders). Its
-master is paid, and its master answers for it.
+A Bestia can run the mail on its own, with the **Courier** [job](/docs/mechanics/bestias/bestia-ai/#jobs). It takes the
+best load at the post office in its area that its bag can carry and its level allows, travels to their office, hands
+the sacks in, and comes back for more. Its pay goes into its own bag. If it misses a deadline, its master is struck off:
+the master answers for its Bestias. Every species that can transport goods can run the mail.
 
 ## The Deadline
 
@@ -307,4 +309,4 @@ A post office is a building and can be attacked like one. When it is destroyed o
 - Every master whose home office it was gets the nearest office instead, and a pigeon to say so. Parcels on the way to
   them go there too.
 
-{{< alert context="warning" text="Not built yet. The coach timetable, the office levels, the coach speed, the double km off the road, the 10 kg limit, the 60/40 split, the seal strength and the day of being struck off are all placeholders. The seal needs [item enchantments](/docs/server/gameplay/item-enchantments/) first." />}}
+{{< alert context="info" text="Built, not yet seen in a running game. The coach timetable, the office levels and their costs, the coach speed, the double km off the road, the 10 kg limit, the 60/40 split, the note fee, the seal strength and the day of being struck off are all first drafts for balancing." />}}}}
