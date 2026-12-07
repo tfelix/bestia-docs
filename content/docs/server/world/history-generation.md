@@ -271,7 +271,7 @@ The chronicle is **not stored**. The zone server runs the whole pipeline at ever
 | `towns`, `economy`                     | which towns stand, their population, wealth and walls                                           |
 | `corruption`, `spawners`, `nav_graph`  | standing towns hold back the blight, ring spawners, act as hubs; Wounds raise corruption       |
 | `treasure`                             | caches at history sites; a site with an artifact gets a splendid cache; a monument only with one; a battlefield gets one per 125 dead (up to 12, thinned by age), 0.5-1 m deep, with its `battlefield_age` |
-| `dressing`                             | cemetery headstones for figures who died at home                                               |
+| `dressing`                             | cemetery headstones for figures who died at home; a fallen soldier per 60 dead on a battlefield (2-12) and 3 at the edge of a razed or buried town |
 | chunk materialiser (`TownStructures`)  | ruins, ash mounds, tombs, monuments, forts, monasteries, lighthouses, mines, Wounds, shrines    |
 | chunk materialiser (`FixtureProps`)    | bones, blades, shields and young banners over a battlefield by its `fallen` and `decay`; a slain world boss's skeleton |
 | zone: map, places, regions             | site symbols and names, town names, region names                                               |

@@ -57,10 +57,11 @@ how urgent it is.
 | Shortage | The settlement ledger of the [economy](/docs/server/settlements/economy/)             | Each director run                          | Local shared deliveries            |
 | Damage   | The destroyed buildings of a town                                         | Each director run                          | Local shared repairs               |
 | Rumours  | The [rumour ledger](/docs/server/npcs/dialog/#recent-events-the-rumour-ledger) | Each director run                          | Carry news to the next town        |
+| Families | The fallen soldiers on battlefields and ruins, and the families they left | At world creation                          | Personal heirloom quests           |
 
 A seed from the live world is dropped when its cause is gone: the stock recovered, somebody repaired the building.
 
-Built today: the thread source for lost artifacts, and the shortage, damage and rumour sources. Worn buildings are
+Built today: the thread source for lost artifacts, the family source, and the shortage, damage and rumour sources. Worn buildings are
 not a cause yet, only destroyed ones.
 
 ## A town that lacks a good
@@ -172,6 +173,7 @@ The **director** runs off the tick, every five minutes and once at start. It dec
 - A province holds at most 2 races for a unique prize at once, so the races spread over the world. A town's own
   requests do not count against it.
 - A plan nobody took is withdrawn when its cause is gone.
+- Heirloom quests are offered outside the budget, see [below](#a-familys-heirloom).
 
 ## A town with destroyed buildings
 
@@ -207,6 +209,35 @@ further by itself. This quest moves it on.
 - **Gone cause.** When the other town hears of it another way, or the news is too old, an offer nobody took is
   withdrawn. News that got too old on the way arrives nowhere.
 
+## A family's heirloom
+
+The chronicle counts the dead of a battle but names nobody below the ruling houses. So the soldier is one of a
+town's own people, and his family still lives there.
+
+- **The fallen.** The world generator marks fallen soldiers as props of their own: on a battlefield one for every
+  60 dead (2 to 12), and 3 at the edge of every town that was razed or buried. Each names its site.
+- **The family.** Each fallen soldier belongs to one household in one of the 3 towns nearest his field, the one
+  that has lost the fewest so far. A household lost at most one. He fell in a battle of his field, or in the end of
+  his town. The zone gives him a name in the tongue of his family's town. Nothing of this is stored.
+- **An old house.** A household that [claims an old house](/docs/server/npcs/dialog/#hearsay-legends-and-old-houses)
+  is asked first. Its heirloom is the house's signet, and the family gives a finer reward.
+- **Plan.** Three steps: hear the head of the family, find the fallen and take up the heirloom, bring it back to
+  the head. The first step is done as the master accepts. The quest is as hard as the field.
+- **Offer.** Outside the town's budget, as long as the field is not too hard for the town. A town shows 3 families
+  a week (7 real days from the birth of the world) and others the next week. A quest that runs goes on when its
+  family rotates out.
+- **Each master alone.** Any number of masters may take the quest. A master who reads the fallen soldier while
+  looking for him gets a copy of the heirloom of their own: a locket, a blade or a helm named after him ("Bram's
+  locket"), or the signet ("Signet of House Ashford"). It is bound. A master who lost theirs gets another one.
+  Everybody else reads bones.
+- **Finding him.** The master's map shows a 50 m circle that holds him, off-centre. Within 15 m the spot glints with
+  the treasure shimmer, for that master alone.
+- **Effect.** The family takes the heirloom back. It gives a piece of gear a master of the quest's level can use,
+  rolled up to that level; an old house gives a finer one (10 levels higher, sockets more often). The town thinks a
+  little more of the master (honor 3).
+- **Once.** Each master brings each family's heirloom home once. Who did hears thanks instead of the offer. The
+  quest never ends, so a finished entry leaves the master's log after 3 days.
+
 A plan becomes a quest of the quest core when the first master accepts it. Later masters join the same quest, so a
 unique prize is one quest and a race.
 
@@ -215,6 +246,7 @@ unique prize is one quest and a race.
 | Giver       | How it offers                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Townsfolk   | A new topic in the [conversation](/docs/server/npcs/dialog/) with an action option to accept. Built. A player the town gives the cold shoulder never sees it       |
+| Families    | The head of a household offers its heirloom quest, and takes the heirloom back. Built                                                                       |
 | Found thing | A **carrier**: a prop or an item with a text, such as an epitaph or a letter. Built for the grave of a relic's keeper, see below                              |
 | Blackboard  | A town's request in the same list as the player postings, shown first. Built for shortages and repairs                                                        |
 

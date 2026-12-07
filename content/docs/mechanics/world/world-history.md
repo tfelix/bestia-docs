@@ -146,8 +146,8 @@ family there that claims them, as a story handed down:
 > My father used to tell it by the fire. We come down from House Ashford. Talric founded it, long before anybody's
 > grandparents.
 
-Nobody can prove such a claim. That is where heirloom quests will come from (see
-[Quests from History](#quests-from-history)).
+Nobody can prove such a claim. Such a family asks first for the heirloom of a soldier who fell nearby: its house's
+signet (see [Quests from History](#quests-from-history)).
 
 # Gods and Cults
 
@@ -311,6 +311,8 @@ some kinds. There are three kinds of quest:
 
 Personal quests must be plentiful, so every player can take part in the world's history, not only a lucky few. An
 heirloom item is created for the player who takes the quest, so many players can do the same quest.
+
+{{< alert context="info" text="**Built** for heirlooms: every fallen soldier on a battlefield or by a ruin belongs to a family in a town nearby, which asks for what he carried. See [A family's heirloom](/docs/server/quest-manager/#a-familys-heirloom). Laying the bones to rest is not built." />}}
 
 World quests happen once. A unique artifact can be returned only once, even when it is of little use to the player
 who carries it: the temple's reward and the line in the chronicle are the point.
