@@ -41,6 +41,7 @@ The history is not only told. It leaves things a player can walk to
 | ----------------------- | ---------------------------------------------------------------------------------- |
 | Towns and their names   | Founded, walled, sacked and renamed by the history                                 |
 | Ruins and ash ruins     | Towns that fell, or were buried by a volcano                                       |
+| Fallen soldiers         | On battlefields and by ruins; each one a family nearby lost                        |
 | Battlefields            | Bones, blades and banners by the number of dead; undead that rise at night         |
 | Tombs and monuments     | The resting places of notable people; a few hold an artifact and are guarded       |
 | Grave stones            | People who died at home, in the cemetery of their town, with an epitaph to read    |
@@ -71,7 +72,7 @@ world**.
 | Quest core | Tracks the steps: talk, examine, bring, deliver, kill, decide                                            |
 | Endings    | Write a **world fact**, move the thing, repair the building, change standing, pay the reward             |
 
-The four quest shapes that exist:
+The five quest shapes that exist:
 
 | Shape           | Cause                                  | Who                                   | What changes                                    |
 | --------------- | -------------------------------------- | ------------------------------------- | ----------------------------------------------- |
@@ -79,6 +80,7 @@ The four quest shapes that exist:
 | Town shortage   | The town's stock of a good is low      | All comers fill one counter           | The goods go into the town's stock              |
 | Town damage     | Buildings of the town are destroyed    | All comers fill one counter           | The buildings are repaired                      |
 | Carried news    | A town nearby has not heard a rumour   | Up to 100 masters, each for themself  | The other town now tells the news               |
+| Heirloom        | A soldier of a family fell nearby      | Everyone, each their own copy         | The family has it back and gives gear           |
 
 A world fact is an event after year 1000. Together with the generated chronicle it is the **living chronicle**. A
 new world fact is a new cause, so the end of one quest can start the next one. This is how history and play join:
@@ -125,6 +127,7 @@ api-server, in the player's language.
 | The home town buys its relic from anybody; losers learn its fate     | Built                                     |
 | Temple treasury boxes, theft, a destroyed relic lost again           | Built                                     |
 | A temple guard who fights a thief it saw                             | Built                                     |
+| Fallen soldiers, their families, heirloom quests, help on the map    | Built                                     |
 | Quests from the other seven kinds of open thread                     | Not built                                 |
 | Letters and other found things as quest givers                       | Not built                                 |
 | A window that shows what a player has learned                        | Not built                                 |
