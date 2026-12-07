@@ -30,11 +30,40 @@ The weather will also play a role in which crops and plants grow. If the player 
 
 A rain effect, controllable in strength, should overlay the entire viewport. The rain's blowing direction should correlate
 with the wind direction (which will be more or less random). During rain the ground will show a wet effect and view distance is
-reduced. It also reduces the effectiveness of fires and might extinguish them. Fire attacks and earth attacks will only deal `50%` damage while ice or wind attacks deal `150%` damage in a wet environment. These environmental modifiers feed into the `ELEMENT_MOD` term of the [damage calculation](/docs/server/gameplay/battle/#physical-attacks).
+reduced, see [Fog and Sight](#fog-and-sight). It also reduces the effectiveness of fires and might extinguish them. Fire attacks and earth attacks will only deal `50%` damage while ice or wind attacks deal `150%` damage in a wet environment. These environmental modifiers feed into the `ELEMENT_MOD` term of the [damage calculation](/docs/server/gameplay/battle/#physical-attacks).
 
-## Fog
+## Fog and Sight
 
-Clouds of fog will move slowly over the map, reducing the sight of AI entities. It will also get harder for a player to see.
+Fog, rain, snow and storms make it harder to see, for the player and for AI creatures alike. The weather is the same
+across a whole weather region of about 16 km, so fog covers the land around you and does not drift in banks.
+
+**The player** sees a thicker haze. Even in a whiteout about 20 m stay visible.
+
+**AI creatures** see less far too: wild Bestias, your own Bestias and guild watchers. A creature keeps this share of the
+sight its kind has on a clear day:
+
+```text
+sight share = 0.35 + 0.65 × visibility
+```
+
+Visibility is the same number the client uses for the haze. For a creature that sees 8 m on a clear day:
+
+| Weather                   | Visibility, light to heavy | Sight     |
+| ------------------------- | -------------------------- | --------- |
+| Clear, cloudy             | 1.0                        | 8 m       |
+| Rain                      | 0.9 to 0.6                 | 7 to 6 m  |
+| Heavy rain, thunderstorm  | 0.7 to 0.35                | 6 to 5 m  |
+| Snow                      | 0.8 to 0.5                 | 7 to 5 m  |
+| Fog                       | 0.45 to 0.07               | 5 to 3 m  |
+| Blizzard, sandstorm       | 0.4 to 0.08                | 5 to 3 m  |
+| Mana storm, tornado       | 0.85 to 0.25               | 7 to 4 m  |
+
+- A species that likes the weather keeps its full sight, see
+  [Weather Likes and Dislikes](/docs/mechanics/bestias/weather-and-bestia/#weather-likes-and-dislikes). Wisps and
+  kelpies like fog, so fog near a swamp or a lake is no cover.
+- Under a roof or in a cave the weather does not reach, so sight is full. A mana storm ignores shelter.
+- A creature still fights back against whoever hits it, even one it cannot see.
+- A blind creature sees 2 m in any weather. The weather never takes sight below that.
 
 ## Night
 

@@ -176,6 +176,9 @@ attacks:
   - { id: bite, range: 1, cooldown_seconds: 2.0 }
 ```
 
+`sight_radius` is the sight on a clear day. `PerceptionSystem` shrinks it in bad weather through the `WeatherSight`
+port, see [Fog and Sight](/docs/mechanics/world/environment/#fog-and-sight).
+
 A goal's _priority formula_ — the considerations and response curves that scale it with hunger,
 health or aggression — lives in Kotlin next to the goal, in a small DSL. That is a deliberate
 narrowing of an older format which let YAML assemble considerations out of input/curve/weight triples
