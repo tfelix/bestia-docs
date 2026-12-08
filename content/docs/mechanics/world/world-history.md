@@ -288,7 +288,7 @@ A player who asks in several towns can tell which telling to trust.
 
 # Quests from History
 
-{{< alert context="warning" text="**Partly built.** The history records its open threads today. Nothing turns them into quests yet. That is the job of the [Quest Manager](/docs/server/quest-manager/), so the quests below are design." />}}
+{{< alert context="info" text="**Built.** The [Quest Manager](/docs/server/quest-manager/) turns every kind of open thread into a quest. An artifact away has no quest of its own: its home town buys it back from anybody. Laying bones to rest is still design." />}}
 
 The chronicle leaves threads open, and it records each one with the event it has stayed open since:
 
@@ -302,6 +302,9 @@ The chronicle leaves threads open, and it records each one with the event it has
 | A house without heir  | A ruling house ended, and nobody of its blood is alive                        |
 | A persecuted cult     | Its people turned on it, and it is still kept in secret                       |
 | A forgotten god       | No standing town, living people or cult worships it; its last shrine is a ruin |
+
+Play settles a thread for good: an oath avenged or forgiven, a house claimed by a guild, a cult sheltered or wiped
+out, a god remembered. Each is a world fact that names the master, and the thread does not open again.
 
 These threads are where quests come from. A world of the genesis size leaves about a dozen lost artifacts, eight
 houses without heirs and one or two living world bosses. The other threads are rarer, and many worlds have none of

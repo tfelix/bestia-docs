@@ -85,6 +85,10 @@ The nine quest shapes that exist:
 | World boss      | A world boss is at large               | A race: everybody on the killing blow | The boss is gone; legends name who did it       |
 | Temple need     | A temple's stock of its god's good is low | All comers fill one counter, goods or deeds | The temple is full; its god favours the helpers |
 | Fallen idol     | A ruin's idol lies fallen              | All comers fill one counter at the idol | The idol stands for good; masters pray there   |
+| Oath of vengeance | An oath nobody kept                  | A race: the first to avenge or forgive | The oath is settled; the history names the master |
+| House without heir | A ruling house died out             | A race between guilds                 | The guild bears the house; a chest and a rest point at the tomb |
+| Hunted cult     | A cult a people hunted                 | A race: the first master to decide    | The cult spreads and trades, or is wiped out    |
+| Forgotten god   | No town keeps a god any more           | All comers raise its shrine, then make offerings | The nearest town takes the god in as a second patron |
 
 A world fact is an event after year 1000. Together with the generated chronicle it is the **living chronicle**. A
 new world fact is a new cause, so the end of one quest can start the next one. This is how history and play join:
@@ -134,7 +138,7 @@ api-server, in the player's language.
 | Fallen soldiers, their families, heirloom quests, help on the map    | Built                                     |
 | World boss facts, the seal quest, the bane, the race for a boss      | Built                                     |
 | Temple stock and requests, deeds, the god's favour, fallen idols      | Built                                     |
-| Quests from the other kinds of open thread                           | Not built                                 |
+| Oaths of vengeance, houses without heir, hunted cults, forgotten gods | Built                                    |
 | Letters and other found things as quest givers                       | Not built                                 |
 | A window that shows what a player has learned                        | Not built                                 |
 | Books and long prose                                                 | Not built                                 |
