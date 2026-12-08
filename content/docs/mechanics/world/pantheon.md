@@ -4,7 +4,7 @@ weight: 1060
 description: The catalogue of divine domains every world draws its gods from, how a world names its gods, what worship leaves in the world, and the quests the gods give.
 ---
 
-{{< alert context="warning" text="**Partly built.** The catalogue, a world's gods and their names, patron gods, cults and sanctuaries run in the [world history](/docs/mechanics/world/world-history/). In the game every town shows its god: see [Gods in Towns](#gods-in-towns). The domain traces in the wild and the quests are design." />}}
+{{< alert context="warning" text="**Partly built.** The catalogue, a world's gods and their names, patron gods, cults and sanctuaries run in the [world history](/docs/mechanics/world/world-history/). In the game every town shows its god: see [Gods in Towns](#gods-in-towns). The domain traces in the wild are design; the quests for the gods are built, see [Quests for the Gods](#quests-for-the-gods)." />}}
 
 The peoples of every world worship gods. The gods are part of the history: they are chosen when the world is made,
 they gain and lose followers over the centuries, and their temples and shrines are still standing when play begins.
@@ -145,6 +145,9 @@ A master who helped fill a temple or raise a fallen idol stands in the god's **f
 real hours, kept over a relog. A priest's everyday blessing does not replace it; the priest says so and keeps the day's
 blessing for later.
 
+A town that took a [forgotten god](#quests-for-the-gods) in as its **second patron** blesses in both names: the priest
+and the idols give the town god's blessing and the second god's, the second always at the everyday strength.
+
 A master can also **pray at an idol**. In a town's temple the town's god answers, as its priest would. An idol at a
 sanctuary, or one raised again in a ruin, blesses in the name of the god it shows, once a Bestia day per idol and never
 at the feast's strength.
@@ -154,8 +157,9 @@ at the feast's strength.
 A temple is furnished for its god: an **altar** and an **idol** carrying the god's symbol, two **braziers**, an
 **offering bowl**, pews facing the altar and two **banners** in the god's colour. Outside the door stand a **bell** and,
 if the town holds a beast sacred, the **sacred beast in stone**. A ruined town keeps a **fallen idol** of its god,
-which masters can [raise again](#quests-for-the-gods). A sanctuary in the wild shows its god's idol, or the beast in
-stone for a beast cult.
+which masters can [raise again](#quests-for-the-gods). A sanctuary in the wild shows its god's idol, the beast in
+stone for a beast cult, or an idol of the sky for a cult of the star. Where a god's cult was stamped out, its idol
+lies fallen too. A temple whose town took in a second god has that god's idol beside its own.
 
 Until temples have art, the client draws a temple as four walls without a roof, so the furnishings inside show.
 
@@ -208,6 +212,14 @@ fell. A prophet founds it. It spreads from town to town along the roads. It can 
 revolt, and take towns for itself. It can die out, or, on a world where the Orders are known, join one of them. The
 [World History](/docs/mechanics/world/world-history/#gods-and-cults) page describes what cults do in history.
 
+A cult that its people hunted is still kept in secret: one farming family in each town it reached. Praying at the
+cult's sanctuary teaches its **sign**, and only a master who knows the sign hears the family out. The first master who
+decides its fate settles it for the world ([A hunted cult](/docs/server/quest-manager/#a-hunted-cult)):
+
+- **Sheltered**, the cult spreads again, and its families sell holy water, herbs and mana potions to every master who
+  knows the sign. A town that sees a master buy there thinks less of them.
+- **Exposed**, the cult is wiped out, and the town of the hunters pays the master who gave it away.
+
 # Quests for the Gods
 
 The gods ask for help through their temples. The [Quest Manager](/docs/server/quest-manager/#a-temple-that-runs-low)
@@ -218,6 +230,9 @@ describes how these quests are made.
   priest's letter to any other temple.
 - **A fallen idol** in a ruin can be raised again. The nearest town that keeps the same god asks for 20 cut stone and 20
   of the god's good, laid down at the idol.
+- **A forgotten god**, whom nobody keeps any more, can be remembered. The 3 temple towns nearest its fallen shrine ask
+  for the shrine to be raised as above, then for 10 of its good at each of their temples. The nearest of them takes
+  the god in as its **second patron**, and the history names the three masters who gave most.
 
 Whoever helped fill a temple or raise an idol stands in the god's **favour** (see [The Blessing](#the-blessing)), and
 earns experience and honor with the town that asked, by how much they gave.

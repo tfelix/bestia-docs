@@ -167,6 +167,21 @@ guild window, beside the name of every member and their Bestia, and in the compa
 An emblem is drawn only at whole-number sizes - `32`, `64` or `96` pixels - with every pixel kept square, so a picture
 drawn at `32 × 32` stays crisp everywhere.
 
+## Heir of an Old House
+
+Some ruling houses of the [world's history](/docs/mechanics/world/world-history/#quests-from-history) died out with
+no heir. Each is a race between guilds: every step one member does counts for all members on the quest. The first
+guild to lay a blessed rubbing on the founder's tomb becomes the house's **heir**, once per world. See
+[A house without heir](/docs/server/quest-manager/#a-house-without-heir) for the steps.
+
+- **Name and arms.** The guild line reads "Ironwolves of House Arden". The house's arms become the guild's emblem: a
+  shield drawn from the house's name, with a split field and a charge.
+- **The chest.** A big wooden chest with gold on it stands at the founder's tomb. Each member opens it once and takes
+  fine gear at the quest's level.
+- **The tomb.** A member who falls gets up at the tomb, after Base Camp, temple and Stronghold.
+
+A guild is heir to one house at most. A new world forgets the old houses, and the guild loses its heirship.
+
 ## Guild Skills
 
 A guild gains one **skill point** per level, the founding level included, and the leader spends them on the guild's

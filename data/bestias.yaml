@@ -3824,3 +3824,27 @@
   look:
     colour: '#d08b1a'
     glow: 0.3
+# Rises only for an oath of vengeance, at the level of its field, so its range is every level.
+- id: 129
+  identifier: vengeful_shade
+  name: Vengeful Shade
+  levelRange:
+  - 1
+  - 99
+  tier: boss
+  role: brute
+  kind: UNDEAD
+  element: GHOST
+  size: MEDIUM
+  habitat: []
+  ai: aggressive_melee
+  jobs: []
+  description: The shade of a commander who won a battle long ago. It walks the field at night, where an oath against it was
+    never kept, and fights whoever comes to keep it.
+  loot:
+  - item: ectoplasm
+    chance: 80
+  - item: shadow_shard
+    chance: 30
+  eventOnly: true
+  handTuned: true

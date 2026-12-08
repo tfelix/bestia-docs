@@ -61,11 +61,13 @@ how urgent it is.
 | Seals    | The world boss seals that crack now, from the Old Seal event              | Each director run                          | Personal seal quests               |
 | Temples  | Each temple's stock of its god's good                                     | Each director run                          | Local shared temple requests       |
 | Idols    | The fallen idols of ruined towns whose god a town still keeps             | Each director run                          | Shared restores at the ruin        |
+| Gods     | The open `FORGOTTEN_GOD` threads, and the temple towns nearest each shrine | Each director run                          | A shared restore, then offerings   |
 
 A seed from the live world is dropped when its cause is gone: the stock recovered, somebody repaired the building.
 
-Built today: the thread source for lost artifacts and world bosses at large, the family and seal sources, the
-shortage, damage and rumour sources, and the temple and idol sources. Worn buildings are
+Built today: the thread source for lost artifacts, world bosses at large, oaths of vengeance, houses without heir and
+hunted cults, the family and seal sources, the shortage, damage and rumour sources, and the temple, idol and god
+sources. Worn buildings are
 not a cause yet, only destroyed ones.
 
 ## A town that lacks a good
@@ -300,6 +302,64 @@ town's own people, and his family still lives there.
 - **End.** The last unit raises the idol for good: it stands as a temple idol, and its god favours everyone who
   helped. Masters can pray there for the god's blessing, as at a sanctuary.
 
+## An oath of vengeance
+
+- **Cause.** An oath nobody kept: an open thread `VENGEANCE_UNFULFILLED`. The history names who swore it, for whom,
+  and who slew the fallen: the commander of the side that won the battle.
+- **Plan.** A house of the avenger's town tells of the oath, and the grave of the fallen names the slayer. Then the
+  master decides:
+  - **Avenge.** Kill the slayer's **shade**. One shade rises at night on the field where the fallen died, for as long
+    as somebody is on the quest, at the field's level. Only a kill within 80 m of that spot counts.
+  - **Forgive.** Lay an offering (bread) on the grave of the fallen and on the slayer's grave. Reading a grave with
+    the offering in the bag lays it there.
+- **A race, once per world.** The first master to finish writes `VENGEANCE_FULFILLED` or `VENGEANCE_FORGIVEN`. That
+  settles the oath for everyone, and the town that told of it gives the master 10 honor.
+- **No payoff, no quest.** Forgiving needs both graves. A world without them gets no oath quest.
+
+## A house without heir
+
+- **Cause.** A ruling house that died out with no heir: an open thread `HOUSE_WITHOUT_HEIR`.
+- **For guilds.** The steps have the scope `GUILD`: a step one member does counts for every member on the quest.
+  Only a master in a guild can take it, and a member who joins later starts with what the guild did.
+- **Plan.** A family that claims the house's blood tells of it; an heirloom with the house's mark may lead on. The
+  guild takes a **rubbing** of the founder's headstone, prays with it at the idol of the temple the house kept, and
+  lays it back on the tomb. Each barrow has a named headstone at its foot for this.
+- **A race between guilds.** The first guild to lay the blessed rubbing becomes the house's **heir**: the house's arms
+  are its emblem, and its name tag reads "Ironwolves of House Arden". `HOUSE_CLAIMED` closes the house's story, and the
+  other guilds lose the race.
+- **Tomb rights.** A big wooden chest with gold on it stands beside the founder's headstone. Each member of the heir
+  guild opens it once and takes fine gear at the quest's level; others find it shut and learn whose it is. Heir
+  members get up at the tomb when they fall, after Base Camp, temple and Stronghold.
+
+## A hunted cult
+
+- **Cause.** A cult a people hunted, whose faithful still hide: an open thread `CULT_PERSECUTED`. In each standing
+  town the cult reached, one farming family keeps it in secret.
+- **Plan.** A house near the sanctuary tells how the cult was hunted. The master prays at the sanctuary's idol and
+  learns the cult's **sign**. A family that keeps the cult opens up only to a master who knows the sign. Then the
+  master decides:
+  - **Shelter.** The master tells the family. The cult spreads again from that town (`CULT_SPREAD`), and its families
+    open a **counter** for every master who knows the sign: holy water, herbs and mana potions. Buying there is a
+    witnessed act: a town that sees it thinks less of the master.
+  - **Expose.** The master tells the guard of the hunters' nearest town. The cult is wiped out (`CULT_WIPED_OUT`), its
+    families keep quiet, and the town pays the master in coins and honor.
+- **The first decides for all.** The fact is written when a master decides, and the quest ends for everybody else.
+  The decider still tells the family or the guard.
+- **Not planned.** A beast cult's sanctuary has only a statue, nothing to pray at. A star cult's sanctuary has an
+  idol of the sky.
+
+## A forgotten god
+
+- **Cause.** A god no town, people or active cult keeps any more: an open thread `FORGOTTEN_GOD`. Its last shrine
+  lies fallen: the idol of a ruin, or of the sanctuary of its cult that was stamped out.
+- **Plan.** As for a fallen idol, 20 cut stone and 20 of the god's good, laid down at the shrine. Then the priests of
+  the 3 temple towns nearest the shrine take 10 of the god's good each, in the god's name. Before the shrine stands,
+  no priest mentions the god. All steps are shared.
+- **Offer.** On the board of the nearest of those towns, with no coins. Each master is paid a share as at a temple.
+- **End.** The last offering ends it. The nearest town takes the god in as its **second patron**: a side idol in its
+  temple, and its priest and idol bless in both gods' names. The town keeps its own god, feasts and customs.
+  `GOD_REMEMBERED` names the three masters who gave most, and closes the god's story.
+
 A plan becomes a quest of the quest core when the first master accepts it. Later masters join the same quest, so a
 unique prize is one quest and a race.
 
@@ -341,7 +401,9 @@ rewards and the superseded state are not.
 - **Targets.** An examine, talk or bring objective points at a **world target**: a prop, a POI or a townsperson, by
   an id that outlives the entity.
 - **Branches.** An objective of a later stage may follow one choice only. So "keep the blade" ends the chain and
-  "return it" goes on to the temple.
+  "return it" goes on to the temple. A choice may lead to several steps at once.
+- **Guild scope.** Besides personal and shared, an objective can count for a guild: a count for one member counts for
+  every guild-mate on the quest.
 - **Observers.** Examine and talk are reported through an observer port, like kills today. Readable props, POIs and
   the talk service report. The lookup stays a hash lookup on the master's active quests.
 - **Stage event.** When a master meets a stage, the quest core tells the source, with the pick if there was one.
@@ -390,6 +452,12 @@ actors, the place, the master who did it and the game day. Today the living chro
 | `MONSTER_CAUGHT`     | A master caught a world boss in a trap. Its story closes                       |
 | `MONSTER_AWOKE`      | Its seal broke. A sealed boss is now at large                                  |
 | `MONSTER_SEALED`     | A ritual held its seal                                                         |
+| `VENGEANCE_FULFILLED` | A master killed the slayer's shade. The oath is settled                      |
+| `VENGEANCE_FORGIVEN` | A master laid offerings on both graves. The oath is settled                    |
+| `HOUSE_CLAIMED`      | A guild became the heir of a house. Its story closes                           |
+| `CULT_SPREAD`        | A master sheltered a hunted cult. It spreads from that town                    |
+| `CULT_WIPED_OUT`     | A master exposed a hunted cult. It is gone                                     |
+| `GOD_REMEMBERED`     | A town took a forgotten god in. One fact for each of the three main helpers   |
 
 A relic changes hands without a world fact: by trade, by post, as loot. So "who holds it now" is read from the
 relic itself, from the bag that holds it. A relic that nobody carries, such as one in storage, counts as with the
