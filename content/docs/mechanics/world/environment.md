@@ -30,7 +30,27 @@ The weather will also play a role in which crops and plants grow. If the player 
 
 A rain effect, controllable in strength, should overlay the entire viewport. The rain's blowing direction should correlate
 with the wind direction (which will be more or less random). During rain the ground will show a wet effect and view distance is
-reduced, see [Fog and Sight](#fog-and-sight). It also reduces the effectiveness of fires and might extinguish them. Fire attacks and earth attacks will only deal `50%` damage while ice or wind attacks deal `150%` damage in a wet environment. These environmental modifiers feed into the `ELEMENT_MOD` term of the [damage calculation](/docs/server/gameplay/battle/#physical-attacks).
+reduced, see [Fog and Sight](#fog-and-sight). It also reduces the effectiveness of fires and might extinguish them.
+
+### Wet
+
+Rain soaks everyone who stands in the open: masters, their Bestias and wild Bestias alike. Rain, heavy rain, a
+thunderstorm and a tornado count; snow and fog do not. Deep water soaks a body in any weather. A soaked body is
+**Wet**, and stays Wet for 30 s after it leaves the rain or the water.
+
+A hit on a Wet target is weighed like this, next to the element table in the
+[damage calculation](/docs/server/gameplay/battle/#physical-attacks):
+
+| Attack element | Damage on a Wet target |
+| -------------- | ---------------------- |
+| Fire, Earth    | 75 %                   |
+| Water, Wind    | 125 %                  |
+| Any other      | 100 %                  |
+
+- It counts for weapon hits, spells and ground patches alike. Only the target's wetness counts, not the attacker's.
+- Getting Wet puts out Burning, and a Wet body does not catch fire.
+- A roof or a good Base Camp keeps the rain off.
+- A Water element body never gets Wet.
 
 ## Fog and Sight
 
