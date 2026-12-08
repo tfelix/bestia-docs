@@ -4,7 +4,7 @@ title: Building Prefabs & Interiors
 description: "How a town's houses are built from the same wall, doorway, floor, stair and roof pieces players build with: hand-written prefabs, how worldgen sets them down square to the world, how the server walks them and the client draws them, the roof cut-away, and who lives inside."
 ---
 
-{{< alert context="info" text="Built: pieces as chunk data, the doorway and roof pieces, prefabs, solid town buildings (merged in #792). Under review: the client drawing them (#837), the roof cut-away (#838), townsfolk in their beds and at their counters. Still design: everything under Later." />}}
+{{< alert context="info" text="Built: pieces as chunk data, the doorway and roof pieces, prefabs, solid town buildings, the client drawing them, the roof cut-away, townsfolk in their beds and at their counters. Under review: pitched roofs (bestia-behemoth #864). Still design: everything under Later." />}}
 
 A town's houses are not boxes. Every generated building is a **prefab**: a fixed set of the same
 [structure pieces](/docs/server/world/structure-collision/) a player builds with, written by hand in a YAML file.
@@ -133,6 +133,23 @@ player's.
 All pieces of a column are drawn as **one multimesh** of tinted boxes: one per filled cell and one per wall face.
 The town buildings' old placeholder boxes are not drawn any more; an auction house keeps its click target.
 
+## Pitched roofs
+
+The prefab's `roof` names the roof the client draws over it. The flat roof pieces stay where they are: they still
+decide walking, line of sight and shelter on server and client alike. Under a pitched roof they are only left out
+of the drawing.
+
+| `roof` | Drawn as | Prefabs |
+|---|---|---|
+| `GABLE` | Two slopes meeting in a ridge along the long side, closed by gable walls in the wall colour | Cottage, house, townhouse, shops, workshops, inns, farmhouse, barn |
+| `HIP` | Four slopes; the ridge is shorter than the building by its width | Warehouses, chapel, temple, guildhouse, hall |
+| `FLAT` | The roof pieces themselves | Market hall |
+
+`PitchedRoof` builds the roof from the footprint the prefab covers once turned, with the eaves on top of the last
+storey. It rises 0.7 m per metre, about 35°, and reaches 0.4 m past the walls, so an eight-metre-wide house carries
+a ridge 2.8 m above its eaves. The roofs of a column are one mesh in the pieces' shared material, drawn from both
+sides: the cut-away opens them like any other piece.
+
 ## Seeing inside
 
 While the player stands under a roof - a filled cell from head height up to four voxels above the feet, the server's
@@ -162,8 +179,9 @@ nobody sees a person vanish.
 
 # Later
 
-- **Pitched roofs.** A roof is a flat quarter-metre sheet, drawn as one.
-- **Materials.** Pieces take their kind's placeholder colour, not the building's wall and roof materials.
+- **Materials.** Pieces and roofs take their kind's placeholder colour, not the building's wall and roof materials.
+- **Walking on a pitched roof.** The slope is only drawn; anything that walks or lands up there stands on the flat
+  roof pieces below it.
 - **Windows, and doors that close.** Both need a wall edge with a third state; see
   [Doors, later](/docs/server/world/structure-collision/#doors-later).
 - **Breaking one wall of a town house.** Its pieces are not addressable yet, so the building is destroyed whole.
