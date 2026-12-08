@@ -16,8 +16,6 @@ Each Bestia species has its own comfort window of tolerable temperature, taken f
 Master always has the window -6 °C to 34 °C. `Vitality`, `Willpower`, skills and status effects widen the window. How
 the window works and what happens outside of it is described in [Weather and Bestia](/docs/mechanics/bestias/weather-and-bestia/).
 
-For items and structures this calculation is a bit different. Usually these items have some threshold above or below which they will start to malfunction (or perhaps even catch fire!).
-
 # Weather
 
 The weather system in Bestia plays a crucial role. It also affects visibility as well as the behavior of NPCs and mobs. Depending on the weather, the NPCs and the player character will need improved shelter or equipment to avoid a loss of stamina.
