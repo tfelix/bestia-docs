@@ -212,7 +212,7 @@ never comes back, and the boss is not bound again.
 
 What players do to a boss enters the history: slain, caught, freed or sealed again. A freed boss counts like one in
 its lair: killing it ends it for good, and a bounty can name it. Towns offer a race to bring down a boss at large and
-a quest to help hold a cracking seal, see [the Quest Manager](/docs/server/quest-manager/#a-world-boss-at-large).
+a quest to help hold a cracking seal, see [the Quest Manager](/docs/server/quests/quest-manager/#a-world-boss-at-large).
 
 # Relics
 
@@ -288,7 +288,7 @@ A player who asks in several towns can tell which telling to trust.
 
 # Quests from History
 
-{{< alert context="info" text="**Built.** The [Quest Manager](/docs/server/quest-manager/) turns every kind of open thread into a quest. An artifact away has no quest of its own: its home town buys it back from anybody. Laying bones to rest is still design." />}}
+{{< alert context="info" text="**Built.** The [Quest Manager](/docs/server/quests/quest-manager/) turns every kind of open thread into a quest. An artifact away has no quest of its own: its home town buys it back from anybody. Laying bones to rest is still design." />}}
 
 The chronicle leaves threads open, and it records each one with the event it has stayed open since:
 
@@ -319,7 +319,7 @@ some kinds. There are three kinds of quest:
 Personal quests must be plentiful, so every player can take part in the world's history, not only a lucky few. An
 heirloom item is created for the player who takes the quest, so many players can do the same quest.
 
-{{< alert context="info" text="**Built** for heirlooms: every fallen soldier on a battlefield or by a ruin belongs to a family in a town nearby, which asks for what he carried. See [A family's heirloom](/docs/server/quest-manager/#a-familys-heirloom). Laying the bones to rest is not built." />}}
+{{< alert context="info" text="**Built** for heirlooms: every fallen soldier on a battlefield or by a ruin belongs to a family in a town nearby, which asks for what he carried. See [A family's heirloom](/docs/server/quests/quest-manager/#a-familys-heirloom). Laying the bones to rest is not built." />}}
 
 World quests happen once. A unique artifact can be returned only once, even when it is of little use to the player
 who carries it: the temple's reward and the line in the chronicle are the point.

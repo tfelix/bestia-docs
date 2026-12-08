@@ -1,0 +1,6096 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Bestia api-server",
+    "description": "The companion app's REST API, and the map tiles and guild emblems the game client loads.",
+    "version": "v1"
+  },
+  "paths": {
+    "/v1/companion/push/preferences": {
+      "get": {
+        "tags": [
+          "push-controller"
+        ],
+        "operationId": "preferences",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "push-controller"
+        ],
+        "operationId": "setPreferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Preferences"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/notebook/{collection}/{key}": {
+      "put": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "putOwn",
+        "parameters": [
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Write"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Written"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "deleteOwn",
+        "parameters": [
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "baseRevision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Written"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/workshop/{structureId}/worker": {
+      "put": {
+        "tags": [
+          "workshop-controller"
+        ],
+        "operationId": "worker",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "structureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkerOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workshop"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/workshop/{structureId}/queue/{index}/position": {
+      "put": {
+        "tags": [
+          "workshop-controller"
+        ],
+        "operationId": "move",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "structureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workshop"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/places/areas/{placeId}": {
+      "put": {
+        "tags": [
+          "places-controller"
+        ],
+        "operationId": "changeArea",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AreaWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestiaPlaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/order-presets/{presetId}": {
+      "put": {
+        "tags": [
+          "order-presets-controller"
+        ],
+        "operationId": "change",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "presetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderPreset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "order-presets-controller"
+        ],
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "presetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderPreset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/notebook/{collection}/{key}": {
+      "put": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "put",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Write"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Written"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "baseRevision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Written"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/letters/{letterId}/read": {
+      "put": {
+        "tags": [
+          "letter-controller"
+        ],
+        "operationId": "markRead",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "letterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/commissions/{questId}/withdraw": {
+      "put": {
+        "tags": [
+          "commission-controller"
+        ],
+        "operationId": "withdraw",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "questId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/commissions/{questId}/sign": {
+      "put": {
+        "tags": [
+          "commission-controller"
+        ],
+        "operationId": "sign",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "questId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "bestiaId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/bestias/{bestiaId}/orders": {
+      "put": {
+        "tags": [
+          "orders-controller"
+        ],
+        "operationId": "set",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "bestiaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BestiaOrders"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestiaOrders"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/bestias/{bestiaId}/journey": {
+      "put": {
+        "tags": [
+          "journey-controller"
+        ],
+        "operationId": "send",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "bestiaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JourneyOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "journey-controller"
+        ],
+        "operationId": "stop",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "bestiaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/companion/push/test": {
+      "post": {
+        "tags": [
+          "push-controller"
+        ],
+        "operationId": "test",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/companion/push/subscriptions": {
+      "post": {
+        "tags": [
+          "push-controller"
+        ],
+        "operationId": "subscribe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Subscription"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "push-controller"
+        ],
+        "operationId": "unsubscribe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Unsubscribe"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/workshop/{structureId}/queue": {
+      "post": {
+        "tags": [
+          "workshop-controller"
+        ],
+        "operationId": "queue",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "structureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueueOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workshop"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/theodolites/{structureId}/survey": {
+      "post": {
+        "tags": [
+          "survey-controller"
+        ],
+        "operationId": "start",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "structureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurveyGame"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/theodolites/{structureId}/survey/stops": {
+      "post": {
+        "tags": [
+          "survey-controller"
+        ],
+        "operationId": "stops",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "structureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyStops"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurveyResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/places/chests": {
+      "post": {
+        "tags": [
+          "places-controller"
+        ],
+        "operationId": "nameChest",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChestWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestiaPlaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/places/areas": {
+      "post": {
+        "tags": [
+          "places-controller"
+        ],
+        "operationId": "addArea",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AreaWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestiaPlaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/parcels/{parcelId}/collect": {
+      "post": {
+        "tags": [
+          "parcel-controller"
+        ],
+        "operationId": "collect",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "parcelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/parcels/send": {
+      "post": {
+        "tags": [
+          "parcel-controller"
+        ],
+        "operationId": "send_1",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/order-presets": {
+      "get": {
+        "tags": [
+          "order-presets-controller"
+        ],
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderPreset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "order-presets-controller"
+        ],
+        "operationId": "add",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderPreset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/notebook/{collection}": {
+      "get": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "list_1",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "add_1",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Write"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Written"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/letters": {
+      "get": {
+        "tags": [
+          "letter-controller"
+        ],
+        "operationId": "list_2",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Letter"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "letter-controller"
+        ],
+        "operationId": "send_2",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LetterOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/commissions": {
+      "get": {
+        "tags": [
+          "commission-controller"
+        ],
+        "operationId": "list_3",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "commission-controller"
+        ],
+        "operationId": "post",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/chat": {
+      "post": {
+        "tags": [
+          "chat-controller"
+        ],
+        "operationId": "send_3",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/chat/whisper": {
+      "post": {
+        "tags": [
+          "chat-controller"
+        ],
+        "operationId": "whisper",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhisperOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/charts/{uniqueId}/copy": {
+      "post": {
+        "tags": [
+          "chart-controller"
+        ],
+        "operationId": "copy",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "uniqueId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/charts/merge": {
+      "post": {
+        "tags": [
+          "chart-controller"
+        ],
+        "operationId": "merge",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/auction/act": {
+      "post": {
+        "tags": [
+          "auction-controller"
+        ],
+        "operationId": "act",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuctionOrder"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/gm/accounts/{accountId}/kick": {
+      "post": {
+        "tags": [
+          "gm-controller"
+        ],
+        "operationId": "kick",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountKick"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/companion/gm/accounts/{accountId}/ban": {
+      "post": {
+        "tags": [
+          "gm-controller"
+        ],
+        "operationId": "ban",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountBan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/companion/bug-reports": {
+      "post": {
+        "tags": [
+          "bug-report-controller"
+        ],
+        "operationId": "report",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "manual"
+            }
+          },
+          {
+            "name": "signature",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "masterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "clientVersion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/companion/world": {
+      "get": {
+        "tags": [
+          "world-controller"
+        ],
+        "operationId": "world",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/texts/{textId}/{locale}": {
+      "get": {
+        "tags": [
+          "text-controller"
+        ],
+        "operationId": "text",
+        "parameters": [
+          {
+            "name": "textId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/push/key": {
+      "get": {
+        "tags": [
+          "push-controller"
+        ],
+        "operationId": "key",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicKey"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/notebook/{collection}": {
+      "get": {
+        "tags": [
+          "notebook-controller"
+        ],
+        "operationId": "listOwn",
+        "parameters": [
+          {
+            "name": "collection",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "list_4",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MasterSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "sheet",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MasterSheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/workshop": {
+      "get": {
+        "tags": [
+          "workshop-controller"
+        ],
+        "operationId": "workshop",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workshop"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/theodolites": {
+      "get": {
+        "tags": [
+          "survey-controller"
+        ],
+        "operationId": "list_5",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Theodolite"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/places": {
+      "get": {
+        "tags": [
+          "places-controller"
+        ],
+        "operationId": "bestiaPlaces",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestiaPlaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/party": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "party",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartyView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/parcels": {
+      "get": {
+        "tags": [
+          "parcel-controller"
+        ],
+        "operationId": "list_6",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "bestiaId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mailbox"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/t/{level}/{x}/{y}.png": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "tile",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/s/{level}/{x}/{y}": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "services",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Services"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/places/{placeId}": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "place",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaceDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/p/{level}/{x}/{y}.json": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "places",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Place"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/meta": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "meta",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapMeta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/m/{level}/{x}/{y}": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "markers",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "rev",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Marker"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/h/{speciesId}/{level}/{x}/{y}.png": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "habitat",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "speciesId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/map/find": {
+      "get": {
+        "tags": [
+          "map-controller"
+        ],
+        "operationId": "find",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Place"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/inventory": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "inventory",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Holder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/guild": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "guild",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuildView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/diary": {
+      "get": {
+        "tags": [
+          "diary-controller"
+        ],
+        "operationId": "diary",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DiaryEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/compendium": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "compendium",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CompendiumEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/bestias": {
+      "get": {
+        "tags": [
+          "masters-controller"
+        ],
+        "operationId": "bestias",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Bestia"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/away-report": {
+      "get": {
+        "tags": [
+          "away-report-controller"
+        ],
+        "operationId": "awayReport",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AwayReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/auction": {
+      "get": {
+        "tags": [
+          "auction-controller"
+        ],
+        "operationId": "view",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "bestiaId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "mine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "item",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuctionHouseView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/emblems/{hash}.png": {
+      "get": {
+        "tags": [
+          "emblem-controller"
+        ],
+        "operationId": "emblem",
+        "parameters": [
+          {
+            "name": "hash",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/covenant": {
+      "get": {
+        "tags": [
+          "covenant-controller"
+        ],
+        "operationId": "covenant",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CovenantWatch"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/catalog": {
+      "get": {
+        "tags": [
+          "catalog-controller"
+        ],
+        "operationId": "catalog",
+        "parameters": [
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/workshop/{structureId}/queue/{index}": {
+      "delete": {
+        "tags": [
+          "workshop-controller"
+        ],
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "structureId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workshop"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/places/{placeId}": {
+      "delete": {
+        "tags": [
+          "places-controller"
+        ],
+        "operationId": "deletePlace",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestiaPlaces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/letters/{letterId}": {
+      "delete": {
+        "tags": [
+          "letter-controller"
+        ],
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "letterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/companion/masters/{masterId}/commissions/{questId}": {
+      "delete": {
+        "tags": [
+          "commission-controller"
+        ],
+        "operationId": "abandon",
+        "parameters": [
+          {
+            "name": "masterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "questId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Preferences": {
+        "required": [
+          "bestiaAttacked",
+          "bestiaDied",
+          "bestiaStopped",
+          "constructionDone",
+          "homeFell",
+          "journeyEnded",
+          "letterArrived",
+          "parcelArrived",
+          "timeZone"
+        ],
+        "type": "object",
+        "properties": {
+          "homeFell": {
+            "type": "boolean"
+          },
+          "bestiaDied": {
+            "type": "boolean"
+          },
+          "constructionDone": {
+            "type": "boolean"
+          },
+          "quietFrom": {
+            "type": "string"
+          },
+          "quietTo": {
+            "type": "string"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "journeyEnded": {
+            "type": "boolean"
+          },
+          "letterArrived": {
+            "type": "boolean"
+          },
+          "parcelArrived": {
+            "type": "boolean"
+          },
+          "bestiaStopped": {
+            "type": "boolean"
+          },
+          "bestiaAttacked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "JsonNode": {
+        "type": "object"
+      },
+      "Write": {
+        "required": [
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/JsonNode"
+          },
+          "baseRevision": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Written": {
+        "required": [
+          "key",
+          "revision"
+        ],
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonNode"
+          }
+        }
+      },
+      "WorkerOrder": {
+        "required": [
+          "anyFreeCrafter"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "anyFreeCrafter": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AffordableRecipe": {
+        "required": [
+          "item",
+          "most",
+          "recipeId"
+        ],
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "item": {
+            "type": "string"
+          },
+          "most": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "DeviceProgress": {
+        "required": [
+          "eastMetres",
+          "id",
+          "inputs",
+          "kind",
+          "northMetres",
+          "output",
+          "outputCapacity"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "eastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "northMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceSlot"
+            }
+          },
+          "output": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceSlot"
+            }
+          },
+          "outputCapacity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "jobStartedAtEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "jobReadyAtEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pause": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceSlot": {
+        "required": [
+          "amount",
+          "capacity"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "capacity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "QueueLine": {
+        "required": [
+          "amount",
+          "done",
+          "recipeId"
+        ],
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "item": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "done": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "StationView": {
+        "required": [
+          "affordable",
+          "eastMetres",
+          "hasChest",
+          "id",
+          "kind",
+          "northMetres",
+          "queue",
+          "worker"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "eastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "northMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "queue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QueueLine"
+            }
+          },
+          "worker": {
+            "type": "string"
+          },
+          "workerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "pause": {
+            "type": "string"
+          },
+          "hasChest": {
+            "type": "boolean"
+          },
+          "affordable": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AffordableRecipe"
+            }
+          }
+        }
+      },
+      "Workshop": {
+        "required": [
+          "devices",
+          "stations"
+        ],
+        "type": "object",
+        "properties": {
+          "stations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StationView"
+            }
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceProgress"
+            }
+          }
+        }
+      },
+      "MoveOrder": {
+        "required": [
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AreaWrite": {
+        "required": [
+          "eastMetres",
+          "name",
+          "northMetres",
+          "radius"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "eastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "northMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "radius": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "BestiaPlace": {
+        "required": [
+          "eastMetres",
+          "id",
+          "kind",
+          "name",
+          "northMetres",
+          "radius"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "eastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "northMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "radius": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chestStructureId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "BestiaPlaces": {
+        "required": [
+          "chests",
+          "places"
+        ],
+        "type": "object",
+        "properties": {
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BestiaPlace"
+            }
+          },
+          "chests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChestSpot"
+            }
+          }
+        }
+      },
+      "ChestSpot": {
+        "required": [
+          "eastMetres",
+          "northMetres",
+          "structureId"
+        ],
+        "type": "object",
+        "properties": {
+          "structureId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "eastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "northMetres": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "OrderCareItems": {
+        "required": [
+          "alsoUse",
+          "neverUse"
+        ],
+        "type": "object",
+        "properties": {
+          "neverUse": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "alsoUse": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "OrderGatherFilter": {
+        "required": [
+          "onlyItems",
+          "skip"
+        ],
+        "type": "object",
+        "properties": {
+          "skip": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onlyItems": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "OrderNumbers": {
+        "type": "object",
+        "properties": {
+          "retreatBelowHealthPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "eatBelowStaminaPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "healBelowHealthPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "haulAtLoadPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "areaRadius": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OrderRoute": {
+        "required": [
+          "carry",
+          "keepAmount",
+          "leaveWhen",
+          "toGuildStorage"
+        ],
+        "type": "object",
+        "properties": {
+          "fromPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "toPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "toGuildStorage": {
+            "type": "boolean"
+          },
+          "carry": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "keepItemId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "keepAmount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "leaveWhen": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderRuleLine": {
+        "required": [
+          "action",
+          "condition"
+        ],
+        "type": "object",
+        "properties": {
+          "condition": {
+            "type": "string"
+          },
+          "threshold": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderSheet": {
+        "required": [
+          "careItems",
+          "courage",
+          "gatherFilter",
+          "job",
+          "overrides",
+          "route",
+          "rules"
+        ],
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string"
+          },
+          "courage": {
+            "type": "string"
+          },
+          "fallbackJob": {
+            "type": "string"
+          },
+          "overrides": {
+            "$ref": "#/components/schemas/OrderNumbers"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderRuleLine"
+            }
+          },
+          "areaPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chestPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "careItems": {
+            "$ref": "#/components/schemas/OrderCareItems"
+          },
+          "gatherFilter": {
+            "$ref": "#/components/schemas/OrderGatherFilter"
+          },
+          "route": {
+            "$ref": "#/components/schemas/OrderRoute"
+          }
+        }
+      },
+      "PresetWrite": {
+        "required": [
+          "name",
+          "sheet"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sheet": {
+            "$ref": "#/components/schemas/OrderSheet"
+          }
+        }
+      },
+      "OrderPreset": {
+        "required": [
+          "bestias",
+          "id",
+          "name",
+          "sheet"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sheet": {
+            "$ref": "#/components/schemas/OrderSheet"
+          },
+          "bestias": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "BestiaOrders": {
+        "required": [
+          "careItems",
+          "courage",
+          "gatherFilter",
+          "job",
+          "overrides",
+          "ownOverrides",
+          "route",
+          "rules",
+          "staysOutOfFights"
+        ],
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string"
+          },
+          "courage": {
+            "type": "string"
+          },
+          "fallbackJob": {
+            "type": "string"
+          },
+          "overrides": {
+            "$ref": "#/components/schemas/OrderNumbers"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderRuleLine"
+            }
+          },
+          "areaPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chestPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "presetId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ownOverrides": {
+            "$ref": "#/components/schemas/OrderNumbers"
+          },
+          "careItems": {
+            "$ref": "#/components/schemas/OrderCareItems"
+          },
+          "gatherFilter": {
+            "$ref": "#/components/schemas/OrderGatherFilter"
+          },
+          "staysOutOfFights": {
+            "type": "boolean"
+          },
+          "route": {
+            "$ref": "#/components/schemas/OrderRoute"
+          }
+        }
+      },
+      "JourneyOrder": {
+        "required": [
+          "reverse",
+          "waypoints"
+        ],
+        "type": "object",
+        "properties": {
+          "waypoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            }
+          },
+          "routeKey": {
+            "type": "string"
+          },
+          "reverse": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Position": {
+        "required": [
+          "eastMetres",
+          "northMetres"
+        ],
+        "type": "object",
+        "properties": {
+          "eastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "northMetres": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Keys": {
+        "required": [
+          "auth",
+          "p256dh"
+        ],
+        "type": "object",
+        "properties": {
+          "p256dh": {
+            "type": "string"
+          },
+          "auth": {
+            "type": "string"
+          }
+        }
+      },
+      "Subscription": {
+        "required": [
+          "endpoint",
+          "keys"
+        ],
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          },
+          "keys": {
+            "$ref": "#/components/schemas/Keys"
+          }
+        }
+      },
+      "QueueOrder": {
+        "required": [
+          "amount",
+          "recipeId"
+        ],
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SurveyOrder": {
+        "required": [
+          "km"
+        ],
+        "type": "object",
+        "properties": {
+          "km": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SurveyGame": {
+        "required": [
+          "arcCentresDegrees",
+          "arcWidthDegrees",
+          "swingPeriodMs"
+        ],
+        "type": "object",
+        "properties": {
+          "swingPeriodMs": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "arcWidthDegrees": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "arcCentresDegrees": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        }
+      },
+      "SurveyStops": {
+        "required": [
+          "stopsMs"
+        ],
+        "type": "object",
+        "properties": {
+          "stopsMs": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "SurveyResult": {
+        "required": [
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string"
+          }
+        }
+      },
+      "ChestWrite": {
+        "required": [
+          "chestStructureId",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "chestStructureId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CollectOrder": {
+        "required": [
+          "playerBestiaId",
+          "slotIds"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "slotIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      },
+      "Line": {
+        "required": [
+          "amount",
+          "playerItemId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerItemId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SendOrder": {
+        "required": [
+          "coachOnly",
+          "codPrice",
+          "gold",
+          "items",
+          "playerBestiaId",
+          "recipientName"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Line"
+            }
+          },
+          "gold": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "codPrice": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "coachOnly": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LetterOrder": {
+        "required": [
+          "body",
+          "recipientName",
+          "subject"
+        ],
+        "type": "object",
+        "properties": {
+          "recipientName": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "CommissionOrder": {
+        "required": [
+          "amount",
+          "coinsEach",
+          "days",
+          "kind",
+          "reward"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "coinsEach": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reward": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "itemId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "speciesId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lairFeatureId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "targetName": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "jobMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ChatOrder": {
+        "required": [
+          "channel",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "WhisperOrder": {
+        "required": [
+          "targetName",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "targetName": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "MergeOrder": {
+        "required": [
+          "firstUniqueId",
+          "secondUniqueId"
+        ],
+        "type": "object",
+        "properties": {
+          "firstUniqueId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "secondUniqueId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AuctionOrder": {
+        "required": [
+          "action",
+          "amount",
+          "days",
+          "listingId",
+          "playerBestiaId",
+          "playerItemId",
+          "price"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "action": {
+            "type": "string"
+          },
+          "listingId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "playerItemId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "buyout": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "AccountKick": {
+        "required": [
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountBan": {
+        "required": [
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string"
+          },
+          "durationHours": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CurrentWorld": {
+        "required": [
+          "ageDays",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ageDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "threat": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          }
+        }
+      },
+      "LastWorld": {
+        "required": [
+          "daysLived",
+          "endedAtEpochMs",
+          "ending",
+          "lifeSpanPercent",
+          "name",
+          "townsLost"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "threat": {
+            "type": "string"
+          },
+          "ending": {
+            "type": "string"
+          },
+          "daysLived": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lifeSpanPercent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "townsLost": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "endedAtEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "WorldState": {
+        "required": [
+          "rebirth"
+        ],
+        "type": "object",
+        "properties": {
+          "rebirth": {
+            "type": "boolean"
+          },
+          "current": {
+            "$ref": "#/components/schemas/CurrentWorld"
+          },
+          "last": {
+            "$ref": "#/components/schemas/LastWorld"
+          }
+        }
+      },
+      "PublicKey": {
+        "required": [
+          "publicKey"
+        ],
+        "type": "object",
+        "properties": {
+          "publicKey": {
+            "type": "string"
+          }
+        }
+      },
+      "Entry": {
+        "required": [
+          "key",
+          "revision",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonNode"
+          }
+        }
+      },
+      "Page": {
+        "required": [
+          "entries",
+          "revision"
+        ],
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entry"
+            }
+          }
+        }
+      },
+      "MasterSummary": {
+        "required": [
+          "home",
+          "id",
+          "inWorld",
+          "level",
+          "name",
+          "slot"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "slot": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "home": {
+            "type": "string"
+          },
+          "inWorld": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MasterSheet": {
+        "required": [
+          "asOf",
+          "exp",
+          "home",
+          "id",
+          "inWorld",
+          "level",
+          "name",
+          "position",
+          "skillPoints",
+          "stats",
+          "statusPoints"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "exp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skillPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "statusPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/Stats"
+          },
+          "currentHealth": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "home": {
+            "type": "string"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "inWorld": {
+            "type": "boolean"
+          },
+          "asOf": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Stats": {
+        "required": [
+          "agility",
+          "dexterity",
+          "intelligence",
+          "strength",
+          "vitality",
+          "willpower"
+        ],
+        "type": "object",
+        "properties": {
+          "strength": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "vitality": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "intelligence": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dexterity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "willpower": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "agility": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Theodolite": {
+        "required": [
+          "position",
+          "state",
+          "structureId"
+        ],
+        "type": "object",
+        "properties": {
+          "structureId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "state": {
+            "type": "string"
+          },
+          "radiusKm": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "remainingSeconds": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Party": {
+        "required": [
+          "members",
+          "name",
+          "ownerMasterId"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ownerMasterId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartyMember"
+            }
+          }
+        }
+      },
+      "PartyMember": {
+        "required": [
+          "level",
+          "masterId",
+          "name",
+          "online"
+        ],
+        "type": "object",
+        "properties": {
+          "masterId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "online": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PartyView": {
+        "type": "object",
+        "properties": {
+          "party": {
+            "$ref": "#/components/schemas/Party"
+          }
+        }
+      },
+      "BagLine": {
+        "required": [
+          "amount",
+          "item",
+          "playerItemId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerItemId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "item": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Mailbox": {
+        "required": [
+          "bag",
+          "parcels",
+          "workers"
+        ],
+        "type": "object",
+        "properties": {
+          "parcels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Parcel"
+            }
+          },
+          "workers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfficeWorker"
+            }
+          },
+          "officeName": {
+            "type": "string"
+          },
+          "bag": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BagLine"
+            }
+          }
+        }
+      },
+      "OfficeWorker": {
+        "required": [
+          "name",
+          "officeName",
+          "playerBestiaId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "officeName": {
+            "type": "string"
+          }
+        }
+      },
+      "Parcel": {
+        "required": [
+          "arrived",
+          "codDue",
+          "collectable",
+          "destinationName",
+          "goods",
+          "latestArrivalEpochMs",
+          "parcelId",
+          "returning",
+          "senderName"
+        ],
+        "type": "object",
+        "properties": {
+          "parcelId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "senderName": {
+            "type": "string"
+          },
+          "destinationName": {
+            "type": "string"
+          },
+          "latestArrivalEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "arrived": {
+            "type": "boolean"
+          },
+          "returning": {
+            "type": "boolean"
+          },
+          "goods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ParcelGoods"
+            }
+          },
+          "collectable": {
+            "type": "boolean"
+          },
+          "codDue": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ParcelGoods": {
+        "required": [
+          "amount",
+          "item",
+          "slotId"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "slotId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Service": {
+        "required": [
+          "id",
+          "kind",
+          "x",
+          "y"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "business": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "settlement": {
+            "type": "string"
+          },
+          "openFrom": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "openTo": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Services": {
+        "required": [
+          "services"
+        ],
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          }
+        }
+      },
+      "Place": {
+        "required": [
+          "id",
+          "kind",
+          "x",
+          "y"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },
+          "poi": {
+            "type": "string"
+          }
+        }
+      },
+      "PlaceDetail": {
+        "required": [
+          "place",
+          "services"
+        ],
+        "type": "object",
+        "properties": {
+          "place": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "region": {
+            "type": "string"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          }
+        }
+      },
+      "MapMeta": {
+        "required": [
+          "maxLevel",
+          "metresPerVoxel",
+          "minLevel",
+          "tileSize",
+          "worldHeightMetres",
+          "worldMapVersion",
+          "worldWidthMetres"
+        ],
+        "type": "object",
+        "properties": {
+          "worldMapVersion": {
+            "type": "string"
+          },
+          "tileSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "worldWidthMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "worldHeightMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "metresPerVoxel": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Marker": {
+        "required": [
+          "id",
+          "style"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "east": {
+            "type": "number",
+            "format": "double"
+          },
+          "north": {
+            "type": "number",
+            "format": "double"
+          },
+          "radius": {
+            "type": "number",
+            "format": "double"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "Letter": {
+        "required": [
+          "body",
+          "expiresAtEpochMs",
+          "letterId",
+          "read",
+          "senderName",
+          "sentAtEpochMs",
+          "subject"
+        ],
+        "type": "object",
+        "properties": {
+          "letterId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "senderName": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "sentAtEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "expiresAtEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "read": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Holder": {
+        "required": [
+          "id",
+          "kind",
+          "slots"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            }
+          }
+        }
+      },
+      "Slot": {
+        "required": [
+          "amount",
+          "durability",
+          "item",
+          "itemId",
+          "maxDurability",
+          "uniqueId",
+          "upgradeLevel"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "item": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "equippedIn": {
+            "type": "string"
+          },
+          "durability": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxDurability": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "upgradeLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uniqueId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Guild": {
+        "required": [
+          "emblemHash",
+          "level",
+          "members",
+          "motdBody",
+          "motdTitle",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "motdTitle": {
+            "type": "string"
+          },
+          "motdBody": {
+            "type": "string"
+          },
+          "emblemHash": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuildMember"
+            }
+          }
+        }
+      },
+      "GuildMember": {
+        "required": [
+          "isLeader",
+          "lastAreaName",
+          "lastSeen",
+          "level",
+          "masterId",
+          "name",
+          "online",
+          "rankTitle"
+        ],
+        "type": "object",
+        "properties": {
+          "masterId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rankTitle": {
+            "type": "string"
+          },
+          "isLeader": {
+            "type": "boolean"
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "lastAreaName": {
+            "type": "string"
+          },
+          "lastSeen": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "GuildView": {
+        "type": "object",
+        "properties": {
+          "guild": {
+            "$ref": "#/components/schemas/Guild"
+          }
+        }
+      },
+      "DiaryEntry": {
+        "required": [
+          "atEpochMs",
+          "items",
+          "kind",
+          "playerBestiaId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "atEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "place": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "CompendiumEntry": {
+        "required": [
+          "caught",
+          "firstSeen",
+          "speciesId"
+        ],
+        "type": "object",
+        "properties": {
+          "speciesId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "caught": {
+            "type": "boolean"
+          },
+          "firstSeen": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Board": {
+        "required": [
+          "commissions",
+          "destinations",
+          "workers"
+        ],
+        "type": "object",
+        "properties": {
+          "commissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Commission"
+            }
+          },
+          "destinations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Destination"
+            }
+          },
+          "workers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Worker"
+            }
+          }
+        }
+      },
+      "Commission": {
+        "required": [
+          "assigned",
+          "coins",
+          "coinsEach",
+          "deadlineEpochMs",
+          "exp",
+          "jobMinutes",
+          "kind",
+          "posterName",
+          "progress",
+          "questId",
+          "required",
+          "role",
+          "stake",
+          "status",
+          "suggestedLevel",
+          "taken",
+          "titleArgs",
+          "titleKey"
+        ],
+        "type": "object",
+        "properties": {
+          "questId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "titleKey": {
+            "type": "string"
+          },
+          "titleArgs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "suggestedLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deadlineEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "posterName": {
+            "type": "string"
+          },
+          "coinsEach": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "coins": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "exp": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "assigned": {
+            "type": "boolean"
+          },
+          "taken": {
+            "type": "boolean"
+          },
+          "stake": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "jobMinutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "progress": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "required": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workerName": {
+            "type": "string"
+          },
+          "workerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "destinationName": {
+            "type": "string"
+          },
+          "destinationEastMetres": {
+            "type": "number",
+            "format": "double"
+          },
+          "destinationNorthMetres": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Destination": {
+        "required": [
+          "name",
+          "settlement"
+        ],
+        "type": "object",
+        "properties": {
+          "settlement": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Worker": {
+        "required": [
+          "name",
+          "placeName",
+          "playerBestiaId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "placeName": {
+            "type": "string"
+          }
+        }
+      },
+      "Activity": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "done": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "station": {
+            "type": "string"
+          },
+          "pause": {
+            "type": "string"
+          }
+        }
+      },
+      "Bestia": {
+        "required": [
+          "allowedJobs",
+          "asOf",
+          "careItems",
+          "courage",
+          "gatherFilter",
+          "id",
+          "inWorld",
+          "job",
+          "level",
+          "metresPerSecond",
+          "overrides",
+          "ownOverrides",
+          "position",
+          "route",
+          "rules",
+          "species",
+          "speciesId",
+          "staysOutOfFights"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "speciesId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "species": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "job": {
+            "type": "string"
+          },
+          "courage": {
+            "type": "string"
+          },
+          "inWorld": {
+            "type": "boolean"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Position"
+          },
+          "asOf": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "metresPerSecond": {
+            "type": "number",
+            "format": "double"
+          },
+          "journey": {
+            "$ref": "#/components/schemas/Journey"
+          },
+          "fallbackJob": {
+            "type": "string"
+          },
+          "overrides": {
+            "$ref": "#/components/schemas/OrderNumbers"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderRuleLine"
+            }
+          },
+          "areaPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "chestPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "presetId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ownOverrides": {
+            "$ref": "#/components/schemas/OrderNumbers"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/Activity"
+          },
+          "allowedJobs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "careItems": {
+            "$ref": "#/components/schemas/OrderCareItems"
+          },
+          "gatherFilter": {
+            "$ref": "#/components/schemas/OrderGatherFilter"
+          },
+          "staysOutOfFights": {
+            "type": "boolean"
+          },
+          "route": {
+            "$ref": "#/components/schemas/OrderRoute"
+          }
+        }
+      },
+      "Journey": {
+        "required": [
+          "nextIndex",
+          "route",
+          "waypoints"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "waypoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            }
+          },
+          "nextIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "route": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Position"
+            }
+          }
+        }
+      },
+      "AwayReport": {
+        "required": [
+          "bestias",
+          "masterInWorld",
+          "sinceEpochMs"
+        ],
+        "type": "object",
+        "properties": {
+          "sinceEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "masterInWorld": {
+            "type": "boolean"
+          },
+          "bestias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BestiaReport"
+            }
+          }
+        }
+      },
+      "BestiaReport": {
+        "required": [
+          "brought",
+          "broughtTo",
+          "incidents",
+          "madeAt",
+          "now",
+          "playerBestiaId",
+          "species",
+          "timeIn"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "species": {
+            "type": "string"
+          },
+          "brought": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "broughtTo": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "madeAt": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "timeIn": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "incidents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Incident"
+            }
+          },
+          "now": {
+            "type": "string"
+          },
+          "nowAt": {
+            "type": "string"
+          },
+          "blocker": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
+        }
+      },
+      "Incident": {
+        "required": [
+          "atEpochMs",
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "atEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          }
+        }
+      },
+      "AuctionBid": {
+        "required": [
+          "buyout",
+          "current",
+          "leading",
+          "nextMin"
+        ],
+        "type": "object",
+        "properties": {
+          "current": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nextMin": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "buyout": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "leading": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AuctionHouseView": {
+        "required": [
+          "bag",
+          "listings",
+          "page",
+          "pageCount",
+          "workers"
+        ],
+        "type": "object",
+        "properties": {
+          "workers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuctionWorker"
+            }
+          },
+          "houseName": {
+            "type": "string"
+          },
+          "till": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "listings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuctionListing"
+            }
+          },
+          "bag": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BagLine"
+            }
+          }
+        }
+      },
+      "AuctionListing": {
+        "required": [
+          "amount",
+          "expiresAtEpochMs",
+          "item",
+          "itemLevel",
+          "listingId",
+          "price",
+          "sellerName",
+          "townName"
+        ],
+        "type": "object",
+        "properties": {
+          "listingId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "item": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "itemLevel": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sellerName": {
+            "type": "string"
+          },
+          "townName": {
+            "type": "string"
+          },
+          "expiresAtEpochMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "bid": {
+            "$ref": "#/components/schemas/AuctionBid"
+          }
+        }
+      },
+      "AuctionWorker": {
+        "required": [
+          "houseName",
+          "name",
+          "playerBestiaId"
+        ],
+        "type": "object",
+        "properties": {
+          "playerBestiaId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "houseName": {
+            "type": "string"
+          }
+        }
+      },
+      "CovenantBar": {
+        "required": [
+          "advantagePoints",
+          "order",
+          "quota",
+          "score"
+        ],
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "quota": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lastWeek": {
+            "type": "string"
+          },
+          "advantagePoints": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CovenantWatch": {
+        "required": [
+          "ascendant",
+          "bars",
+          "foothold",
+          "week"
+        ],
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "foothold": {
+            "type": "boolean"
+          },
+          "bars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CovenantBar"
+            }
+          },
+          "circleOpposes": {
+            "type": "string"
+          },
+          "ascendant": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Catalog": {
+        "required": [
+          "bestias",
+          "items",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            }
+          },
+          "bestias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Species"
+            }
+          }
+        }
+      },
+      "Item": {
+        "required": [
+          "id",
+          "identifier",
+          "stackable",
+          "type",
+          "weight"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "equipSlot": {
+            "type": "string"
+          },
+          "stackable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Species": {
+        "required": [
+          "element",
+          "habitat",
+          "id",
+          "identifier",
+          "inCompendium",
+          "kind",
+          "level",
+          "size",
+          "weather",
+          "weightKg"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "identifier": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "element": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "habitat": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inCompendium": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": "string"
+          },
+          "weightKg": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "comfortMinCelsius": {
+            "type": "number",
+            "format": "double"
+          },
+          "comfortMaxCelsius": {
+            "type": "number",
+            "format": "double"
+          },
+          "weather": {
+            "$ref": "#/components/schemas/Weather"
+          }
+        }
+      },
+      "Weather": {
+        "required": [
+          "dislikes",
+          "likes"
+        ],
+        "type": "object",
+        "properties": {
+          "likes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dislikes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Unsubscribe": {
+        "required": [
+          "endpoint"
+        ],
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

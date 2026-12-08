@@ -211,7 +211,7 @@ and novice gear cannot be recycled.
 What comes back is a share of the inputs of the item's recipe. Gear that no recipe makes breaks down into the base
 stuff of its material instead, by its weight: metal into iron ingots at a forge, wood into planks, leather into leather,
 cloth into cloth and paper into parchment at a workbench. Gold bars never come back: gold worked into an item stays out
-of the [money supply](/docs/server/settlements/money-supply/) for good.
+of the [money supply](/docs/server/simulation/money-supply/) for good.
 
 Recycling takes half as long as making the item did. **The item is gone either way.** When the attempt fails, nothing
 comes back. Upgrades, sockets, essences and enchantments are lost with the item and add nothing to what you get. It

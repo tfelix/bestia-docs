@@ -8,7 +8,7 @@ description: zone-server's Netty pipeline, the Envelope protobuf wire format, me
 `zone-server` owns a raw TCP socket (Netty, not WebSocket). Every message, in both directions, is
 one `Envelope` protobuf message — a big `oneof` covering every leaf message type — wrapped in a
 4-byte big-endian length prefix. The client-side half of this same protocol is documented in
-[Networking](/docs/client/networking); this page covers the server side.
+[Networking](/docs/client/architecture/networking); this page covers the server side.
 
 # The wire format
 
@@ -286,4 +286,4 @@ Worked through once already for `ActivateSkillCMSG`/`ActivateSkillHandler`
    message is an `EntitySMSG`: it implements `writeTo(update)` and gets a `ComponentDelta` field
    instead of an `Envelope` field.
 5. **C# client wrappers + regenerate**: see the client-side steps and the `gen-protobuf.bat` note in
-   [client Networking](/docs/client/networking#adding-a-new-message-type).
+   [client Networking](/docs/client/architecture/networking#adding-a-new-message-type).

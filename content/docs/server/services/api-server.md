@@ -9,6 +9,7 @@ The [Companion App](/docs/mechanics/companion-app/) talks to one service: `api-s
 own next to `login-server` and `zone-server`. It serves a REST API (JSON) and a WebSocket, and it never touches the
 game's database. Every question about the world goes to the zone over a message bus, and the zone answers it. The
 game client gets its map here too: the api-server is the world's one HTTP surface, and the zone runs no web server.
+Every route, with its parameters and DTOs, is listed in the [API Server API](/docs/api/api-server/) reference.
 
 {{< alert context="info" text="Version 1 is built: sign-in, Masters, Bestia, bags, the map, live events and push notifications, and changing a Bestia's standing order. What the [Companion App](/docs/mechanics/companion-app/) page describes beyond that waits for the game systems it needs." />}}
 

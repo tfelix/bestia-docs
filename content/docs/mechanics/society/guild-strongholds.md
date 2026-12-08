@@ -131,7 +131,7 @@ A guild may found a Stronghold only while it holds none. Every further Stronghol
 1. A member whose rank may use guild skills stands on the core of a discovered, awake seed that no guild holds and
    clicks the sprout.
 2. They confirm, and plant an **Empyrite site**. They pay `10,000` coins from their own purse, which go back to the
-   [world reserve](/docs/server/settlements/money-supply/). The server sets the price; it may rise later.
+   [world reserve](/docs/server/simulation/money-supply/). The server sets the price; it may rise later.
 3. Members work on the site for **30 min** in total. Anybody of the guild may help.
 4. When the work is done, the Empyrite stands. The grounds are the guild's.
 
@@ -188,7 +188,7 @@ defend them all.
 # Investment
 
 Any member can invest **coins** at the Empyrite. Invested coins go back to the
-[world reserve](/docs/server/settlements/money-supply/). The Stronghold has three **tracks**, and each has levels `0` to `10`:
+[world reserve](/docs/server/simulation/money-supply/). The Stronghold has three **tracks**, and each has levels `0` to `10`:
 
 | Track       | Each level gives                                                          |
 | ----------- | ------------------------------------------------------------------------- |

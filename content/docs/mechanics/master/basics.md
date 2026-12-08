@@ -71,7 +71,7 @@ you get back and the price, and the rite happens when you agree.
 - **Not part of it:** Order skills (they come from the Order), guild skills (the guild learns them), essence tricks and
   bestia skills.
 - **The price rises with each respec** and never goes down. It is paid in coins from the bag and goes back to the world
-  reserve, see [Economy](/docs/server/settlements/economy/). The prices are in the server config
+  reserve, see [Economy](/docs/server/simulation/economy/). The prices are in the server config
   (`economy.respec.prices`), and the last one repeats:
 
 | Respec     | Price        |

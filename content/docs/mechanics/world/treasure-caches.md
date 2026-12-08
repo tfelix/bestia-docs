@@ -90,7 +90,7 @@ A cache with a relic always gives the relic. Its top slot is an extra roll on to
 
 ## Coins
 
-The world has a fixed coin supply (see [Money Supply](/docs/server/settlements/money-supply/)). A cache does not print new coin:
+The world has a fixed coin supply (see [Money Supply](/docs/server/simulation/money-supply/)). A cache does not print new coin:
 its coins are withdrawn from the world reserve when it is dug. When the reserve runs low, caches give less coin.
 
 | Tier     | Coins          |

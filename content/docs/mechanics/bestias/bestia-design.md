@@ -364,7 +364,7 @@ Three rules come before the numbers:
 - **Loot must make sense.** A wolf drops fur and fangs, not iron ore, see [Resources](/docs/mechanics/items-crafting/natural-resources/).
 - **Rare drops are rare.** A very rare drop with a huge value hides inside an average. Check the single item too: one
   drop worth more than 100 times the loot budget is a jackpot, and players will farm that bestia and nothing else.
-- **Loot is money.** Players sell loot to NPCs, and NPC purses are finite, see [Money Supply](/docs/server/settlements/money-supply/).
+- **Loot is money.** Players sell loot to NPCs, and NPC purses are finite, see [Money Supply](/docs/server/simulation/money-supply/).
   Monster loot is still an unbounded faucet of items, so the budget stays modest.
 
 # 9. The compendium entry

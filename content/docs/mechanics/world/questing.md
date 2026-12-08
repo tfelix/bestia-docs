@@ -16,7 +16,7 @@ in the world, and you complete it by acting in the world. Your [quest log](/docs
 only remembers what you agreed to. This keeps questing aligned with the
 [consistent fantasy simulation](/docs/mechanics/overview/#consistent-fantasy-simulation) principle.
 
-{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions, collateral and experience from commissions are being built on the bestia-behemoth branches `commission/01..17`. NPC commissions are not built. Each section below says what is built. The server side is on the [Questing](/docs/server/gameplay/quests/) server page." />}}
+{{< alert context="info" text="**Partly built.** Gather commissions at the [city blackboard](/docs/mechanics/towns-trade/blackboard/), the quest log and the tracker are built. Transport, Bounty and Bodyguard commissions, collateral and experience from commissions are being built on the bestia-behemoth branches `commission/01..17`. NPC commissions are not built. Each section below says what is built. The server side is on the [Questing](/docs/server/quests/quest-system/) server page." />}}
 
 # Player Commissions
 
@@ -51,7 +51,7 @@ The board holds the pot until it is paid out or sent back. This single rule is t
 
 The fee is paid in gold and rounded up to the next whole gold, like every fee on the
 [economy page](/docs/mechanics/towns-trade/economy-trade/). It goes to the
-[world reserve](/docs/server/settlements/money-supply/#nothing-is-burned), the same as
+[world reserve](/docs/server/simulation/money-supply/#nothing-is-burned), the same as
 [auction listing fees](/docs/mechanics/towns-trade/economy-trade/#how-auctions-work). **The fee is never refunded**: not
 when the issuer withdraws, not when the commission expires, and not when nobody delivers. The board did its work by
 showing the commission.
@@ -368,7 +368,7 @@ escort, a village that wants a guardian Bestia dealt with. These will be quest r
 funded from the NPC side rather than from a player's purse, and they are the reason a quiet corner of the world still has
 something to do in it.
 
-{{< alert context="warning" text="**Designed, not built.** The server side is the [Quest Manager](/docs/server/quest-manager/). NPC quests are contracts like any other, and their coins are paid from money the town really has, never minted." />}}
+{{< alert context="warning" text="**Designed, not built.** The server side is the [Quest Manager](/docs/server/quests/quest-manager/). NPC quests are contracts like any other, and their coins are paid from money the town really has, never minted." />}}
 
 What is settled for quests the world makes:
 
@@ -423,5 +423,5 @@ Player commissions, NPC commissions and world events all run on the same machine
 4. World events will reuse the same records. They differ from a commission in two ways: anyone may contribute without
    signing, and they pay loot and honor instead of coin.
 
-How the server stores and tracks quests, and how it tells the clients, is on the [Questing](/docs/server/gameplay/quests/)
+How the server stores and tracks quests, and how it tells the clients, is on the [Questing](/docs/server/quests/quest-system/)
 server page.

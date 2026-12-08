@@ -25,7 +25,7 @@ A world's money is its gold, and it is split in two halves the day the world ope
 ground**, and the only way it becomes money is a player digging it up and minting it. **The other half is coin in NPC
 hands**, so a fresh world has something to trade with. How large the two halves are — from the gold the world
 generator actually places, and from how many players the world is meant to hold — is on the
-[Money Supply](/docs/server/settlements/money-supply/) page.
+[Money Supply](/docs/server/simulation/money-supply/) page.
 
 NPC coin sits in the town treasuries and in a world reserve. Once a day it is **evened out between the towns**, slowly,
 as if by trade along the roads: a town that holds more than its fair share passes some on, and the reserve refills
@@ -41,7 +41,7 @@ where coin is plentiful earns more, and moves coin to where it was missing.
 That NPC coin is a **closed pool**, not a second faucet: whenever an NPC pays a player — a quest reward or a purchase
 — the coin comes out of a purse that already held it. A town with an empty purse refuses to buy. Everything a player
 pays an NPC in fees and services goes back into the pool. The server-side
-[Treasury Director](/docs/server/settlements/economy/#the-treasury-director) runs these rules. It is the reason no NPC
+[Treasury Director](/docs/server/simulation/economy/#the-treasury-director) runs these rules. It is the reason no NPC
 in the world can conjure money, and the reason prices need no manual intervention to stay sane.
 
 # Postal System

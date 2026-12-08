@@ -172,7 +172,7 @@ drawn at `32 × 32` stays crisp everywhere.
 Some ruling houses of the [world's history](/docs/mechanics/world/world-history/#quests-from-history) died out with
 no heir. Each is a race between guilds: every step one member does counts for all members on the quest. The first
 guild to lay a blessed rubbing on the founder's tomb becomes the house's **heir**, once per world. See
-[A house without heir](/docs/server/quest-manager/#a-house-without-heir) for the steps.
+[A house without heir](/docs/server/quests/quest-manager/#a-house-without-heir) for the steps.
 
 - **Name and arms.** The guild line reads "Ironwolves of House Arden". The house's arms become the guild's emblem: a
   shield drawn from the house's name, with a split field and a charge.

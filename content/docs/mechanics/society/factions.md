@@ -148,7 +148,7 @@ A deed counts in three places at once:
 
 The points are server settings. The Circle has no deeds for sealing or kindling: it scores with Temper, Hold the Seed and its temple rite.
 
-A rival kill is not counted as a deed yet. Ground [crystals](/docs/mechanics/world/mana/) are another kind of mana store, and anyone could drop and burn them to farm the deed, so Unbind breaks only seal stones and wards. Both hold mana taken from the land, never mana a player put in.
+A rival kill is not counted as a deed yet. Ground [crystals](/docs/mechanics/world/environment/#mana-concentration) are another kind of mana store, and anyone could drop and burn them to farm the deed, so Unbind breaks only seal stones and wards. Both hold mana taken from the land, never mana a player put in.
 
 # Sphere of Influence
 
@@ -531,7 +531,7 @@ Some of what an Order achieves should outlast the world it achieved it in, perma
 
 **Founding advantage** — the winning Order begins the next world with a temple already partly raised at a site of its choice. Powerful, but a one-shot head start that does not stack.
 
-**Treasury carryover** — a share of the Order's treasury survives the reset, which makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/settlements/economy/) this recirculates money instead of minting it.
+**Treasury carryover** — a share of the Order's treasury survives the reset, which makes long-term investment in an Order rational at all. Under the [world treasury system](/docs/server/simulation/economy/) this recirculates money instead of minting it.
 
 **World imprint** — the winning Order names the next world, or a monument, ruin or landmark of its own is placed into the generated terrain. No mechanical power, permanent presence, and nearly free, since the world is generated anyway.
 

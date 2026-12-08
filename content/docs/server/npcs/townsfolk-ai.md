@@ -7,7 +7,7 @@ description: "The GOAP domain that gives townsfolk their day: shared state keys,
 {{< alert context="warning" text="Partly implemented. `zone-server` runs townsfolk with occupations, shifts and homes. Other parts of this page are still design." />}}
 
 Townsfolk are the people of the generated settlements. This page covers how they think and where they go; the
-economy their work feeds, the settlement ledger, is on [Settlement Simulation](/docs/server/settlements/settlement-simulation/),
+economy their work feeds, the settlement ledger, is on [Settlement Simulation](/docs/server/simulation/settlement-simulation/),
 and how the planner itself works is on [Artificial Intelligence](/docs/server/npcs/ai/).
 
 # The townsfolk AI domain

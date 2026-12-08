@@ -334,7 +334,7 @@ by the age of the oldest member. Its importance is 65, just below famous, so a h
 **Old houses** (`LineageClaims`). Each house that ruled from within news range of a town has a 0.5
 chance that one household there claims descent from it. The claim names the house, its founder and
 the era, and is told as `TOLD`. Nothing checks it. The family asks first for a fallen soldier's heirloom, which is
-then its house's signet (see [A family's heirloom](/docs/server/quest-manager/#a-familys-heirloom)).
+then its house's signet (see [A family's heirloom](/docs/server/quests/quest-manager/#a-familys-heirloom)).
 
 ## Which memories a person offers
 
