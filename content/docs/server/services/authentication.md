@@ -76,6 +76,8 @@ leaked code is worth nothing without a real authenticator.
 The sign-in endpoints are rate limited per client address (`RateLimiter`), behind the TLS proxy by the forwarded
 address, which Tomcat takes from `X-Forwarded-For` only when the proxy sent it.
 
+Every route of the login-server is listed in the [Login Server API](/docs/api/login-server/) reference.
+
 # Tokens
 
 Three tokens, each with an audience that is matched exactly, so none stands in for another. All but the companion

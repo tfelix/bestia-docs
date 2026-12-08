@@ -94,6 +94,7 @@ alongside the client:
 
 - [Authentication](/docs/server/services/authentication/): passkeys, tokens, the zone's own check, bans and kicks
 - [API Server](/docs/server/services/api-server/): the companion app's REST API and WebSocket, push notifications and the map
+- [Map Markers](/docs/server/services/map-markers/): shapes on the world map, kept by the zone and served by the api-server
 - [Metrics and Logs](/docs/server/services/observability/): what the zone measures about itself and how to add a meter
 - [Releases and Deployment](/docs/server/services/releases/): cutting a release and running it on one host
 
@@ -107,7 +108,15 @@ alongside the client:
 
 **[Gameplay Systems](/docs/server/gameplay/)** — rules the zone enforces.
 
-- [Battle System](/docs/server/gameplay/battle/), [Item Stats](/docs/server/gameplay/item-stats/), [Item Enchantments](/docs/server/gameplay/item-enchantments/), [Honor](/docs/server/gameplay/honor/), [Questing](/docs/server/gameplay/quests/) and [Chat Commands](/docs/server/gameplay/chat-commands/)
+- [Battle System](/docs/server/gameplay/battle/), [Item Stats](/docs/server/gameplay/item-stats/), [Item Enchantments](/docs/server/gameplay/item-enchantments/), [Honor](/docs/server/gameplay/honor/) and [Chat Commands](/docs/server/gameplay/chat-commands/)
+
+**[Quests & Stories](/docs/server/quests/)** — how a generated world gets its stories.
+
+- [From History to Quests](/docs/server/quests/history-to-quests/): the big picture, from the simulated history to a quest in the log
+- [Quest System](/docs/server/quests/quest-system/): the quest core, objectives, tracking and the blackboard
+- [Quest Manager](/docs/server/quests/quest-manager/): quests planned from the history and from live events
+- [Dynamic Text](/docs/server/quests/dynamic-text/): the texts a language model writes per world
+- [Quest Ideas](/docs/server/quests/quest-ideas/): quest shapes not built yet, and quest lines that branch
 
 **[NPCs & AI](/docs/server/npcs/)** — who lives in the world, and how they think.
 
@@ -116,10 +125,12 @@ alongside the client:
 - [Townsfolk AI](/docs/server/npcs/townsfolk-ai/): occupations, daily schedules, homes and workplaces
 - [Dialog & NPC Conversation](/docs/server/npcs/dialog/): stateless conversations, what a person knows, rumours
 
-**[Settlements & Economy](/docs/server/settlements/)** — the towns as a simulation.
+**[World Simulation](/docs/server/simulation/)** — the world-scale simulations beside the tick's entities.
 
-- [Settlement Simulation](/docs/server/settlements/settlement-simulation/): the simulation tiers, the ledger and its invariants
-- [Economy Simulation](/docs/server/settlements/economy/) and [Money Supply](/docs/server/settlements/money-supply/): treasuries, the NPC gold pool and how much gold a world holds
+- [Settlement Simulation](/docs/server/simulation/settlement-simulation/): the simulation tiers, the ledger and its invariants
+- [Economy Simulation](/docs/server/simulation/economy/) and [Money Supply](/docs/server/simulation/money-supply/): treasuries, the NPC gold pool and how much gold a world holds
+- [World Events](/docs/server/simulation/world-events/): the living mana field, provinces, the World Event Director and rifts
+- [Doomsday](/docs/server/simulation/doomsday/): the doom clock, the world end and the rebirth
 
 # Not documented yet
 
@@ -146,4 +157,4 @@ Worth knowing before you go looking for something that isn't there:
   (the login-server signs, the zones only verify) before production.
 - A **destroyed building never comes back**: no building kind has a regrowth time, so its divergence
   row is terminal and the loss survives every future boot. Tracked in
-  [Settlement Simulation](/docs/server/settlements/settlement-simulation/#known-blockers).
+  [Settlement Simulation](/docs/server/simulation/settlement-simulation/#known-blockers).

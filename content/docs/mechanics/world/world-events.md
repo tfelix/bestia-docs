@@ -4,7 +4,7 @@ weight: 1250
 description: "How mana builds up in the world and what it does, rifts and how the Orders fight over them, the other world events, and how players learn about them."
 ---
 
-{{< alert context="info" text="**Partly built.** Mana changes with play, and rifts, rare bestia, alphas, old seals and raids run. The Orders' part in rifts and broken buildings are still planned. How the server runs it all is on the [World Events](/docs/server/world-events/) server page." />}}
+{{< alert context="info" text="**Partly built.** Mana changes with play, and rifts, rare bestia, alphas, old seals and raids run. The Orders' part in rifts and broken buildings are still planned. How the server runs it all is on the [World Events](/docs/server/simulation/world-events/) server page." />}}
 
 The world is not quiet. Mana seeps out of the Wounds, it gathers where people fight and cast, and when too much of it
 sits in one place, the land starts to change. Strange plants grow, stones rise, bestia grow restless and stronger,

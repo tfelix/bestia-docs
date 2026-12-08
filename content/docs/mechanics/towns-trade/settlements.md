@@ -18,7 +18,7 @@ field those goods grow in.
 
 Players can found towns of their own. Those are covered under [Player Settlements](/docs/mechanics/towns-trade/player-settlements/).
 
-{{< alert context="warning" text="This page is a design document. Settlements are generated today, but nothing lives in them yet — see the server-side [Townsfolk & Settlement Simulation](/docs/server/settlements/settlement-simulation/) page for the implementation plan and its current state." />}}
+{{< alert context="warning" text="This page is a design document. Settlements are generated today, but nothing lives in them yet — see the server-side [Townsfolk & Settlement Simulation](/docs/server/simulation/settlement-simulation/) page for the implementation plan and its current state." />}}
 
 {{< alert context="info" text="**Conventions used on this page.** Times of day and durations refer to **in-game** [Bestia time](/docs/mechanics/world/environment/#in-game-time), where one day lasts eight real hours. Prices are in whole **gold**, as everywhere else." />}}
 
@@ -241,7 +241,7 @@ ought to hold. Sell it a mountain of loot and it will pay well for the first loa
 next, and be ready for you again in a week or two. It is not a bottomless purse and it is not a
 purse you can permanently empty.
 
-{{< alert context="info" text="Where a settlement's coin comes from in the first place, and why NPCs can never conjure it, is covered under [Currency](/docs/mechanics/towns-trade/economy-trade/#currency) and the [World Treasury Director](/docs/server/settlements/economy/)." />}}
+{{< alert context="info" text="Where a settlement's coin comes from in the first place, and why NPCs can never conjure it, is covered under [Currency](/docs/mechanics/towns-trade/economy-trade/#currency) and the [World Treasury Director](/docs/server/simulation/economy/)." />}}
 
 # Town Works
 
@@ -264,7 +264,7 @@ goals, how much is given and the leading donors.
 A [player town](/docs/mechanics/towns-trade/player-settlements/) has no treasury. Its sign lists one work of its own:
 the gold toward its [next level](/docs/mechanics/towns-trade/player-settlements/#town-levels). That gold returns to the
 world reserve. How the coin moves behind the scenes is on the
-[economy](/docs/server/settlements/economy/#town-works) page.
+[economy](/docs/server/simulation/economy/#town-works) page.
 
 # The Roads Between Them
 

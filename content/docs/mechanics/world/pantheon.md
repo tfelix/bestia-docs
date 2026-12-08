@@ -214,7 +214,7 @@ revolt, and take towns for itself. It can die out, or, on a world where the Orde
 
 A cult that its people hunted is still kept in secret: one farming family in each town it reached. Praying at the
 cult's sanctuary teaches its **sign**, and only a master who knows the sign hears the family out. The first master who
-decides its fate settles it for the world ([A hunted cult](/docs/server/quest-manager/#a-hunted-cult)):
+decides its fate settles it for the world ([A hunted cult](/docs/server/quests/quest-manager/#a-hunted-cult)):
 
 - **Sheltered**, the cult spreads again, and its families sell holy water, herbs and mana potions to every master who
   knows the sign. A town that sees a master buy there thinks less of them.
@@ -222,7 +222,7 @@ decides its fate settles it for the world ([A hunted cult](/docs/server/quest-ma
 
 # Quests for the Gods
 
-The gods ask for help through their temples. The [Quest Manager](/docs/server/quest-manager/#a-temple-that-runs-low)
+The gods ask for help through their temples. The [Quest Manager](/docs/server/quests/quest-manager/#a-temple-that-runs-low)
 describes how these quests are made.
 
 - **A temple that runs low** posts a shared request on the boards for its god's good. Masters bring the good, or do a

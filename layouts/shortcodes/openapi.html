@@ -1,0 +1,162 @@
+{{- /*
+openapi.html: renders an OpenAPI 3 document of data/openapi/ (tools/sync_openapi.py writes them).
+
+  {{< openapi spec="login" >}}
+
+The operations are grouped by their tag (one per controller), each one folds open, and every named schema is listed
+at the end with its fields.
+*/ -}}
+{{- $name := .Get "spec" -}}
+{{- $spec := index site.Data.openapi $name -}}
+{{- if not $spec }}{{ errorf "openapi: no data/openapi/%s.json (%s)" $name .Position }}{{ end -}}
+{{- $methods := slice "get" "post" "put" "patch" "delete" -}}
+{{- $colours := dict "get" "primary" "post" "success" "put" "warning" "patch" "info" "delete" "danger" -}}
+
+{{- /* Flatten paths x methods into one list, so it can be grouped by tag. */ -}}
+{{- $ops := slice -}}
+{{- range $path, $item := $spec.paths -}}
+  {{- range $method := $methods -}}
+    {{- with index $item $method -}}
+      {{- $tag := index (.tags | default (slice "other")) 0 -}}
+      {{- $ops = $ops | append (slice (dict "path" $path "method" $method "op" . "tag" $tag)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $tags := slice -}}
+{{- range $ops }}{{ $tags = $tags | append .tag }}{{ end -}}
+{{- $tags = $tags | uniq | sort -}}
+
+{{- if not (.Page.Store.Get "openapi-css") -}}
+{{- .Page.Store.Set "openapi-css" true -}}
+<style>
+  .openapi-nav { columns: 14rem; padding-left: 1.2rem; }
+  .openapi-op { border: 1px solid var(--bs-border-color); border-radius: .4rem; margin-bottom: .5rem; }
+  .openapi-op > summary { cursor: pointer; padding: .45rem .7rem; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; list-style: none; }
+  .openapi-op > summary::-webkit-details-marker { display: none; }
+  .openapi-op[open] > summary { border-bottom: 1px solid var(--bs-border-color); }
+  .openapi-op .openapi-method { min-width: 4.2rem; font-family: var(--bs-font-monospace); text-transform: uppercase; }
+  .openapi-op .openapi-path { font-family: var(--bs-font-monospace); font-weight: 600; word-break: break-all; }
+  .openapi-op .openapi-id { margin-left: auto; font-size: .8rem; }
+  .openapi-body { padding: .6rem .8rem .2rem; }
+  .openapi-body h6 { margin-top: .4rem; }
+  .openapi-schema { scroll-margin-top: 5rem; }
+</style>
+{{- end }}
+
+<p>
+  <strong>{{ $spec.info.title }}</strong> <span class="badge text-bg-secondary">{{ $spec.info.version }}</span>
+  <span class="badge text-bg-light border">OpenAPI {{ $spec.openapi }}</span><br>
+  {{ $spec.info.description }}
+  {{ len $ops }} operations, {{ len $spec.components.schemas }} schemas.
+</p>
+
+<ul class="openapi-nav">
+{{- range $tags }}
+  <li><a href="#{{ $name }}-{{ . | urlize }}">{{ replace . "-controller" "" | humanize | title | replaceRE "^Gm$" "GM" }}</a></li>
+{{- end }}
+  <li><a href="#{{ $name }}-schemas">Schemas</a></li>
+</ul>
+
+{{- range $tag := $tags }}
+<h3 id="{{ $name }}-{{ $tag | urlize }}">{{ replace $tag "-controller" "" | humanize | title | replaceRE "^Gm$" "GM" }}</h3>
+{{- range where $ops "tag" $tag }}
+{{- $op := .op }}
+<details class="openapi-op" id="{{ $name }}-op-{{ $op.operationId | lower }}">
+  <summary>
+    <span class="badge text-bg-{{ index $colours .method }} openapi-method">{{ .method }}</span>
+    <span class="openapi-path">{{ .path }}</span>
+    <code class="openapi-id text-body-secondary">{{ $op.operationId }}</code>
+  </summary>
+  <div class="openapi-body">
+    {{- with $op.summary }}<p>{{ . }}</p>{{ end }}
+    {{- with $op.description }}<p>{{ . | markdownify }}</p>{{ end }}
+    {{- with $op.parameters }}
+    <h6>Parameters</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th></tr></thead>
+        <tbody>
+        {{- range . }}
+          <tr>
+            <td><code>{{ .name }}</code></td>
+            <td>{{ .in }}</td>
+            <td>{{ partial "openapi-type.html" (dict "schema" .schema "spec" $name) }}</td>
+            <td>{{ if .required }}yes{{ else }}no{{ end }}</td>
+          </tr>
+        {{- end }}
+        </tbody>
+      </table>
+    </div>
+    {{- end }}
+    {{- with $op.requestBody }}
+    <h6>Request body{{ if .required }}{{ else }} <small class="text-body-secondary">(optional)</small>{{ end }}</h6>
+    <ul>
+    {{- range $type, $content := .content }}
+      <li><code>{{ $type }}</code>: {{ partial "openapi-type.html" (dict "schema" $content.schema "spec" $name) }}</li>
+    {{- end }}
+    </ul>
+    {{- end }}
+    <h6>Responses</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Status</th><th>Description</th><th>Body</th></tr></thead>
+        <tbody>
+        {{- range $status, $response := $op.responses }}
+          <tr>
+            <td><code>{{ $status }}</code></td>
+            <td>{{ $response.description }}</td>
+            <td>
+            {{- range $type, $content := $response.content }}
+              {{ partial "openapi-type.html" (dict "schema" $content.schema "spec" $name) }} <small class="text-body-secondary">{{ $type }}</small><br>
+            {{- else }}–{{ end }}
+            </td>
+          </tr>
+        {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>
+{{- end }}
+{{- end }}
+
+<h3 id="{{ $name }}-schemas">Schemas</h3>
+{{- range $schemaName, $schema := $spec.components.schemas }}
+<details class="openapi-op openapi-schema" id="{{ $name }}-schema-{{ $schemaName | lower }}">
+  <summary><span class="openapi-path">{{ $schemaName }}</span>
+    {{- with $schema.enum }}<small class="text-body-secondary">enum</small>{{ end }}</summary>
+  <div class="openapi-body">
+  {{- with $schema.description }}<p>{{ . }}</p>{{ end }}
+  {{- if $schema.properties }}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead>
+        <tbody>
+        {{- range $field, $fieldSchema := $schema.properties }}
+          <tr>
+            <td><code>{{ $field }}</code></td>
+            <td>{{ partial "openapi-type.html" (dict "schema" $fieldSchema "spec" $name) }}</td>
+            <td>{{ if in ($schema.required | default slice) $field }}yes{{ else }}no{{ end }}</td>
+          </tr>
+        {{- end }}
+        </tbody>
+      </table>
+    </div>
+  {{- else }}
+    <p>{{ partial "openapi-type.html" (dict "schema" $schema "spec" $name) }}</p>
+  {{- end }}
+  </div>
+</details>
+{{- end }}
+
+<script>
+  // A link to an operation or schema opens it.
+  (function () {
+    function openTarget() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", openTarget);
+    document.addEventListener("DOMContentLoaded", openTarget);
+  })();
+</script>

@@ -316,7 +316,7 @@ The ruling houses. For the families of ordinary townsfolk, see [Towns and Famili
 ## Disasters, the Mana and the Wounds
 
 - **Seers' notes.** Seers who walked to a Wound left notes on the way. Gathered, they chart the mana flow and give
-  earlier [doomsday omens](/docs/mechanics/world/doomsday/#anatomy-of-a-doomsday). _Today:_ `SEER_VANISHED`.
+  earlier [doomsday omens](/docs/mechanics/world/doomsday/#the-foreshadowing). _Today:_ `SEER_VANISHED`.
 - **Old wards.** Where a town once raised a ward, its stones remain. Rebuilding them pushes the blight back. _Today:_
   `WARD_RAISED`.
 - **Eruption cycles.** The chronicle knows when each vent erupted. A Circle observer who knows the dates predicts
@@ -525,7 +525,7 @@ part of the world players meet most often, so they should carry the most clues.
 ## What the towns have today
 
 - **Households.** Every household has a head, a spouse, children, apprentices, servants and elders, with ages, wealth
-  and a business. See [Townsfolk](/docs/server/settlements/settlement-simulation/) and [Who is speaking](/docs/server/npcs/dialog/#who-is-speaking).
+  and a business. See [Townsfolk](/docs/server/simulation/settlement-simulation/) and [Who is speaking](/docs/server/npcs/dialog/#who-is-speaking).
 - **A gossip graph.** Households are linked as a small world: mostly to neighbours, with a few jumps across town.
 - **Memories by lifetime.** A household knows what its oldest member lived through, plus about 40 years of what their
   parents told them.

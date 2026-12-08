@@ -408,14 +408,14 @@ counts every worn piece in the bag and on the body and names one price for all o
 
 - **One price per piece.** It is `1.5` times what an iron ingot and a charcoal cost in that town today, which is about
   `66` coins in an average town. Charcoal stands in for the forge's coal, which no town sells. The town's
-  [prices](/docs/server/settlements/economy/#3-prices-follow-the-treasury) move it, so a rich town's smith asks more.
+  [prices](/docs/server/simulation/economy/#3-prices-follow-the-treasury) move it, so a rich town's smith asks more.
 - **Dearer than doing it yourself, cheaper than a kit.** Buying the iron and charcoal costs only `1.12` times their
   price, the shop's markup. A piece never costs more than a repair kit in the same town.
 - **Worn gear is mended in place.** It does not need to be taken off first.
 - **Up to `20` pieces at once.** A player with more asks again for the rest.
 - **The repair never fails** and works on any item level, like a kit.
-- **The coin goes to the [world reserve](/docs/server/settlements/money-supply/).** It is a
-  [coin sink](/docs/server/settlements/economy/#coin-sinks).
+- **The coin goes to the [world reserve](/docs/server/simulation/money-supply/).** It is a
+  [coin sink](/docs/server/simulation/economy/#coin-sinks).
 
 ## Stackable Gear
 

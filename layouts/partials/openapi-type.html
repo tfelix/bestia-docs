@@ -1,0 +1,21 @@
+{{- /* openapi-type.html: one schema as a short type, with a link for a named schema. Context: dict "schema" "spec" */ -}}
+{{- $s := .schema -}}
+{{- $spec := .spec -}}
+{{- with $s -}}
+{{- $ref := index . "$ref" -}}
+{{- if $ref -}}
+{{- $name := path.Base $ref -}}
+<a href="#{{ $spec }}-schema-{{ $name | lower }}"><code>{{ $name }}</code></a>
+{{- else if eq .type "array" -}}
+{{- partial "openapi-type.html" (dict "schema" .items "spec" $spec) -}}<code>[]</code>
+{{- else if and (eq .type "object") .additionalProperties -}}
+<code>map&lt;string, </code>{{- partial "openapi-type.html" (dict "schema" .additionalProperties "spec" $spec) -}}<code>&gt;</code>
+{{- else if .oneOf -}}
+{{- range $i, $o := .oneOf }}{{ if $i }} | {{ end }}{{ partial "openapi-type.html" (dict "schema" $o "spec" $spec) }}{{ end -}}
+{{- else -}}
+<code>{{ .type | default "any" }}{{ with .format }} ({{ . }}){{ end }}</code>
+{{- end -}}
+{{- with .enum }}<br><small class="text-body-secondary">{{ delimit . ", " }}</small>{{ end -}}
+{{- else -}}
+<code>any</code>
+{{- end -}}

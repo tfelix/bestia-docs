@@ -95,7 +95,7 @@ every vector feature touching the chunk in priority order (river channels, troug
 grading, town structures), then stratify into voxels using rock hardness and soil depth. A voxel carries a
 material _and_ an occupancy fraction (0–255), not just a material — a surface at 40.3 m is genuinely 30% of
 the voxel spanning 40–41 m, and the client's Surface Nets mesher (see
-[World & Terrain](/docs/client/world-terrain)) reconstructs that to a fraction of a centimetre rather than
+[Terrain](/docs/client/world/terrain)) reconstructs that to a fraction of a centimetre rather than
 snapping to the nearest whole voxel. Carving (removal, whether by a player mining or by generation cutting a
 mine shaft through its own masonry) is written last, in a second pass over the same buffer — additions have
 to exist before a hole can be cut through them.

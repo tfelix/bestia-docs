@@ -189,7 +189,7 @@ Each world has **4 Shrines of Atonement**. They stand as far from every settleme
 
 A Master whose global honor has fallen below **-60** is **persecuted**. Only a persecuted Master may atone; smaller debts heal with time and good deeds. The sacrifice has two parts, and both grow with the honor owed (how far global honor is below 0):
 
-- **Coins:** `1,000` for every point owed. They go back to the world reserve, see [Nothing is burned](/docs/server/settlements/money-supply/#nothing-is-burned).
+- **Coins:** `1,000` for every point owed. They go back to the world reserve, see [Nothing is burned](/docs/server/simulation/money-supply/#nothing-is-burned).
 - **A bestia:** one of the Master's own bestias, of level `owed ÷ 2` or more (at most `80`). It may be out in the world or in storage, but not the one the player is driving. It is gone for good.
 
 Each further atonement of the same Master in the same world **doubles** both: the coins and the level the bestia needs (still at most `80`).

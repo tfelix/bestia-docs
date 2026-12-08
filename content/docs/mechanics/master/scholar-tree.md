@@ -511,7 +511,7 @@ Level 1 allows you to place a Mint from a {{< item "mint_kit" >}}. The cast only
 [craft duration](/docs/mechanics/items-crafting/crafting/#craft-duration) of the bar.
 
 A mint never creates gold. It recovers a share of the gold in a bar as coin, and the rest goes back to the world
-reserve. See [Minting yield is a recovery rate](/docs/server/settlements/money-supply/#minting-yield-is-a-recovery-rate-not-a-bonus).
+reserve. See [Minting yield is a recovery rate](/docs/server/simulation/money-supply/#minting-yield-is-a-recovery-rate-not-a-bonus).
 
 | Lv. | Gold Recovered as Coin |
 | --- | ---------------------- |

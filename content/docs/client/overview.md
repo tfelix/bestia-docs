@@ -13,7 +13,7 @@ The client is a [Godot Engine](https://godotengine.org) (4.7, Forward+ renderer)
   and the voxel terrain engine.
 
 Both sides interoperate natively through Godot's own scene tree, signals and `[GlobalClass]`
-exports — there is no external interop shim. See [Networking](/docs/client/networking) for a
+exports — there is no external interop shim. See [Networking](/docs/client/architecture/networking) for a
 concrete example of a GDScript autoload driving a C# node.
 
 The client talks to three independent backend services (see the
@@ -51,16 +51,26 @@ To build and run the client against a local server, follow the [Quickstart](/doc
 
 # Subsystems
 
-| Page                                            | Covers                                                                                                                                                                              |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Networking](/docs/client/networking)           | The `Envelope` wire format, `BnetSocket`, the CMSG/SMSG wrapper pattern, the passkey sign-in and socket-auth handshake, and disconnect handling |
-| [Scenes & Menus](/docs/client/scenes-and-menus) | The four autoloads, `SceneManager`'s transitions and loading screen, and the boot flow from the main menu to being in the game world |
-| [Entity Sync](/docs/client/entity-sync)         | How server entities become Godot nodes, client-side movement prediction, Master vs. Bestia, and the data-driven `Resource` + `*DB` pattern used across Items/Attacks/Bestia species |
-| [World & Terrain](/docs/client/world-terrain)   | The voxel chunk streaming, decoding and meshing pipeline                                                                                                                            |
-| [Interaction](/docs/client/interaction)         | The mouse state machine (move/attack/loot/targeting) and the orbit camera                                                                                                           |
-| [UI Overview](/docs/client/ui-overview)         | A map of every HUD/window screen (inventory, equipment, skills, chat, ...)                                                                                                          |
-| [Shortcuts System](/docs/client/ui-shortcuts)   | The hotbar/shortcut system in detail                                                                                                                                                |
-| [Entity Effects](/docs/client/entity-effects)   | The entity uber material, `EntityFx` and how to add a visual effect |
+**[Architecture](/docs/client/architecture/)** — what every part of the client relies on.
+
+- [App Structure](/docs/client/architecture/app-structure/): the four autoloads, how other nodes are wired, `SceneManager`'s transitions and loading screen, and the `Resource` + `*DB` pattern for items, attacks and bestia species
+- [Networking](/docs/client/architecture/networking/): the `Envelope` wire format, `BnetSocket`, the CMSG/SMSG wrappers, `ConnectionManager`, liveness and disconnects
+- [Sign-in](/docs/client/architecture/sign-in/): the passkey in the system browser, the stored session, and the socket handshake
+
+**[World & Rendering](/docs/client/world/)** — how the world appears on screen.
+
+- [Entities](/docs/client/world/entities/): server entities as Godot nodes, movement prediction and long walks, Master vs. Bestia
+- [Terrain](/docs/client/world/terrain/): voxel chunk streaming, decoding, meshing and colliders
+- [Entity Effects](/docs/client/world/entity-effects/): the uber material, `EntityFx`, and the health and cast bars
+- [Render Budget](/docs/client/world/render-budget/): triangle and draw call budgets for new art, and optimizations for later
+
+**[UI & Input](/docs/client/ui/)** — everything the player clicks.
+
+- [Boot Flow & Menus](/docs/client/ui/menus/): from the main menu through Master Select into the world, and the ESC menu
+- [HUD & Windows](/docs/client/ui/hud-and-windows/): every HUD widget and window under `Game/UI`, and the `WidgetWindow` pattern
+- [Mouse & Camera](/docs/client/ui/mouse-and-camera/): the mouse state machine (move, attack, loot, targeting) and the orbit camera
+- [Shortcuts](/docs/client/ui/shortcuts/): the hotbar and its saved slots
+- [Tutorial Hints](/docs/client/ui/tutorial-hints/): short hints that point at the right button at the right moment
 
 # Not documented yet
 

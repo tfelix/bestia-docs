@@ -540,7 +540,7 @@ Each iron or gem block the master mines has a chance to drop one more piece. It 
 [Blasting](#skill-blasting), and for the ore the master's Bestias dig at their [Mining Shaft](/docs/mechanics/bestias/bestia-ai/#mine).
 
 Gold ore never drops more. The world's coin supply is sized by how much gold its rock holds, see
-[Money Supply](/docs/server/settlements/money-supply/), and a second piece would mint coins the world was not built for.
+[Money Supply](/docs/server/simulation/money-supply/), and a second piece would mint coins the world was not built for.
 
 | Lv. | Second Piece Chance |
 | --- | ------------------- |

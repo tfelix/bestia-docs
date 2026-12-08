@@ -245,6 +245,6 @@ grounds concrete actions _together with their behaviour trees_; then name the go
 profile.
 
 **A whole new kind of NPC**: that is a second _domain_, not a second pipeline. See
-[Townsfolk & Settlement Simulation](/docs/server/settlements/settlement-simulation/), which adds one for town inhabitants and
+[Townsfolk & Settlement Simulation](/docs/server/simulation/settlement-simulation/), which adds one for town inhabitants and
 describes the small seam in the agent factory, the drive system and the profile registry that lets two
 domains coexist.

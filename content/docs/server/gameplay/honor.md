@@ -109,7 +109,7 @@ it before any rumour has time to travel.
 
 Decay is computed on read, from the last time the value changed. Nothing ticks per Master, and
 offline time counts without any work. This is the same `f(t)` approach the
-[settlement ledger](/docs/server/settlements/settlement-simulation/#three-tiers-not-two) uses.
+[settlement ledger](/docs/server/simulation/settlement-simulation/#three-tiers-not-two) uses.
 
 Each layer keeps what was earned and what is owed apart. Only what is owed heals:
 

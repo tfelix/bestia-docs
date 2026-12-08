@@ -4,7 +4,7 @@ weight: 1300
 description: Explains the Doomsday mechanic — the doom clock and its stages, the Foreshadowing, the threat types, how a world ends or is saved, and what masters take into the next world.
 ---
 
-{{< alert context="warning" text="**Designed, not built.** How the server will run it is on the [Doomsday](/docs/server/doomsday/) server page." />}}
+{{< alert context="warning" text="**Designed, not built.** How the server will run it is on the [Doomsday](/docs/server/simulation/doomsday/) server page." />}}
 
 Every world incarnation faces an inevitable existential threat. Both the _nature_ of that threat and the _point in the
 world's life_ at which it begins are decided when the world is generated. This also fixes the world's **life span**,
