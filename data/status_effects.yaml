@@ -213,7 +213,7 @@
   name: Burning
   polarity: DEBUFF
   resist: [AGI, DEX]
-  effect: Fire damage of 2% max HP per second, scaled by the target's fire element factor. Each second has a 15% chance to set the ground on fire; FROZEN, COOLED or water ends it.
+  effect: Fire damage of 2% max HP per second, scaled by the target's fire element factor. Each second has a 15% chance to set the ground on fire; FROZEN, COOLED, WET or water ends it, and it does not stick to a WET body.
   dispellable: true
 
 - id: 37
@@ -694,4 +694,12 @@
   polarity: DEBUFF
   resist: []
   effect: An owned bestia in weather its species dislikes. STARMod -50 while it rests. Not under a roof, except in a mana storm. See Weather and Bestia.
+  dispellable: false
+
+- id: 338
+  identifier: WET
+  name: Wet
+  polarity: DEBUFF
+  resist: []
+  effect: Soaked by rain in the open or by deep water. Fire and earth deal 75 %, water and wind 125 %. It ends BURNING and keeps it off. Lasts 30 s after the bearer leaves the wet. A Water element body never gets wet. See Environment.
   dispellable: false
