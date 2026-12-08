@@ -55,10 +55,17 @@ The terrain layer already handles this: `ChunkService.normalise` says which chun
 - `SpawnerCellIndex.keyOf` does not wrap.
 
 `WorldWrap` in the worldgen module has `deltaX`, `deltaY` and `distance` for this, but no gameplay code calls
-them. The gap never shows today. The seam sits inside the 2.5 km forced ocean margin, which is far wider than
-the 208 m a client can hold. Splitting by coordinate makes the seam reachable from everywhere. **A toroidal
-gameplay layer is a prerequisite, not a follow-up.** It is worth doing on its own, with tests, before any
-distributed work starts.
+them. The gap cannot show. The seam sits inside the 2.5 km forced ocean margin, nothing walks or wades through
+deep water, and a client holds only 208 m. So no entity ever stands near the seam, on one node or on many.
+
+What a cluster does need is one spelling per place, because the cell a position lies in decides the owner:
+
+- A position is folded into the world where it is set whole: a new entity and a teleport
+  (`ChunkCoords.insideWorld`).
+- `CellGrid.cellOf` folds again, so every spelling of a place names the same cell.
+
+A wrapping distance, interest grid and spawner index are only needed once something can cross the ocean, such
+as a ship. They are not built.
 
 # Who owns an entity
 

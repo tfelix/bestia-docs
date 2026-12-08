@@ -125,8 +125,8 @@ Each step can ship on its own, and each one also helps a single node.
 
 ## Spatial cells
 
-1. Make the gameplay layer toroidal (`Vec3L.distance`, `AreaOfInterestService`, `SpawnerCellIndex`). Do this
-   first, on its own, with tests. It needs no cluster technology.
+1. Keep every position inside the world and give each place one cell (`ChunkCoords.insideWorld`, `CellGrid`).
+   Built. A wrapping distance and interest grid wait until something can cross the ocean.
 2. Move the last radius sender, `BestiaTrapSystem`, to `sendToObserversOf`, and delete the radius path. Then
    encode entity updates once per audience, as chunk data already is.
 3. Make healing an intent, like damage. `Heal`, restorative items and regeneration still write `Health`
