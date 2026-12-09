@@ -68,10 +68,12 @@ paths are 10 tiles wide.
 6. **The circle.** Lightning and fireballs strike the arena, and patches of grass burn. At the stone circle the
    player stops. A rift opens and a boss steps out. It speaks to the player: this world is ending.
 7. **The fight.** The player asks about Dörthe, and the fight starts. Rift creatures pour out of four rifts. They
-   are weak, but the boss cannot be harmed, and its blows grow stronger. The player always loses, after about one
-   to one and a half minutes.
-8. **Death.** The screen goes black. The player's body dissolves into mana: *"Am I dead… what is happening…"* A
-   video plays, and then the player rebuilds a body in character creation.
+   are weak: three hatchet blows kill one. The boss joins later. It blocks every blow, and its own blows grow
+   stronger. The player always loses. A player who only stands there falls after about a minute; a player who
+   fights lasts longer, but never more than 85 seconds.
+8. **Death.** The screen goes black. When it clears, the player's body lies alone in a small circle of light; the
+   creatures, the boss and the rifts are gone. The body dissolves into mana: *"Am I dead… what is happening…"*
+   The screen goes black again, a video plays, and then the player rebuilds a body in character creation.
 
 The intro lasts about 8 to 12 minutes. It has no checkpoints: a restart begins at the start.
 
@@ -87,7 +89,8 @@ The intro lasts about 8 to 12 minutes. It has no checkpoints: a restart begins a
 ## Not built yet
 
 - A door that opens, a roof that fades when the player is inside, and a desk model.
-- A camera shake, lightning at a chosen spot, fireballs, and the rift opening effect.
+- Models for the rift creatures and the boss. They are coloured placeholder shapes.
+- A fireball model (a glowing sphere for now) and the rift opening effect.
 - Sound: thunder, the scream, fire, and the boss's voice. Missing sounds are skipped.
 - The video. A missing video is skipped.
 - Character creation before sign-in. Until then, the intro ends in the main menu, and creation follows sign-in.
