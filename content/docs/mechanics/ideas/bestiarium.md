@@ -290,11 +290,15 @@ outside.
 
 - No floating-point numbers, only integers.
 - No iteration over hash maps with a random order. Use ordered maps (`BTreeMap`, `IndexMap`).
-- One fixed hash function and one fixed RNG (for example SHA-256 and ChaCha20 with a fixed seed format), as part of the
+- One fixed hash function and one fixed RNG (the spike uses SHA-256 for both), as part of the
   specification.
 
-**Own repository.** The engine, the specification and the test vectors live in their own repository with their own
-license. This makes clear that they are the open protocol and not part of the MMO.
+**Where it lives.** A first spike is in the `bestiarium/` directory of
+[bestia-behemoth](https://github.com/tfelix/bestia-behemoth). It has the kernel, the shuffle and the deck commitments,
+a first card set and one recorded match as a test vector. Its README lists the game's own terms, for example
+Wellspring, Quick, Ritual, Chain and Initiative. Later the engine, the specification and the test vectors can move to
+their own repository with their own license. That would make clear that they are the open protocol and not part of
+the MMO.
 
 **The cost.** Rust is a new language next to Kotlin, C# and GDScript, with Cargo next to Gradle and a binding layer to
 the JVM and C#. Kotlin Multiplatform would be closer to the team and runs on the JVM and in the browser, but the
