@@ -9,3 +9,4 @@ This page is a scratchpad for ideas that came up along the way but haven't been 
 # Idea List
 
 - **Twitch Integration** - Hook Twitch chat and events into the game engine (possibly via the _Twitcher_ Godot addon), so streamers and their viewers can influence the world. One idea worth exploring: crediting the viewer who inspired a crafted item by attaching their name to it.
+- **[Bestiarium](/docs/mechanics/ideas/bestiarium/)** - A collectible card game inside the game. Mobs drop rare booster packs, the rules are open data, and two players can play a verifiable match without a server.
