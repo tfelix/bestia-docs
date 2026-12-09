@@ -290,19 +290,82 @@ outside.
 
 - No floating-point numbers, only integers.
 - No iteration over hash maps with a random order. Use ordered maps (`BTreeMap`, `IndexMap`).
-- One fixed hash function and one fixed RNG (the spike uses SHA-256 for both), as part of the
+- One fixed hash function and one fixed RNG (the engine uses SHA-256 for both), as part of the
   specification.
 
-**Where it lives.** A first spike is in the `bestiarium/` directory of
-[bestia-behemoth](https://github.com/tfelix/bestia-behemoth). It has the kernel, the shuffle and the deck commitments,
-a first card set and one recorded match as a test vector. Its README lists the game's own terms, for example
-Wellspring, Quick, Ritual, Chain and Initiative. Later the engine, the specification and the test vectors can move to
-their own repository with their own license. That would make clear that they are the open protocol and not part of
-the MMO.
+**Where it lives.** The engine is in the `bestiarium/` directory of
+[bestia-behemoth](https://github.com/tfelix/bestia-behemoth). Its README has the rules of the game, the game's own
+terms (for example Wellspring, Quick, Ritual, Chain and Initiative) and a list of all cards. Later the engine, the
+specification and the test vectors can move to their own repository with their own license. That would make clear
+that they are the open protocol and not part of the MMO.
 
 **The cost.** Rust is a new language next to Kotlin, C# and GDScript, with Cargo next to Gradle and a binding layer to
 the JVM and C#. Kotlin Multiplatform would be closer to the team and runs on the JVM and in the browser, but the
 binding to Godot and C# is much harder. For "open, in the browser, usable by others", Rust is the better fit.
+
+# What Is Built and What Is Missing
+
+The engine is a proof of concept. It plays a full match, proves it and judges it. It is not connected to the game.
+
+## Built
+
+| Part               | What it does                                                                                    |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| Kernel             | Turn, phases, mana, chain, battle and keywords. It works on the public state only               |
+| Mulligan           | A master shuffles the start hand back and draws one card fewer                                  |
+| Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                           |
+| Abilities          | A card on the field does something when its master pays mana or exhausts it                     |
+| Card set           | "First Hunt": 73 cards in six elements, as one data file. Its hash is the rules version         |
+| Commitments        | Shuffle from both masters' random values, Merkle root over the deck order, proof for each card  |
+| Shuffle in a match | A new deck order during the match, also for the mulligan, with a fresh random value             |
+| Signed log         | Every message is signed and chained to the one before. A judge finds the result or the cheater  |
+| Referee            | Takes the messages in order and runs a chess clock. A master who does not answer loses          |
+| Referee module     | The referee as a WebAssembly module with a JSON interface. A test runs it on the JVM            |
+| Browser demo       | A match against a simple bot, with the signed log and the clocks on the page                    |
+| Test vectors       | One recorded match and one recorded signed match. Any other implementation must reach the same  |
+
+By decision the set has no card with a random result, like a coin flip. Such cards cause arguments and need more
+protocol. The only randomness is the order of the decks.
+
+## Missing
+
+**In the game.** None of this exists yet.
+
+- **Messages.** There are no card game messages between client and server. The server would pass the signed entries
+  between the two masters and feed them to the referee.
+- **Server.** No server runs the referee. Open: which server does it, where a running match is kept, and what happens
+  to a match when the server restarts.
+- **Shipping the module.** The built referee module is not part of a server image. The build must produce it, because
+  no built binary is kept in the repository.
+- **Client.** There is no binding for Godot and no card table in the client. The client needs the engine too: it
+  holds the master's secret deck order and signs the moves.
+- **Player keys.** Each master signs with a key. Open: where the key comes from, where the client keeps it, and how
+  the server knows that a key belongs to an account.
+
+**Cards as property.** The match works with any deck list today.
+
+- **Cards as items.** Booster packs as drops, opening a pack, a card collection per player.
+- **Deck building.** A window to build and save decks.
+- **Ownership check.** At the start of a match the server must check that the master owns the cards of the deck.
+- **Trade.** Cards in trades, by post and in the auction house.
+- **The result.** A finished match changes nothing: no rating, no reward, no record.
+
+**Protocol.**
+
+- **A real beacon.** The public random value both masters mix into the shuffle is a fixed test value. It must come
+  from a source that neither master controls.
+- **A match without a server.** Two masters who play directly would hand in their logs afterwards. The referee then
+  needs a time window, so that the other master can answer with a longer log.
+- **Rules versions.** The rules file has a hash, but nothing publishes a rules file or lets players vote on one.
+- **A chain.** Card ownership and the result on a chain stay a later step, see
+  [Moving to a Chain Later](#moving-to-a-chain-later).
+
+**The game itself.**
+
+- **Balance.** The cards are a test set. Nobody has tuned costs and numbers.
+- **More rules.** Lasting effects only change Bestias. There are no effects that change costs or the rules of a turn,
+  no cards with several chosen targets, and no effects that trigger on events other than "played" and "died".
+- **A better bot.** The bot plays the most expensive card it can pay. It is good enough for tests, not as an opponent.
 
 # Open Questions
 
@@ -317,5 +380,3 @@ binding to Godot and C# is much harder. For "open, in the browser, usable by oth
   players.
 - **Timing leaks.** Can the time a player needs to answer reveal hidden cards? Does the protocol need fixed answer
   windows?
-- **Kernel scope.** Which vocabulary does the first version need? A prototype of the kernel and a few test vectors
-  would show how the language feels.
