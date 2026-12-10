@@ -551,6 +551,206 @@
           }
         }
       }
+    },
+    "/api/v1/account/security/recovery/cancel": {
+      "post": {
+        "tags": [
+          "account-security-controller"
+        ],
+        "operationId": "cancelRecovery",
+        "parameters": [
+          {
+            "name": "bestia_login_binding",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/security/recovery-code": {
+      "post": {
+        "tags": [
+          "account-security-controller"
+        ],
+        "operationId": "reissueRecoveryCode",
+        "parameters": [
+          {
+            "name": "bestia_login_binding",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/security/passkeys/rename": {
+      "post": {
+        "tags": [
+          "account-security-controller"
+        ],
+        "operationId": "rename",
+        "parameters": [
+          {
+            "name": "bestia_login_binding",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/security/passkeys/remove": {
+      "post": {
+        "tags": [
+          "account-security-controller"
+        ],
+        "operationId": "remove",
+        "parameters": [
+          {
+            "name": "bestia_login_binding",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/security/overview": {
+      "post": {
+        "tags": [
+          "account-security-controller"
+        ],
+        "operationId": "overview",
+        "parameters": [
+          {
+            "name": "bestia_login_binding",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -666,7 +866,8 @@
             "type": "string",
             "enum": [
               "LOGIN",
-              "REGISTER"
+              "REGISTER",
+              "MANAGE"
             ]
           }
         }
@@ -705,6 +906,52 @@
           },
           "code_verifier": {
             "type": "string"
+          }
+        }
+      },
+      "SessionRequest": {
+        "required": [
+          "session_id"
+        ],
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          }
+        }
+      },
+      "RenameRequest": {
+        "required": [
+          "passkey_id",
+          "session_id"
+        ],
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "passkey_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "RemoveRequest": {
+        "required": [
+          "passkey_id",
+          "session_id"
+        ],
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "passkey_id": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       }

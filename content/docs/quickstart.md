@@ -146,8 +146,8 @@ configure.
    for it. The browser window may open behind the game.
 2. Choose **Create an account**, pick an account name and confirm **Create account and passkey**. Your browser or
    operating system asks where to keep the passkey.
-3. The page shows ten **recovery codes** once. On a dev machine you can skip them, but they are the only way back
-   into the account if the passkey is lost.
+3. The page shows a **recovery code** once. On a dev machine you can tick that it is saved and move on, but it is
+   the only way back into the account if the passkey is lost.
 4. Press **Continue to the game**. The browser hands a one-time code to the client, and the client connects to the
    zone.
 5. On **Master Select**, pick an empty slot and create your Master. You appear at the centre of the world.

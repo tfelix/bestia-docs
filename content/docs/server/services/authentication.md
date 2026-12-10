@@ -44,9 +44,10 @@ no custom URI scheme, which RFC 8252 advises against and Safari and Firefox refu
 | `POST /api/v1/auth/game/start`                | game      | Opens a login session: loopback `redirect_uri`, PKCE challenge, state nonce    |
 | `GET /game-login`                             | browser   | The login page the game opens                                                  |
 | `POST /api/v1/webauthn/assert/{options,verify}`    | browser   | Signs in with an existing passkey                                         |
-| `POST /api/v1/webauthn/register/{options,verify}`  | browser   | Creates an account and its first passkey; answers its recovery codes      |
-| `POST /api/v1/webauthn/credentials/{options,verify}` | browser | Adds another passkey to the account that just signed in                   |
-| `POST /api/v1/webauthn/recover/options`       | browser   | Redeems a recovery code and starts the ceremony for a replacement passkey     |
+| `POST /api/v1/webauthn/register/{options,verify}`  | browser   | Creates an account and its first passkey; answers its recovery code       |
+| `POST /api/v1/webauthn/credentials/{options,verify}` | browser | Adds another passkey to the account that just signed in (owner passkey)   |
+| `POST /api/v1/webauthn/recover/options`       | browser   | Redeems the recovery code and starts the ceremony for a replacement passkey   |
+| `POST /api/v1/account/security/*`             | browser   | The account security page: passkeys, recovery code, recent activity          |
 | `POST /api/v1/auth/session/complete`          | browser   | Mints the one-time code once the player is ready to return to the game        |
 | `POST /api/v1/auth/game/exchange`             | game      | Trades the code and the PKCE verifier for tokens                              |
 | `POST /api/v1/auth/game/refresh`              | game      | Trades a refresh token for new tokens, without the browser                    |
@@ -63,15 +64,45 @@ claim their login. A login method checks the session before its ceremony and han
 only has to prove an account. A login session lives `game-login.session-ttl-seconds` (300).
 
 **The code** is minted by `/api/v1/auth/session/complete`, not at the end of the ceremony: it lives
-`game-login.authorization-code-ttl-seconds` (60), and the page in between may still show recovery codes to write
-down or offer a second passkey. One ceremony gives one code, and a code is redeemed once.
+`game-login.authorization-code-ttl-seconds` (60), and the page in between may still show a recovery code to save
+or offer a second passkey. One ceremony gives one code, and a code is redeemed once.
 
 **Accounts and passkeys.** An account may hold any number of passkeys. They are joined to it by one WebAuthn user
 handle, which is why a synced passkey made on one machine signs into the same account on another: the server has
-no idea of a device. A new account gets `game-login.recovery-code-count` (10) recovery codes, shown once: six
-groups of four characters from an alphabet without I, L, O and U, 120 bits each. Redeeming one signs nobody in. It
-opens a ceremony for a replacement passkey, and the account is reachable again only once that passkey exists, so a
-leaked code is worth nothing without a real authenticator.
+no idea of a device. Every passkey has a role: an `OWNER` passkey signs in and manages the account, a `GUEST` passkey
+only signs in, until its `expires_at`. Nothing creates a guest passkey yet; sharing an account with a friend is meant
+to work that way. The login session records which passkey signed it in (`login_session.credential_id`), and only an
+owner's may add a passkey or use the security page.
+
+## Recovery
+
+A new account gets **one recovery code**, shown once next to the account name, with a download and a copy button;
+the page lets the player go on only after they tick that it is saved. The code is six groups of four characters from
+an alphabet without I, L, O and U, 120 bits. A new code replaces the old one.
+
+Spending the code (`/api/v1/webauthn/recover/options`, at most 5 tries per address in 15 minutes) ends every session
+of the account and kicks it from the zones, then opens a ceremony for a replacement passkey. That passkey does not
+sign in yet: `PendingRecoveryService` keeps an `account_recovery` row for `account.recovery-wait` (72 hours; 2 minutes
+under the `dev` profile). Whoever recovers is shown the date and a new recovery code, and has nothing to return to.
+
+During the wait the account's other passkeys still sign in. An owner who signs in sees the waiting recovery on the
+page and can cancel it, which removes the recovery's passkey and issues a new code, so the one handed out to the
+recoverer stops working. A stolen code is a notice to the owner, not a takeover. When the wait is over, the job
+`completeDue` (every minute) or the recovery's passkey signing in completes it: every other passkey of the account
+is removed and its sessions end again. From that moment the old passkeys are refused even if the job has not run.
+
+## The account security page
+
+The companion app's settings open the login page with intent `MANAGE`; the game has no button for it yet. After a
+passkey ceremony the page shows the account's passkeys (with name, synced or not, last use), its
+recovery code state, a waiting recovery, and the last 50 entries of the account's security log. An owner may name a
+passkey, remove any passkey but the one it signed in with and the recovery's, add a passkey and make a new recovery
+code. A `MANAGE` session stays usable `game-login.manage-session-seconds` (900) after its sign-in instead of the
+login session's five minutes, and adding a passkey is not held to the two minutes after a sign-in there.
+
+The security log (`account_security_event`) replaces the email a player does not give: account creation, every
+sign-in with its client, passkeys added, named and removed, recovery codes issued and used, and every step of a
+recovery. It keeps `account.security-event-retention-days` (180).
 
 The sign-in endpoints are rate limited per client address (`RateLimiter`), behind the TLS proxy by the forwarded
 address, which Tomcat takes from `X-Forwarded-For` only when the proxy sent it.
@@ -140,8 +171,8 @@ refresh.
 tokens, a browser login that already passed its ceremony, a code waiting to be exchanged, and an unfinished passkey
 enrolment. It runs on
 
-- an **account recovery** (`KickReason.RECOVERED`): the owner lost their passkeys, so whoever is still signed in may
-  hold a stolen one;
+- an **account recovery** (`KickReason.RECOVERED`), once when the code is spent and again when the recovery
+  completes: the owner lost their passkeys, so whoever is still signed in may hold a stolen one;
 - a **ban** (`BANNED`), by a GM or found on refresh;
 - a **GM kick** (`GM_KICK`): the player may sign in again.
 
