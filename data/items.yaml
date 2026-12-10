@@ -12222,3 +12222,55 @@
 
     Have it blessed at the temple the house kept, then lay it on the tomb.
   value: 3
+- id: multipurpose_egg
+  name: Multipurpose Egg
+  game_id: 840
+  type: Etc
+  categories: [material, drop]
+  weight: 0.1
+  item_level: 3
+  material: Food
+  description: |
+    A plain white egg. It goes into nearly any pan.
+
+    Dropped by most birds.
+  value: 4
+- id: mushroom_omelette
+  name: Mushroom Omelette
+  game_id: 841
+  type: Usable
+  categories: [consumable]
+  weight: 0.36
+  item_level: 6
+  material: Food
+  description: |
+    Two eggs folded over fried mushrooms and onion. Quick to make and quick to eat.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3 DEX.
+  value: 17
+- id: egg_fried_rice
+  name: Egg-Fried Rice
+  game_id: 842
+  type: Usable
+  categories: [consumable]
+  weight: 0.42
+  item_level: 12
+  material: Food
+  description: |
+    Marsh rice tossed in a hot pan with an egg and spring onion. Light enough to eat on the move.
+
+    Satisfied for 15 min: +10% stamina regeneration, +3 FLEE.
+  value: 22
+- id: butter_egg_quiche
+  name: Butter Egg Quiche
+  game_id: 843
+  type: Usable
+  categories: [consumable]
+  weight: 0.6
+  item_level: 30
+  material: Food
+  description: |
+    A deep tart of eggs and yak butter in a grain crust. One slice keeps a hunter going until dusk.
+
+    Satisfied for 20 min: +20% stamina regeneration, +4 VIT, +5% healing received.
+  value: 36

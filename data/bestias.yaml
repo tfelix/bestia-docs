@@ -288,6 +288,8 @@
     chance: 10
   - item: speckled_egg
     chance: 25
+  - item: multipurpose_egg
+    chance: 10
   learnset:
     replace:
     - slot: 2
@@ -463,6 +465,8 @@
     chance: 25
   - item: raw_fish
     chance: 25
+  - item: multipurpose_egg
+    chance: 15
   learnset:
     replace:
     - slot: 3
@@ -817,6 +821,8 @@
     chance: 35
   - item: raw_meat
     chance: 15
+  - item: multipurpose_egg
+    chance: 12
   learnset:
     replace:
     - slot: 4
@@ -1012,6 +1018,8 @@
   - item: feather
     chance: 40
   - item: sharp_fang
+    chance: 10
+  - item: multipurpose_egg
     chance: 10
   learnset:
     replace:
@@ -1831,6 +1839,8 @@
     chance: 25
   - item: thunder_egg
     chance: 15
+  - item: multipurpose_egg
+    chance: 12
   learnset:
     replace:
     - slot: 3

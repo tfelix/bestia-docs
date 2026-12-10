@@ -1433,6 +1433,19 @@ graph LR
     tempest_ray[/"Tempest Ray (Lv. 74)"/]
     tempest_ray -->|1| stormgrilled_ray_wing
     wild_herb -->|1| stormgrilled_ray_wing
+    mushroom_omelette["Mushroom Omelette (Lv. 6)"]
+    multipurpose_egg[/"Multipurpose Egg (Lv. 3)"/]
+    multipurpose_egg -->|2| mushroom_omelette
+    field_mushroom -->|1| mushroom_omelette
+    wild_onion -->|1| mushroom_omelette
+    egg_fried_rice["Egg-Fried Rice (Lv. 12)"]
+    multipurpose_egg -->|1| egg_fried_rice
+    marsh_rice -->|2| egg_fried_rice
+    wild_onion -->|1| egg_fried_rice
+    butter_egg_quiche["Butter Egg Quiche (Lv. 30)"]
+    multipurpose_egg -->|3| butter_egg_quiche
+    yak_butter -->|1| butter_egg_quiche
+    grain -->|1| butter_egg_quiche
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
@@ -1440,6 +1453,7 @@ graph LR
 | `BERRY_TART` | 2 x Bramble Berries (Lv. 1), 1 x Grain (Lv. 1), 1 x Nectar Drop (Lv. 6) | 1 x Berry Tart (Lv. 8) | cooking 1 | 84% | 5.2 | discover |
 | `BLUBBER_STEW` | 1 x Seal Blubber (Lv. 34), 1 x Sea Kelp (Lv. 6), 1 x Stormscale Herring (Lv. 28) | 1 x Blubber Stew (Lv. 38) | cooking 1 | 60% | 9.7 | discover |
 | `BREAM_RICE_BOWL` | 1 x Bream (Lv. 15), 1 x Marsh Rice (Lv. 9), 1 x Sea Kelp (Lv. 6) | 1 x Bream Rice Bowl (Lv. 20) | cooking 1 | 74% | 7.0 | discover |
+| `BUTTER_EGG_QUICHE` | 3 x Multipurpose Egg (Lv. 3), 1 x Yak Butter (Lv. 25), 1 x Grain (Lv. 1) | 1 x Butter Egg Quiche (Lv. 30) | cooking 1 | 66% | 8.5 | discover |
 | `CINNAMON_HONEYCAKES` | 1 x Honeycomb (Lv. 8), 1 x Cinnamon Bark (Lv. 34), 1 x Grain (Lv. 1) | 1 x Cinnamon Honeycakes (Lv. 36) | cooking 1 | 61% | 9.4 | discover |
 | `CLOUDBERRY_PARFAIT` | 2 x Cloudberry (Lv. 46), 1 x Yak Butter (Lv. 25) | 1 x Cloudberry Parfait (Lv. 50) | cooking 1 | 50% | 11.5 | discover |
 | `CRAB_CLAW_BROTH` | 1 x Crab Claw (Lv. 4), 1 x Tidecrawler Prawn (Lv. 12), 1 x Sea Kelp (Lv. 6) | 1 x Crab-Claw Broth (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
@@ -1448,6 +1462,7 @@ graph LR
 | `CROC_TAIL_GUMBO` | 1 x Croc Tail (Lv. 37), 1 x Mirelurk Catfish (Lv. 46), 1 x Peppercorn (Lv. 25) | 1 x Croc-Tail Gumbo (Lv. 46) | cooking 1 | 53% | 10.9 | discover |
 | `DATE_STUFFED_EEL` | 1 x Eel (Lv. 32), 2 x Desert Date (Lv. 30) | 1 x Date-Stuffed Eel (Lv. 34) | cooking 1 | 63% | 9.1 | discover |
 | `DRAKE_STEAK_DIANE` | 1 x Drake Steak (Lv. 62), 1 x Saffron Thread (Lv. 66), 1 x Frost Marrow (Lv. 60) | 1 x Drake Steak Diane (Lv. 64) | cooking 1 | 39% | 13.6 | discover |
+| `EGG_FRIED_RICE` | 1 x Multipurpose Egg (Lv. 3), 2 x Marsh Rice (Lv. 9), 1 x Wild Onion (Lv. 1) | 1 x Egg-Fried Rice (Lv. 12) | cooking 1 | 80% | 5.8 | discover |
 | `FRIED_EGG_AND_HERBS` | 1 x Speckled Egg (Lv. 2), 1 x Wild Herb (Lv. 1) | 1 x Fried Egg & Herbs (Lv. 4) | cooking 1 | 87% | 4.6 | discover |
 | `FROST_MINT_TEA_CAKE` | 1 x Frost Mint (Lv. 22), 1 x Grain (Lv. 1), 1 x Nectar Drop (Lv. 6) | 1 x Frost-Mint Tea Cake (Lv. 24) | cooking 1 | 71% | 7.6 | discover |
 | `GARLIC_FISH` | 1 x Raw Fish (Lv. 1), 1 x Wild Garlic (Lv. 1) | 1 x Garlic Fish (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
@@ -1461,6 +1476,7 @@ graph LR
 | `JELLY_DUMPLINGS` | 2 x Jelly (Lv. 1), 1 x Grain (Lv. 1) | 1 x Jelly Dumplings (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
 | `LAVA_JELLY_FLAMBE` | 1 x Magma Jelly (Lv. 39), 1 x Emberfin Koi (Lv. 52), 1 x Ember Chili (Lv. 42) | 1 x Lava-Jelly Flambé (Lv. 40) | cooking 1 | 57% | 10.0 | discover |
 | `LOTUS_LEVIATHAN_BROTH` | 1 x Deepmaw (Lv. 98), 1 x Starlight Lotus (Lv. 80), 1 x Leviathan Steak (Lv. 112) | 1 x Lotus Leviathan Broth (Lv. 100) | cooking 1 | 10% | 19.0 | discover |
+| `MUSHROOM_OMELETTE` | 2 x Multipurpose Egg (Lv. 3), 1 x Field Mushroom (Lv. 3), 1 x Wild Onion (Lv. 1) | 1 x Mushroom Omelette (Lv. 6) | cooking 1 | 85% | 4.9 | discover |
 | `MUSHROOM_PAN` | 2 x Field Mushroom (Lv. 3), 1 x Raw Meat (Lv. 1) | 1 x Mushroom Pan (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
 | `MUTTON_HOTPOT` | 2 x Mountain Mutton (Lv. 29), 1 x Wild Garlic (Lv. 1), 1 x Sweetroot (Lv. 5) | 1 x Mutton Hotpot (Lv. 32) | cooking 1 | 64% | 8.8 | discover |
 | `PEPPERED_PIKE` | 1 x Pike (Lv. 24), 1 x Peppercorn (Lv. 25) | 1 x Peppered Pike (Lv. 26) | cooking 1 | 69% | 7.9 | discover |
@@ -2014,6 +2030,7 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Moonscale | 82 | yes | fishing |
 | Mountain Mutton | 29 | yes | mobs |
 | Mudgill Loach | 6 | yes | fishing |
+| Multipurpose Egg | 3 | yes | mobs |
 | Nectar Drop | 6 | yes | mobs |
 | Obsidian | 50 | yes | mining |
 | Old Boot | 1 | yes | fishing |
