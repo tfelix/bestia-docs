@@ -1313,14 +1313,15 @@ def export_mobs(game):
         path = game / MOB_DIR / f"{ident.replace('_', '-')}.yml"
         if s.get("handTuned"):
             replace_levels(path, s)
-            replace_learnset(path, learned[ident])
+            if not s.get("keepLearnset"):
+                replace_learnset(path, learned[ident])
             replace_essence(path, s)
             replace_jobs(path, s)
         else:
             path.write_text(mob_yaml(s, final[ident], learned[ident], active[ident]))
         for warning in final[ident]["warnings"]:
             print(f"  {ident}: {warning}")
-        if s["identifier"] != "doom_master_of_doom":
+        if s["identifier"] != "doom_master_of_doom" and "look" in s:
             write_look(game, s)
 
     write_gm_learnset(game, ["ember"] + [row["identifier"] for row in skill_rows()])
