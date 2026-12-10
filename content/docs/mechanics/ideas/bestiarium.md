@@ -315,7 +315,12 @@ The engine is a proof of concept. It plays a full match, proves it and judges it
 | Mulligan           | A master shuffles the start hand back and draws one card fewer                                  |
 | Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                           |
 | Abilities          | A card on the field does something when its master pays mana or exhausts it                     |
-| Card set           | "First Hunt": 73 cards in six elements, as one data file. Its hash is the rules version         |
+| Keywords           | 17 keywords, like Soaring, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune       |
+| Leaving the field  | Destroy, Bury, Banish and Regrow. An ability can sacrifice its own card                         |
+| Costs              | X in a cost, effects that add mana, and an upkeep that a card asks for at each Dawn             |
+| Hidden cards       | Mill and Foresee: the owner proves a milled card, and orders the deck top without showing it    |
+| Packs              | Two attackers fight as one, and the attacker names the one that takes the damage                |
+| Card set           | "First Hunt": 304 cards in six elements, as one data file. Its hash is the rules version        |
 | Commitments        | Shuffle from both masters' random values, Merkle root over the deck order, proof for each card  |
 | Shuffle in a match | A new deck order during the match, also for the mulligan, with a fresh random value             |
 | Signed log         | Every message is signed and chained to the one before. A judge finds the result or the cheater  |
@@ -323,6 +328,10 @@ The engine is a proof of concept. It plays a full match, proves it and judges it
 | Referee module     | The referee as a WebAssembly module with a JSON interface. A test runs it on the JVM            |
 | Browser demo       | A match against a simple bot, with the signed log and the clocks on the page                    |
 | Test vectors       | One recorded match and one recorded signed match. Any other implementation must reach the same  |
+
+The costs follow a rule of thumb: a Bestia gets about two points of attack, health and keywords per mana. Nobody has
+played the set between people yet, so the numbers are a first draft. The engine README lists every card and names the
+common card game word for each term.
 
 By decision the set has no card with a random result, like a coin flip. Such cards cause arguments and need more
 protocol. The only randomness is the order of the decks.
