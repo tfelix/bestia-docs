@@ -263,4 +263,4 @@ Pick the smallest reset that does what you need. Stop the servers first.
 | The client signs in, but the map stays empty                                              | The api-server is not running. The map comes from there, not from the zone.                                                                                                                         |
 | The zone refuses to boot with `WORLD_RECORD_INCOMPLETE` or `WORLD_CLIENT_LAYOUT_MISMATCH` | The stored world and this build disagree in a way a regeneration cannot fix. That is a code problem, not a data problem: the zone's log message names the field.                                    |
 
-Questions are welcome on [Discord](https://discord.gg/zZW8M2S).
+Questions are welcome on [Discord](https://discord.gg/CJu9xjWy27).
