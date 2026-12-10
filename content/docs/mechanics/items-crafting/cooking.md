@@ -108,9 +108,14 @@ Cooking's ranks, DEX and WIL add to the success chance as for every craft.
 | 42 | Inkhorn Calamari | 60 | inkhorn squid, marsh rice, speckled egg | +8 INT, 5 % faster casting |
 | 43 | Swordfish Steak | 68 | swordfish, peppercorn, sweetroot | +6 STR, +5 CRIT |
 | 44 | Stormgrilled Ray Wing | 74 | tempest ray, wild herb | +8 AGI, +5 % attack speed |
+| 45 | Mushroom Omelette | 6 | multipurpose egg ×2, field mushroom, wild onion | +3 DEX |
+| 46 | Egg-Fried Rice | 12 | multipurpose egg, marsh rice ×2, wild onion | +3 FLEE |
+| 47 | Butter Egg Quiche | 30 | multipurpose egg ×3, yak butter, grain | +4 VIT, +5 % healing received |
 
 Meals 41 to 44 and the fish in the others come from [fishing](/docs/mechanics/items-crafting/fishing/#catch-table):
 which fish bite depends on the water, the land around it, the weather and the hour.
+
+Meals 45 to 47 are cooked from the multipurpose egg, the plain egg most birds drop.
 
 Every meal up to level 20 is cooked from what a new master finds early: drops of bestias up to level 15, forage an
 untrained herbalist may pick, and fish a willow rod lands.
@@ -172,6 +177,7 @@ biome with nothing in reach yields nothing.
 | Ingredient | Level | Dropped by | Chance |
 | ---------- | ----- | ---------- | ------ |
 | speckled egg | 2 | Pecklet | 25 % |
+| multipurpose egg | 3 | Pecklet, Harpy, Storm Heron (10 %); Hookbeak, Stormstrider (12 %); Waddler (15 %) | 10 - 15 % |
 | crab claw | 4 | Shellsnip | 25 % |
 | nectar drop | 6 | Buzzlet | 20 % |
 | snail meat | 7 | Bogsnail | 25 % |

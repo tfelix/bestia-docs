@@ -5919,6 +5919,84 @@
   seconds: 1.0
   known: "discover"
   inputs: []
+- id: "MUSHROOM_OMELETTE"
+  effect: "PRODUCE"
+  skill: "M_COOKING"
+  level: 1
+  chance: 0.85
+  seconds: 4.9
+  known: "discover"
+  inputs:
+  - item: "multipurpose_egg"
+    amount: 2
+  - item: "field_mushroom"
+    amount: 1
+  - item: "wild_onion"
+    amount: 1
+  station: "CAMPFIRE"
+  output:
+    item: "mushroom_omelette"
+    amount: 1
+  point:
+    STATE: -0.07
+    INTEGRITY: -0.5
+    HEFT: -0.37
+    EDGE: 0.08
+    VITALITY: 0.5
+    ARCANE: 0.0
+    COMPLEXITY: 0.08
+- id: "EGG_FRIED_RICE"
+  effect: "PRODUCE"
+  skill: "M_COOKING"
+  level: 1
+  chance: 0.8
+  seconds: 5.8
+  known: "discover"
+  inputs:
+  - item: "multipurpose_egg"
+    amount: 1
+  - item: "marsh_rice"
+    amount: 2
+  - item: "wild_onion"
+    amount: 1
+  station: "CAMPFIRE"
+  output:
+    item: "egg_fried_rice"
+    amount: 1
+  point:
+    STATE: 0.35
+    INTEGRITY: -0.28
+    HEFT: -0.47
+    EDGE: 0.08
+    VITALITY: 0.45
+    ARCANE: 0.0
+    COMPLEXITY: 0.05
+- id: "BUTTER_EGG_QUICHE"
+  effect: "PRODUCE"
+  skill: "M_COOKING"
+  level: 1
+  chance: 0.66
+  seconds: 8.5
+  known: "discover"
+  inputs:
+  - item: "multipurpose_egg"
+    amount: 3
+  - item: "yak_butter"
+    amount: 1
+  - item: "grain"
+    amount: 1
+  station: "CAMPFIRE"
+  output:
+    item: "butter_egg_quiche"
+    amount: 1
+  point:
+    STATE: 0.0
+    INTEGRITY: -0.46
+    HEFT: -0.18
+    EDGE: 0.0
+    VITALITY: 0.58
+    ARCANE: 0.0
+    COMPLEXITY: 0.12
 - id: "KNIFE"
   effect: "PRODUCE"
   skill: "M_FORGE_WEAPON"
