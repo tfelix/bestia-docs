@@ -9,6 +9,7 @@
 # learnset changes the learnset the role builds: replace puts a utility skill in a slot (1 to 20), drop
 # removes a slot and add learns one more skill at a level. look is the placeholder body on the client.
 # handTuned keeps the stats of an existing mob YAML and only writes its learnset.
+# keepLearnset keeps a hand-tuned mob's learnset too. A species without look keeps the look its client .tres has.
 # worldBoss marks one of the five world bosses: the history decides where and whether it lives, and no den spawns it.
 # battlefield marks a species that only rises on old battlefields at night: no ordinary den spawns it.
 # comfort is [min, max], the live air in degrees Celsius a species bears without losing stamina. The numbers come from
@@ -105,7 +106,7 @@
   - TEMPERATE_FOREST
   comfort: [-3, 27]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: Roots up fields with its broad snout and charges whoever bothers it. Its thick hide shrugs off stones, but
     a sharp gust makes it stumble.
   inspiredBy: RO Savage Babe, Swinub
@@ -456,7 +457,7 @@
   comfort: [-14, 7]
   weather: {likes: [SNOW]}
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A proud penguin that slides on its belly faster than most can run. It guards the colony's ice holes and pecks
     anyone who comes close.
   inspiredBy: Piplup
@@ -849,7 +850,7 @@
   - TROPICAL_SEASONAL_FOREST
   comfort: [-7, 29]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: Grazes in great herds that stamp the plains flat. Harm one calf and the whole herd turns on you.
   inspiredBy: Tauros
   loot:
@@ -883,7 +884,7 @@
   - TEMPERATE_FOREST
   comfort: [-2, 30]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: Grey wolves that hunt in packs under the pines. They circle before they bite; keep your back to a tree.
   inspiredBy: RO Wolf, Mightyena
   loot:
@@ -942,7 +943,7 @@
   - TAIGA
   comfort: [-7, 29]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: A huge bear that raids bee nests and sleeps it off in the sun. Wake it at your own risk; it is far quicker
     than it looks.
   inspiredBy: RO Bigfoot, Ursaring
@@ -976,7 +977,7 @@
   - BADLANDS
   comfort: [-7, 22]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: Leaps from ledge to ledge where no path exists. It charges from above and tries to knock climbers off the cliff.
   inspiredBy: Gogoat
   loot:
@@ -1045,7 +1046,7 @@
   - ALPINE
   comfort: [-15, 15]
   ai: passive_wanderer
-  jobs: [GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A shaggy yak whose wool never freezes. Nomads follow its herds, and its wool sells well in the warm south.
   inspiredBy: Mamoswine, Bouffalant
   loot:
@@ -1223,7 +1224,7 @@
   comfort: [-8, 28]
   weather: {likes: [RAIN, HEAVY_RAIN]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: 'Lies as still as a log in shallow water. River folk say: if a log has eyes, walk the other way.'
   inspiredBy: Feraligatr
   loot:
@@ -1349,7 +1350,7 @@
   comfort: [13, 48]
   weather: {likes: [SANDSTORM], dislikes: [RAIN, HEAVY_RAIN]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A wrapped corpse that guards tombs long after its masters turned to dust. Its loose bandages burn well.
   inspiredBy: RO Mummy, Cofagrigus
   loot:
@@ -1410,7 +1411,7 @@
   - BADLANDS
   comfort: [-10, 21]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A spotted scavenger whose laugh carries far. Where the cackling starts, something weak is about to die; make
     sure it is not you.
   inspiredBy: RO Desert Wolf, Mightyena
@@ -1448,7 +1449,7 @@
   comfort: [7, 60]
   weather: {likes: [CLEAR], dislikes: [RAIN, HEAVY_RAIN, THUNDERSTORM, SNOW, BLIZZARD]}
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A lizard that soaks up sun on hot rocks until its scales glow. Hunt it in the cold morning, before it has warmed
     up.
   inspiredBy: Salandit, Charmander
@@ -1482,7 +1483,7 @@
   - ALPINE
   comfort: [-13, 27]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: A walking hill of stone, slow to anger and slower to stop. Wind cuts into its cracks; blades just ring.
   inspiredBy: RO Golem, Golem
   loot:
@@ -1518,7 +1519,7 @@
   comfort: [11, 60]
   weather: {likes: [CLEAR], dislikes: [RAIN, HEAVY_RAIN, THUNDERSTORM, SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A pup with an ember for a nose. Wild ones guard hot vents in packs; tamed ones make the best watchdogs alive.
   inspiredBy: Growlithe
   loot:
@@ -1590,7 +1591,7 @@
   - LAKE
   comfort: [1, 41]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A turtle that sleeps in hot springs with only its nose above water. Startle it and it shoots a jet of scalding
     water.
   inspiredBy: Squirtle, Torkoal
@@ -1659,7 +1660,7 @@
   comfort: [0, 24]
   weather: {likes: [CLEAR]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A lion with a mane that glows like dawn, leading its pride over the savanna. Shadow creatures avoid its land,
     and so should you.
   inspiredBy: Pyroar, Solgaleo
@@ -1755,7 +1756,7 @@
   - TAIGA
   comfort: [-5, 30]
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A stag with ferns growing in its antlers. It is gentle, but in rutting season it fights anything with horns,
     and anything without.
   inspiredBy: Sawsbuck
@@ -1828,7 +1829,7 @@
   comfort: [-16, 20]
   weather: {likes: [THUNDERSTORM]}
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A huge flightless bird that runs fastest in a thunderstorm. Riders dream of taming one; most only ever see
     its tail.
   inspiredBy: RO Grand Peco, Zebstrika
@@ -1938,7 +1939,7 @@
   - TEMPERATE_FOREST
   comfort: [-6, 30]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A black lynx that hunts only in darkness and vanishes into its own shadow. Carry a light; it will not attack
     inside one.
   inspiredBy: Absol
@@ -2006,7 +2007,7 @@
   comfort: [-20, 4]
   weather: {likes: [SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A shaggy giant whose roar starts avalanches. It hurls blocks of ice, so never let it take the high ground.
   inspiredBy: RO Sasquatch, Abomasnow
   loot:
@@ -2041,7 +2042,7 @@
   - VOLCANIC_FIELD
   comfort: [-9, 34]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A slender drake that sleeps in boiling pools and breathes steam. Its scales stay warm long after it dies.
   inspiredBy: Dragonair
   loot:
@@ -2078,7 +2079,7 @@
   - OCEAN
   comfort: [-23, 27]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: Fish-folk with tridents who raid the coast at high tide. They flee to the sea when hurt, so finish the fight
     on the sand.
   inspiredBy: RO Merman
@@ -2143,7 +2144,7 @@
   - ALPINE
   comfort: [-21, 28]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A huge brute that clubs first and thinks never. Its swings are wide; stay close and keep moving.
   inspiredBy: RO High Orc, Machamp
   loot:
@@ -2179,7 +2180,7 @@
   comfort: [-8, 26]
   weather: {likes: [RAIN, FOG]}
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A water horse that waits by the shore, calm and saddled. Whoever climbs on is dragged into the lake.
   inspiredBy: Keldeo
   loot:
@@ -2212,7 +2213,7 @@
   - TEMPERATE_FOREST
   comfort: [-2, 30]
   ai: passive_wanderer
-  jobs: [GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A pale unicorn seen only on moonlit nights. It flees at the sight of drawn weapons; only a gentle master can
     tame it.
   inspiredBy: Galarian Rapidash
@@ -2250,7 +2251,7 @@
   comfort: [14, 31]
   weather: {likes: [THUNDERSTORM]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A silver-backed ape that beats its chest like thunder. It throws whole branches and fights harder when its
     troop is near.
   inspiredBy: Primeape, Passimian
@@ -2353,7 +2354,7 @@
   - BOG
   comfort: [6, 32]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: A many-headed swamp lizard that bites with each head in turn. Burn the stumps, or the heads grow back.
   inspiredBy: RO Hydra, Hydreigon
   loot:
@@ -2548,7 +2549,7 @@
   habitat: []
   comfort: [-11, 30]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: Empty armour still holding the line it swore to hold before the Rift. It never retreats and never tires; holy
     blades break its oath.
   inspiredBy: RO Raydric, Aegislash
@@ -2690,7 +2691,7 @@
   - TROPICAL_SEASONAL_FOREST
   weather: {likes: [CLEAR], dislikes: [RAIN, HEAVY_RAIN, THUNDERSTORM, SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A tiger whose stripes burn like coals. The savanna burns where it hunts, and it waits for prey in the smoke.
   inspiredBy: RO Eddga, Incineroar
   loot:
@@ -2764,7 +2765,7 @@
   - TEMPERATE_RAINFOREST
   - TAIGA
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: Warlord of the forest clans, in armour made of trophies. His war horn calls every orc nearby.
   inspiredBy: RO Orc Lord, Orc Hero
   loot:
@@ -2871,7 +2872,7 @@
   comfort: [-3, 30]
   weather: {likes: [CLEAR], dislikes: [RAIN, HEAVY_RAIN, THUNDERSTORM, SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A fox with nine flaming tails who jumps between old shrines. Each tail is a spell; count them as they go out.
   inspiredBy: RO Moonlight Flower, Ninetales
   loot:
@@ -2984,7 +2985,7 @@
   - DESERT
   weather: {likes: [CLEAR, SANDSTORM], dislikes: [RAIN, HEAVY_RAIN]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A buried king who rises when his tomb is disturbed. His curse follows whoever takes his gold.
   inspiredBy: RO Pharaoh and Osiris, Cofagrigus
   loot:
@@ -3052,7 +3053,7 @@
   - GEOTHERMAL_BASIN
   comfort: [-8, 33]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A dragon that sleeps in sulphur vents and breathes poison gas. Where the hot springs turn yellow, it is near.
   inspiredBy: RO Detardeurus, Eternatus
   loot:
@@ -3087,7 +3088,7 @@
   - TAIGA
   - TEMPERATE_RAINFOREST
   ai: passive_wanderer
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A white stag with antlers of light, the old guardian of the forest. Shadow creatures cannot stand near it.
   inspiredBy: Xerneas
   loot:
@@ -3127,7 +3128,7 @@
   - TAIGA
   comfort: [-19, 3]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: A giant wolf of ice whose howl brings blizzards. The wolf packs of the north follow it.
   inspiredBy: RO Garm, Zacian
   loot:
@@ -3202,7 +3203,7 @@
   comfort: [-23, 1]
   weather: {likes: [SNOW, BLIZZARD]}
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: A mammoth older than the ice it walks on. It sleeps frozen for years and wakes up hungry.
   inspiredBy: RO Ktullanux, Mamoswine
   loot:
@@ -3236,7 +3237,7 @@
   habitat:
   - BADLANDS
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A goat-headed demon with a huge scythe who preaches to the corrupted. Its sermons summon lesser demons.
   inspiredBy: RO Baphomet
   loot:
@@ -3344,7 +3345,7 @@
   habitat: []
   comfort: [-17, 29]
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: The king who ruled before the Rift and refused to die with his kingdom. He holds the corrupted land with an
     army of the dead.
   inspiredBy: RO Lord of Death and Dark Lord, Giratina
@@ -3415,7 +3416,7 @@
   essence: {group: weapon, effect: precision}
   habitat: []
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A farmhand called up for a war that was lost long ago, still in its rotten jerkin. It rises on old
     battlefields when the moon is up and swings whatever it was given.
   inspiredBy: RO Zombie, Soldier Skeleton
@@ -3475,7 +3476,7 @@
   essence: {group: shield, effect: ward, target: HUMANOID}
   habitat: []
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, MINE, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A captain who swore to hold a field and died holding it. The oath outlived the flesh, and it still
     challenges anyone who crosses its line.
   inspiredBy: RO Raydric, Dullahan
@@ -3509,7 +3510,7 @@
   habitat:
   - COLD_DESERT
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, TRANSPORT, COURIER, FOLLOW, REST]
   description: The bones of an ancient dragon, raised by the corruption. It cannot be poisoned or frightened, but it can be
     broken.
   inspiredBy: RO Detardeurus, fossil Pokémon
@@ -3583,7 +3584,7 @@
   - GRASSLAND
   - DRYLAND
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, MINE, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, MINE, TRANSPORT, COURIER, FOLLOW, REST]
   description: A horned giant that walks the plains once in an age and leaves valleys in its tracks. The game is named after
     it; nobody has brought one down yet.
   inspiredBy: Groudon, Final Fantasy
@@ -3688,7 +3689,7 @@
     text: "1% chance on hit to drop a target that is not a boss to 1 HP."
   habitat: []
   ai: aggressive_melee
-  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, FOLLOW, REST]
+  jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A towering figure in an oversized black cloak that hides its hands and feet. Its head is an orange skull with
     red glowing eyes and a mouth full of fangs. It is the master of doom, and also of more doom.
   inspiredBy: RO Lord of Death, Dusknoir
@@ -3858,3 +3859,4 @@
     chance: 30
   eventOnly: true
   handTuned: true
+  keepLearnset: true

@@ -12209,6 +12209,250 @@
     A nailed crate with a board's seal on every side. Somebody paid to have it carried.
 
     Bring it to the town written on the seal before the job time runs out. Breaking it open spills the goods.
+- id: doorway_kit
+  name: Doorway Kit
+  game_id: 821
+  type: Usable
+  categories: [station]
+  weight: 3.5
+  item_level: 1
+  material: Wood
+  description: |
+    A wall frame two metres wide with a door-wide gap left in it.
+
+    Set it where a wall would go, and it stands as a wall you can walk through.
+  value: 3
+- id: roof_kit
+  name: Roof Kit
+  game_id: 822
+  type: Usable
+  categories: [station]
+  weight: 2.0
+  item_level: 1
+  material: Wood
+  description: |
+    Shingles nailed to thin battens, two metres square.
+
+    Lay it over the top of walls to keep the weather off whoever is below.
+  value: 3
+- id: valor_charm
+  name: Valor Charm
+  game_id: 823
+  type: Equip
+  categories: [accessory]
+  weight: 0.05
+  item_level: 10
+  material: Metal
+  min_level: 5
+  slot: Accessory
+  stats: {ATK: 2, HIT: 2}
+  durability: 200
+  description: |
+    A bronze token stamped with crossed spears, hung on a red cord at a war god's feast.
+  value: 6
+- id: vigor_charm
+  name: Vigor Charm
+  game_id: 824
+  type: Equip
+  categories: [accessory]
+  weight: 0.05
+  item_level: 10
+  material: Wood
+  min_level: 5
+  slot: Accessory
+  stats: {HP_REGEN: 5, STAMINA_REGEN: 5}
+  durability: 200
+  description: |
+    A knot of dried wheat and willow bark, blessed at a feast of the hearth and the harvest.
+  value: 6
+- id: insight_charm
+  name: Insight Charm
+  game_id: 825
+  type: Equip
+  categories: [accessory]
+  weight: 0.05
+  item_level: 10
+  material: Crystal
+  min_level: 5
+  slot: Accessory
+  stats: {MANA_REGEN: 5, CAST_TIME: 2}
+  durability: 200
+  description: |
+    A chip of clouded glass on a silver thread. Priests of the moon and of fate hand them out at their feasts.
+  value: 6
+- id: fortune_charm
+  name: Fortune Charm
+  game_id: 826
+  type: Equip
+  categories: [accessory]
+  weight: 0.05
+  item_level: 10
+  material: Metal
+  min_level: 5
+  slot: Accessory
+  stats: {FLEE: 3, CRIT: 2}
+  durability: 200
+  description: |
+    A coin with a hole punched through it and a die cut into one face, sold at a market god's feast.
+  value: 6
+- id: ward_charm
+  name: Ward Charm
+  game_id: 827
+  type: Equip
+  categories: [accessory]
+  weight: 0.05
+  item_level: 10
+  material: Stone
+  min_level: 5
+  slot: Accessory
+  stats: {MDEF: 3, RESIST_SHADOW: 3}
+  durability: 200
+  description: |
+    A smooth grey pebble with a ward scratched into it, given out at the feasts of the sun, the sea and the dead.
+  value: 6
+- id: feast_pie
+  name: Feast Pie
+  game_id: 828
+  type: Usable
+  categories: [consumable]
+  weight: 0.4
+  item_level: 5
+  material: Food
+  description: |
+    A great round pie baked for a town's feast, cut in wedges and sold from the temple steps.
+
+    Satisfied for 30 min: +1 to every attribute, +10% stamina regeneration.
+  value: 4
+- id: valor_laurel
+  name: Valor Feast Laurel
+  game_id: 829
+  type: Usable
+  categories: [consumable]
+  weight: 0.05
+  item_level: 10
+  material: Plant
+  description: |
+    A laurel of oak leaves and red ribbon, given by a war god's temple to the most generous at its feast.
+
+    Wear it when you choose: the feast blessing of Valor for a Bestia week.
+  value: 6
+- id: vigor_laurel
+  name: Vigor Feast Laurel
+  game_id: 830
+  type: Usable
+  categories: [consumable]
+  weight: 0.05
+  item_level: 10
+  material: Plant
+  description: |
+    A laurel of wheat ears and green ribbon, given by a temple to the most generous at its god's feast.
+
+    Wear it when you choose: the feast blessing of Vigor for a Bestia week.
+  value: 6
+- id: insight_laurel
+  name: Insight Feast Laurel
+  game_id: 831
+  type: Usable
+  categories: [consumable]
+  weight: 0.05
+  item_level: 10
+  material: Plant
+  description: |
+    A laurel of silvered leaves and violet ribbon, given by a temple to the most generous at its god's feast.
+
+    Wear it when you choose: the feast blessing of Insight for a Bestia week.
+  value: 6
+- id: fortune_laurel
+  name: Fortune Feast Laurel
+  game_id: 832
+  type: Usable
+  categories: [consumable]
+  weight: 0.05
+  item_level: 10
+  material: Plant
+  description: |
+    A laurel of vine leaves and golden ribbon, given by a temple to the most generous at its god's feast.
+
+    Wear it when you choose: the feast blessing of Fortune for a Bestia week.
+  value: 6
+- id: ward_laurel
+  name: Ward Feast Laurel
+  game_id: 833
+  type: Usable
+  categories: [consumable]
+  weight: 0.05
+  item_level: 10
+  material: Plant
+  description: |
+    A laurel of bay leaves and white ribbon, given by a temple to the most generous at its god's feast.
+
+    Wear it when you choose: the feast blessing of Ward for a Bestia week.
+  value: 6
+- id: heirloom_locket
+  name: Heirloom Locket
+  game_id: 834
+  type: Etc
+  categories: [material]
+  weight: 0.02
+  item_level: 1
+  material: Metal
+  description: |
+    A tarnished locket on a broken chain. A family lost it with one of its own.
+
+    Bring it back to them.
+  value: 3
+- id: heirloom_signet_ring
+  name: Heirloom Signet Ring
+  game_id: 835
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Metal
+  description: |
+    A heavy signet ring, its seal worn almost smooth. A family lost it with one of its own.
+
+    Bring it back to them.
+  value: 3
+- id: heirloom_blade
+  name: Heirloom Blade
+  game_id: 836
+  type: Etc
+  categories: [material]
+  weight: 0.3
+  item_level: 1
+  material: Metal
+  description: |
+    The rusted blade of a soldier's sword, broken off at the hilt. A family lost it with one of its own.
+
+    Bring it back to them.
+  value: 3
+- id: heirloom_helm
+  name: Heirloom Helm
+  game_id: 837
+  type: Etc
+  categories: [material]
+  weight: 0.4
+  item_level: 1
+  material: Metal
+  description: |
+    A dented helm with a family's mark scratched inside. A family lost it with one of its own.
+
+    Bring it back to them.
+  value: 3
+- id: temple_letter
+  name: Sealed Temple Letter
+  game_id: 838
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A letter sealed with a temple's wax. Its priest asks for help.
+
+    Give it to the priest of any other temple.
+  value: 3
 - id: tomb_rubbing
   name: Tomb Rubbing
   game_id: 839
@@ -12217,11 +12461,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     Charcoal on paper: the arms and the name carved on the tomb of a ruling house's founder.
 
     Have it blessed at the temple the house kept, then lay it on the tomb.
-  value: 3
 - id: multipurpose_egg
   name: Multipurpose Egg
   game_id: 840
@@ -12230,11 +12474,11 @@
   weight: 0.1
   item_level: 3
   material: Food
+  value: 4
   description: |
     A plain white egg. It goes into nearly any pan.
 
     Dropped by most birds.
-  value: 4
 - id: mushroom_omelette
   name: Mushroom Omelette
   game_id: 841
@@ -12243,11 +12487,11 @@
   weight: 0.36
   item_level: 6
   material: Food
+  value: 17
   description: |
     Two eggs folded over fried mushrooms and onion. Quick to make and quick to eat.
 
     Satisfied for 15 min: +10% stamina regeneration, +3 DEX.
-  value: 17
 - id: egg_fried_rice
   name: Egg-Fried Rice
   game_id: 842
@@ -12256,11 +12500,11 @@
   weight: 0.42
   item_level: 12
   material: Food
+  value: 22
   description: |
     Marsh rice tossed in a hot pan with an egg and spring onion. Light enough to eat on the move.
 
     Satisfied for 15 min: +10% stamina regeneration, +3 FLEE.
-  value: 22
 - id: butter_egg_quiche
   name: Butter Egg Quiche
   game_id: 843
@@ -12269,8 +12513,8 @@
   weight: 0.6
   item_level: 30
   material: Food
+  value: 36
   description: |
     A deep tart of eggs and yak butter in a grain crust. One slice keeps a hunter going until dusk.
 
     Satisfied for 20 min: +20% stamina regeneration, +4 VIT, +5% healing received.
-  value: 36
