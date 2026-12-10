@@ -12466,9 +12466,1478 @@
     Charcoal on paper: the arms and the name carved on the tomb of a ruling house's founder.
 
     Have it blessed at the temple the house kept, then lay it on the tomb.
+- id: blob_card
+  name: Blob Card
+  game_id: 840
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Blob.
+
+    A wild Blob drops it, very rarely.
+  value: 3
+- id: doom_master_of_doom_card
+  name: Doommaster of Doom Card
+  game_id: 841
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Doommaster of Doom.
+
+    A wild Doommaster of Doom drops it, very rarely.
+  value: 3
+- id: fieldrat_card
+  name: Fieldrat Card
+  game_id: 842
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Fieldrat.
+
+    A wild Fieldrat drops it, very rarely.
+  value: 3
+- id: burrow_boar_card
+  name: Burrow Boar Card
+  game_id: 843
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Burrow Boar.
+
+    A wild Burrow Boar drops it, very rarely.
+  value: 3
+- id: moonhop_card
+  name: Moonhop Card
+  game_id: 844
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Moonhop.
+
+    A wild Moonhop drops it, very rarely.
+  value: 3
+- id: sproutling_card
+  name: Sproutling Card
+  game_id: 845
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Sproutling.
+
+    A wild Sproutling drops it, very rarely.
+  value: 3
+- id: leafcrawler_card
+  name: Leafcrawler Card
+  game_id: 846
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Leafcrawler.
+
+    A wild Leafcrawler drops it, very rarely.
+  value: 3
+- id: buzzlet_card
+  name: Buzzlet Card
+  game_id: 847
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Buzzlet.
+
+    A wild Buzzlet drops it, very rarely.
+  value: 3
+- id: pecklet_card
+  name: Pecklet Card
+  game_id: 848
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Pecklet.
+
+    A wild Pecklet drops it, very rarely.
+  value: 3
+- id: shellsnip_card
+  name: Shellsnip Card
+  game_id: 849
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Shellsnip.
+
+    A wild Shellsnip drops it, very rarely.
+  value: 3
+- id: puddlehop_card
+  name: Puddlehop Card
+  game_id: 850
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Puddlehop.
+
+    A wild Puddlehop drops it, very rarely.
+  value: 3
+- id: splashfin_card
+  name: Splashfin Card
+  game_id: 851
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Splashfin.
+
+    A wild Splashfin drops it, very rarely.
+  value: 3
+- id: snowpup_card
+  name: Snowpup Card
+  game_id: 852
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Snowpup.
+
+    A wild Snowpup drops it, very rarely.
+  value: 3
+- id: waddler_card
+  name: Waddler Card
+  game_id: 853
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Waddler.
+
+    A wild Waddler drops it, very rarely.
+  value: 3
+- id: stingtail_card
+  name: Stingtail Card
+  game_id: 854
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Stingtail.
+
+    A wild Stingtail drops it, very rarely.
+  value: 3
+- id: monkling_card
+  name: Monkling Card
+  game_id: 855
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Monkling.
+
+    A wild Monkling drops it, very rarely.
+  value: 3
+- id: bogsnail_card
+  name: Bogsnail Card
+  game_id: 856
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Bogsnail.
+
+    A wild Bogsnail drops it, very rarely.
+  value: 3
+- id: glimmerwing_card
+  name: Glimmerwing Card
+  game_id: 857
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Glimmerwing.
+
+    A wild Glimmerwing drops it, very rarely.
+  value: 3
+- id: puffcap_card
+  name: Puffcap Card
+  game_id: 858
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Puffcap.
+
+    A wild Puffcap drops it, very rarely.
+  value: 3
+- id: pebblit_card
+  name: Pebblit Card
+  game_id: 859
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Pebblit.
+
+    A wild Pebblit drops it, very rarely.
+  value: 3
+- id: lanternwisp_card
+  name: Lanternwisp Card
+  game_id: 860
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Lanternwisp.
+
+    A wild Lanternwisp drops it, very rarely.
+  value: 3
+- id: bristlehog_card
+  name: Bristlehog Card
+  game_id: 861
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Bristlehog.
+
+    A wild Bristlehog drops it, very rarely.
+  value: 3
+- id: smokit_card
+  name: Smokit Card
+  game_id: 862
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Smokit.
+
+    A wild Smokit drops it, very rarely.
+  value: 3
+- id: hookbeak_card
+  name: Hookbeak Card
+  game_id: 863
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Hookbeak.
+
+    A wild Hookbeak drops it, very rarely.
+  value: 3
+- id: tallhorn_card
+  name: Tallhorn Card
+  game_id: 864
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Tallhorn.
+
+    A wild Tallhorn drops it, very rarely.
+  value: 3
+- id: ashpelt_wolf_card
+  name: Ashpelt Wolf Card
+  game_id: 865
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Ashpelt Wolf.
+
+    A wild Ashpelt Wolf drops it, very rarely.
+  value: 3
+- id: conehurler_card
+  name: Conehurler Card
+  game_id: 866
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Conehurler.
+
+    A wild Conehurler drops it, very rarely.
+  value: 3
+- id: honeymaw_card
+  name: Honeymaw Card
+  game_id: 867
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Honeymaw.
+
+    A wild Honeymaw drops it, very rarely.
+  value: 3
+- id: crag_ram_card
+  name: Crag Ram Card
+  game_id: 868
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Crag Ram.
+
+    A wild Crag Ram drops it, very rarely.
+  value: 3
+- id: harpy_card
+  name: Harpy Card
+  game_id: 869
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Harpy.
+
+    A wild Harpy drops it, very rarely.
+  value: 3
+- id: woolhorn_yak_card
+  name: Woolhorn Yak Card
+  game_id: 870
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Woolhorn Yak.
+
+    A wild Woolhorn Yak drops it, very rarely.
+  value: 3
+- id: snowcap_card
+  name: Snowcap Card
+  game_id: 871
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Snowcap.
+
+    A wild Snowcap drops it, very rarely.
+  value: 3
+- id: tuskseal_card
+  name: Tuskseal Card
+  game_id: 872
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Tuskseal.
+
+    A wild Tuskseal drops it, very rarely.
+  value: 3
+- id: jellyveil_card
+  name: Jellyveil Card
+  game_id: 873
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Jellyveil.
+
+    A wild Jellyveil drops it, very rarely.
+  value: 3
+- id: war_wraith_card
+  name: War Wraith Card
+  game_id: 874
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the War Wraith.
+
+    A wild War Wraith drops it, very rarely.
+  value: 3
+- id: mudjaw_card
+  name: Mudjaw Card
+  game_id: 875
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Mudjaw.
+
+    A wild Mudjaw drops it, very rarely.
+  value: 3
+- id: bloatfrog_card
+  name: Bloatfrog Card
+  game_id: 876
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Bloatfrog.
+
+    A wild Bloatfrog drops it, very rarely.
+  value: 3
+- id: drowned_one_card
+  name: Drowned One Card
+  game_id: 877
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Drowned One.
+
+    A wild Drowned One drops it, very rarely.
+  value: 3
+- id: dune_scarab_card
+  name: Dune Scarab Card
+  game_id: 878
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Dune Scarab.
+
+    A wild Dune Scarab drops it, very rarely.
+  value: 3
+- id: mummy_card
+  name: Mummy Card
+  game_id: 879
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Mummy.
+
+    A wild Mummy drops it, very rarely.
+  value: 3
+- id: sidewinder_card
+  name: Sidewinder Card
+  game_id: 880
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Sidewinder.
+
+    A wild Sidewinder drops it, very rarely.
+  value: 3
+- id: cackler_card
+  name: Cackler Card
+  game_id: 881
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Cackler.
+
+    A wild Cackler drops it, very rarely.
+  value: 3
+- id: basker_card
+  name: Basker Card
+  game_id: 882
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Basker.
+
+    A wild Basker drops it, very rarely.
+  value: 3
+- id: boulderkin_card
+  name: Boulderkin Card
+  game_id: 883
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Boulderkin.
+
+    A wild Boulderkin drops it, very rarely.
+  value: 3
+- id: cinderpup_card
+  name: Cinderpup Card
+  game_id: 884
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Cinderpup.
+
+    A wild Cinderpup drops it, very rarely.
+  value: 3
+- id: magmaslug_card
+  name: Magmaslug Card
+  game_id: 885
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Magmaslug.
+
+    A wild Magmaslug drops it, very rarely.
+  value: 3
+- id: spoutle_card
+  name: Spoutle Card
+  game_id: 886
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Spoutle.
+
+    A wild Spoutle drops it, very rarely.
+  value: 3
+- id: sulphur_imp_card
+  name: Sulphur Imp Card
+  game_id: 887
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Sulphur Imp.
+
+    A wild Sulphur Imp drops it, very rarely.
+  value: 3
+- id: sunmane_card
+  name: Sunmane Card
+  game_id: 888
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Sunmane.
+
+    A wild Sunmane drops it, very rarely.
+  value: 3
+- id: scythid_card
+  name: Scythid Card
+  game_id: 889
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Scythid.
+
+    A wild Scythid drops it, very rarely.
+  value: 3
+- id: snapvine_card
+  name: Snapvine Card
+  game_id: 890
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Snapvine.
+
+    A wild Snapvine drops it, very rarely.
+  value: 3
+- id: mossback_stag_card
+  name: Mossback Stag Card
+  game_id: 891
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Mossback Stag.
+
+    A wild Mossback Stag drops it, very rarely.
+  value: 3
+- id: kobold_scrapper_card
+  name: Kobold Scrapper Card
+  game_id: 892
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Kobold Scrapper.
+
+    A wild Kobold Scrapper drops it, very rarely.
+  value: 3
+- id: stormstrider_card
+  name: Stormstrider Card
+  game_id: 893
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Stormstrider.
+
+    A wild Stormstrider drops it, very rarely.
+  value: 3
+- id: weeping_willow_card
+  name: Weeping Willow Card
+  game_id: 894
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Weeping Willow.
+
+    A wild Weeping Willow drops it, very rarely.
+  value: 3
+- id: needlewalker_card
+  name: Needlewalker Card
+  game_id: 895
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Needlewalker.
+
+    A wild Needlewalker drops it, very rarely.
+  value: 3
+- id: duskstalker_card
+  name: Duskstalker Card
+  game_id: 896
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Duskstalker.
+
+    A wild Duskstalker drops it, very rarely.
+  value: 3
+- id: vine_constrictor_card
+  name: Vine Constrictor Card
+  game_id: 897
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Vine Constrictor.
+
+    A wild Vine Constrictor drops it, very rarely.
+  value: 3
+- id: rimehulk_yeti_card
+  name: Rimehulk Yeti Card
+  game_id: 898
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Rimehulk Yeti.
+
+    A wild Rimehulk Yeti drops it, very rarely.
+  value: 3
+- id: geyser_drake_card
+  name: Geyser Drake Card
+  game_id: 899
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Geyser Drake.
+
+    A wild Geyser Drake drops it, very rarely.
+  value: 3
+- id: merrow_raider_card
+  name: Merrow Raider Card
+  game_id: 900
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Merrow Raider.
+
+    A wild Merrow Raider drops it, very rarely.
+  value: 3
+- id: dustwraith_card
+  name: Dustwraith Card
+  game_id: 901
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Dustwraith.
+
+    A wild Dustwraith drops it, very rarely.
+  value: 3
+- id: hill_ogre_card
+  name: Hill Ogre Card
+  game_id: 902
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Hill Ogre.
+
+    A wild Hill Ogre drops it, very rarely.
+  value: 3
+- id: kelpie_card
+  name: Kelpie Card
+  game_id: 903
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Kelpie.
+
+    A wild Kelpie drops it, very rarely.
+  value: 3
+- id: moonmare_card
+  name: Moonmare Card
+  game_id: 904
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Moonmare.
+
+    A wild Moonmare drops it, very rarely.
+  value: 3
+- id: stormback_ape_card
+  name: Stormback Ape Card
+  game_id: 905
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Stormback Ape.
+
+    A wild Stormback Ape drops it, very rarely.
+  value: 3
+- id: brineserpent_card
+  name: Brineserpent Card
+  game_id: 906
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Brineserpent.
+
+    A wild Brineserpent drops it, very rarely.
+  value: 3
+- id: banshee_card
+  name: Banshee Card
+  game_id: 907
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Banshee.
+
+    A wild Banshee drops it, very rarely.
+  value: 3
+- id: hydra_card
+  name: Hydra Card
+  game_id: 908
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Hydra.
+
+    A wild Hydra drops it, very rarely.
+  value: 3
+- id: frost_wyvern_card
+  name: Frost Wyvern Card
+  game_id: 909
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Frost Wyvern.
+
+    A wild Frost Wyvern drops it, very rarely.
+  value: 3
+- id: salamander_card
+  name: Salamander Card
+  game_id: 910
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Salamander.
+
+    A wild Salamander drops it, very rarely.
+  value: 3
+- id: dune_devourer_card
+  name: Dune Devourer Card
+  game_id: 911
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Dune Devourer.
+
+    A wild Dune Devourer drops it, very rarely.
+  value: 3
+- id: canyon_wyvern_card
+  name: Canyon Wyvern Card
+  game_id: 912
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Canyon Wyvern.
+
+    A wild Canyon Wyvern drops it, very rarely.
+  value: 3
+- id: rift_crawler_card
+  name: Rift Crawler Card
+  game_id: 913
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Rift Crawler.
+
+    A wild Rift Crawler drops it, very rarely.
+  value: 3
+- id: fallen_knight_card
+  name: Fallen Knight Card
+  game_id: 914
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Fallen Knight.
+
+    A wild Fallen Knight drops it, very rarely.
+  value: 3
+- id: fallen_seraph_card
+  name: Fallen Seraph Card
+  game_id: 915
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Fallen Seraph.
+
+    A wild Fallen Seraph drops it, very rarely.
+  value: 3
+- id: blob_queen_card
+  name: Blob Queen Card
+  game_id: 916
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Blob Queen.
+
+    A wild Blob Queen drops it, very rarely.
+  value: 3
+- id: golden_scarab_card
+  name: Golden Scarab Card
+  game_id: 917
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Golden Scarab.
+
+    A wild Golden Scarab drops it, very rarely.
+  value: 3
+- id: flamestripe_card
+  name: Flamestripe Card
+  game_id: 918
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Flamestripe.
+
+    A wild Flamestripe drops it, very rarely.
+  value: 3
+- id: hive_queen_card
+  name: Hive Queen Card
+  game_id: 919
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Hive Queen.
+
+    A wild Hive Queen drops it, very rarely.
+  value: 3
+- id: orc_overlord_card
+  name: Orc Overlord Card
+  game_id: 920
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Orc Overlord.
+
+    A wild Orc Overlord drops it, very rarely.
+  value: 3
+- id: lakesong_undine_card
+  name: Lakesong Undine Card
+  game_id: 921
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Lakesong Undine.
+
+    A wild Lakesong Undine drops it, very rarely.
+  value: 3
+- id: drowned_captain_card
+  name: Drowned Captain Card
+  game_id: 922
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Drowned Captain.
+
+    A wild Drowned Captain drops it, very rarely.
+  value: 3
+- id: ninefold_vixen_card
+  name: Ninefold Vixen Card
+  game_id: 923
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Ninefold Vixen.
+
+    A wild Ninefold Vixen drops it, very rarely.
+  value: 3
+- id: ancient_rootfather_card
+  name: Ancient Rootfather Card
+  game_id: 924
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Ancient Rootfather.
+
+    A wild Ancient Rootfather drops it, very rarely.
+  value: 3
+- id: lantern_mother_card
+  name: Lantern Mother Card
+  game_id: 925
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Lantern Mother.
+
+    A wild Lantern Mother drops it, very rarely.
+  value: 3
+- id: sand_pharaoh_card
+  name: Sand Pharaoh Card
+  game_id: 926
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Sand Pharaoh.
+
+    A wild Sand Pharaoh drops it, very rarely.
+  value: 3
+- id: rafflesia_queen_card
+  name: Rafflesia Queen Card
+  game_id: 927
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Rafflesia Queen.
+
+    A wild Rafflesia Queen drops it, very rarely.
+  value: 3
+- id: fumarole_dragon_card
+  name: Fumarole Dragon Card
+  game_id: 928
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Fumarole Dragon.
+
+    A wild Fumarole Dragon drops it, very rarely.
+  value: 3
+- id: antlered_ancient_card
+  name: Antlered Ancient Card
+  game_id: 929
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Antlered Ancient.
+
+    A wild Antlered Ancient drops it, very rarely.
+  value: 3
+- id: garm_card
+  name: Garm Card
+  game_id: 930
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Garm.
+
+    A wild Garm drops it, very rarely.
+  value: 3
+- id: stormcaller_roc_card
+  name: Stormcaller Roc Card
+  game_id: 931
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Stormcaller Roc.
+
+    A wild Stormcaller Roc drops it, very rarely.
+  value: 3
+- id: rimetusk_ancient_card
+  name: Rimetusk Ancient Card
+  game_id: 932
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Rimetusk Ancient.
+
+    A wild Rimetusk Ancient drops it, very rarely.
+  value: 3
+- id: baphor_card
+  name: Baphor
+  game_id: 933
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Baphor, the Horned Abbot.
+
+    A wild Baphor, the Horned Abbot drops it, very rarely.
+  value: 3
+- id: magma_titan_card
+  name: Magma Titan Card
+  game_id: 934
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Magma Titan.
+
+    A wild Magma Titan drops it, very rarely.
+  value: 3
+- id: jade_sky_serpent_card
+  name: Jade Sky Serpent Card
+  game_id: 935
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Jade Sky Serpent.
+
+    A wild Jade Sky Serpent drops it, very rarely.
+  value: 3
+- id: hollow_king_card
+  name: The Hollow King Card
+  game_id: 936
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the The Hollow King.
+
+    A wild The Hollow King drops it, very rarely.
+  value: 3
+- id: ember_phoenix_card
+  name: Ember Phoenix Card
+  game_id: 937
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Ember Phoenix.
+
+    A wild Ember Phoenix drops it, very rarely.
+  value: 3
+- id: ossuary_wyrm_card
+  name: Ossuary Wyrm Card
+  game_id: 938
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Ossuary Wyrm.
+
+    A wild Ossuary Wyrm drops it, very rarely.
+  value: 3
+- id: leviathan_card
+  name: Leviathan Card
+  game_id: 939
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Leviathan.
+
+    A wild Leviathan drops it, very rarely.
+  value: 3
+- id: behemoth_card
+  name: Behemoth Card
+  game_id: 940
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Behemoth.
+
+    A wild Behemoth drops it, very rarely.
+  value: 3
+- id: ember_sovereign_card
+  name: Ember Sovereign Card
+  game_id: 941
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Ember Sovereign.
+
+    A wild Ember Sovereign drops it, very rarely.
+  value: 3
+- id: mire_mother_card
+  name: Mire Mother Card
+  game_id: 942
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Mire Mother.
+
+    A wild Mire Mother drops it, very rarely.
+  value: 3
+- id: grinlantern_card
+  name: Grinlantern Card
+  game_id: 943
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Grinlantern.
+
+    A wild Grinlantern drops it, very rarely.
+  value: 3
+- id: giftbox_mimic_card
+  name: Giftbox Mimic Card
+  game_id: 944
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Giftbox Mimic.
+
+    A wild Giftbox Mimic drops it, very rarely.
+  value: 3
+- id: bloomhare_card
+  name: Bloomhare Card
+  game_id: 945
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Bloomhare.
+
+    A wild Bloomhare drops it, very rarely.
+  value: 3
+- id: not_a_blob_card
+  name: Not-a-Blob Card
+  game_id: 946
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Not-a-Blob.
+
+    A wild Not-a-Blob drops it, very rarely.
+  value: 3
+- id: restless_levy_card
+  name: Restless Levy Card
+  game_id: 947
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Restless Levy.
+
+    A wild Restless Levy drops it, very rarely.
+  value: 3
+- id: grave_wisp_card
+  name: Grave Wisp Card
+  game_id: 948
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Grave Wisp.
+
+    A wild Grave Wisp drops it, very rarely.
+  value: 3
+- id: oathbound_revenant_card
+  name: Oathbound Revenant Card
+  game_id: 949
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Oathbound Revenant.
+
+    A wild Oathbound Revenant drops it, very rarely.
+  value: 3
+- id: first_hunt_booster
+  name: First Hunt Booster
+  game_id: 950
+  type: Etc
+  categories: [material]
+  weight: 0.05
+  item_level: 1
+  material: Paper
+  description: |
+    A sealed booster pack of the "First Hunt" Bestiarium set, with random cards.
+
+    It cannot be opened yet.
+  value: 3
+- id: first_hunt_starter_deck
+  name: First Hunt Starter Deck
+  game_id: 951
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 1
+  material: Paper
+  description: |
+    A sealed starter deck of the "First Hunt" Bestiarium set. It holds a fixed deck, ready to play.
+
+    It cannot be opened yet.
+  value: 3
+- id: card_album
+  name: Card Album
+  game_id: 952
+  type: Usable
+  categories: [consumable]
+  weight: 2.0
+  item_level: 1
+  material: Leather
+  description: |
+    A leather album with sleeves for a thousand Bestiarium cards.
+
+    Double-click it to sort your cards in and out.
+  value: 113
 - id: multipurpose_egg
   name: Multipurpose Egg
-  game_id: 840
+  game_id: 953
   type: Etc
   categories: [material, drop]
   weight: 0.1
@@ -12481,7 +13950,7 @@
     Dropped by most birds.
 - id: mushroom_omelette
   name: Mushroom Omelette
-  game_id: 841
+  game_id: 954
   type: Usable
   categories: [consumable]
   weight: 0.36
@@ -12494,7 +13963,7 @@
     Satisfied for 15 min: +10% stamina regeneration, +3 DEX.
 - id: egg_fried_rice
   name: Egg-Fried Rice
-  game_id: 842
+  game_id: 955
   type: Usable
   categories: [consumable]
   weight: 0.42
@@ -12507,7 +13976,7 @@
     Satisfied for 15 min: +10% stamina regeneration, +3 FLEE.
 - id: butter_egg_quiche
   name: Butter Egg Quiche
-  game_id: 843
+  game_id: 956
   type: Usable
   categories: [consumable]
   weight: 0.6
