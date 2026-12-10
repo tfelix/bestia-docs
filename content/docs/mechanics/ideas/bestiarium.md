@@ -315,7 +315,7 @@ The engine is a proof of concept. It plays a full match, proves it and judges it
 | Mulligan           | A master shuffles the start hand back and draws one card fewer                                  |
 | Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                           |
 | Abilities          | A card on the field does something when its master pays mana or exhausts it                     |
-| Keywords           | 17 keywords, like Soaring, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune       |
+| Keywords           | 17 keywords, like Flying, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune        |
 | Leaving the field  | Destroy, Bury, Banish and Regrow. An ability can sacrifice its own card                         |
 | Costs              | X in a cost, effects that add mana, and an upkeep that a card asks for at each Dawn             |
 | Hidden cards       | Mill and Foresee: the owner proves a milled card, and orders the deck top without showing it    |
