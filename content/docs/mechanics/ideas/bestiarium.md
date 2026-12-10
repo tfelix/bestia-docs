@@ -51,7 +51,9 @@ sells for coin and buys nothing back. The coin goes to the world reserve, so the
 | Card Album                | Holds a collection of cards, see [below](#card-album)           | Unlimited         |
 
 The prices are server settings. Each dealer has a **weekly booster stock**. It fills up again at the start of each
-real week. The limit keeps the sink steady and makes it harder for bots to turn farmed coin into packs.
+real week. The limit keeps the sink steady and makes it harder for bots to turn farmed coin into packs. The first
+values are 1,000 coins for a booster, 2,500 for a starter deck, 5,000 for an album, and 50 boosters per dealer and
+week. Nobody may harm the dealer.
 
 Packs and starter decks cannot be opened yet, because the rarity of the cards is not decided. Opening will be a
 double click on the pack. Once packs can be opened, each pack shows the chance of each rarity.
