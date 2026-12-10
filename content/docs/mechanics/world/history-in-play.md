@@ -151,7 +151,7 @@ history's twin of the [Bestia Compendium](/docs/mechanics/bestias/bestia/#bestia
 - **Atlas of Ages.** The map gets a year slider, like `chronicle -Pyear=430`. It shows the borders, towns and fields
   of that year, but only the parts the player knows. The world fills in as the player learns. This is the most
   visible reward of the Annals.
-- **Companion app.** The Annals are a natural fit for the [companion app](/docs/mechanics/companion-app/): read, cross
+- **Web client.** The Annals are a natural fit for the [web client](/docs/mechanics/web-client/): read, cross
   check legends and plan trips while logged off.
 
 **History needs:** stable ids for chronicle records, so it waits for chronicle persistence (planned with the prose

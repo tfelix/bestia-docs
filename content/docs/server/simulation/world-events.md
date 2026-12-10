@@ -267,7 +267,7 @@ the feet of each contributor who is online, kept for them alone. They also earn 
 by `PlaceNameService`. It implements the blackboard's `EventNotices` port: a board lists the events of its own
 province as notices above its quests (`BlackboardNotice` in `BlackboardSMSG`). Nobody signs a notice. The same events
 go into `MapPoiIndex` as `MapService.WORLD_EVENT` points, so the map shows them wherever a master's charts reach, in
-the game and in the companion app. An entry with `posted: false` stays off both: the rare bestia.
+the game and in the web client. An entry with `posted: false` stays off both: the rare bestia.
 
 # Other Events
 
@@ -394,7 +394,7 @@ stage. Lv. 5 adds the event's name and "within N hours".
 
 **Watch.** `OutpostWatchSystem` runs every 60 seconds. An owned bestia within 20 m of an outpost keeps watch over
 `3 km × felt-from`, as far as Observation Lv. 3, whatever its master knows. For each new event it writes an
-`EVENT_SENSED` line with the family into its master's diary, which also reaches the companion app. It tells each event
+`EVENT_SENSED` line with the family into its master's diary, which also reaches the web client. It tells each event
 once per watcher.
 
 # GM Tools
@@ -405,7 +405,7 @@ A new authority `WORLD_EVENTS`, granted to GMs.
 - `/event` (running events and the budget where you stand), `/event force <id>` in your province, `/event cancel <id>`
 - `/mana layer on|off`: a GM-only map layer with the tiers, the densities and the director state per province. It is
   sent as its own message only to a connection whose authorities hold `WORLD_EVENTS`. It never goes over the bus or to
-  the companion app.
+  the web client.
 
 `GmManaLayer` sends `GmManaLayerSMSG` every 5 seconds to each GM who turned the layer on. It holds the 41 × 41 cells
 around the GM, about 2.5 km each way: density, tier and province of each. It adds each province on the grid with its

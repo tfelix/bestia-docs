@@ -1,14 +1,14 @@
 ---
 weight: 225
 title: Map Markers
-description: One way to put shapes on the world map for the game and the companion app alike - war zones, ward fields, Stronghold grounds, settlement and province borders, treasure circles - kept by the zone and served by the api-server without a bus round trip.
+description: One way to put shapes on the world map for the game and the web client alike - war zones, ward fields, Stronghold grounds, settlement and province borders, treasure circles - kept by the zone and served by the api-server without a bus round trip.
 aliases:
   - /docs/server/map-markers/
 ---
 
 A **map marker** is a shape on the world map: a circle or a polygon, in metres. War zones, ward stone fields,
 Stronghold grounds, settlement and province borders and treasure-map circles are all markers. The game client and
-the [Companion App](/docs/mechanics/companion-app/) draw them from the same answer.
+the [Web Client](/docs/mechanics/web-client/) draw them from the same answer.
 
 # The marker
 
@@ -31,7 +31,7 @@ flowchart LR
   M -->|MapMarkersChanged event| S[api-server MarkerStore]
   M -->|revision| G[Game client]
   S -->|marker tile| G
-  S -->|LiveEvent + marker tile| A[Companion app]
+  S -->|LiveEvent + marker tile| A[Web client]
 ```
 
 - **The zone** keeps every marker in `MapMarkers`. A producer replaces its whole layer; a real change raises the
@@ -42,7 +42,7 @@ flowchart LR
 - **The game client** hears the revision through `MapMarkersChangedSMSG`, once after entering the world and after
   every change. The **app** hears it as a `MapMarkersChanged` live event. Neither message carries the markers: only
   the revision, so a private marker never reaches anybody else's socket.
-- Both clients then ask for the **marker tiles** in view again: `GET /v1/companion/masters/{id}/map/m/{level}/{x}/{y}?rev=N`.
+- Both clients then ask for the **marker tiles** in view again: `GET /v1/web-client/masters/{id}/map/m/{level}/{x}/{y}?rev=N`.
   The tiles are the map's own (level `L` is `2^L` metres per pixel). `rev` is the revision the client heard of; a
   server copy behind it catches up before it answers. The ETag names the revision and the master's charts, so an
   unchanged tile costs a 304.

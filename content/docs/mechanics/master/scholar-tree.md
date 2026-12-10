@@ -110,7 +110,7 @@ From level 3, what Observation finds goes on the Scholar's own map as a mark and
 Each cast replaces the marks of the last one.
 
 **A Bestia can keep watch** at the outpost while you are away. When a new event begins to stir within the range of
-level 3, it sends word to its master, also through the [companion app](/docs/mechanics/companion-app/). This makes
+level 3, it sends word to its master, also through the [web client](/docs/mechanics/web-client/). This makes
 outposts worth building in a ring around a Wound, and worth burning down for those who want the events to come.
 
 {{< /skill >}}

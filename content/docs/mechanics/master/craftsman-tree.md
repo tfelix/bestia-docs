@@ -299,7 +299,7 @@ window. Only you can open it, but anyone can knock it down.
 **Load it with dust.** A harvester holds up to 20 {{< item "mana_essence" >}}, {{< item "pure_mana_essence" >}} or
 {{< item "mana_concentrate" >}}, one kind at a time, and each crystal uses one. It keeps growing while you are away or
 logged out. Its tray holds 20 crystals, and a full tray stops it until you take some out. The
-[Companion App](/docs/mechanics/companion-app/) shows how far each of your harvesters has got.
+[Web Client](/docs/mechanics/web-client/) shows how far each of your harvesters has got.
 
 **The mana sets the time.** Only the mana in the air decides how long one crystal takes, and there is no cap:
 

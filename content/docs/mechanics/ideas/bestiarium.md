@@ -434,7 +434,7 @@ protocol. The only randomness is the order of the decks.
   card more often?
 - **Pack contents.** How many cards per pack, how are rarities split, and which cards does the starter deck hold?
 - **Dealer stock and prices.** How many boosters per dealer and week, and what does each good cost?
-- **Matches in the world.** Where do players meet for a match: a tavern table, anywhere, or in the companion app too?
+- **Matches in the world.** Where do players meet for a match: a tavern table, anywhere, or in the web client too?
   Is there a game against NPCs for players without an opponent?
 - **Rewards.** Does winning give anything beyond rating? Real items as prizes would bring back the bot problem.
 - **Governance.** Who votes on a rules hash, and how much weight does each vote have? Votes by token amount favor rich

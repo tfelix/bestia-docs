@@ -162,7 +162,7 @@ skills learned, a new message of the day or emblem, a new leader. A guild keeps 
 
 A guild that learned [Guild Emblem](#skill-guild-emblem) carries an emblem: a picture of `32 × 32` pixels, which its
 leader picks in the guild window. Any picture will do; its middle square is shrunk to that size. It shows in the
-guild window, beside the name of every member and their Bestia, and in the companion app.
+guild window, beside the name of every member and their Bestia, and in the web client.
 
 An emblem is drawn only at whole-number sizes - `32`, `64` or `96` pixels - with every pixel kept square, so a picture
 drawn at `32 × 32` stays crisp everywhere.

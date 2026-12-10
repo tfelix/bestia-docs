@@ -91,4 +91,4 @@ A locked Bestia takes no storage slot. Taken back, it goes into storage again.
 # Open Questions
 
 - How masters get storage add-ons.
-- Whether the [Companion App](/docs/mechanics/companion-app/) shows the storage.
+- Whether the [Web Client](/docs/mechanics/web-client/) shows the storage.

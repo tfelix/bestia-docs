@@ -513,7 +513,7 @@ Still open:
   fight it wants.
 - **No species keeps hours yet.** Every profile a mob uses is cathemeral, so the compendium shows no activity
   anywhere until profiles get a `diurnal` or `nocturnal` cycle.
-- **The companion app does not show temperament.** Its compendium has size and weight, but not this.
+- **The web client does not show temperament.** Its compendium has size and weight, but not this.
 
 # Prior art
 

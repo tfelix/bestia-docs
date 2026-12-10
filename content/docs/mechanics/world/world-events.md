@@ -283,7 +283,7 @@ Nothing announces an event before it is real. The world shows signs, and some pl
 - **Observation** (Scholar) at an outpost senses what is about to happen in the land around it: its direction, how
   far, what kind and how soon. Bigger events are sensed from further away. From level 3 the findings go on the
   player's own map. A bestia can keep watch at the outpost and send word when something new stirs, in its diary and
-  through the companion app. See [Observation](/docs/mechanics/master/scholar-tree/#skill-observation).
+  through the web client. See [Observation](/docs/mechanics/master/scholar-tree/#skill-observation).
 - **The [Circle](/docs/mechanics/society/factions/#the-order-of-the-circle)'s instruments** measure the mana at one
   spot.
 
@@ -293,7 +293,7 @@ Once an event is real, the townsfolk nearby talk about it: a rift opened, a road
 blackboard in the province posts it, with the place and how far along it is. Nobody signs a notice: helping is
 enough. The same notices show on the map wherever the player's charts show the ground. Rare bestia are never posted;
 hunters find them by the hints and the sky. Still planned: the Orders calling their members through the
-[companion app](/docs/mechanics/companion-app/).
+[web client](/docs/mechanics/web-client/).
 
 Only very large events reach the whole world, and then only as something people feel. When a world boss wakes, every
 player reads which way the ground trembled: _Far to the east, the ground trembles. Something old is awake._

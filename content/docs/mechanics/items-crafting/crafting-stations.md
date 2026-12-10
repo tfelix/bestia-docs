@@ -131,7 +131,7 @@ another worker is picked.
 
 [Bestia AI](/docs/mechanics/bestias/bestia-ai/#craft) (planned) add a third choice, **any free crafter**: the
 first idle Bestia whose job is Craft takes the station over. They also let a station pay its ingredients from a camp
-chest next to it, which is how the Companion App queues work while you are away.
+chest next to it, which is how the Web Client queues work while you are away.
 
 **A Bestia keeps working while its master is logged out.** A Bestia already stays in the world when its master leaves,
 so nothing else changes for it. The station stays in the world as well: as long as a Bestia works at a station or stands

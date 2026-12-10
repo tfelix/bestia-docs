@@ -66,7 +66,7 @@ root < util < geometry < ecs (the kernel, ecs.core) < config < bus < message < s
 < prop < settlement < casting < emote < travel < ai < spawn < workexp < worldboss < account < party
 < guild < compendium < economy < crafting < cartography < treasure < townsfolk < honor < postal
 < master < respawn < trade < auction < blackboard < capture < spellscroll < teleport < spellbinding
-< scry < breeding < fishing < chat < poi < control < companion < socket < metrics < engine < boot
+< scry < breeding < fishing < chat < poi < control < webclient < socket < metrics < engine < boot
 ```
 
 `FeatureSliceRulesTest` reads the compiled classes and fails on any dependency that points up the

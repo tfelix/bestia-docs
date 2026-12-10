@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Bestia login-server",
-    "description": "Passkey sign-in, the game client's and the companion app's tokens, and their sessions.",
+    "description": "Passkey sign-in, the game client's and the web client's tokens, and their sessions.",
     "version": "v1"
   },
   "paths": {
@@ -286,6 +286,119 @@
         }
       }
     },
+    "/api/v1/auth/web-client/start": {
+      "post": {
+        "tags": [
+          "web-client-login-controller"
+        ],
+        "operationId": "start",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/web-client/refresh": {
+      "post": {
+        "tags": [
+          "web-client-login-controller"
+        ],
+        "operationId": "refresh",
+        "parameters": [
+          {
+            "name": "bestia_web_client_refresh",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/web-client/logout": {
+      "post": {
+        "tags": [
+          "web-client-login-controller"
+        ],
+        "operationId": "logout",
+        "parameters": [
+          {
+            "name": "bestia_web_client_refresh",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/auth/web-client/exchange": {
+      "post": {
+        "tags": [
+          "web-client-login-controller"
+        ],
+        "operationId": "exchange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/session/complete": {
       "post": {
         "tags": [
@@ -331,7 +444,7 @@
         "tags": [
           "game-login-controller"
         ],
-        "operationId": "start",
+        "operationId": "start_1",
         "requestBody": {
           "content": {
             "application/json": {
@@ -384,7 +497,7 @@
         "tags": [
           "game-login-controller"
         ],
-        "operationId": "refresh",
+        "operationId": "refresh_1",
         "requestBody": {
           "content": {
             "application/json": {
@@ -413,119 +526,6 @@
       "post": {
         "tags": [
           "game-login-controller"
-        ],
-        "operationId": "exchange",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExchangeRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/auth/companion/start": {
-      "post": {
-        "tags": [
-          "companion-login-controller"
-        ],
-        "operationId": "start_1",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/StartRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/auth/companion/refresh": {
-      "post": {
-        "tags": [
-          "companion-login-controller"
-        ],
-        "operationId": "refresh_1",
-        "parameters": [
-          {
-            "name": "bestia_companion_refresh",
-            "in": "cookie",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/auth/companion/logout": {
-      "post": {
-        "tags": [
-          "companion-login-controller"
-        ],
-        "operationId": "logout",
-        "parameters": [
-          {
-            "name": "bestia_companion_refresh",
-            "in": "cookie",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/v1/auth/companion/exchange": {
-      "post": {
-        "tags": [
-          "companion-login-controller"
         ],
         "operationId": "exchange_1",
         "requestBody": {
@@ -829,17 +829,6 @@
           }
         }
       },
-      "CompleteRequest": {
-        "required": [
-          "session_id"
-        ],
-        "type": "object",
-        "properties": {
-          "session_id": {
-            "type": "string"
-          }
-        }
-      },
       "StartRequest": {
         "required": [
           "code_challenge",
@@ -869,6 +858,32 @@
               "REGISTER",
               "MANAGE"
             ]
+          }
+        }
+      },
+      "ExchangeRequest": {
+        "required": [
+          "code",
+          "code_verifier"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "code_verifier": {
+            "type": "string"
+          }
+        }
+      },
+      "CompleteRequest": {
+        "required": [
+          "session_id"
+        ],
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
           }
         }
       },

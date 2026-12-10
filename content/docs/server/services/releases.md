@@ -7,7 +7,7 @@ description: How a release is cut with Release Please, what it ships (client dow
 
 # One version for everything
 
-Client, servers and companion app share one version and always ship together: they speak one protocol, so
+Client, servers and web client share one version and always ship together: they speak one protocol, so
 a mixed set would not work anyway. The version lives in `version.txt` at the repo root. Gradle reads it
 for every module, and Release Please writes it into the other places that carry a version:
 
@@ -15,7 +15,7 @@ for every module, and Release Please writes it into the other places that carry 
 | ------------------------------------------------ | ----------------------------------------------- |
 | `version.txt`                                    | every Gradle module, e.g. the zone's `zone.version` |
 | `bestia-client/src/Settings/settings_manager.gd` | the client's version label and handshake        |
-| `companion-app/package.json`                     | the companion app                               |
+| `web-client/package.json`                     | the web client                               |
 | `deploy/compose.yaml`                            | the image tags the deploy bundle runs           |
 
 So the tagged commit describes the release completely; nothing is filled in at build time.
@@ -50,7 +50,7 @@ The numbering continues the old Alpha line. The last release of it was `vAlpha-0
 | `ghcr.io/tfelix/bestia-zone-server:X.Y.Z`    | `docker/server.Dockerfile`                        |
 | `ghcr.io/tfelix/bestia-login-server:X.Y.Z`   | same Dockerfile                                   |
 | `ghcr.io/tfelix/bestia-api-server:X.Y.Z`     | same Dockerfile                                   |
-| `bestia-deploy-X.Y.Z.zip`                    | `deploy/` plus the built companion app            |
+| `bestia-deploy-X.Y.Z.zip`                    | `deploy/` plus the built web client            |
 | `SHA256SUMS`                                 | every download above                              |
 
 Images are also tagged `X.Y` and `latest`. Every image and download has a build provenance attestation,
@@ -61,8 +61,8 @@ connects to the public servers without setup. A player's own `settings.json` sti
 
 # Running it on one host
 
-The deploy bundle holds `compose.yaml`, `Caddyfile`, `.env.example` and the companion app in
-`companion/`. It runs every server, a MariaDB per server, Valkey and Caddy.
+The deploy bundle holds `compose.yaml`, `Caddyfile`, `.env.example` and the web client in
+`web-client/`. It runs every server, a MariaDB per server, Valkey and Caddy.
 
 First time:
 
@@ -84,8 +84,8 @@ docker compose pull && docker compose up -d
 
 The compose project is named `bestia`, so the volumes stay the same whatever the folder is called.
 
-Caddy serves everything a browser talks to on one origin: the companion app, the login server's pages
-and auth API, and the api-server. The companion app calls both servers with relative paths and keeps
+Caddy serves everything a browser talks to on one origin: the web client, the login server's pages
+and auth API, and the api-server. The web client calls both servers with relative paths and keeps
 its refresh token in a first-party cookie, so it depends on this. Caddy does not route the login
 server's admin API or any actuator endpoint; reach those on the host itself.
 
@@ -110,9 +110,9 @@ worth it, at least for now.
 Look again when the servers run as many small instances, or need to scale to zero. The Dockerfile takes a
 built artifact and only packages it, so one server can move to native without touching the others.
 
-# Hosting the companion app elsewhere
+# Hosting the web client elsewhere
 
-The companion app is a static PWA, so GitHub Pages or a plain webspace could serve it. On another
+The web client is a static PWA, so GitHub Pages or a plain webspace could serve it. On another
 origin it would need more than a new host, though:
 
 - an API base URL instead of relative paths,

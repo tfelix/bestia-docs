@@ -111,14 +111,14 @@ Every route of the login-server is listed in the [Login Server API](/docs/api/lo
 
 # Tokens
 
-Three tokens, each with an audience that is matched exactly, so none stands in for another. All but the companion
+Three tokens, each with an audience that is matched exactly, so none stands in for another. All but the web client
 token are signed with `jwt.secret`, which the zone holds as `zone.jwt-auth-secret-key`.
 
 | Token           | Audience       | Lifetime                                | Used for                                                     |
 | --------------- | -------------- | --------------------------------------- | ------------------------------------------------------------ |
 | zone token      | `zone`         | `jwt.login-token-minutes` (2)           | the socket handshake, once (`jti`)                           |
 | refresh token   | none: opaque, stored as a digest | `game-login.refresh-token-days` (30), sliding | `/refresh`, rotated on every use            |
-| companion token | `companion`    | `jwt.companion-token-minutes` (15)      | the companion app's calls to the [API Server](/docs/server/services/api-server/), signed with `jwt.companion-secret` |
+| web client token | `web-client`    | `jwt.web-client-token-minutes` (15)      | the web client's calls to the [API Server](/docs/server/services/api-server/), signed with `jwt.web-client-secret` |
 
 The zone token only has to survive the walk from the login server to the socket: the socket checks it once at the
 handshake, and the game's HTTP calls carry the session's own ticket (below).
@@ -180,9 +180,9 @@ and then kicks the account from the zones.
 
 ## GM actions
 
-A GM kicks or bans from the [Companion App](/docs/mechanics/companion-app/):
-`POST /v1/companion/gm/accounts/{id}/kick` or `.../ban` on the [API Server](/docs/server/services/api-server/), with the
-companion token. A kick takes a note; a ban takes a note and a duration in hours (none for good, at most ten years).
+A GM kicks or bans from the [Web Client](/docs/mechanics/web-client/):
+`POST /v1/web-client/gm/accounts/{id}/kick` or `.../ban` on the [API Server](/docs/server/services/api-server/), with the
+web client token. A kick takes a note; a ban takes a note and a duration in hours (none for good, at most ten years).
 
 The API Server knows no roles, so it does not judge the call. It sends a `LoginCommand` to the login server over the
 zone's Valkey, with the caller as the actor, and waits up to `bus.request-timeout-millis` (5 s) for the outcome. The
@@ -229,27 +229,27 @@ appended meanwhile. `KickOrderListener` then:
   who signed in again.
 
 The [API Server](/docs/server/services/api-server/) follows the same stream, so a kick also locks the account out of the
-companion app at once, not when its companion token runs out. Every instance tails the whole stream as the Valkey
+web client at once, not when its web client token runs out. Every instance tails the whole stream as the Valkey
 user `api`, which may read it but not append to it. On start it replays the kicks of the last
-`companion.kick-memory-minutes` (20, longer than a companion token lives). Its own `KickedAccounts` makes
-`CompanionTokenVerifier` refuse a companion token issued before the kick, and the account's open sockets are closed
+`web-client.kick-memory-minutes` (20, longer than a web client token lives). Its own `KickedAccounts` makes
+`WebClientTokenVerifier` refuse a web client token issued before the kick, and the account's open sockets are closed
 with code 4000: the app tries a refresh, which fails, because the kick ended the account's sessions.
 
-# The companion app
+# The web client
 
-The [Companion App](/docs/mechanics/companion-app/) signs in through the same passkey page as the game, under
-`/api/v1/auth/companion/{start,exchange,refresh,logout}`. Every login session and every refresh token records which
-client it is for, `GAME` or `COMPANION` (`login_session.client`, `refresh_token.client`), and a grant is refused for
-the other client: a companion code cannot be exchanged for a zone token, and a game refresh token cannot open a
-companion session.
+The [Web Client](/docs/mechanics/web-client/) signs in through the same passkey page as the game, under
+`/api/v1/auth/web-client/{start,exchange,refresh,logout}`. Every login session and every refresh token records which
+client it is for, `GAME` or `WEB_CLIENT` (`login_session.client`, `refresh_token.client`), and a grant is refused for
+the other client: a web client code cannot be exchanged for a zone token, and a game refresh token cannot open a
+web client session.
 
-| Step     | Game                                        | Companion app                                                   |
+| Step     | Game                                        | Web client                                                   |
 | -------- | ------------------------------------------- | --------------------------------------------------------------- |
-| Redirect | a loopback literal (`RedirectUriValidator`) | exactly one of `companion-login.redirect-uris`                  |
-| Token    | zone token, `jwt.secret`                    | companion token, audience `companion`, `jwt.companion-secret`   |
-| Refresh  | the client stores the refresh token         | an httpOnly, SameSite=Strict cookie on `/api/v1/auth/companion` |
+| Redirect | a loopback literal (`RedirectUriValidator`) | exactly one of `web-client-login.redirect-uris`                  |
+| Token    | zone token, `jwt.secret`                    | web client token, audience `web-client`, `jwt.web-client-secret`   |
+| Refresh  | the client stores the refresh token         | an httpOnly, SameSite=Strict cookie on `/api/v1/auth/web-client` |
 
-The companion token is checked by the [API Server](/docs/server/services/api-server/), which holds the companion key and
+The web client token is checked by the [API Server](/docs/server/services/api-server/), which holds the web client key and
 not the zone's, so it cannot mint a zone token. The app keeps its access token in memory only, and refreshes in one
 tab at a time (the Web Locks API), because two tabs presenting the same cookie would look like a stolen copy and
 end the session.
@@ -260,7 +260,7 @@ end the session.
 
 `LoginDeploymentGuard` refuses to boot outside the `dev` and `test` profiles with settings that are only safe on a
 developer's machine: a sign-up role above `USER`, the committed `jwt.secret` or one shorter than 32 bytes, relaxed
-WebAuthn origin ports, the committed Valkey password, and, with companion login on, a companion key that is the
+WebAuthn origin ports, the committed Valkey password, and, with web client login on, a web client key that is the
 committed one, shorter than 32 bytes or the same as `jwt.secret`. A server started without a profile runs as `dev`.
 
 # Known gaps

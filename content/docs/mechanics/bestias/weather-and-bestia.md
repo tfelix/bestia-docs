@@ -127,7 +127,7 @@ bestia is not in the world, so the weather cannot reach it.
   _Uneasy_ in disliked weather. They have no duration and go away when the situation ends.
 - **The stamina bar** of the bestia, which already exists.
 - **The [compendium](/docs/mechanics/bestias/bestia/#bestia-compendium)** shows the comfort window and the likes and
-  dislikes once the species has been seen. The companion app does not show them yet.
+  dislikes once the species has been seen. The web client does not show them yet.
 
 # Later
 

@@ -95,7 +95,7 @@ The emote list is `AnimationKind.EMOTES`; a new emote becomes a command by itsel
 
 {{< /table >}}
 
-Some authorities have no chat command. `KICK` and `BAN` are GM actions of the companion app, carried out by the
+Some authorities have no chat command. `KICK` and `BAN` are GM actions of the web client, carried out by the
 login server (`GmActionService`, see [GM actions](/docs/server/services/authentication#gm-actions)). `TEST_BESTIA` hands a GM a test bestia when a master is created. `KILL` and
 `DIALOG` are granted but nothing checks them yet.
 

@@ -2,11 +2,11 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Bestia api-server",
-    "description": "The companion app's REST API, and the map tiles and guild emblems the game client loads.",
+    "description": "The web client's REST API, and the map tiles and guild emblems the game client loads.",
     "version": "v1"
   },
   "paths": {
-    "/v1/companion/push/preferences": {
+    "/v1/web-client/push/preferences": {
       "get": {
         "tags": [
           "push-controller"
@@ -54,7 +54,7 @@
         }
       }
     },
-    "/v1/companion/notebook/{collection}/{key}": {
+    "/v1/web-client/notebook/{collection}/{key}": {
       "put": {
         "tags": [
           "notebook-controller"
@@ -163,7 +163,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/workshop/{structureId}/worker": {
+    "/v1/web-client/masters/{masterId}/workshop/{structureId}/worker": {
       "put": {
         "tags": [
           "workshop-controller"
@@ -221,7 +221,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/workshop/{structureId}/queue/{index}/position": {
+    "/v1/web-client/masters/{masterId}/workshop/{structureId}/queue/{index}/position": {
       "put": {
         "tags": [
           "workshop-controller"
@@ -288,7 +288,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/places/areas/{placeId}": {
+    "/v1/web-client/masters/{masterId}/places/areas/{placeId}": {
       "put": {
         "tags": [
           "places-controller"
@@ -346,7 +346,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/order-presets/{presetId}": {
+    "/v1/web-client/masters/{masterId}/order-presets/{presetId}": {
       "put": {
         "tags": [
           "order-presets-controller"
@@ -456,7 +456,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/notebook/{collection}/{key}": {
+    "/v1/web-client/masters/{masterId}/notebook/{collection}/{key}": {
       "put": {
         "tags": [
           "notebook-controller"
@@ -583,7 +583,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/letters/{letterId}/read": {
+    "/v1/web-client/masters/{masterId}/letters/{letterId}/read": {
       "put": {
         "tags": [
           "letter-controller"
@@ -616,7 +616,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/commissions/{questId}/withdraw": {
+    "/v1/web-client/masters/{masterId}/commissions/{questId}/withdraw": {
       "put": {
         "tags": [
           "commission-controller"
@@ -649,7 +649,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/commissions/{questId}/sign": {
+    "/v1/web-client/masters/{masterId}/commissions/{questId}/sign": {
       "put": {
         "tags": [
           "commission-controller"
@@ -691,7 +691,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/bestias/{bestiaId}/orders": {
+    "/v1/web-client/masters/{masterId}/bestias/{bestiaId}/orders": {
       "put": {
         "tags": [
           "orders-controller"
@@ -749,7 +749,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/bestias/{bestiaId}/journey": {
+    "/v1/web-client/masters/{masterId}/bestias/{bestiaId}/journey": {
       "put": {
         "tags": [
           "journey-controller"
@@ -839,7 +839,7 @@
         }
       }
     },
-    "/v1/companion/push/test": {
+    "/v1/web-client/push/test": {
       "post": {
         "tags": [
           "push-controller"
@@ -852,7 +852,7 @@
         }
       }
     },
-    "/v1/companion/push/subscriptions": {
+    "/v1/web-client/push/subscriptions": {
       "post": {
         "tags": [
           "push-controller"
@@ -896,7 +896,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/workshop/{structureId}/queue": {
+    "/v1/web-client/masters/{masterId}/workshop/{structureId}/queue": {
       "post": {
         "tags": [
           "workshop-controller"
@@ -954,7 +954,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/theodolites/{structureId}/survey": {
+    "/v1/web-client/masters/{masterId}/theodolites/{structureId}/survey": {
       "post": {
         "tags": [
           "survey-controller"
@@ -1012,7 +1012,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/theodolites/{structureId}/survey/stops": {
+    "/v1/web-client/masters/{masterId}/theodolites/{structureId}/survey/stops": {
       "post": {
         "tags": [
           "survey-controller"
@@ -1070,7 +1070,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/places/chests": {
+    "/v1/web-client/masters/{masterId}/places/chests": {
       "post": {
         "tags": [
           "places-controller"
@@ -1119,7 +1119,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/places/areas": {
+    "/v1/web-client/masters/{masterId}/places/areas": {
       "post": {
         "tags": [
           "places-controller"
@@ -1168,7 +1168,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/parcels/{parcelId}/collect": {
+    "/v1/web-client/masters/{masterId}/parcels/{parcelId}/collect": {
       "post": {
         "tags": [
           "parcel-controller"
@@ -1211,7 +1211,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/parcels/send": {
+    "/v1/web-client/masters/{masterId}/parcels/send": {
       "post": {
         "tags": [
           "parcel-controller"
@@ -1253,7 +1253,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/order-presets": {
+    "/v1/web-client/masters/{masterId}/order-presets": {
       "get": {
         "tags": [
           "order-presets-controller"
@@ -1337,7 +1337,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/notebook/{collection}": {
+    "/v1/web-client/masters/{masterId}/notebook/{collection}": {
       "get": {
         "tags": [
           "notebook-controller"
@@ -1431,7 +1431,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/letters": {
+    "/v1/web-client/masters/{masterId}/letters": {
       "get": {
         "tags": [
           "letter-controller"
@@ -1505,7 +1505,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/commissions": {
+    "/v1/web-client/masters/{masterId}/commissions": {
       "get": {
         "tags": [
           "commission-controller"
@@ -1576,7 +1576,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/chat": {
+    "/v1/web-client/masters/{masterId}/chat": {
       "post": {
         "tags": [
           "chat-controller"
@@ -1618,7 +1618,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/chat/whisper": {
+    "/v1/web-client/masters/{masterId}/chat/whisper": {
       "post": {
         "tags": [
           "chat-controller"
@@ -1660,7 +1660,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/charts/{uniqueId}/copy": {
+    "/v1/web-client/masters/{masterId}/charts/{uniqueId}/copy": {
       "post": {
         "tags": [
           "chart-controller"
@@ -1701,7 +1701,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/charts/merge": {
+    "/v1/web-client/masters/{masterId}/charts/merge": {
       "post": {
         "tags": [
           "chart-controller"
@@ -1743,7 +1743,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/auction/act": {
+    "/v1/web-client/masters/{masterId}/auction/act": {
       "post": {
         "tags": [
           "auction-controller"
@@ -1785,7 +1785,7 @@
         }
       }
     },
-    "/v1/companion/gm/accounts/{accountId}/kick": {
+    "/v1/web-client/gm/accounts/{accountId}/kick": {
       "post": {
         "tags": [
           "gm-controller"
@@ -1819,7 +1819,7 @@
         }
       }
     },
-    "/v1/companion/gm/accounts/{accountId}/ban": {
+    "/v1/web-client/gm/accounts/{accountId}/ban": {
       "post": {
         "tags": [
           "gm-controller"
@@ -1853,7 +1853,7 @@
         }
       }
     },
-    "/v1/companion/bug-reports": {
+    "/v1/web-client/bug-reports": {
       "post": {
         "tags": [
           "bug-report-controller"
@@ -1910,7 +1910,7 @@
         }
       }
     },
-    "/v1/companion/world": {
+    "/v1/web-client/world": {
       "get": {
         "tags": [
           "world-controller"
@@ -1930,7 +1930,7 @@
         }
       }
     },
-    "/v1/companion/texts/{textId}/{locale}": {
+    "/v1/web-client/texts/{textId}/{locale}": {
       "get": {
         "tags": [
           "text-controller"
@@ -1968,7 +1968,7 @@
         }
       }
     },
-    "/v1/companion/push/key": {
+    "/v1/web-client/push/key": {
       "get": {
         "tags": [
           "push-controller"
@@ -1988,7 +1988,7 @@
         }
       }
     },
-    "/v1/companion/notebook/{collection}": {
+    "/v1/web-client/notebook/{collection}": {
       "get": {
         "tags": [
           "notebook-controller"
@@ -2018,7 +2018,7 @@
         }
       }
     },
-    "/v1/companion/masters": {
+    "/v1/web-client/masters": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2041,7 +2041,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}": {
+    "/v1/web-client/masters/{masterId}": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2072,7 +2072,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/workshop": {
+    "/v1/web-client/masters/{masterId}/workshop": {
       "get": {
         "tags": [
           "workshop-controller"
@@ -2103,7 +2103,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/theodolites": {
+    "/v1/web-client/masters/{masterId}/theodolites": {
       "get": {
         "tags": [
           "survey-controller"
@@ -2137,7 +2137,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/places": {
+    "/v1/web-client/masters/{masterId}/places": {
       "get": {
         "tags": [
           "places-controller"
@@ -2168,7 +2168,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/party": {
+    "/v1/web-client/masters/{masterId}/party": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2199,7 +2199,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/parcels": {
+    "/v1/web-client/masters/{masterId}/parcels": {
       "get": {
         "tags": [
           "parcel-controller"
@@ -2239,7 +2239,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/t/{level}/{x}/{y}.png": {
+    "/v1/web-client/masters/{masterId}/map/t/{level}/{x}/{y}.png": {
       "get": {
         "tags": [
           "map-controller"
@@ -2306,7 +2306,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/s/{level}/{x}/{y}": {
+    "/v1/web-client/masters/{masterId}/map/s/{level}/{x}/{y}": {
       "get": {
         "tags": [
           "map-controller"
@@ -2372,7 +2372,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/places/{placeId}": {
+    "/v1/web-client/masters/{masterId}/map/places/{placeId}": {
       "get": {
         "tags": [
           "map-controller"
@@ -2412,7 +2412,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/p/{level}/{x}/{y}.json": {
+    "/v1/web-client/masters/{masterId}/map/p/{level}/{x}/{y}.json": {
       "get": {
         "tags": [
           "map-controller"
@@ -2481,7 +2481,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/meta": {
+    "/v1/web-client/masters/{masterId}/map/meta": {
       "get": {
         "tags": [
           "map-controller"
@@ -2512,7 +2512,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/m/{level}/{x}/{y}": {
+    "/v1/web-client/masters/{masterId}/map/m/{level}/{x}/{y}": {
       "get": {
         "tags": [
           "map-controller"
@@ -2590,7 +2590,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/h/{speciesId}/{level}/{x}/{y}.png": {
+    "/v1/web-client/masters/{masterId}/map/h/{speciesId}/{level}/{x}/{y}.png": {
       "get": {
         "tags": [
           "map-controller"
@@ -2666,7 +2666,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/map/find": {
+    "/v1/web-client/masters/{masterId}/map/find": {
       "get": {
         "tags": [
           "map-controller"
@@ -2708,7 +2708,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/inventory": {
+    "/v1/web-client/masters/{masterId}/inventory": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2742,7 +2742,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/guild": {
+    "/v1/web-client/masters/{masterId}/guild": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2773,7 +2773,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/diary": {
+    "/v1/web-client/masters/{masterId}/diary": {
       "get": {
         "tags": [
           "diary-controller"
@@ -2807,7 +2807,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/compendium": {
+    "/v1/web-client/masters/{masterId}/compendium": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2841,7 +2841,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/bestias": {
+    "/v1/web-client/masters/{masterId}/bestias": {
       "get": {
         "tags": [
           "masters-controller"
@@ -2875,7 +2875,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/away-report": {
+    "/v1/web-client/masters/{masterId}/away-report": {
       "get": {
         "tags": [
           "away-report-controller"
@@ -2906,7 +2906,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/auction": {
+    "/v1/web-client/masters/{masterId}/auction": {
       "get": {
         "tags": [
           "auction-controller"
@@ -2973,7 +2973,7 @@
         }
       }
     },
-    "/v1/companion/emblems/{hash}.png": {
+    "/v1/web-client/emblems/{hash}.png": {
       "get": {
         "tags": [
           "emblem-controller"
@@ -3004,7 +3004,7 @@
         }
       }
     },
-    "/v1/companion/covenant": {
+    "/v1/web-client/covenant": {
       "get": {
         "tags": [
           "covenant-controller"
@@ -3024,7 +3024,7 @@
         }
       }
     },
-    "/v1/companion/catalog": {
+    "/v1/web-client/catalog": {
       "get": {
         "tags": [
           "catalog-controller"
@@ -3054,7 +3054,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/workshop/{structureId}/queue/{index}": {
+    "/v1/web-client/masters/{masterId}/workshop/{structureId}/queue/{index}": {
       "delete": {
         "tags": [
           "workshop-controller"
@@ -3111,7 +3111,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/places/{placeId}": {
+    "/v1/web-client/masters/{masterId}/places/{placeId}": {
       "delete": {
         "tags": [
           "places-controller"
@@ -3159,7 +3159,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/letters/{letterId}": {
+    "/v1/web-client/masters/{masterId}/letters/{letterId}": {
       "delete": {
         "tags": [
           "letter-controller"
@@ -3192,7 +3192,7 @@
         }
       }
     },
-    "/v1/companion/masters/{masterId}/commissions/{questId}": {
+    "/v1/web-client/masters/{masterId}/commissions/{questId}": {
       "delete": {
         "tags": [
           "commission-controller"

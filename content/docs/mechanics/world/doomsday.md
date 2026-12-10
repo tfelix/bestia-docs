@@ -140,7 +140,7 @@ and which Order came out ahead. The last line says that **a new world is about t
 
 After the end, the server generates the next world. Nobody can play while it does, and the login screen says that a
 new world is being born. This takes as long as the generation needs, and the server uses all its power to make it
-quick. Meanwhile the companion app shows the **Interregnum**: how the last world ended, and what crosses over.
+quick. Meanwhile the web client shows the **Interregnum**: how the last world ended, and what crosses over.
 
 <figure class="figure d-block my-4">
   <a href="/images/artwork/new-world.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/new-world.jpg" alt="Concept art: between the old world and the new" loading="lazy"></a>

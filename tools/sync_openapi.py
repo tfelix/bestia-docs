@@ -23,7 +23,7 @@ OUT = DOCS / "data" / "openapi"
 # data file name -> the document a test writes, relative to the bestia-behemoth checkout
 DOCUMENTS = {
     "login": "login-server/build/openapi/login.json",
-    "companion": "api-server/build/openapi/companion.json",
+    "web-client": "api-server/build/openapi/web-client.json",
 }
 
 
