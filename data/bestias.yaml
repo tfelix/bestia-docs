@@ -48,6 +48,8 @@
     chance: 100
   - item: apple
     chance: 100
+  - item: blob_card
+    chance: 0.01
   handTuned: true
   learnset:
     replace:
@@ -81,6 +83,8 @@
     chance: 30
   - item: raw_hide
     chance: 10
+  - item: fieldrat_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -117,6 +121,8 @@
     chance: 25
   - item: sharp_fang
     chance: 5
+  - item: burrow_boar_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -150,6 +156,8 @@
     chance: 30
   - item: apple
     chance: 10
+  - item: moonhop_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -185,6 +193,8 @@
     chance: 40
   - item: flax
     chance: 10
+  - item: sproutling_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -221,6 +231,8 @@
     chance: 10
   - item: apple
     chance: 10
+  - item: leafcrawler_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -255,6 +267,8 @@
     chance: 15
   - item: nectar_drop
     chance: 20
+  - item: buzzlet_card
+    chance: 0.01
   learnset:
     drop:
     - 20
@@ -291,6 +305,8 @@
     chance: 25
   - item: multipurpose_egg
     chance: 10
+  - item: pecklet_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -327,6 +343,8 @@
     chance: 10
   - item: crab_claw
     chance: 25
+  - item: shellsnip_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -360,6 +378,8 @@
     chance: 30
   - item: raw_meat
     chance: 10
+  - item: puddlehop_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -393,6 +413,8 @@
     chance: 40
   - item: sea_pearl
     chance: 1
+  - item: splashfin_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 1
@@ -431,6 +453,8 @@
     chance: 15
   - item: frost_crystal
     chance: 3
+  - item: snowpup_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -468,6 +492,8 @@
     chance: 25
   - item: multipurpose_egg
     chance: 15
+  - item: waddler_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -502,6 +528,8 @@
     chance: 20
   - item: scorpion_tail
     chance: 20
+  - item: stingtail_card
+    chance: 0.01
   look:
     colour: '#b5651d'
 - id: 18
@@ -533,6 +561,8 @@
     chance: 20
   - item: rough_gem
     chance: 5
+  - item: monkling_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -571,6 +601,8 @@
     chance: 12
   - item: snail_meat
     chance: 25
+  - item: bogsnail_card
+    chance: 0.01
   learnset:
     drop:
     - 19
@@ -604,6 +636,8 @@
     chance: 10
   - item: mana_essence
     chance: 12
+  - item: glimmerwing_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -642,6 +676,8 @@
     chance: 10
   - item: puffcap_cap
     chance: 25
+  - item: puffcap_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -679,6 +715,8 @@
     chance: 10
   - item: warm_stone
     chance: 15
+  - item: pebblit_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -714,6 +752,8 @@
     chance: 15
   - item: mana_essence
     chance: 10
+  - item: lanternwisp_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -753,6 +793,8 @@
     chance: 10
   - item: bramble_berries
     chance: 15
+  - item: bristlehog_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -787,6 +829,8 @@
     chance: 15
   - item: rough_gem
     chance: 8
+  - item: smokit_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -824,6 +868,8 @@
     chance: 15
   - item: multipurpose_egg
     chance: 12
+  - item: hookbeak_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -862,6 +908,8 @@
     chance: 15
   - item: venison
     chance: 25
+  - item: tallhorn_card
+    chance: 0.01
   learnset:
     drop:
     - 18
@@ -894,6 +942,8 @@
     chance: 20
   - item: sharp_fang
     chance: 15
+  - item: ashpelt_wolf_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -924,6 +974,8 @@
     chance: 25
   - item: wild_herb
     chance: 10
+  - item: conehurler_card
+    chance: 0.01
   look:
     colour: '#8b5e3c'
 - id: 30
@@ -954,6 +1006,8 @@
     chance: 25
   - item: sharp_fang
     chance: 10
+  - item: honeymaw_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -989,6 +1043,8 @@
     chance: 3
   - item: mountain_mutton
     chance: 30
+  - item: crag_ram_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -1022,6 +1078,8 @@
     chance: 10
   - item: multipurpose_egg
     chance: 10
+  - item: harpy_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 7
@@ -1058,6 +1116,8 @@
     chance: 10
   - item: yak_butter
     chance: 20
+  - item: woolhorn_yak_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -1095,6 +1155,8 @@
     chance: 15
   - item: mana_dust
     chance: 10
+  - item: snowcap_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -1131,6 +1193,8 @@
     chance: 15
   - item: seal_blubber
     chance: 25
+  - item: tuskseal_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1169,6 +1233,8 @@
     chance: 2
   - item: veil_jelly
     chance: 25
+  - item: jellyveil_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -1202,6 +1268,8 @@
     chance: 15
   - item: star_core
     chance: 3
+  - item: war_wraith_card
+    chance: 0.01
   look:
     colour: '#3a3048'
     glow: 0.5
@@ -1236,6 +1304,8 @@
     chance: 10
   - item: croc_tail
     chance: 25
+  - item: mudjaw_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -1268,6 +1338,8 @@
     chance: 20
   - item: raw_meat
     chance: 15
+  - item: bloatfrog_card
+    chance: 0.01
   look:
     colour: '#7fbf3f'
 - id: 40
@@ -1299,6 +1371,8 @@
     chance: 10
   - item: ectoplasm
     chance: 8
+  - item: drowned_one_card
+    chance: 0.01
   look:
     colour: '#5f6f5a'
 - id: 41
@@ -1326,6 +1400,8 @@
     chance: 30
   - item: rough_gem
     chance: 15
+  - item: dune_scarab_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1360,6 +1436,8 @@
     chance: 15
   - item: rough_gem
     chance: 10
+  - item: mummy_card
+    chance: 0.01
   look:
     colour: '#d9cbb0'
 - id: 43
@@ -1388,6 +1466,8 @@
     chance: 25
   - item: venom_sac
     chance: 20
+  - item: sidewinder_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -1422,6 +1502,8 @@
     chance: 15
   - item: sharp_fang
     chance: 10
+  - item: cackler_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1460,6 +1542,8 @@
     chance: 3
   - item: warm_stone
     chance: 20
+  - item: basker_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -1495,6 +1579,8 @@
     chance: 8
   - item: rough_gem
     chance: 5
+  - item: boulderkin_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -1529,6 +1615,8 @@
     chance: 10
   - item: ember_core
     chance: 6
+  - item: cinderpup_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1567,6 +1655,8 @@
     chance: 10
   - item: magma_jelly
     chance: 30
+  - item: magmaslug_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1600,6 +1690,8 @@
     chance: 20
   - item: salt
     chance: 15
+  - item: spoutle_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -1635,6 +1727,8 @@
     chance: 5
   - item: shadow_shard
     chance: 4
+  - item: sulphur_imp_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1673,6 +1767,8 @@
     chance: 3
   - item: sunmane_flank
     chance: 25
+  - item: sunmane_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 9
@@ -1705,6 +1801,8 @@
     chance: 30
   - item: sharp_fang
     chance: 10
+  - item: scythid_card
+    chance: 0.01
   learnset:
     drop:
     - 17
@@ -1737,6 +1835,8 @@
     chance: 15
   - item: thornvine
     chance: 20
+  - item: snapvine_card
+    chance: 0.01
   look:
     colour: '#228b22'
 - id: 54
@@ -1769,6 +1869,8 @@
     chance: 15
   - item: venison
     chance: 25
+  - item: mossback_stag_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -1803,6 +1905,8 @@
     chance: 15
   - item: coal
     chance: 15
+  - item: kobold_scrapper_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1842,6 +1946,8 @@
     chance: 15
   - item: multipurpose_egg
     chance: 12
+  - item: stormstrider_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -1882,6 +1988,8 @@
     chance: 15
   - item: ironwood
     chance: 4
+  - item: weeping_willow_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -1916,6 +2024,8 @@
     chance: 8
   - item: flax
     chance: 10
+  - item: needlewalker_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -1950,6 +2060,8 @@
     chance: 15
   - item: shadow_shard
     chance: 5
+  - item: duskstalker_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -1986,6 +2098,8 @@
     chance: 20
   - item: thornvine
     chance: 20
+  - item: vine_constrictor_card
+    chance: 0.01
   look:
     colour: '#2f6f3f'
 - id: 61
@@ -2019,6 +2133,8 @@
     chance: 12
   - item: frost_marrow
     chance: 20
+  - item: rimehulk_yeti_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -2056,6 +2172,8 @@
     chance: 12
   - item: drake_steak
     chance: 25
+  - item: geyser_drake_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -2090,6 +2208,8 @@
     chance: 15
   - item: sea_pearl
     chance: 6
+  - item: merrow_raider_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2123,6 +2243,8 @@
     chance: 25
   - item: shadow_shard
     chance: 4
+  - item: dustwraith_card
+    chance: 0.01
   look:
     colour: '#c2b280'
     glow: 0.2
@@ -2156,6 +2278,8 @@
     chance: 15
   - item: iron_ore
     chance: 10
+  - item: hill_ogre_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 8
@@ -2190,6 +2314,8 @@
     chance: 20
   - item: sea_pearl
     chance: 5
+  - item: kelpie_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2224,6 +2350,8 @@
     chance: 20
   - item: mana_crystal
     chance: 6
+  - item: moonmare_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -2262,6 +2390,8 @@
     chance: 25
   - item: log
     chance: 15
+  - item: stormback_ape_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -2297,6 +2427,8 @@
     chance: 5
   - item: serpent_fillet
     chance: 25
+  - item: brineserpent_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 7
@@ -2330,6 +2462,8 @@
     chance: 15
   - item: shadow_shard
     chance: 5
+  - item: banshee_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -2366,6 +2500,8 @@
     chance: 3
   - item: hydra_heart
     chance: 10
+  - item: hydra_card
+    chance: 0.01
   look:
     colour: '#4c7a34'
 - id: 72
@@ -2397,6 +2533,8 @@
     chance: 8
   - item: wyvern_tenderloin
     chance: 20
+  - item: frost_wyvern_card
+    chance: 0.01
   look:
     colour: '#dff6ff'
 - id: 73
@@ -2427,6 +2565,8 @@
     chance: 15
   - item: ember_gland
     chance: 20
+  - item: salamander_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -2459,6 +2599,8 @@
     chance: 35
   - item: rough_gem
     chance: 22
+  - item: dune_devourer_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2494,6 +2636,8 @@
     chance: 12
   - item: wyvern_tenderloin
     chance: 20
+  - item: canyon_wyvern_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 6
@@ -2526,6 +2670,8 @@
     chance: 12
   - item: aetherite_shard
     chance: 5
+  - item: rift_crawler_card
+    chance: 0.01
   corruptedOnly: true
   learnset:
     replace:
@@ -2560,6 +2706,8 @@
     chance: 25
   - item: iron_helmet
     chance: 1
+  - item: fallen_knight_card
+    chance: 0.01
   corruptedOnly: true
   look:
     colour: '#4a4a55'
@@ -2590,6 +2738,8 @@
     chance: 8
   - item: mana_concentrate
     chance: 8
+  - item: fallen_seraph_card
+    chance: 0.01
   corruptedOnly: true
   look:
     colour: '#2b1b3a'
@@ -2629,6 +2779,8 @@
     chance: 10
   - item: royal_jelly
     chance: 100
+  - item: blob_queen_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 2
@@ -2666,6 +2818,8 @@
     chance: 30
   - item: gold_bar
     chance: 15
+  - item: golden_scarab_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2701,6 +2855,8 @@
     chance: 40
   - item: ember_core
     chance: 40
+  - item: flamestripe_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -2740,6 +2896,8 @@
     chance: 30
   - item: queen_honey
     chance: 100
+  - item: hive_queen_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2775,6 +2933,8 @@
     chance: 40
   - item: iron_helmet
     chance: 10
+  - item: orc_overlord_card
+    chance: 0.01
   look:
     colour: '#556b2f'
 - id: 84
@@ -2808,6 +2968,8 @@
     chance: 40
   - item: aetherite_shard
     chance: 10
+  - item: lakesong_undine_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2849,6 +3011,8 @@
     chance: 30
   - item: gold_ring
     chance: 15
+  - item: drowned_captain_card
+    chance: 0.01
   look:
     colour: '#2f4f4f'
 - id: 86
@@ -2882,6 +3046,8 @@
     chance: 40
   - item: mana_crystal
     chance: 20
+  - item: ninefold_vixen_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -2922,6 +3088,8 @@
     chance: 4
   - item: ironwood
     chance: 15
+  - item: ancient_rootfather_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -2959,6 +3127,8 @@
     chance: 30
   - item: pure_mana_essence
     chance: 10
+  - item: lantern_mother_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -2995,6 +3165,8 @@
     chance: 40
   - item: gold_ring
     chance: 25
+  - item: sand_pharaoh_card
+    chance: 0.01
   look:
     colour: '#daa520'
 - id: 90
@@ -3027,6 +3199,8 @@
     chance: 50
   - item: medicine
     chance: 30
+  - item: rafflesia_queen_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -3067,6 +3241,8 @@
     chance: 8
   - item: drake_hide
     chance: 10
+  - item: fumarole_dragon_card
+    chance: 0.01
   look:
     colour: '#c5c522'
 - id: 92
@@ -3098,6 +3274,8 @@
     chance: 40
   - item: aetherite_shard
     chance: 15
+  - item: antlered_ancient_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -3138,6 +3316,8 @@
     chance: 60
   - item: frost_crystal
     chance: 60
+  - item: garm_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -3175,6 +3355,8 @@
     chance: 30
   - item: storm_feather
     chance: 12
+  - item: stormcaller_roc_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -3213,6 +3395,8 @@
     chance: 80
   - item: frost_crystal
     chance: 50
+  - item: rimetusk_ancient_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -3247,6 +3431,8 @@
     chance: 60
   - item: void_essence
     chance: 20
+  - item: baphor_card
+    chance: 0.01
   corruptedOnly: true
   look:
     colour: '#3b2f2f'
@@ -3282,6 +3468,8 @@
     chance: 60
   - item: gold_ore
     chance: 30
+  - item: magma_titan_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -3321,6 +3509,8 @@
     chance: 40
   - item: aetherite_shard
     chance: 20
+  - item: jade_sky_serpent_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -3356,6 +3546,8 @@
     chance: 60
   - item: void_essence
     chance: 40
+  - item: hollow_king_card
+    chance: 0.01
   corruptedOnly: true
   look:
     colour: '#3c3c3c'
@@ -3391,6 +3583,8 @@
     chance: 25
   - item: phoenix_egg
     chance: 100
+  - item: ember_phoenix_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 3
@@ -3427,6 +3621,8 @@
     chance: 20
   - item: old_bandage
     chance: 10
+  - item: restless_levy_card
+    chance: 0.01
   look:
     colour: '#8a7a5a'
 - id: 111
@@ -3454,6 +3650,8 @@
     chance: 10
   - item: blue_mana_crystal
     chance: 6
+  - item: grave_wisp_card
+    chance: 0.01
   learnset:
     add:
     - skill: keepsake_ward
@@ -3489,6 +3687,8 @@
     chance: 15
   - item: iron_kite_shield
     chance: 1
+  - item: oathbound_revenant_card
+    chance: 0.01
   look:
     colour: '#5a5a66'
 - id: 101
@@ -3523,6 +3723,8 @@
     chance: 20
   - item: wyrm_bone
     chance: 15
+  - item: ossuary_wyrm_card
+    chance: 0.01
   corruptedOnly: true
   look:
     colour: '#e8e0d0'
@@ -3558,6 +3760,8 @@
     chance: 60
   - item: leviathan_steak
     chance: 100
+  - item: leviathan_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 5
@@ -3599,6 +3803,8 @@
     chance: 30
   - item: behemoth_rib
     chance: 100
+  - item: behemoth_card
+    chance: 0.01
   look:
     colour: '#5a4632'
 - id: 104
@@ -3632,6 +3838,8 @@
     chance: 50
   - item: iron_ore
     chance: 50
+  - item: ember_sovereign_card
+    chance: 0.01
   learnset:
     replace:
     - slot: 4
@@ -3670,6 +3878,8 @@
     chance: 60
   - item: medicine
     chance: 40
+  - item: mire_mother_card
+    chance: 0.01
   look:
     colour: '#4b5320'
 - id: 2
@@ -3700,6 +3910,8 @@
     chance: 40
   - item: rough_diamond
     chance: 100
+  - item: doom_master_of_doom_card
+    chance: 0.01
   eventOnly: true
   learnset:
     replace:
@@ -3730,6 +3942,8 @@
     chance: 30
   - item: ember_core
     chance: 10
+  - item: grinlantern_card
+    chance: 0.01
   eventOnly: true
   learnset:
     replace:
@@ -3763,6 +3977,8 @@
     chance: 30
   - item: gold_ring
     chance: 5
+  - item: giftbox_mimic_card
+    chance: 0.01
   eventOnly: true
   look:
     colour: '#c0392b'
@@ -3790,6 +4006,8 @@
     chance: 30
   - item: wild_herb
     chance: 30
+  - item: bloomhare_card
+    chance: 0.01
   eventOnly: true
   learnset:
     replace:
@@ -3825,6 +4043,8 @@
     chance: 50
   - item: ectoplasm
     chance: 20
+  - item: not_a_blob_card
+    chance: 0.01
   eventOnly: true
   learnset:
     replace:
