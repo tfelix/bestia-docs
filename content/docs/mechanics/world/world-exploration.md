@@ -18,7 +18,7 @@ A charted map isn't just a picture of the world. Three things need charted groun
    [Resource Sense](/docs/mechanics/master/survival-tree/#skill-resource-sense), point at the nearest find whether
    its ground is charted or not.
 2. **Routes planned on the map.** Every stop you set on the map, in the game or in the
-   [companion app](/docs/mechanics/companion-app/), and every stop of a saved route has to lie on ground your charts
+   [web client](/docs/mechanics/web-client/), and every stop of a saved route has to lie on ground your charts
    show. The way between two stops may cross uncharted ground. Walking by hand needs no chart: clicking the ground
    in front of you always works, so you can walk out of your charts, one click at a time.
 3. **World events.** [Public world events](/docs/mechanics/world/questing/#world-events) show on your map only where
@@ -67,7 +67,7 @@ The difficulty `d` then changes:
 `d` sets the needle game. At `d = 0` the needle takes 2.4 s for a full swing and the arc is 40° wide. At `d = 120`
 and above it takes 0.7 s and the arc is 6° wide. Values in between scale evenly.
 
-The [companion app](/docs/mechanics/companion-app/#charting-from-the-app) can start a survey at your theodolites
+The [web client](/docs/mechanics/web-client/#charting-from-the-app) can start a survey at your theodolites
 and play the needle game too.
 
 # Explored World Map
@@ -101,7 +101,7 @@ it shows. It needs [Copy Chart](/docs/mechanics/master/survival-tree/#skill-copy
 itself on reaching Cartography Lv. 2. The skill asks which chart to copy, takes a 5 s cast and spends one
 {{< item "chart_blank" >}} and one Ink.
 
-The [companion app](/docs/mechanics/companion-app/#the-charthouse) merges and copies too, by the same rules but
+The [web client](/docs/mechanics/web-client/#the-charthouse) merges and copies too, by the same rules but
 without a cast, because your master may not be in the world.
 
 ## What a Map Shows
@@ -132,7 +132,7 @@ A few rules decide what appears:
 
 ## Using the Map
 
-The explored world map is the same map in the game (M) and in the companion app, and it is worked the same way in
+The explored world map is the same map in the game (M) and in the web client, and it is worked the same way in
 both: one action asks what is there, and a card says what can be done about it. Nothing needs a second mouse button,
 so a phone works the map as well as a desk does.
 
@@ -171,7 +171,7 @@ The search box takes a reference or the name of a place you have charted. For a 
 
 Your marks, your saved routes and how you like the map drawn - which kinds of service the legend hides, and
 whether the grid is shown - are kept on the server, in your **notebook**, one for each master. The game and the
-companion app read and write the same notebook, so a route saved in one shows up in the other at once, without
+web client read and write the same notebook, so a route saved in one shows up in the other at once, without
 reloading. A master keeps up to 200 marks and 32 routes.
 
 Settings that belong to one device rather than to you - graphics, sound, the window - stay on that device.

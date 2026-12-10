@@ -29,7 +29,7 @@ This chapter is reconstructed from the old source archives, database dumps, vers
 | 2010–2011 | Alpha 4                                   | PHP 5, Mercurial                                          | Account skills, resources, battle animations, a content creation system for player-made content  |
 | 2013      | Bestia Behemoth prototype                 | Java, Spring Data, Hibernate, RMI, Play 2.1               | The first standalone server, split into login, inter and zone servers                            |
 | 2014–2021 | Bestia Behemoth                           | Java, then Kotlin; Spring Boot, Akka, Hazelcast, Phaser   | A persistent server with an entity component system, a Phaser browser client, world generation  |
-| 2025–     | The rewrite                               | Kotlin, Spring Boot, own ECS, protobuf, Godot             | A Godot client, a voxel world, a generated world history, a companion app                        |
+| 2025–     | The rewrite                               | Kotlin, Spring Boot, own ECS, protobuf, Godot             | A Godot client, a voxel world, a generated world history, a web client                        |
 
 ## 2005: A Game for the School Website
 
@@ -117,6 +117,6 @@ Then development stalled. Akka was powerful, but integrating it with Spring's de
 
 In September 2025 client and server were rewritten in a single monorepo: a Godot client in C#, a Kotlin and Spring Boot server, and protobuf messages between them. Many features were cut to make a playable first version realistic. In October 2025 Akka was replaced with Bestia's own entity component system.
 
-Since the summer of 2026 development has moved faster than ever, with more than 2,000 commits in 2026 alone. The game now runs on Godot 4.7 with a voxel world, a world generator that also writes the world's history, and a companion web app.
+Since the summer of 2026 development has moved faster than ever, with more than 2,000 commits in 2026 alone. The game now runs on Godot 4.7 with a voxel world, a world generator that also writes the world's history, and a web client.
 
 Some things survived all the rewrites: the name, the bestias and the bestia master who leads them. The blob and the field rat from 2006 still roam the world, and Odin, the 2006 bestia for game masters with the identifier `gm_bestia`, lives on under that same identifier as today's GM test bestia.

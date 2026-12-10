@@ -273,7 +273,7 @@ Worked through once already for `ActivateSkillCMSG`/`ActivateSkillHandler`
 1. **Proto**: new file under `bnet-messages/src/main/proto/messages/<domain>/` (`*_cmsg.proto` /
    `*_smsg.proto`), then wire it into `envelope.proto`: an `import` line plus a field in the
    `oneof` inside the correct numbered range.
-2. **Kotlin CMSG** (incoming): `data class XyzCMSG(...) : CMSG` with a companion
+2. **Kotlin CMSG** (incoming): `data class XyzCMSG(...) : CMSG` with a web client
    `fun fromBnet(accountId: Long, proto: ...): XyzCMSG`.
 3. **Handler**: `@Component class XyzHandler(...) : TickMessageHandler<XyzCMSG>` with
    `override val wire = decoder(MessageCase.XYZ) { ... }` — auto-discovered, no manual registry

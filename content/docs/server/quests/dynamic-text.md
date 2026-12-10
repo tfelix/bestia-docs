@@ -23,7 +23,7 @@ is its first user.
 - **A template always works.** Every text has a template behind it. The world is playable before the first LLM text
   exists, and a text the LLM never wrote stays a template.
 - **A time cap.** The text job gets a fixed time per language, a few hours. The most important texts come first.
-- **One way for all clients.** The game client and the companion app load text the same way.
+- **One way for all clients.** The game client and the web client load text the same way.
 
 # The Text Reference
 
@@ -76,7 +76,7 @@ The zone keeps the bodies in a table of the world. It is wiped with the world.
 # Delivering
 
 ```text
-GET /v1/companion/texts/{textId}/{locale}
+GET /v1/web-client/texts/{textId}/{locale}
 ```
 
 The [api-server](/docs/server/services/api-server/) serves the body. It asks the zone over the bus, keeps the answer, and

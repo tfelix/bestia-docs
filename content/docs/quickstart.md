@@ -3,13 +3,13 @@ weight: 200
 draft: false
 title: "Quickstart"
 icon: "rocket_launch"
-description: "Set up a local development environment: the three servers, the Godot client, the companion app and these docs, step by step, with the ports, resets and fixes for the usual problems."
+description: "Set up a local development environment: the three servers, the Godot client, the web client and these docs, step by step, with the ports, resets and fixes for the usual problems."
 toc: true
 ---
 
 This page takes you from a fresh clone to a Master walking around a locally generated world. It covers every piece
 of the stack, but only the first four steps are needed to play: the zone-server, the login-server, the api-server
-and the client. The companion app, the docs and the metrics are optional.
+and the client. The web client, the docs and the metrics are optional.
 
 Everything runs on your own machine. The servers start in their `dev` profile by default, which carries public,
 committed secrets and makes every new account a game master. That is fine on a developer machine and never meant for
@@ -36,7 +36,7 @@ graph LR
   C[Godot client] -- passkey login --> L
   C -- TCP game socket --> Z
   C -- map tiles --> A
-  P[companion app<br/>:5173] --> A
+  P[web client<br/>:5173] --> A
   P -- sign in --> L
 ```
 
@@ -58,7 +58,7 @@ when the server exits. Docker only has to be running.
 | [Godot 4.7, .NET build](https://godotengine.org/download)                         | the client                   | The **.NET** download, not the standard one. The stock engine is enough, no custom build or C++ module is needed.                                         |
 | [.NET 8 SDK](https://dotnet.microsoft.com/download)                               | the client                   | The version the Godot .NET build asks for. The project targets `net8.0`.                                                                                  |
 | A browser with passkey support                                                    | signing in                   | Any current browser, with Windows Hello, Touch ID, a phone or a security key as the authenticator. There are no passwords.                               |
-| [Node.js](https://nodejs.org/) 22 or newer                                        | the companion app (optional) |                                                                                                                                                           |
+| [Node.js](https://nodejs.org/) 22 or newer                                        | the web client (optional) |                                                                                                                                                           |
 | [Hugo](https://gohugo.io/installation/) **extended** and [Go](https://go.dev/dl/) | these docs (optional)        | The theme is pulled in as a Hugo module, which needs Go. The extended edition compiles the theme's SCSS.                                                  |
 
 Clone the monorepo. If you want to work on the docs too, clone them next to it, so that both folders share one
@@ -111,7 +111,7 @@ profile every account created here is a `SUPER_GM`, so the GM commands in the ch
 
 # 3. Start the api-server
 
-The api-server is the JSON API of the companion app, and it also serves the map tiles the client draws its map
+The api-server is the JSON API of the web client, and it also serves the map tiles the client draws its map
 from. The client works without it, but its map stays empty.
 
 ```bash
@@ -160,20 +160,20 @@ The client has development scenes too: `bestia-client/src/Dev/` holds harnesses 
 at the terrain shader, the sky, the water or an effect in isolation. See the [Client docs](/docs/client/overview)
 for how the client is built.
 
-# 5. The companion app (optional)
+# 5. The web client (optional)
 
-The companion app is a web app (SvelteKit) for looking in on your Masters and Bestias while you are away from the
+The web client is a web app (SvelteKit) for looking in on your Masters and Bestias while you are away from the
 game. It needs the zone, the login and the api-server running.
 
 ```bash
-cd companion-app
+cd web-client
 npm install
 npm run dev
 ```
 
 Open `http://localhost:5173` and sign in with the same passkey as in the game. The dev server forwards `/api/v1/auth`
-to the login-server and `/v1/companion` to the api-server. Notifications need a browser that allows them. What the
-app is for is on [Companion App](/docs/mechanics/companion-app/); how it is served on
+to the login-server and `/v1/web-client` to the api-server. Notifications need a browser that allows them. What the
+app is for is on [Web Client](/docs/mechanics/web-client/); how it is served on
 [API Server](/docs/server/services/api-server/).
 
 # 6. These docs (optional)
@@ -214,7 +214,7 @@ Grafana is on `http://localhost:3000` and opens on the overview dashboard. What 
 | 3307 | MariaDB of the login-server (`bestia_login`) |
 | 3308 | MariaDB of the api-server (`bestia_api`)     |
 | 6379 | Valkey, the bus between the servers          |
-| 5173 | companion app dev server                     |
+| 5173 | web client dev server                     |
 | 1313 | Hugo docs server                             |
 | 9090 | Prometheus                                   |
 | 3000 | Grafana                                      |
@@ -227,7 +227,7 @@ the host firewall.
 ## Running the tests
 
 `./gradlew :zone-server:test` is the one to run while working. The world generator, the bus, the api-server and the
-companion app have suites of their own, some of them slow or in need of Docker; `CONTRIBUTING.md` in the monorepo
+web client have suites of their own, some of them slow or in need of Docker; `CONTRIBUTING.md` in the monorepo
 says which to run for which change.
 
 ## After changing a message

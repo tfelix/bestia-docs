@@ -2,16 +2,16 @@
 weight: 220
 title: API Server
 aliases: ["/docs/server/api-server/", "/docs/server/api-service/"]
-description: How the companion app's REST API and WebSocket run as their own service next to the zone - the Valkey bus they talk over, how a question reaches the zone and an event reaches a phone, the map it also serves the game, the push notifications and the stores.
+description: How the web client's REST API and WebSocket run as their own service next to the zone - the Valkey bus they talk over, how a question reaches the zone and an event reaches a phone, the map it also serves the game, the push notifications and the stores.
 ---
 
-The [Companion App](/docs/mechanics/companion-app/) talks to one service: `api-server`, a Spring Boot module of its
+The [Web Client](/docs/mechanics/web-client/) talks to one service: `api-server`, a Spring Boot module of its
 own next to `login-server` and `zone-server`. It serves a REST API (JSON) and a WebSocket, and it never touches the
 game's database. Every question about the world goes to the zone over a message bus, and the zone answers it. The
 game client gets its map here too: the api-server is the world's one HTTP surface, and the zone runs no web server.
 Every route, with its parameters and DTOs, is listed in the [API Server API](/docs/api/api-server/) reference.
 
-{{< alert context="info" text="Version 1 is built: sign-in, Masters, Bestia, bags, the map, live events and push notifications, and changing a Bestia's standing order. What the [Companion App](/docs/mechanics/companion-app/) page describes beyond that waits for the game systems it needs." />}}
+{{< alert context="info" text="Version 1 is built: sign-in, Masters, Bestia, bags, the map, live events and push notifications, and changing a Bestia's standing order. What the [Web Client](/docs/mechanics/web-client/) page describes beyond that waits for the game systems it needs." />}}
 
 # Why a separate service
 
@@ -29,8 +29,8 @@ socket. The api-server owns HTTP and WebSocket for the app. They share no proces
 
 ```mermaid
 graph TB
-  A["Companion app<br/>PWA · phone"] -->|"/api/v1/auth/companion"| L["<b>login-server</b><br/>passkeys · companion token"]
-  A -->|"/v1/companion · REST + WebSocket"| API["<b>api-server</b><br/>auth · cache · push"]
+  A["Web client<br/>PWA · phone"] -->|"/api/v1/auth/web-client"| L["<b>login-server</b><br/>passkeys · web client token"]
+  A -->|"/v1/web-client · REST + WebSocket"| API["<b>api-server</b><br/>auth · cache · push"]
   G["Game client"] -->|"map and emblems, with its socket's ticket"| API
   L <-->|"kick orders,<br/>GM commands"| V
   API <-->|"requests, replies, events,<br/>directory, kicks, GM commands"| V[("Valkey<br/>owned by the zone")]
@@ -39,11 +39,11 @@ graph TB
   Z --> ZDB[("bestia_zone")]
 ```
 
-A reverse proxy puts the app, `/api/v1/auth/companion` (login-server) and `/v1/companion` (api-server) on one
-origin, so nothing is cross-origin and the refresh cookie is first-party. The dev server of `companion-app/`
+A reverse proxy puts the app, `/api/v1/auth/web-client` (login-server) and `/v1/web-client` (api-server) on one
+origin, so nothing is cross-origin and the refresh cookie is first-party. The dev server of `web-client/`
 plays that proxy on `localhost:5173`.
 
-Every API path starts with its version: `/v1/companion/...`.
+Every API path starts with its version: `/v1/web-client/...`.
 
 # The bus
 
@@ -104,21 +104,21 @@ moment.
 
 - **A Bestia's standing order** takes effect at once, as in the game: the zone stores it and rebuilds the creature's
   agent, through the same service the game's own handler uses.
-- **A line of party or guild chat**, `POST /v1/companion/masters/{id}/chat` with `{channel, text}`, goes out through
+- **A line of party or guild chat**, `POST /v1/web-client/masters/{id}/chat` with `{channel, text}`, goes out through
   the same code as a line typed in the game. Members being played see it in their chat window, and every member gets
   a `ChatLine` event. The rules are the game's: Basic Skill Lv. 2, read from the Master's last save when nobody
   plays it (`403`); a Master in no such party or guild is refused (`409`); a line is 1 to 200 characters, with
   control characters stripped. Local say has no app counterpart, because the Master is not in the world to be heard.
   The answer is empty, and the line itself comes back over the socket like everybody else's.
-- **A whisper**, `POST /v1/companion/masters/{id}/chat/whisper` with `{targetName, text}`, goes out through the same
+- **A whisper**, `POST /v1/web-client/masters/{id}/chat/whisper` with `{targetName, text}`, goes out through the same
   code as `/w` in the game. It reaches a Master that is played or whose account has an app open, and both sides get a
   `ChatLine` event. A name nobody has and a player who is away get the same `409`, so whispers cannot tell who
   exists. Basic Skill Lv. 2 and the line length hold as for group chat.
-- **A Bestia's journey**, `PUT /v1/companion/masters/{id}/bestias/{bestiaId}/journey` with waypoints in
+- **A Bestia's journey**, `PUT /v1/web-client/masters/{id}/bestias/{bestiaId}/journey` with waypoints in
   metres, or a saved route's id and `reverse`, sends it off as a map click in the game does; `DELETE` stops it.
   A Bestia out of the world after a restart answers `404` until its Master is selected again. The roster lists
   where each Bestia is travelling. See [Long-Distance Travel]({{< ref "docs/server/npcs/long-distance-travel" >}}).
-- **Saved routes**, `GET`/`POST /v1/companion/masters/{id}/routes` and `PATCH`/`DELETE .../routes/{routeId}`,
+- **Saved routes**, `GET`/`POST /v1/web-client/masters/{id}/routes` and `PATCH`/`DELETE .../routes/{routeId}`,
   keep a Master's routes by name. Every write answers with the whole list; `400 ROUTE_LIMIT` means it keeps
   as many as it may.
 
@@ -150,7 +150,7 @@ The api-server reads the stream twice:
 
 # The WebSocket
 
-`/v1/companion/ws`. A browser cannot put a header on a WebSocket handshake, so the first frame authenticates:
+`/v1/web-client/ws`. A browser cannot put a header on a WebSocket handshake, so the first frame authenticates:
 `{"type":"auth","token":...,"lastEventId":...}`. The app never names what it wants to hear; it hears its own
 account's events. A socket lives as long as its token and is then closed with code 4001, and the app reconnects
 with a fresh token.
@@ -185,7 +185,7 @@ the zone is enough to answer from the cache, so a PNG crosses the bus once. A `C
 Master's cached ETags.
 
 The game client's map comes from here as well, on the same routes, under the Master the player has selected. It has
-no companion token: it sends `Authorization: Ticket <ticket>`, the opaque value the zone handed it in
+no web client token: it sends `Authorization: Ticket <ticket>`, the opaque value the zone handed it in
 `AuthenticationSuccess`, bound to its socket and forgotten when the socket closes. The api-server accepts a ticket on
 the map and [emblem](#guild-emblems) routes only, never for a standing order or push, and asks the zone whose it is (`ZoneQuery.WhoseTicket`);
 the answer is kept for 30 seconds and dropped when the account leaves the world. The zone then checks the Master is
@@ -198,7 +198,7 @@ see it depends on the Master's compendium, so it is never cached publicly and ne
 
 # Guild emblems
 
-`GET /v1/companion/emblems/{hash}.png` is a guild's [emblem](/docs/mechanics/society/party-guild/#emblem), named by the
+`GET /v1/web-client/emblems/{hash}.png` is a guild's [emblem](/docs/mechanics/society/party-guild/#emblem), named by the
 SHA-256 of its PNG. The zone keeps emblems with the guilds; the api-server asks for one by hash
 (`ZoneQuery.GuildEmblem`, the PNG in the reply's body, as for a tile) and keeps it, so it crosses the bus once. A hash
 names one picture forever, so the answer is public and immutable, and every client keeps its copy for good: a new
@@ -209,14 +209,14 @@ picture. The leader uploads it over the game socket, not here, so the zone check
 skill and stores the picture in one transaction. A 32 × 32 PNG of at most 8 KiB is decoded and written out again,
 so nothing hidden in the upload is ever served.
 
-`GET /v1/companion/masters/{id}/guild` is the Master's guild as the game's guild window shows it: name, level,
+`GET /v1/web-client/masters/{id}/guild` is the Master's guild as the game's guild window shows it: name, level,
 message of the day, emblem hash, and every member with rank, level, and, for one offline, where and when it left.
 
 # Sign-in
 
-The companion app signs in like the game: PKCE, the login server's own passkey page, a single-use code. See
-[Authentication](/docs/server/services/authentication/#the-companion-app). What comes out is a companion token, audience
-`companion`, signed with a key of its own (`jwt.companion-secret`) that only the login server and the api-server
+The web client signs in like the game: PKCE, the login server's own passkey page, a single-use code. See
+[Authentication](/docs/server/services/authentication/#the-web-client). What comes out is a web client token, audience
+`web-client`, signed with a key of its own (`jwt.web-client-secret`) that only the login server and the api-server
 hold. The api-server therefore cannot mint a zone token.
 
 # Stores and ports

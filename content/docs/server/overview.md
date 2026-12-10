@@ -12,8 +12,8 @@ JVM services with no shared database:
   touches game state.
 - **`zone-server`** — the actual game: a Netty TCP socket, a hand-rolled ECS running a fixed-tick
   simulation loop, world generation/streaming, AI, combat, inventory, party and chat. It runs no web server.
-- **`api-server`** — the world's HTTP face: the [API Server](/docs/server/services/api-server/) behind the companion
-  app, and the game client's map. It asks the zone for everything over a message bus in the zone's Valkey.
+- **`api-server`** — the world's HTTP face: the [API Server](/docs/server/services/api-server/) behind the web
+  client, and the game client's map. It asks the zone for everything over a message bus in the zone's Valkey.
 
 ```mermaid
 graph LR
@@ -49,7 +49,7 @@ To run all of this on your own machine, follow the [Quickstart](/docs/quickstart
 | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Language / runtime            | Kotlin on the JVM, all three servers are Spring Boot applications                                                                            |
 | Client transport              | Raw TCP (Netty), length-prefixed [Protocol Buffers](/docs/server/architecture/networking/)                                                   |
-| Login and API transport       | HTTPS REST + JSON; the companion app also gets a WebSocket                                                                                   |
+| Login and API transport       | HTTPS REST + JSON; the web client also gets a WebSocket                                                                                   |
 | Bus between the servers       | Valkey streams and channels, owned by the zone (`bus` module)                                                                                |
 | Persistence                   | MariaDB via JPA, one database per server; the zone has no migrations yet (`ddl-auto: update`) — see [Persistence](/docs/server/architecture/persistence/) |
 | Game loop                     | Custom [ECS](/docs/server/architecture/ecs/), single dedicated tick thread, default 20 Hz                                                    |
@@ -70,12 +70,12 @@ alongside the client:
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `zone-server`   | The game server: sockets, ECS, AI, combat, world                                                                             |
 | `login-server`  | REST auth with passkeys — see [Authentication](/docs/server/services/authentication/)                                       |
-| `api-server`    | REST and WebSocket for the companion app, and the game client's map — see [API Server](/docs/server/services/api-server/)   |
+| `api-server`    | REST and WebSocket for the web client, and the game client's map — see [API Server](/docs/server/services/api-server/)   |
 | `bus`           | The contract and Valkey transport between zone, api-server and login-server                                                  |
 | `bnet-messages` | Protobuf message contracts — the wire format shared by client and server                                                     |
 | `shared`        | A handful of Kotlin types shared by the servers (`Role`, `Authority`, `KickReason`) — **not** a shared database              |
 | `worldgen`      | Standalone terrain/world generation pipeline, consumed by `zone-server` at boot                                              |
-| `companion-app` | The companion web app (SvelteKit PWA, npm; not a Gradle subproject) — see [Companion App](/docs/mechanics/companion-app/)    |
+| `web-client` | The web client (SvelteKit PWA, npm; not a Gradle subproject) — see [Web Client](/docs/mechanics/web-client/)    |
 | `bestia-client` | The Godot (C#/GDScript) game client (separate build, not a Gradle subproject) — see the [client docs](/docs/client/overview) |
 
 # The sections
@@ -93,7 +93,7 @@ alongside the client:
 **[Services & Operations](/docs/server/services/)** — everything around the zone.
 
 - [Authentication](/docs/server/services/authentication/): passkeys, tokens, the zone's own check, bans and kicks
-- [API Server](/docs/server/services/api-server/): the companion app's REST API and WebSocket, push notifications and the map
+- [API Server](/docs/server/services/api-server/): the web client's REST API and WebSocket, push notifications and the map
 - [Map Markers](/docs/server/services/map-markers/): shapes on the world map, kept by the zone and served by the api-server
 - [Metrics and Logs](/docs/server/services/observability/): what the zone measures about itself and how to add a meter
 - [Releases and Deployment](/docs/server/services/releases/): cutting a release and running it on one host

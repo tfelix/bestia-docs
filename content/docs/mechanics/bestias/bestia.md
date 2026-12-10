@@ -315,7 +315,7 @@ On top of that, each transferred attack has a `30%` chance to be learned one fur
 
 # Bestia Compendium
 
-{{< alert context="info" text="Implemented in bestia-behemoth on the `compendium/01..06` branches: recording on the zone, the window in the client, the habitat overlay on the map and a Compendium tab in the companion app." />}}
+{{< alert context="info" text="Implemented in bestia-behemoth on the `compendium/01..06` branches: recording on the zone, the window in the client, the habitat overlay on the map and a Compendium tab in the web client." />}}
 
 Every master keeps a **Bestia Compendium**, a book of every bestia species. It fills up as the master and their
 bestias explore the world. It is the place to look up what a species is, where it lives and whether you have caught
@@ -358,14 +358,14 @@ A master who owned bestias before the compendium existed finds those species alr
 
 - **Portrait.** A hand-drawn picture of the species. Species without art yet show a placeholder.
 - **Live model.** The species' 3D model on neutral ground, seen at an angle from above. It turns slowly and can be
-  dragged to turn it. Only the game client shows it; the companion app shows the portrait alone.
+  dragged to turn it. Only the game client shows it; the web client shows the portrait alone.
 - **Name, kind and description.** The translated text from the mob YAML, see
   [Where the text lives](/docs/mechanics/bestias/bestia-design/#where-the-text-lives).
 - **Habitat.** The [biomes](/docs/server/world/world-generation/#biomes) the species spawns in. An empty habitat means
   anywhere on land.
 - **Weather.** The species' [comfort window](/docs/mechanics/bestias/weather-and-bestia/#comfort-window) in °C, and the
   weather it likes and dislikes, if any. A species without its own window bears the weather like a Bestia Master. The
-  companion app shows it too.
+  web client shows it too.
 - **Drops.** The items the species can drop, each with its chance per kill. Only a seen
   species shows them.
 
@@ -395,9 +395,9 @@ fixed per den, so asking for the same tile again gives the same picture: there i
 Creature dens are otherwise never shown on the map. The haze is the one deliberate exception, and it is blurred on
 purpose.
 
-## Companion app
+## Web client
 
-The [companion app](/docs/mechanics/companion-app/) has a **Compendium** tab with the same list, search and filters.
+The [web client](/docs/mechanics/web-client/) has a **Compendium** tab with the same list, search and filters.
 Its map can show the same habitat overlay. Both only show what the master already knows, so the app stays a report of
 the player's own knowledge and not a lookup of the world.
 
@@ -585,6 +585,6 @@ This keeps the risk legible: a Bestia is only ever permanently lost to something
 - A Bestia that lives through the blow, for example by the last stand of the Ember Phoenix's essence, is not lost.
 - A lost Bestia leaves the world at once and cannot be raised.
 - Its bag drops as above. Its worn gear goes to its Master by post.
-- The [Bestia Diary](/docs/mechanics/bestias/bestia-ai/) records the loss. The companion app tells an offline Master.
+- The [Bestia Diary](/docs/mechanics/bestias/bestia-ai/) records the loss. The web client tells an offline Master.
 
 {{< alert context="warning" text="The overkill threshold is **temporary** and still subject to balancing. It should stay high enough that permanent loss reads as a consequence of being outmatched rather than as bad luck." />}}

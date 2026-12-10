@@ -361,14 +361,14 @@ Each slice that owns the data has a `WorldRecreatedEvent` listener (`CARRY_OVER`
 - The client shows a rebirth screen for `WORLD_REBIRTH`, for the zone's `SERVER_NOT_READY` and `WORLD_ENDED`, and
   after the final sequence. It keeps the stored session and resumes it every 20 seconds.
 
-## Companion App
+## Web Client
 
 The zone is down while a new world is born, so the api server cannot ask it then. Valkey answers instead.
 
 - When the world ends, the zone writes the summary of its final sequence as JSON to `world:last` (`LastWorld`), then
   sets `world:state`. `world:last` has no expiry and stays until the next world ends. The `api` Valkey user may only
   read both keys.
-- `GET /v1/companion/world` answers `rebirth`, `current` and `last`. During a rebirth it reads only Valkey. Otherwise
+- `GET /v1/web-client/world` answers `rebirth`, `current` and `last`. During a rebirth it reads only Valkey. Otherwise
   it asks the zone (`ZoneQuery.World`): the world's name, its age in days, and the doomsday's kind and stage from
   `DoomsdaySigns`. Both are null before the onset, as in the game.
 - In the app, a call that fails with `503` or `504` during a rebirth opens the **Interregnum** page. It shows the last
@@ -394,7 +394,7 @@ All under `Authority.WORLD_EVENTS`, following the `/event` pattern:
 | `world`               | new `ended_at`                                                                        | replaced          |
 | `world_end`           | the open Last Stand or Calling and its countdown                                      | yes               |
 | `world_legacy`        | one row per ended world                                                               | never             |
-| `world:last` (Valkey) | the last world's summary for the companion app                                        | never             |
+| `world:last` (Valkey) | the last world's summary for the web client                                        | never             |
 | `void_tear`           | the rift that is the Tear, when it re-forms, recent seals in its reach                | yes               |
 | `foreshadowing`       | the Foreshadowing once it struck                                                      | yes               |
 | `destroyer`           | the Destroyer's lair, position, stack, target and razed towns                         | yes               |
@@ -423,7 +423,7 @@ There is one branch and one draft PR per step in bestia-behemoth, stacked on the
 | 10   | Withering 3 on the client: second ground-marks texture, creep material, withering grass                  |
 | 11   | Destroyer and the Harbinger                                                                              |
 | 12   | Flood study                                                                                              |
-| 13   | Companion app: stage, Interregnum page, last-world summary                                               |
+| 13   | Web client: stage, Interregnum page, last-world summary                                               |
 
 ## Numbers to Start From
 

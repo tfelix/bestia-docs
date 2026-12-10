@@ -26,7 +26,7 @@ graph TB
   SIM -.->|lease| DIR
   SIM <-->|events| BUS["Message bus<br/>party · chat · trade escrow · economy"]
   SIM -.->|write-behind| DB[("Database<br/>owner column · @Version")]
-  W["Companion app"] -->|"REST · WebSocket"| API["<b>API server</b><br/>REST · live push · map tiles"]
+  W["Web client"] -->|"REST · WebSocket"| API["<b>API server</b><br/>REST · live push · map tiles"]
   API -->|route lookup| DIR
   API <-->|"requests,<br/>pushes"| BUS
 ```
@@ -36,7 +36,7 @@ role inside every zone node. Clients only talk to the gateway, so an entity can 
 reconnect. Each node is the single writer for its chunk cells. Neighbours see border entities as read-only
 ghosts, and they replicate and hand over directly between nodes, not through a broker. Party, chat, trade and
 economy leave the World and talk over a bus. [Spatial Cells](/docs/server/architecture/spatial-cells/) explains the nodes,
-the gateway role and the handoff. The companion app does not use the gateway. A separate
+the gateway role and the handoff. The web client does not use the gateway. A separate
 [API Server](/docs/server/services/api-server/) serves its REST calls and live pushes, as a second client of the
 directory and the bus.
 

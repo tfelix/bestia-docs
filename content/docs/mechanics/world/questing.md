@@ -105,7 +105,7 @@ The crate lives in the world:
 
 So a courier with valuable goods on a dangerous road has a reason to hire a Bodyguard.
 
-A Transport cannot be posted from the [companion app](/docs/mechanics/companion-app/), because the goods must be packed
+A Transport cannot be posted from the [web client](/docs/mechanics/web-client/), because the goods must be packed
 at a board.
 
 ### Bounty
@@ -232,7 +232,7 @@ hunts bounties. It has to **stand at a board** to post or sign there, the same a
   of 25, and count towards the master's [weariness](#weariness).
 - **Its own hits.** A bestia that signed a bounty itself earns by its own damage; any other bestia's damage counts for
   its master.
-- **Arriving.** The player routes it, from the [companion app](/docs/mechanics/companion-app/) or the game. Once a
+- **Arriving.** The player routes it, from the [web client](/docs/mechanics/web-client/) or the game. Once a
   bestia with a Transport crate stands in the town the crate is for, it walks to the board there and hands it over
   by itself.
 

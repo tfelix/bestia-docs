@@ -2,18 +2,18 @@
 weight: 520
 title: Long-Distance Travel
 aliases: ["/docs/server/long-distance-travel/"]
-description: How masters, bestias and NPCs travel far on the server - journeys, what a traveller knows of the routes, the simulation around every bestia, and how a journey ends - and how the game client and the companion app order one.
+description: How masters, bestias and NPCs travel far on the server - journeys, what a traveller knows of the routes, the simulation around every bestia, and how a journey ends - and how the game client and the web client order one.
 ---
 
 A **journey** is an order to travel through waypoints in turn; the last one is the destination. It is
 carried out on the server, so it goes on when the player looks at another entity, logs out, or orders it from
-the [companion app]({{< ref "docs/mechanics/companion-app" >}}). A player's click on the map, a saved route sent
+the [web client]({{< ref "docs/mechanics/web-client" >}}). A player's click on the map, a saved route sent
 from the app and a creature's own AI all start the same thing.
 
 | Who orders it                  | Entity                     | How                                              |
 |--------------------------------|----------------------------|--------------------------------------------------|
 | A player, in the game          | the master, any bestia     | `MoveEntityCMSG` with waypoints                  |
-| A player, in the companion app | a bestia in the world      | `PUT .../bestias/{id}/journey` over the bus      |
+| A player, in the web client | a bestia in the world      | `PUT .../bestias/{id}/journey` over the bus      |
 | A creature's AI                | any NPC                    | the `TravelTo` behaviour tree leaf               |
 
 The code is the `travel` slice in `zone-server`, between `casting` and `ai`.
@@ -134,12 +134,12 @@ A **saved route** is a named list of waypoints a master keeps, at most 32, in ma
 is named from the places it starts and ends in ("Ironhill → Ashford"); a blank rename gives that name back. A
 route saved from the map starts where the entity stands, so it can be sent back the other way. To send one, the
 game sends its waypoints itself with its name and notebook key, so the tick never reads the database; the
-companion app names only the key, and the zone reads the route.
+web client names only the key, and the zone reads the route.
 
 Routes are kept in the master's **notebook**, the one store for what a player keeps - routes, map marks, map
 preferences, and later settings shared between the two apps. `NotebookService` numbers every write to a
 collection and tells both apps of it after the commit: the game by `NotebookChangedSMSG` on its socket, the
-companion by a `NotebookChanged` event on its live stream. Each app applies the next number, ignores what it
+web client by a `NotebookChanged` event on its live stream. Each app applies the next number, ignores what it
 has seen, and lists the collection again when the number jumps, so a route saved in one app appears in the
 other at once. See [Using the Map](/docs/mechanics/world/world-exploration/#using-the-map).
 

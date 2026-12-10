@@ -301,7 +301,7 @@ exchange for subscriptions that `ChunkSubscriptionService` already does. Orderin
 is also exactly the guarantee needed, and a broker cannot give it.
 
 The last two rows share one Valkey deployment. [API Server](/docs/server/services/api-server/#availability)
-gives the reasons, the licence and the failover setup, and adds the companion app as a second client.
+gives the reasons, the licence and the failover setup, and adds the web client as a second client.
 
 The region table and the session directory must not share a store. **etcd holds a lock.** The region
 assignment is the fence that makes two writers of one entity impossible, and that is the one failure this

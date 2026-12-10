@@ -1,14 +1,14 @@
 ---
 weight: 1400
-title: Companion App
-description: "How a logged-off Master keeps up their correspondence, runs their trade and walks the world in spirit — through a companion app."
+title: Web Client
+description: "How a logged-off Master keeps up their correspondence, runs their trade and walks the world in spirit — through a web client."
 ---
 
 You close the client and the world carries on. Eggs hatch, crafts finish, auctions close, shops restock,
 and your Order's Covenant runs its week down. None of it waits for you, and none of it is visible unless
 you are sitting in front of the game.
 
-The **companion app** is a thin link back into a world you are currently absent from. It is not a second
+The **web client** is a thin link back into a world you are currently absent from. It is not a second
 way to play **Bestia**. It is a way to stay in correspondence with the place while you are somewhere else.
 
 {{< alert context="warning" text="This page is a design document, and version 1 builds only part of it: signing in, your Masters and Bestia and their bags, the [Charthouse](#the-charthouse) map, live events and notifications, [standing orders](#standing-orders) for your Bestia, party and guild [chat](#keeping-in-touch), and each Master's guild. The rest waits for the game systems it needs. How it runs is on the [API Server](/docs/server/services/api-server/) page." />}}
@@ -381,14 +381,14 @@ The rule underneath all of them: **the app never grants a power that exists only
 
 Honest about where this stands:
 
-- **Most of it waits for the game.** Version 1 is a web app (`companion-app/`) on the
+- **Most of it waits for the game.** Version 1 is a web app (`web-client/`) on the
   [API Server](/docs/server/services/api-server/): sign-in, Masters, Bestia, bags, the map, live events, stance orders,
   party, guild and whisper chat, each Master's guild, and the Bestia Compendium.
   Most of what the rest of this page reads — post, auctions, quests, guilds, covenants, the whole economy — is
   designed but not implemented in the game.
 - **Notifications have a budget, and a small one.** Version 1 wakes you for three things only: your home town
   falling, a Bestia killed while you are away, and a construction finished. Each can be turned off, quiet hours
-  are your own, and no account gets more than six an hour. [Bestia AI](/docs/mechanics/bestias/bestia-ai/#in-the-companion-app)
+  are your own, and no account gets more than six an hour. [Bestia AI](/docs/mechanics/bestias/bestia-ai/#in-the-web-client)
   add four more: a Bestia fell, stopped working, is under attack, or a station finished its queue.
 - **Ranging needs a native app.** A web app cannot follow a phone's position with the screen off, so ranging
   comes with a native shell around the same app, not before it.

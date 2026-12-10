@@ -33,7 +33,7 @@ It follows the mana bond, like chat, so it only finds masters.
 - **Write to a player's name.** You never need to know where they are.
 - **Write and read anywhere.** A letter does not need a post office.
 - **A letter waits.** It reaches a player who is offline and stays in their mailbox for **10 days**. That is the
-  difference to [chat](/docs/mechanics/companion-app/#keeping-in-touch): chat reaches only who is online right now and
+  difference to [chat](/docs/mechanics/web-client/#keeping-in-touch): chat reaches only who is online right now and
   is gone afterwards.
 - **A letter costs `1` gold**, so nobody fills a mailbox with spam.
 - Writing letters needs [Basic Skill](/docs/mechanics/master/novice-tree/#skill-basic-skill) Lv. 2, the same as whispers.

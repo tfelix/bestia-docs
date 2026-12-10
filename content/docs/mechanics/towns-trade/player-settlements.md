@@ -149,7 +149,7 @@ needs only work: up to 5 min.
 # On the Map
 
 A player town appears on the [world map](/docs/mechanics/world/world-exploration/) for everyone who has charted the
-spot of its sign, in the game and in the [companion app](/docs/mechanics/companion-app/). The map shows its sign under
+spot of its sign, in the game and in the [web client](/docs/mechanics/web-client/). The map shows its sign under
 its name, and its post office, auction house, storage center and inn as services of the town.
 
 {{< alert context="warning" text="All numbers on this page are placeholders. Not built yet: the sphere's outline on the map, and repairing wall, floor and stair pieces from the client, which cannot click them." />}}

@@ -14,7 +14,7 @@ what a Bestia works at, where, how bold it is and how it looks after itself.
 
 A beginner picks a job and two places on the map, and is done. An expert can open **Fine-tune** and change the numbers
 behind every choice, or add a few rules. Both edit the same orders, from the game or from the
-[Companion App](/docs/mechanics/companion-app/#standing-orders).
+[Web Client](/docs/mechanics/web-client/#standing-orders).
 
 Orders have five parts:
 
@@ -248,7 +248,7 @@ station, or **any of your stations** in an area. In the second case it walks to 
 A station's worker can be a Bestia you pick, **any free crafter**, or nobody. With _any free crafter_, the first idle
 Bestia whose job is Craft takes it over.
 
-A station can take its ingredients from a **camp chest next to it**. That is how you queue work from the Companion App:
+A station can take its ingredients from a **camp chest next to it**. That is how you queue work from the Web Client:
 the app shows only recipes the chest can pay for, and the ingredients move from the chest into the station. Nothing ever
 comes from your own bag while you are away.
 
@@ -407,7 +407,7 @@ you can:
 
 Chests are named in the app. The window stays current: orders given in the app, or a changed preset, show at once.
 
-# In the Companion App
+# In the Web Client
 
 The app's **Bestia** page shows every Bestia with a live status line, for example _Crafting Plank 4/20 at Workbench_ or
 _Paused: bag full_. Below it are the orders: preset, job, Courage, and **Fine-tune** with the fallback job, the named
@@ -426,7 +426,7 @@ stopped, a finished queue, a fight, a retreat, a storm, low food, a death. Lines
 Bestia.
 
 Four events can send a notification while you are away, within the app's
-[limit of six per hour](/docs/mechanics/companion-app/#limits):
+[limit of six per hour](/docs/mechanics/web-client/#limits):
 
 - a Bestia fell,
 - a Bestia stopped working and will not go on by itself: its fire went out, it cannot make the next item, the chest is
