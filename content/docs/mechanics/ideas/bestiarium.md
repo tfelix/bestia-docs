@@ -1,14 +1,14 @@
 ---
 title: Bestiarium
 weight: 100
-description: A collectible card game inside the game. Mobs drop rare booster packs, and two players can play a match that needs no server and still proves who cheated. Ownership starts on the Bestia server and can move to a blockchain later.
+description: A collectible card game inside the game. Mobs drop rare species cards, a dealer sells packs, and two players can play a match that needs no server and still proves who cheated. Ownership starts on the Bestia server and can move to a blockchain later.
 ---
 
 {{< alert context="warning" text="**Idea, not designed.** Nothing on this page is decided or built. It records a design discussion so it can grow into a real feature later." />}}
 
 **Bestiarium** is a collectible card game played inside Bestia. The cards show the creatures of the world. Wild mobs
-drop sealed booster packs very rarely. A player opens a pack, gets cards, trades them, builds a deck and plays against
-other players.
+drop the card of their species very rarely, and a card dealer sells packs. A player collects cards, trades them,
+builds a deck and plays against other players.
 
 The idea has three goals:
 
@@ -21,16 +21,64 @@ The idea has three goals:
 
 # The Cards in the World
 
-## Booster Packs
+## Getting Cards
 
-A wild mob drops a **sealed booster pack** with a very low chance, in the range of 0.01 %. The pack is a normal item.
-Opening it gives a fixed number of cards with mixed rarity, so the tenth pack is still worth opening.
+There are two ways to get cards. Wild mobs drop them, and a card dealer sells them. **Cards can never be crafted.**
 
-Options worth testing:
+### Species Cards From Mobs
 
-- Some cards come only from mobs of one biome or one region. This adds a reason to explore.
-- The card motifs follow the [Bestia Compendium](/docs/mechanics/bestias/bestia/#bestia-compendium). A player who
-  collects cards learns about the creatures of the world.
+Every species in the [Bestia Compendium](/docs/mechanics/bestias/bestia/#bestia-compendium) has its own card, for
+example the Wolf Card. A wild mob drops the card of its own species with a chance of **0.01 %** per kill. NPCs like
+guards and townsfolk have no card.
+
+A player who wants one card must hunt that creature, often in one biome or region. This is the chase: "today it could
+happen".
+
+Every card is its own copy and does not stack. A copy keeps its **origin**: the world, the date and the master who
+found it. A card found in the first week of a world can then be told apart from a later one. The origin also moves
+with a card to a [chain later](#moving-to-a-chain-later).
+
+### The Card Dealer
+
+A card dealer stands beside the market hall in each of the **three largest settlements** by population. The dealer
+sells for coin and buys nothing back. The coin goes to the world reserve, so the dealer is a
+[coin sink](/docs/mechanics/towns-trade/economy-trade/).
+
+| Good                      | Content                                                         | Stock             |
+| ------------------------- | --------------------------------------------------------------- | ----------------- |
+| First Hunt Starter Deck   | A fixed deck of the "First Hunt" set to start playing          | Unlimited         |
+| First Hunt Booster        | A sealed pack of random "First Hunt" cards                      | Limited each week |
+| Card Album                | Holds a collection of cards, see [below](#card-album)           | Unlimited         |
+
+The prices are server settings. Each dealer has a **weekly booster stock**. It fills up again at the start of each
+real week. The limit keeps the sink steady and makes it harder for bots to turn farmed coin into packs.
+
+Packs and starter decks cannot be opened yet, because the rarity of the cards is not decided. Opening will be a
+double click on the pack. Once packs can be opened, each pack shows the chance of each rarity.
+
+The rarest cards should come from the world, not from the dealer. If packs held every rare card, the price of a card
+at the auction house would fall to the price of a pack, and the drops would stop mattering.
+
+### Card Album
+
+A Card Album holds up to **1000 cards** and weighs **2 kg**, however many cards it holds. A double click opens a window
+with the cards in the album, grouped by species, and a search box. Cards are dragged from the bag into the album and
+back out.
+
+The album is an item like a bundle: the cards stay inside it when the album is traded, mailed or dropped. Only cards
+fit in an album, not packs or other items. The dealer sells the album, and a master can also craft one at a workbench
+from leather and parchment.
+
+### Packs and Loot Boxes
+
+Random packs for sale look like loot boxes. Most rules on loot boxes, for example in Belgium or for the age ratings
+of the USK and PEGI, are about packs **paid with real money**. Bestia sells no coin, no packs and no premium currency
+for real money. Packs are bought only with coin earned in the game. Selling coin or cards for real money stays
+forbidden by the rules of the game.
+
+The odds of a pack will be shown anyway. The [move to a chain](#moving-to-a-chain-later) would change this: cards with
+a real-money price plus random packs is the case regulators look at. Before that step, the dealer would stop selling
+random packs.
 
 The name **Bestiarium** keeps the cards apart from [Bestia Essences](/docs/mechanics/items-crafting/essences/). An
 essence is a socket item made by etching an owned Bestia. A card is only for the card game and never changes a fight.
@@ -353,7 +401,8 @@ protocol. The only randomness is the order of the decks.
 
 **Cards as property.** The match works with any deck list today.
 
-- **Cards as items.** Booster packs as drops, opening a pack, a card collection per player.
+- **Opening packs.** Species cards, packs, the dealer and the Card Album exist, see
+  [Getting Cards](#getting-cards). Packs and starter decks cannot be opened yet.
 - **Deck building.** A window to build and save decks.
 - **Ownership check.** At the start of a match the server must check that the master owns the cards of the deck.
 - **Trade.** Cards in trades, by post and in the auction house.
@@ -379,9 +428,10 @@ protocol. The only randomness is the order of the decks.
 # Open Questions
 
 - **Name.** Bestiarium is a working title.
-- **Drop rate.** Is 0.01 % per kill right for the number of kills a player makes per hour? Should bosses drop packs
-  more often?
-- **Pack contents.** How many cards per pack, and how are rarities split?
+- **Drop rate.** Is 0.01 % per kill right for the number of kills a player makes per hour? Should bosses drop their
+  card more often?
+- **Pack contents.** How many cards per pack, how are rarities split, and which cards does the starter deck hold?
+- **Dealer stock and prices.** How many boosters per dealer and week, and what does each good cost?
 - **Matches in the world.** Where do players meet for a match: a tavern table, anywhere, or in the companion app too?
   Is there a game against NPCs for players without an opponent?
 - **Rewards.** Does winning give anything beyond rating? Real items as prizes would bring back the bot problem.
