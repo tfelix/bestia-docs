@@ -111,6 +111,21 @@ Each step can ship on its own, and each one also helps a single node.
 - Audiences follow chunk subscriptions (`EntityAudience`, `sendToObserversOf`).
 - Player bestias are saved when their owner leaves (`PlayerBestiaEntityPersister`).
 - Login tokens are single use, per process.
+- A node can take a client's connection and pass it on. The node the account plays on (the sim node) keeps all
+  state of the session; the other node (the gateway) only moves bytes both ways over the node link. So one
+  account has one place of truth, and a second login anywhere in the cluster ends the first.
+- A sim node that loses a gateway takes those players out of the world.
+- A gateway that loses its sim node holds its clients: the sockets stay open, the clients show a waiting screen
+  and their input is dropped. When a node simulates again, the gateway tells the clients to reconnect. The
+  restarted node keeps no session yet, so resuming without a reconnect is the next step. A hold ends after
+  `zone.cluster.hold-time` (3 minutes) with the connection.
+- For now one node simulates the whole world (`zone.cluster.simulates-world`). The cell table replaces this rule.
+- Zone nodes post a notice to Valkey: address, load, and who plays there. The login server returns the address
+  of the account's last node, else of the emptiest one. It is a hint: without it the client uses its own address.
+- The client reconnects by itself when the socket drops without a reason from the zone. It gets a new token
+  from its stored session and enters the world again as the same master.
+- The release bundle has `compose.cluster.yaml` (first host) and `compose.node.yaml` (each further host).
+  Database, Valkey and the node link listen on a private address only.
 
 ## Both paths
 
@@ -137,3 +152,8 @@ Each step can ship on its own, and each one also helps a single node.
 7. Check `zone.shard-id` at boot. Then lease node ids.
 8. Give each global sweep and each world-wide fact an owner. Move party, chat, trade and economy onto a bus.
 9. Build the gateway role, the direct node-to-node link and the directory. Then ghosts, then the handoff.
+   The link is built (`cluster/link`). Each node opens one TCP connection per peer and per stream (replication,
+   relay, calls) and accepts the same from every peer. Peers come from the `cluster_node` table. A node must
+   prove the shared `zone.cluster.link.secret`, and an older start of a node is refused once a newer one is
+   known. The link stores nothing: a message to a peer that is away is lost, and the sender decides what that
+   means. The link port is not encrypted, so only the other nodes may reach it. A single node keeps the link off.
