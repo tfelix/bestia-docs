@@ -137,3 +137,8 @@ Each step can ship on its own, and each one also helps a single node.
 7. Check `zone.shard-id` at boot. Then lease node ids.
 8. Give each global sweep and each world-wide fact an owner. Move party, chat, trade and economy onto a bus.
 9. Build the gateway role, the direct node-to-node link and the directory. Then ghosts, then the handoff.
+   The link is built (`cluster/link`). Each node opens one TCP connection per peer and per stream (replication,
+   relay, calls) and accepts the same from every peer. Peers come from the `cluster_node` table. A node must
+   prove the shared `zone.cluster.link.secret`, and an older start of a node is refused once a newer one is
+   known. The link stores nothing: a message to a peer that is away is lost, and the sender decides what that
+   means. The link port is not encrypted, so only the other nodes may reach it. A single node keeps the link off.
