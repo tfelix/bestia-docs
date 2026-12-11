@@ -93,7 +93,7 @@ is removed and its sessions end again. From that moment the old passkeys are ref
 
 ## The account security page
 
-The companion app's settings open the login page with intent `MANAGE`; the game has no button for it yet. After a
+The web client's settings open the login page with intent `MANAGE`; the game has no button for it yet. After a
 passkey ceremony the page shows the account's passkeys (with name, synced or not, last use), its
 recovery code state, a waiting recovery, and the last 50 entries of the account's security log. An owner may name a
 passkey, remove any passkey but the one it signed in with and the recovery's, add a passkey and make a new recovery
