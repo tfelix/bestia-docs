@@ -111,6 +111,18 @@ Each step can ship on its own, and each one also helps a single node.
 - Audiences follow chunk subscriptions (`EntityAudience`, `sendToObserversOf`).
 - Player bestias are saved when their owner leaves (`PlayerBestiaEntityPersister`).
 - Login tokens are single use, per process.
+- A node can take a client's connection and pass it on. The node the account plays on (the sim node) keeps all
+  state of the session; the other node (the gateway) only moves bytes both ways over the node link. So one
+  account has one place of truth, and a second login anywhere in the cluster ends the first.
+- A gateway that loses its sim node closes its clients. A sim node that loses a gateway takes those players out of
+  the world. Holding the socket open through a restart comes with the crash work.
+- For now one node simulates the whole world (`zone.cluster.simulates-world`). The cell table replaces this rule.
+- Zone nodes post a notice to Valkey: address, load, and who plays there. The login server returns the address
+  of the account's last node, else of the emptiest one. It is a hint: without it the client uses its own address.
+- The client reconnects by itself when the socket drops without a reason from the zone. It gets a new token
+  from its stored session and enters the world again as the same master.
+- The release bundle has `compose.cluster.yaml` (first host) and `compose.node.yaml` (each further host).
+  Database, Valkey and the node link listen on a private address only.
 
 ## Both paths
 
