@@ -13899,8 +13899,8 @@
 - id: first_hunt_booster
   name: First Hunt Booster
   game_id: 950
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.05
   item_level: 1
   material: Paper
@@ -13912,8 +13912,8 @@
 - id: first_hunt_fire_starter
   name: First Hunt Fire Starter Deck
   game_id: 951
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.2
   item_level: 1
   material: Paper
@@ -13990,8 +13990,8 @@
 - id: first_hunt_water_starter
   name: First Hunt Water Starter Deck
   game_id: 957
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.2
   item_level: 1
   material: Paper
@@ -14003,8 +14003,8 @@
 - id: first_hunt_earth_starter
   name: First Hunt Earth Starter Deck
   game_id: 958
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.2
   item_level: 1
   material: Paper
@@ -14016,8 +14016,8 @@
 - id: first_hunt_wind_starter
   name: First Hunt Wind Starter Deck
   game_id: 959
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.2
   item_level: 1
   material: Paper
@@ -14029,8 +14029,8 @@
 - id: first_hunt_holy_starter
   name: First Hunt Holy Starter Deck
   game_id: 960
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.2
   item_level: 1
   material: Paper
@@ -14042,8 +14042,8 @@
 - id: first_hunt_shadow_starter
   name: First Hunt Shadow Starter Deck
   game_id: 961
-  type: Etc
-  categories: [material]
+  type: Usable
+  categories: [consumable]
   weight: 0.2
   item_level: 1
   material: Paper

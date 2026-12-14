@@ -55,8 +55,10 @@ real week. The limit keeps the sink steady and makes it harder for bots to turn 
 values are 1,000 coins for a booster, 2,500 for a starter deck, 5,000 for an album, and 50 boosters per dealer and
 week. Nobody may harm the dealer.
 
-Packs and starter decks cannot be opened yet, because the rarity of the cards is not decided. Opening will be a
-double click on the pack. Once packs can be opened, each pack shows the chance of each rarity.
+A double click opens a pack, and its cards go into the bag. A pack whose cards do not fit stays sealed. A booster
+holds 15 cards: one Wellspring, ten Common, three Uncommon and one Rare. In one booster of eight, the Rare is Ultra
+Rare instead. The booster's item text shows the chance to find one given card. A starter deck holds a fixed list of
+60 cards, and opening it also saves the list as a deck.
 
 The rarest cards should come from the world, not from the dealer. If packs held every rare card, the price of a card
 at the auction house would fall to the price of a pack, and the drops would stop mattering.
@@ -403,9 +405,7 @@ protocol. The only randomness is the order of the decks.
 
 **Cards as property.** The match works with any deck list today.
 
-- **Opening packs.** Species cards, packs, the dealer and the Card Album exist, see
-  [Getting Cards](#getting-cards). Packs and starter decks cannot be opened yet.
-- **Deck building.** A window to build and save decks.
+- **Deck building.** The zone saves decks, and opening a starter deck saves one. A window to build them is missing.
 - **Ownership check.** At the start of a match the server must check that the master owns the cards of the deck.
 - **Trade.** Cards in trades, by post and in the auction house.
 - **The result.** A finished match changes nothing: no rating, no reward, no record.
