@@ -12217,11 +12217,11 @@
   weight: 3.5
   item_level: 1
   material: Wood
+  value: 3
   description: |
     A wall frame two metres wide with a door-wide gap left in it.
 
     Set it where a wall would go, and it stands as a wall you can walk through.
-  value: 3
 - id: roof_kit
   name: Roof Kit
   game_id: 822
@@ -12230,11 +12230,11 @@
   weight: 2.0
   item_level: 1
   material: Wood
+  value: 3
   description: |
     Shingles nailed to thin battens, two metres square.
 
     Lay it over the top of walls to keep the weather off whoever is below.
-  value: 3
 - id: valor_charm
   name: Valor Charm
   game_id: 823
@@ -12247,9 +12247,9 @@
   slot: Accessory
   stats: {ATK: 2, HIT: 2}
   durability: 200
+  value: 6
   description: |
     A bronze token stamped with crossed spears, hung on a red cord at a war god's feast.
-  value: 6
 - id: vigor_charm
   name: Vigor Charm
   game_id: 824
@@ -12262,9 +12262,9 @@
   slot: Accessory
   stats: {HP_REGEN: 5, STAMINA_REGEN: 5}
   durability: 200
+  value: 6
   description: |
     A knot of dried wheat and willow bark, blessed at a feast of the hearth and the harvest.
-  value: 6
 - id: insight_charm
   name: Insight Charm
   game_id: 825
@@ -12277,9 +12277,9 @@
   slot: Accessory
   stats: {MANA_REGEN: 5, CAST_TIME: 2}
   durability: 200
+  value: 6
   description: |
     A chip of clouded glass on a silver thread. Priests of the moon and of fate hand them out at their feasts.
-  value: 6
 - id: fortune_charm
   name: Fortune Charm
   game_id: 826
@@ -12292,9 +12292,9 @@
   slot: Accessory
   stats: {FLEE: 3, CRIT: 2}
   durability: 200
+  value: 6
   description: |
     A coin with a hole punched through it and a die cut into one face, sold at a market god's feast.
-  value: 6
 - id: ward_charm
   name: Ward Charm
   game_id: 827
@@ -12307,9 +12307,9 @@
   slot: Accessory
   stats: {MDEF: 3, RESIST_SHADOW: 3}
   durability: 200
+  value: 6
   description: |
     A smooth grey pebble with a ward scratched into it, given out at the feasts of the sun, the sea and the dead.
-  value: 6
 - id: feast_pie
   name: Feast Pie
   game_id: 828
@@ -12318,11 +12318,11 @@
   weight: 0.4
   item_level: 5
   material: Food
+  value: 4
   description: |
     A great round pie baked for a town's feast, cut in wedges and sold from the temple steps.
 
     Satisfied for 30 min: +1 to every attribute, +10% stamina regeneration.
-  value: 4
 - id: valor_laurel
   name: Valor Feast Laurel
   game_id: 829
@@ -12331,11 +12331,11 @@
   weight: 0.05
   item_level: 10
   material: Plant
+  value: 6
   description: |
     A laurel of oak leaves and red ribbon, given by a war god's temple to the most generous at its feast.
 
     Wear it when you choose: the feast blessing of Valor for a Bestia week.
-  value: 6
 - id: vigor_laurel
   name: Vigor Feast Laurel
   game_id: 830
@@ -12344,11 +12344,11 @@
   weight: 0.05
   item_level: 10
   material: Plant
+  value: 6
   description: |
     A laurel of wheat ears and green ribbon, given by a temple to the most generous at its god's feast.
 
     Wear it when you choose: the feast blessing of Vigor for a Bestia week.
-  value: 6
 - id: insight_laurel
   name: Insight Feast Laurel
   game_id: 831
@@ -12357,11 +12357,11 @@
   weight: 0.05
   item_level: 10
   material: Plant
+  value: 6
   description: |
     A laurel of silvered leaves and violet ribbon, given by a temple to the most generous at its god's feast.
 
     Wear it when you choose: the feast blessing of Insight for a Bestia week.
-  value: 6
 - id: fortune_laurel
   name: Fortune Feast Laurel
   game_id: 832
@@ -12370,11 +12370,11 @@
   weight: 0.05
   item_level: 10
   material: Plant
+  value: 6
   description: |
     A laurel of vine leaves and golden ribbon, given by a temple to the most generous at its god's feast.
 
     Wear it when you choose: the feast blessing of Fortune for a Bestia week.
-  value: 6
 - id: ward_laurel
   name: Ward Feast Laurel
   game_id: 833
@@ -12383,11 +12383,11 @@
   weight: 0.05
   item_level: 10
   material: Plant
+  value: 6
   description: |
     A laurel of bay leaves and white ribbon, given by a temple to the most generous at its god's feast.
 
     Wear it when you choose: the feast blessing of Ward for a Bestia week.
-  value: 6
 - id: heirloom_locket
   name: Heirloom Locket
   game_id: 834
@@ -12396,11 +12396,11 @@
   weight: 0.02
   item_level: 1
   material: Metal
+  value: 3
   description: |
     A tarnished locket on a broken chain. A family lost it with one of its own.
 
     Bring it back to them.
-  value: 3
 - id: heirloom_signet_ring
   name: Heirloom Signet Ring
   game_id: 835
@@ -12409,11 +12409,11 @@
   weight: 0.01
   item_level: 1
   material: Metal
+  value: 3
   description: |
     A heavy signet ring, its seal worn almost smooth. A family lost it with one of its own.
 
     Bring it back to them.
-  value: 3
 - id: heirloom_blade
   name: Heirloom Blade
   game_id: 836
@@ -12422,11 +12422,11 @@
   weight: 0.3
   item_level: 1
   material: Metal
+  value: 3
   description: |
     The rusted blade of a soldier's sword, broken off at the hilt. A family lost it with one of its own.
 
     Bring it back to them.
-  value: 3
 - id: heirloom_helm
   name: Heirloom Helm
   game_id: 837
@@ -12435,11 +12435,11 @@
   weight: 0.4
   item_level: 1
   material: Metal
+  value: 3
   description: |
     A dented helm with a family's mark scratched inside. A family lost it with one of its own.
 
     Bring it back to them.
-  value: 3
 - id: temple_letter
   name: Sealed Temple Letter
   game_id: 838
@@ -12448,11 +12448,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A letter sealed with a temple's wax. Its priest asks for help.
 
     Give it to the priest of any other temple.
-  value: 3
 - id: tomb_rubbing
   name: Tomb Rubbing
   game_id: 839
@@ -12474,11 +12474,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Blob.
 
     A wild Blob drops it, very rarely.
-  value: 3
 - id: doom_master_of_doom_card
   name: Doommaster of Doom Card
   game_id: 841
@@ -12487,11 +12487,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Doommaster of Doom.
 
     A wild Doommaster of Doom drops it, very rarely.
-  value: 3
 - id: fieldrat_card
   name: Fieldrat Card
   game_id: 842
@@ -12500,11 +12500,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Fieldrat.
 
     A wild Fieldrat drops it, very rarely.
-  value: 3
 - id: burrow_boar_card
   name: Burrow Boar Card
   game_id: 843
@@ -12513,11 +12513,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Burrow Boar.
 
     A wild Burrow Boar drops it, very rarely.
-  value: 3
 - id: moonhop_card
   name: Moonhop Card
   game_id: 844
@@ -12526,11 +12526,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Moonhop.
 
     A wild Moonhop drops it, very rarely.
-  value: 3
 - id: sproutling_card
   name: Sproutling Card
   game_id: 845
@@ -12539,11 +12539,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Sproutling.
 
     A wild Sproutling drops it, very rarely.
-  value: 3
 - id: leafcrawler_card
   name: Leafcrawler Card
   game_id: 846
@@ -12552,11 +12552,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Leafcrawler.
 
     A wild Leafcrawler drops it, very rarely.
-  value: 3
 - id: buzzlet_card
   name: Buzzlet Card
   game_id: 847
@@ -12565,11 +12565,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Buzzlet.
 
     A wild Buzzlet drops it, very rarely.
-  value: 3
 - id: pecklet_card
   name: Pecklet Card
   game_id: 848
@@ -12578,11 +12578,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Pecklet.
 
     A wild Pecklet drops it, very rarely.
-  value: 3
 - id: shellsnip_card
   name: Shellsnip Card
   game_id: 849
@@ -12591,11 +12591,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Shellsnip.
 
     A wild Shellsnip drops it, very rarely.
-  value: 3
 - id: puddlehop_card
   name: Puddlehop Card
   game_id: 850
@@ -12604,11 +12604,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Puddlehop.
 
     A wild Puddlehop drops it, very rarely.
-  value: 3
 - id: splashfin_card
   name: Splashfin Card
   game_id: 851
@@ -12617,11 +12617,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Splashfin.
 
     A wild Splashfin drops it, very rarely.
-  value: 3
 - id: snowpup_card
   name: Snowpup Card
   game_id: 852
@@ -12630,11 +12630,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Snowpup.
 
     A wild Snowpup drops it, very rarely.
-  value: 3
 - id: waddler_card
   name: Waddler Card
   game_id: 853
@@ -12643,11 +12643,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Waddler.
 
     A wild Waddler drops it, very rarely.
-  value: 3
 - id: stingtail_card
   name: Stingtail Card
   game_id: 854
@@ -12656,11 +12656,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Stingtail.
 
     A wild Stingtail drops it, very rarely.
-  value: 3
 - id: monkling_card
   name: Monkling Card
   game_id: 855
@@ -12669,11 +12669,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Monkling.
 
     A wild Monkling drops it, very rarely.
-  value: 3
 - id: bogsnail_card
   name: Bogsnail Card
   game_id: 856
@@ -12682,11 +12682,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Bogsnail.
 
     A wild Bogsnail drops it, very rarely.
-  value: 3
 - id: glimmerwing_card
   name: Glimmerwing Card
   game_id: 857
@@ -12695,11 +12695,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Glimmerwing.
 
     A wild Glimmerwing drops it, very rarely.
-  value: 3
 - id: puffcap_card
   name: Puffcap Card
   game_id: 858
@@ -12708,11 +12708,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Puffcap.
 
     A wild Puffcap drops it, very rarely.
-  value: 3
 - id: pebblit_card
   name: Pebblit Card
   game_id: 859
@@ -12721,11 +12721,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Pebblit.
 
     A wild Pebblit drops it, very rarely.
-  value: 3
 - id: lanternwisp_card
   name: Lanternwisp Card
   game_id: 860
@@ -12734,11 +12734,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Lanternwisp.
 
     A wild Lanternwisp drops it, very rarely.
-  value: 3
 - id: bristlehog_card
   name: Bristlehog Card
   game_id: 861
@@ -12747,11 +12747,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Bristlehog.
 
     A wild Bristlehog drops it, very rarely.
-  value: 3
 - id: smokit_card
   name: Smokit Card
   game_id: 862
@@ -12760,11 +12760,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Smokit.
 
     A wild Smokit drops it, very rarely.
-  value: 3
 - id: hookbeak_card
   name: Hookbeak Card
   game_id: 863
@@ -12773,11 +12773,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Hookbeak.
 
     A wild Hookbeak drops it, very rarely.
-  value: 3
 - id: tallhorn_card
   name: Tallhorn Card
   game_id: 864
@@ -12786,11 +12786,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Tallhorn.
 
     A wild Tallhorn drops it, very rarely.
-  value: 3
 - id: ashpelt_wolf_card
   name: Ashpelt Wolf Card
   game_id: 865
@@ -12799,11 +12799,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Ashpelt Wolf.
 
     A wild Ashpelt Wolf drops it, very rarely.
-  value: 3
 - id: conehurler_card
   name: Conehurler Card
   game_id: 866
@@ -12812,11 +12812,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Conehurler.
 
     A wild Conehurler drops it, very rarely.
-  value: 3
 - id: honeymaw_card
   name: Honeymaw Card
   game_id: 867
@@ -12825,11 +12825,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Honeymaw.
 
     A wild Honeymaw drops it, very rarely.
-  value: 3
 - id: crag_ram_card
   name: Crag Ram Card
   game_id: 868
@@ -12838,11 +12838,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Crag Ram.
 
     A wild Crag Ram drops it, very rarely.
-  value: 3
 - id: harpy_card
   name: Harpy Card
   game_id: 869
@@ -12851,11 +12851,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Harpy.
 
     A wild Harpy drops it, very rarely.
-  value: 3
 - id: woolhorn_yak_card
   name: Woolhorn Yak Card
   game_id: 870
@@ -12864,11 +12864,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Woolhorn Yak.
 
     A wild Woolhorn Yak drops it, very rarely.
-  value: 3
 - id: snowcap_card
   name: Snowcap Card
   game_id: 871
@@ -12877,11 +12877,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Snowcap.
 
     A wild Snowcap drops it, very rarely.
-  value: 3
 - id: tuskseal_card
   name: Tuskseal Card
   game_id: 872
@@ -12890,11 +12890,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Tuskseal.
 
     A wild Tuskseal drops it, very rarely.
-  value: 3
 - id: jellyveil_card
   name: Jellyveil Card
   game_id: 873
@@ -12903,11 +12903,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Jellyveil.
 
     A wild Jellyveil drops it, very rarely.
-  value: 3
 - id: war_wraith_card
   name: War Wraith Card
   game_id: 874
@@ -12916,11 +12916,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the War Wraith.
 
     A wild War Wraith drops it, very rarely.
-  value: 3
 - id: mudjaw_card
   name: Mudjaw Card
   game_id: 875
@@ -12929,11 +12929,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Mudjaw.
 
     A wild Mudjaw drops it, very rarely.
-  value: 3
 - id: bloatfrog_card
   name: Bloatfrog Card
   game_id: 876
@@ -12942,11 +12942,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Bloatfrog.
 
     A wild Bloatfrog drops it, very rarely.
-  value: 3
 - id: drowned_one_card
   name: Drowned One Card
   game_id: 877
@@ -12955,11 +12955,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Drowned One.
 
     A wild Drowned One drops it, very rarely.
-  value: 3
 - id: dune_scarab_card
   name: Dune Scarab Card
   game_id: 878
@@ -12968,11 +12968,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Dune Scarab.
 
     A wild Dune Scarab drops it, very rarely.
-  value: 3
 - id: mummy_card
   name: Mummy Card
   game_id: 879
@@ -12981,11 +12981,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Mummy.
 
     A wild Mummy drops it, very rarely.
-  value: 3
 - id: sidewinder_card
   name: Sidewinder Card
   game_id: 880
@@ -12994,11 +12994,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Sidewinder.
 
     A wild Sidewinder drops it, very rarely.
-  value: 3
 - id: cackler_card
   name: Cackler Card
   game_id: 881
@@ -13007,11 +13007,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Cackler.
 
     A wild Cackler drops it, very rarely.
-  value: 3
 - id: basker_card
   name: Basker Card
   game_id: 882
@@ -13020,11 +13020,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Basker.
 
     A wild Basker drops it, very rarely.
-  value: 3
 - id: boulderkin_card
   name: Boulderkin Card
   game_id: 883
@@ -13033,11 +13033,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Boulderkin.
 
     A wild Boulderkin drops it, very rarely.
-  value: 3
 - id: cinderpup_card
   name: Cinderpup Card
   game_id: 884
@@ -13046,11 +13046,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Cinderpup.
 
     A wild Cinderpup drops it, very rarely.
-  value: 3
 - id: magmaslug_card
   name: Magmaslug Card
   game_id: 885
@@ -13059,11 +13059,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Magmaslug.
 
     A wild Magmaslug drops it, very rarely.
-  value: 3
 - id: spoutle_card
   name: Spoutle Card
   game_id: 886
@@ -13072,11 +13072,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Spoutle.
 
     A wild Spoutle drops it, very rarely.
-  value: 3
 - id: sulphur_imp_card
   name: Sulphur Imp Card
   game_id: 887
@@ -13085,11 +13085,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Sulphur Imp.
 
     A wild Sulphur Imp drops it, very rarely.
-  value: 3
 - id: sunmane_card
   name: Sunmane Card
   game_id: 888
@@ -13098,11 +13098,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Sunmane.
 
     A wild Sunmane drops it, very rarely.
-  value: 3
 - id: scythid_card
   name: Scythid Card
   game_id: 889
@@ -13111,11 +13111,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Scythid.
 
     A wild Scythid drops it, very rarely.
-  value: 3
 - id: snapvine_card
   name: Snapvine Card
   game_id: 890
@@ -13124,11 +13124,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Snapvine.
 
     A wild Snapvine drops it, very rarely.
-  value: 3
 - id: mossback_stag_card
   name: Mossback Stag Card
   game_id: 891
@@ -13137,11 +13137,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Mossback Stag.
 
     A wild Mossback Stag drops it, very rarely.
-  value: 3
 - id: kobold_scrapper_card
   name: Kobold Scrapper Card
   game_id: 892
@@ -13150,11 +13150,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Kobold Scrapper.
 
     A wild Kobold Scrapper drops it, very rarely.
-  value: 3
 - id: stormstrider_card
   name: Stormstrider Card
   game_id: 893
@@ -13163,11 +13163,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Stormstrider.
 
     A wild Stormstrider drops it, very rarely.
-  value: 3
 - id: weeping_willow_card
   name: Weeping Willow Card
   game_id: 894
@@ -13176,11 +13176,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Weeping Willow.
 
     A wild Weeping Willow drops it, very rarely.
-  value: 3
 - id: needlewalker_card
   name: Needlewalker Card
   game_id: 895
@@ -13189,11 +13189,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Needlewalker.
 
     A wild Needlewalker drops it, very rarely.
-  value: 3
 - id: duskstalker_card
   name: Duskstalker Card
   game_id: 896
@@ -13202,11 +13202,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Duskstalker.
 
     A wild Duskstalker drops it, very rarely.
-  value: 3
 - id: vine_constrictor_card
   name: Vine Constrictor Card
   game_id: 897
@@ -13215,11 +13215,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Vine Constrictor.
 
     A wild Vine Constrictor drops it, very rarely.
-  value: 3
 - id: rimehulk_yeti_card
   name: Rimehulk Yeti Card
   game_id: 898
@@ -13228,11 +13228,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Rimehulk Yeti.
 
     A wild Rimehulk Yeti drops it, very rarely.
-  value: 3
 - id: geyser_drake_card
   name: Geyser Drake Card
   game_id: 899
@@ -13241,11 +13241,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Geyser Drake.
 
     A wild Geyser Drake drops it, very rarely.
-  value: 3
 - id: merrow_raider_card
   name: Merrow Raider Card
   game_id: 900
@@ -13254,11 +13254,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Merrow Raider.
 
     A wild Merrow Raider drops it, very rarely.
-  value: 3
 - id: dustwraith_card
   name: Dustwraith Card
   game_id: 901
@@ -13267,11 +13267,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Dustwraith.
 
     A wild Dustwraith drops it, very rarely.
-  value: 3
 - id: hill_ogre_card
   name: Hill Ogre Card
   game_id: 902
@@ -13280,11 +13280,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Hill Ogre.
 
     A wild Hill Ogre drops it, very rarely.
-  value: 3
 - id: kelpie_card
   name: Kelpie Card
   game_id: 903
@@ -13293,11 +13293,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Kelpie.
 
     A wild Kelpie drops it, very rarely.
-  value: 3
 - id: moonmare_card
   name: Moonmare Card
   game_id: 904
@@ -13306,11 +13306,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Moonmare.
 
     A wild Moonmare drops it, very rarely.
-  value: 3
 - id: stormback_ape_card
   name: Stormback Ape Card
   game_id: 905
@@ -13319,11 +13319,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Stormback Ape.
 
     A wild Stormback Ape drops it, very rarely.
-  value: 3
 - id: brineserpent_card
   name: Brineserpent Card
   game_id: 906
@@ -13332,11 +13332,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Brineserpent.
 
     A wild Brineserpent drops it, very rarely.
-  value: 3
 - id: banshee_card
   name: Banshee Card
   game_id: 907
@@ -13345,11 +13345,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Banshee.
 
     A wild Banshee drops it, very rarely.
-  value: 3
 - id: hydra_card
   name: Hydra Card
   game_id: 908
@@ -13358,11 +13358,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Hydra.
 
     A wild Hydra drops it, very rarely.
-  value: 3
 - id: frost_wyvern_card
   name: Frost Wyvern Card
   game_id: 909
@@ -13371,11 +13371,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Frost Wyvern.
 
     A wild Frost Wyvern drops it, very rarely.
-  value: 3
 - id: salamander_card
   name: Salamander Card
   game_id: 910
@@ -13384,11 +13384,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Salamander.
 
     A wild Salamander drops it, very rarely.
-  value: 3
 - id: dune_devourer_card
   name: Dune Devourer Card
   game_id: 911
@@ -13397,11 +13397,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Dune Devourer.
 
     A wild Dune Devourer drops it, very rarely.
-  value: 3
 - id: canyon_wyvern_card
   name: Canyon Wyvern Card
   game_id: 912
@@ -13410,11 +13410,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Canyon Wyvern.
 
     A wild Canyon Wyvern drops it, very rarely.
-  value: 3
 - id: rift_crawler_card
   name: Rift Crawler Card
   game_id: 913
@@ -13423,11 +13423,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Rift Crawler.
 
     A wild Rift Crawler drops it, very rarely.
-  value: 3
 - id: fallen_knight_card
   name: Fallen Knight Card
   game_id: 914
@@ -13436,11 +13436,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Fallen Knight.
 
     A wild Fallen Knight drops it, very rarely.
-  value: 3
 - id: fallen_seraph_card
   name: Fallen Seraph Card
   game_id: 915
@@ -13449,11 +13449,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Fallen Seraph.
 
     A wild Fallen Seraph drops it, very rarely.
-  value: 3
 - id: blob_queen_card
   name: Blob Queen Card
   game_id: 916
@@ -13462,11 +13462,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Blob Queen.
 
     A wild Blob Queen drops it, very rarely.
-  value: 3
 - id: golden_scarab_card
   name: Golden Scarab Card
   game_id: 917
@@ -13475,11 +13475,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Golden Scarab.
 
     A wild Golden Scarab drops it, very rarely.
-  value: 3
 - id: flamestripe_card
   name: Flamestripe Card
   game_id: 918
@@ -13488,11 +13488,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Flamestripe.
 
     A wild Flamestripe drops it, very rarely.
-  value: 3
 - id: hive_queen_card
   name: Hive Queen Card
   game_id: 919
@@ -13501,11 +13501,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Hive Queen.
 
     A wild Hive Queen drops it, very rarely.
-  value: 3
 - id: orc_overlord_card
   name: Orc Overlord Card
   game_id: 920
@@ -13514,11 +13514,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Orc Overlord.
 
     A wild Orc Overlord drops it, very rarely.
-  value: 3
 - id: lakesong_undine_card
   name: Lakesong Undine Card
   game_id: 921
@@ -13527,11 +13527,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Lakesong Undine.
 
     A wild Lakesong Undine drops it, very rarely.
-  value: 3
 - id: drowned_captain_card
   name: Drowned Captain Card
   game_id: 922
@@ -13540,11 +13540,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Drowned Captain.
 
     A wild Drowned Captain drops it, very rarely.
-  value: 3
 - id: ninefold_vixen_card
   name: Ninefold Vixen Card
   game_id: 923
@@ -13553,11 +13553,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Ninefold Vixen.
 
     A wild Ninefold Vixen drops it, very rarely.
-  value: 3
 - id: ancient_rootfather_card
   name: Ancient Rootfather Card
   game_id: 924
@@ -13566,11 +13566,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Ancient Rootfather.
 
     A wild Ancient Rootfather drops it, very rarely.
-  value: 3
 - id: lantern_mother_card
   name: Lantern Mother Card
   game_id: 925
@@ -13579,11 +13579,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Lantern Mother.
 
     A wild Lantern Mother drops it, very rarely.
-  value: 3
 - id: sand_pharaoh_card
   name: Sand Pharaoh Card
   game_id: 926
@@ -13592,11 +13592,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Sand Pharaoh.
 
     A wild Sand Pharaoh drops it, very rarely.
-  value: 3
 - id: rafflesia_queen_card
   name: Rafflesia Queen Card
   game_id: 927
@@ -13605,11 +13605,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Rafflesia Queen.
 
     A wild Rafflesia Queen drops it, very rarely.
-  value: 3
 - id: fumarole_dragon_card
   name: Fumarole Dragon Card
   game_id: 928
@@ -13618,11 +13618,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Fumarole Dragon.
 
     A wild Fumarole Dragon drops it, very rarely.
-  value: 3
 - id: antlered_ancient_card
   name: Antlered Ancient Card
   game_id: 929
@@ -13631,11 +13631,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Antlered Ancient.
 
     A wild Antlered Ancient drops it, very rarely.
-  value: 3
 - id: garm_card
   name: Garm Card
   game_id: 930
@@ -13644,11 +13644,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Garm.
 
     A wild Garm drops it, very rarely.
-  value: 3
 - id: stormcaller_roc_card
   name: Stormcaller Roc Card
   game_id: 931
@@ -13657,11 +13657,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Stormcaller Roc.
 
     A wild Stormcaller Roc drops it, very rarely.
-  value: 3
 - id: rimetusk_ancient_card
   name: Rimetusk Ancient Card
   game_id: 932
@@ -13670,11 +13670,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Rimetusk Ancient.
 
     A wild Rimetusk Ancient drops it, very rarely.
-  value: 3
 - id: baphor_card
   name: Baphor
   game_id: 933
@@ -13683,11 +13683,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Baphor, the Horned Abbot.
 
     A wild Baphor, the Horned Abbot drops it, very rarely.
-  value: 3
 - id: magma_titan_card
   name: Magma Titan Card
   game_id: 934
@@ -13696,11 +13696,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Magma Titan.
 
     A wild Magma Titan drops it, very rarely.
-  value: 3
 - id: jade_sky_serpent_card
   name: Jade Sky Serpent Card
   game_id: 935
@@ -13709,11 +13709,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Jade Sky Serpent.
 
     A wild Jade Sky Serpent drops it, very rarely.
-  value: 3
 - id: hollow_king_card
   name: The Hollow King Card
   game_id: 936
@@ -13722,11 +13722,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the The Hollow King.
 
     A wild The Hollow King drops it, very rarely.
-  value: 3
 - id: ember_phoenix_card
   name: Ember Phoenix Card
   game_id: 937
@@ -13735,11 +13735,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Ember Phoenix.
 
     A wild Ember Phoenix drops it, very rarely.
-  value: 3
 - id: ossuary_wyrm_card
   name: Ossuary Wyrm Card
   game_id: 938
@@ -13748,11 +13748,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Ossuary Wyrm.
 
     A wild Ossuary Wyrm drops it, very rarely.
-  value: 3
 - id: leviathan_card
   name: Leviathan Card
   game_id: 939
@@ -13761,11 +13761,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Leviathan.
 
     A wild Leviathan drops it, very rarely.
-  value: 3
 - id: behemoth_card
   name: Behemoth Card
   game_id: 940
@@ -13774,11 +13774,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Behemoth.
 
     A wild Behemoth drops it, very rarely.
-  value: 3
 - id: ember_sovereign_card
   name: Ember Sovereign Card
   game_id: 941
@@ -13787,11 +13787,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Ember Sovereign.
 
     A wild Ember Sovereign drops it, very rarely.
-  value: 3
 - id: mire_mother_card
   name: Mire Mother Card
   game_id: 942
@@ -13800,11 +13800,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Mire Mother.
 
     A wild Mire Mother drops it, very rarely.
-  value: 3
 - id: grinlantern_card
   name: Grinlantern Card
   game_id: 943
@@ -13813,11 +13813,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Grinlantern.
 
     A wild Grinlantern drops it, very rarely.
-  value: 3
 - id: giftbox_mimic_card
   name: Giftbox Mimic Card
   game_id: 944
@@ -13826,11 +13826,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Giftbox Mimic.
 
     A wild Giftbox Mimic drops it, very rarely.
-  value: 3
 - id: bloomhare_card
   name: Bloomhare Card
   game_id: 945
@@ -13839,11 +13839,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Bloomhare.
 
     A wild Bloomhare drops it, very rarely.
-  value: 3
 - id: not_a_blob_card
   name: Not-a-Blob Card
   game_id: 946
@@ -13852,11 +13852,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Not-a-Blob.
 
     A wild Not-a-Blob drops it, very rarely.
-  value: 3
 - id: restless_levy_card
   name: Restless Levy Card
   game_id: 947
@@ -13865,11 +13865,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Restless Levy.
 
     A wild Restless Levy drops it, very rarely.
-  value: 3
 - id: grave_wisp_card
   name: Grave Wisp Card
   game_id: 948
@@ -13878,11 +13878,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Grave Wisp.
 
     A wild Grave Wisp drops it, very rarely.
-  value: 3
 - id: oathbound_revenant_card
   name: Oathbound Revenant Card
   game_id: 949
@@ -13891,11 +13891,11 @@
   weight: 0.01
   item_level: 1
   material: Paper
+  value: 3
   description: |
     A Bestiarium card that shows the Oathbound Revenant.
 
     A wild Oathbound Revenant drops it, very rarely.
-  value: 3
 - id: first_hunt_booster
   name: First Hunt Booster
   game_id: 950
@@ -13904,24 +13904,24 @@
   weight: 0.05
   item_level: 1
   material: Paper
+  value: 1000
   description: |
     A sealed booster pack of the "First Hunt" Bestiarium set, with random cards.
 
     It cannot be opened yet.
-  value: 3
-- id: first_hunt_starter_deck
-  name: First Hunt Starter Deck
+- id: first_hunt_fire_starter
+  name: First Hunt Fire Starter Deck
   game_id: 951
   type: Etc
   categories: [material]
   weight: 0.2
   item_level: 1
   material: Paper
+  value: 2500
   description: |
-    A sealed starter deck of the "First Hunt" Bestiarium set. It holds a fixed deck, ready to play.
+    A sealed Fire starter deck of the "First Hunt" Bestiarium set, ready to play: 24 Ember Vent and two copies each of 18 Fire cards.
 
     It cannot be opened yet.
-  value: 3
 - id: card_album
   name: Card Album
   game_id: 952
@@ -13930,11 +13930,11 @@
   weight: 2.0
   item_level: 1
   material: Leather
+  value: 113
   description: |
     A leather album with sleeves for a thousand Bestiarium cards.
 
     Double-click it to sort your cards in and out.
-  value: 113
 - id: multipurpose_egg
   name: Multipurpose Egg
   game_id: 953
@@ -13987,3 +13987,3539 @@
     A deep tart of eggs and yak butter in a grain crust. One slice keeps a hunter going until dusk.
 
     Satisfied for 20 min: +20% stamina regeneration, +4 VIT, +5% healing received.
+- id: first_hunt_water_starter
+  name: First Hunt Water Starter Deck
+  game_id: 957
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 1
+  material: Paper
+  value: 2500
+  description: |
+    A sealed Water starter deck of the "First Hunt" Bestiarium set, ready to play: 24 Tide Pool and two copies each of 18 Water cards.
+
+    It cannot be opened yet.
+- id: first_hunt_earth_starter
+  name: First Hunt Earth Starter Deck
+  game_id: 958
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 1
+  material: Paper
+  value: 2500
+  description: |
+    A sealed Earth starter deck of the "First Hunt" Bestiarium set, ready to play: 24 Old Grove and two copies each of 18 Earth cards.
+
+    It cannot be opened yet.
+- id: first_hunt_wind_starter
+  name: First Hunt Wind Starter Deck
+  game_id: 959
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 1
+  material: Paper
+  value: 2500
+  description: |
+    A sealed Wind starter deck of the "First Hunt" Bestiarium set, ready to play: 24 Gale Ridge and two copies each of 18 Wind cards.
+
+    It cannot be opened yet.
+- id: first_hunt_holy_starter
+  name: First Hunt Holy Starter Deck
+  game_id: 960
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 1
+  material: Paper
+  value: 2500
+  description: |
+    A sealed Holy starter deck of the "First Hunt" Bestiarium set, ready to play: 24 Sun Shrine and two copies each of 18 Holy cards.
+
+    It cannot be opened yet.
+- id: first_hunt_shadow_starter
+  name: First Hunt Shadow Starter Deck
+  game_id: 961
+  type: Etc
+  categories: [material]
+  weight: 0.2
+  item_level: 1
+  material: Paper
+  value: 2500
+  description: |
+    A sealed Shadow starter deck of the "First Hunt" Bestiarium set, ready to play: 24 Dusk Hollow and two copies each of 18 Shadow cards.
+
+    It cannot be opened yet.
+- id: ember_vent_card
+  name: Ember Vent Card
+  game_id: 962
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ember Vent.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: tide_pool_card
+  name: Tide Pool Card
+  game_id: 963
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tide Pool.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: old_grove_card
+  name: Old Grove Card
+  game_id: 964
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Old Grove.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: gale_ridge_card
+  name: Gale Ridge Card
+  game_id: 965
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Gale Ridge.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: sun_shrine_card
+  name: Sun Shrine Card
+  game_id: 966
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sun Shrine.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: dusk_hollow_card
+  name: Dusk Hollow Card
+  game_id: 967
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dusk Hollow.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: cinder_bolt_card
+  name: Cinder Bolt Card
+  game_id: 968
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cinder Bolt.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: eruption_card
+  name: Eruption Card
+  game_id: 969
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Eruption.
+
+    It comes from First Hunt boosters.
+- id: still_water_card
+  name: Still Water Card
+  game_id: 970
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Still Water.
+
+    It comes from First Hunt boosters.
+- id: tide_reading_card
+  name: Tide Reading Card
+  game_id: 971
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tide Reading.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: frost_grip_card
+  name: Frost Grip Card
+  game_id: 972
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Frost Grip.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: rootsurge_card
+  name: Rootsurge Card
+  game_id: 973
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Rootsurge.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: storm_heron_card
+  name: Storm Heron Card
+  game_id: 974
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Storm Heron.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: sudden_gust_card
+  name: Sudden Gust Card
+  game_id: 975
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sudden Gust.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: tailwind_card
+  name: Tailwind Card
+  game_id: 976
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tailwind.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: silver_hart_card
+  name: Silver Hart Card
+  game_id: 977
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Silver Hart.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: morning_prayer_card
+  name: Morning Prayer Card
+  game_id: 978
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Morning Prayer.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: shielding_light_card
+  name: Shielding Light Card
+  game_id: 979
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Shielding Light.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: sunlance_card
+  name: Sunlance Card
+  game_id: 980
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sunlance.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: snuff_out_card
+  name: Snuff Out Card
+  game_id: 981
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Snuff Out.
+
+    It comes from First Hunt boosters.
+- id: blood_tithe_card
+  name: Blood Tithe Card
+  game_id: 982
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Blood Tithe.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: wither_card
+  name: Wither Card
+  game_id: 983
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wither.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: dark_bargain_card
+  name: Dark Bargain Card
+  game_id: 984
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dark Bargain.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: turning_season_card
+  name: Turning Season Card
+  game_id: 985
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Turning Season.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: hunters_horn_card
+  name: Hunter's Horn Card
+  game_id: 986
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Hunter's Horn.
+
+    It comes from First Hunt boosters.
+- id: whetstone_card
+  name: Whetstone Card
+  game_id: 987
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Whetstone.
+
+    It comes from First Hunt boosters.
+- id: ember_idol_card
+  name: Ember Idol Card
+  game_id: 988
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ember Idol.
+
+    It comes from First Hunt boosters.
+- id: shatter_card
+  name: Shatter Card
+  game_id: 989
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Shatter.
+
+    It comes from First Hunt boosters.
+- id: tidewatch_card
+  name: Tidewatch Card
+  game_id: 990
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tidewatch.
+
+    It comes from First Hunt boosters.
+- id: deep_roots_card
+  name: Deep Roots Card
+  game_id: 991
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Deep Roots.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: kindled_fury_card
+  name: Kindled Fury Card
+  game_id: 992
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Kindled Fury.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: high_winds_card
+  name: High Winds Card
+  game_id: 993
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: High Winds.
+
+    It comes from First Hunt boosters.
+- id: sacred_ground_card
+  name: Sacred Ground Card
+  game_id: 994
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sacred Ground.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: creeping_dread_card
+  name: Creeping Dread Card
+  game_id: 995
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Creeping Dread.
+
+    It comes from First Hunt boosters.
+- id: emberspitter_card
+  name: Emberspitter Card
+  game_id: 996
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Emberspitter.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: springkeeper_card
+  name: Springkeeper Card
+  game_id: 997
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Springkeeper.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: shrine_tender_card
+  name: Shrine Tender Card
+  game_id: 998
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Shrine Tender.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: ashling_card
+  name: Ashling Card
+  game_id: 999
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ashling.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: coalback_beetle_card
+  name: Coalback Beetle Card
+  game_id: 1000
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Coalback Beetle.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: blaze_hound_card
+  name: Blaze Hound Card
+  game_id: 1001
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Blaze Hound.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: lava_hopper_card
+  name: Lava Hopper Card
+  game_id: 1002
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Lava Hopper.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: scorch_lizard_card
+  name: Scorch Lizard Card
+  game_id: 1003
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Scorch Lizard.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: emberwing_bat_card
+  name: Emberwing Bat Card
+  game_id: 1004
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Emberwing Bat.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: furnace_golem_card
+  name: Furnace Golem Card
+  game_id: 1005
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Furnace Golem.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: kiln_guardian_card
+  name: Kiln Guardian Card
+  game_id: 1006
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Kiln Guardian.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: flarecat_card
+  name: Flarecat Card
+  game_id: 1007
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Flarecat.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: pyre_jackal_card
+  name: Pyre Jackal Card
+  game_id: 1008
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Pyre Jackal.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: cinder_wolf_card
+  name: Cinder Wolf Card
+  game_id: 1009
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cinder Wolf.
+
+    It comes from First Hunt boosters.
+- id: slag_brute_card
+  name: Slag Brute Card
+  game_id: 1010
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Slag Brute.
+
+    It comes from First Hunt boosters.
+- id: molten_ram_card
+  name: Molten Ram Card
+  game_id: 1011
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Molten Ram.
+
+    It comes from First Hunt boosters.
+- id: smoke_djinn_card
+  name: Smoke Djinn Card
+  game_id: 1012
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Smoke Djinn.
+
+    It comes from First Hunt boosters.
+- id: volcano_drake_card
+  name: Volcano Drake Card
+  game_id: 1013
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Volcano Drake.
+
+    It comes from First Hunt boosters.
+- id: inferno_wurm_card
+  name: Inferno Wurm Card
+  game_id: 1014
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Inferno Wurm.
+
+    It comes from First Hunt boosters.
+- id: wildfire_spirit_card
+  name: Wildfire Spirit Card
+  game_id: 1015
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wildfire Spirit.
+
+    It comes from First Hunt boosters.
+- id: bonfire_dancer_card
+  name: Bonfire Dancer Card
+  game_id: 1016
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bonfire Dancer.
+
+    It comes from First Hunt boosters.
+- id: powder_imp_card
+  name: Powder Imp Card
+  game_id: 1017
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Powder Imp.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: fuse_beetle_card
+  name: Fuse Beetle Card
+  game_id: 1018
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Fuse Beetle.
+
+    It comes from First Hunt boosters.
+- id: flamecaller_card
+  name: Flamecaller Card
+  game_id: 1019
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Flamecaller.
+
+    It comes from First Hunt boosters.
+- id: hearth_sprite_card
+  name: Hearth Sprite Card
+  game_id: 1020
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Hearth Sprite.
+
+    It comes from First Hunt boosters.
+- id: phoenix_chick_card
+  name: Phoenix Chick Card
+  game_id: 1021
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Phoenix Chick.
+
+    It comes from First Hunt boosters.
+- id: obsidian_colossus_card
+  name: Obsidian Colossus Card
+  game_id: 1022
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Obsidian Colossus.
+
+    It comes from First Hunt boosters.
+- id: stray_spark_card
+  name: Stray Spark Card
+  game_id: 1023
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stray Spark.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: flame_lash_card
+  name: Flame Lash Card
+  game_id: 1024
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Flame Lash.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: rain_of_cinders_card
+  name: Rain of Cinders Card
+  game_id: 1025
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Rain of Cinders.
+
+    It comes from First Hunt boosters.
+- id: meteor_shower_card
+  name: Meteor Shower Card
+  game_id: 1026
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Meteor Shower.
+
+    It comes from First Hunt boosters.
+- id: battle_fury_card
+  name: Battle Fury Card
+  game_id: 1027
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Battle Fury.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: melt_down_card
+  name: Melt Down Card
+  game_id: 1028
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Melt Down.
+
+    It comes from First Hunt boosters.
+- id: stoke_card
+  name: Stoke Card
+  game_id: 1029
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stoke.
+
+    It comes from First Hunt boosters and the Fire starter deck.
+- id: searing_brand_card
+  name: Searing Brand Card
+  game_id: 1030
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Searing Brand.
+
+    It comes from First Hunt boosters.
+- id: stampede_fire_card
+  name: Stampede Fire Card
+  game_id: 1031
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stampede Fire.
+
+    It comes from First Hunt boosters.
+- id: burning_ground_card
+  name: Burning Ground Card
+  game_id: 1032
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Burning Ground.
+
+    It comes from First Hunt boosters.
+- id: minnow_swarm_card
+  name: Minnow Swarm Card
+  game_id: 1033
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Minnow Swarm.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: mud_skipper_card
+  name: Mud Skipper Card
+  game_id: 1034
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mud Skipper.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: tide_crab_card
+  name: Tide Crab Card
+  game_id: 1035
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tide Crab.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: mist_sprite_card
+  name: Mist Sprite Card
+  game_id: 1036
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mist Sprite.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: pearl_diver_card
+  name: Pearl Diver Card
+  game_id: 1037
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Pearl Diver.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: river_otter_card
+  name: River Otter Card
+  game_id: 1038
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: River Otter.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: reef_eel_card
+  name: Reef Eel Card
+  game_id: 1039
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Reef Eel.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: coral_sentinel_card
+  name: Coral Sentinel Card
+  game_id: 1040
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Coral Sentinel.
+
+    It comes from First Hunt boosters.
+- id: glacier_tortoise_card
+  name: Glacier Tortoise Card
+  game_id: 1041
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Glacier Tortoise.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: fog_stalker_card
+  name: Fog Stalker Card
+  game_id: 1042
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Fog Stalker.
+
+    It comes from First Hunt boosters.
+- id: kelp_lurker_card
+  name: Kelp Lurker Card
+  game_id: 1043
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Kelp Lurker.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: drowned_sailor_card
+  name: Drowned Sailor Card
+  game_id: 1044
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Drowned Sailor.
+
+    It comes from First Hunt boosters.
+- id: archive_octopus_card
+  name: Archive Octopus Card
+  game_id: 1045
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Archive Octopus.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: whirlpool_spirit_card
+  name: Whirlpool Spirit Card
+  game_id: 1046
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Whirlpool Spirit.
+
+    It comes from First Hunt boosters.
+- id: tidecaller_card
+  name: Tidecaller Card
+  game_id: 1047
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tidecaller.
+
+    It comes from First Hunt boosters.
+- id: spring_nymph_card
+  name: Spring Nymph Card
+  game_id: 1048
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Spring Nymph.
+
+    It comes from First Hunt boosters.
+- id: thawing_giant_card
+  name: Thawing Giant Card
+  game_id: 1049
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Thawing Giant.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: abyssal_kraken_card
+  name: Abyssal Kraken Card
+  game_id: 1050
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Abyssal Kraken.
+
+    It comes from First Hunt boosters.
+- id: storm_whale_card
+  name: Storm Whale Card
+  game_id: 1051
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Storm Whale.
+
+    It comes from First Hunt boosters.
+- id: mirror_carp_card
+  name: Mirror Carp Card
+  game_id: 1052
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mirror Carp.
+
+    It comes from First Hunt boosters.
+- id: silt_elemental_card
+  name: Silt Elemental Card
+  game_id: 1053
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Silt Elemental.
+
+    It comes from First Hunt boosters.
+- id: counterwave_card
+  name: Counterwave Card
+  game_id: 1054
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Counterwave.
+
+    It comes from First Hunt boosters.
+- id: deep_insight_card
+  name: Deep Insight Card
+  game_id: 1055
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Deep Insight.
+
+    It comes from First Hunt boosters.
+- id: omen_of_tides_card
+  name: Omen of Tides Card
+  game_id: 1056
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Omen of Tides.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: ponder_the_deep_card
+  name: Ponder the Deep Card
+  game_id: 1057
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ponder the Deep.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: wearing_tide_card
+  name: Wearing Tide Card
+  game_id: 1058
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wearing Tide.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: undertow_card
+  name: Undertow Card
+  game_id: 1059
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Undertow.
+
+    It comes from First Hunt boosters.
+- id: pulled_under_card
+  name: Pulled Under Card
+  game_id: 1060
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Pulled Under.
+
+    It comes from First Hunt boosters.
+- id: numbing_cold_card
+  name: Numbing Cold Card
+  game_id: 1061
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Numbing Cold.
+
+    It comes from First Hunt boosters and the Water starter deck.
+- id: rising_tide_card
+  name: Rising Tide Card
+  game_id: 1062
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Rising Tide.
+
+    It comes from First Hunt boosters.
+- id: mind_fog_card
+  name: Mind Fog Card
+  game_id: 1063
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mind Fog.
+
+    It comes from First Hunt boosters.
+- id: winters_hold_card
+  name: Winter's Hold Card
+  game_id: 1064
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Winter's Hold.
+
+    It comes from First Hunt boosters.
+- id: acorn_scout_card
+  name: Acorn Scout Card
+  game_id: 1065
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Acorn Scout.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: thornling_card
+  name: Thornling Card
+  game_id: 1066
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Thornling.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: moss_toad_card
+  name: Moss Toad Card
+  game_id: 1067
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Moss Toad.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: root_weaver_card
+  name: Root Weaver Card
+  game_id: 1068
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Root Weaver.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: web_spinner_card
+  name: Web Spinner Card
+  game_id: 1069
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Web Spinner.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: bramble_boar_card
+  name: Bramble Boar Card
+  game_id: 1070
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bramble Boar.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: timber_wolf_card
+  name: Timber Wolf Card
+  game_id: 1071
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Timber Wolf.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: alpha_wolf_card
+  name: Alpha Wolf Card
+  game_id: 1072
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Alpha Wolf.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: stonehide_rhino_card
+  name: Stonehide Rhino Card
+  game_id: 1073
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stonehide Rhino.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: elder_treant_card
+  name: Elder Treant Card
+  game_id: 1074
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Elder Treant.
+
+    It comes from First Hunt boosters.
+- id: grove_troll_card
+  name: Grove Troll Card
+  game_id: 1075
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Grove Troll.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: cave_bear_card
+  name: Cave Bear Card
+  game_id: 1076
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cave Bear.
+
+    It comes from First Hunt boosters.
+- id: burrowing_mole_card
+  name: Burrowing Mole Card
+  game_id: 1077
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Burrowing Mole.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: canopy_prowler_card
+  name: Canopy Prowler Card
+  game_id: 1078
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Canopy Prowler.
+
+    It comes from First Hunt boosters.
+- id: ironbark_guardian_card
+  name: Ironbark Guardian Card
+  game_id: 1079
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ironbark Guardian.
+
+    It comes from First Hunt boosters.
+- id: lichen_elk_card
+  name: Lichen Elk Card
+  game_id: 1080
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Lichen Elk.
+
+    It comes from First Hunt boosters.
+- id: seedbearer_card
+  name: Seedbearer Card
+  game_id: 1081
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Seedbearer.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: quake_mammoth_card
+  name: Quake Mammoth Card
+  game_id: 1082
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Quake Mammoth.
+
+    It comes from First Hunt boosters.
+- id: world_serpent_card
+  name: World Serpent Card
+  game_id: 1083
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: World Serpent.
+
+    It comes from First Hunt boosters.
+- id: sporeback_card
+  name: Sporeback Card
+  game_id: 1084
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sporeback.
+
+    It comes from First Hunt boosters.
+- id: hungering_hydra_card
+  name: Hungering Hydra Card
+  game_id: 1085
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Hungering Hydra.
+
+    It comes from First Hunt boosters.
+- id: granite_golem_card
+  name: Granite Golem Card
+  game_id: 1086
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Granite Golem.
+
+    It comes from First Hunt boosters.
+- id: herd_leader_card
+  name: Herd Leader Card
+  game_id: 1087
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Herd Leader.
+
+    It comes from First Hunt boosters.
+- id: sapling_shepherd_card
+  name: Sapling Shepherd Card
+  game_id: 1088
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sapling Shepherd.
+
+    It comes from First Hunt boosters.
+- id: second_skin_card
+  name: Second Skin Card
+  game_id: 1089
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Second Skin.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: overgrowth_surge_card
+  name: Overgrowth Surge Card
+  game_id: 1090
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Overgrowth Surge.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: wild_harvest_card
+  name: Wild Harvest Card
+  game_id: 1091
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wild Harvest.
+
+    It comes from First Hunt boosters.
+- id: avalanche_card
+  name: Avalanche Card
+  game_id: 1092
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Avalanche.
+
+    It comes from First Hunt boosters.
+- id: snare_roots_card
+  name: Snare Roots Card
+  game_id: 1093
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Snare Roots.
+
+    It comes from First Hunt boosters and the Earth starter deck.
+- id: mauling_card
+  name: Mauling Card
+  game_id: 1094
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mauling.
+
+    It comes from First Hunt boosters.
+- id: thick_hides_card
+  name: Thick Hides Card
+  game_id: 1095
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Thick Hides.
+
+    It comes from First Hunt boosters.
+- id: tangled_canopy_card
+  name: Tangled Canopy Card
+  game_id: 1096
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tangled Canopy.
+
+    It comes from First Hunt boosters.
+- id: pack_instinct_card
+  name: Pack Instinct Card
+  game_id: 1097
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Pack Instinct.
+
+    It comes from First Hunt boosters.
+- id: fertile_soil_card
+  name: Fertile Soil Card
+  game_id: 1098
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Fertile Soil.
+
+    It comes from First Hunt boosters.
+- id: dust_mote_card
+  name: Dust Mote Card
+  game_id: 1099
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dust Mote.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: kite_lizard_card
+  name: Kite Lizard Card
+  game_id: 1100
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Kite Lizard.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: sparrow_flock_card
+  name: Sparrow Flock Card
+  game_id: 1101
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sparrow Flock.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: cliff_goat_card
+  name: Cliff Goat Card
+  game_id: 1102
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cliff Goat.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: gale_fox_card
+  name: Gale Fox Card
+  game_id: 1103
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Gale Fox.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: cloud_ray_card
+  name: Cloud Ray Card
+  game_id: 1104
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cloud Ray.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: zephyr_hawk_card
+  name: Zephyr Hawk Card
+  game_id: 1105
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Zephyr Hawk.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: thunder_ram_card
+  name: Thunder Ram Card
+  game_id: 1106
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Thunder Ram.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: sky_whale_card
+  name: Sky Whale Card
+  game_id: 1107
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sky Whale.
+
+    It comes from First Hunt boosters.
+- id: tempest_dragon_card
+  name: Tempest Dragon Card
+  game_id: 1108
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tempest Dragon.
+
+    It comes from First Hunt boosters.
+- id: wind_dancer_card
+  name: Wind Dancer Card
+  game_id: 1109
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wind Dancer.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: squall_owl_card
+  name: Squall Owl Card
+  game_id: 1110
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Squall Owl.
+
+    It comes from First Hunt boosters.
+- id: echo_bat_card
+  name: Echo Bat Card
+  game_id: 1111
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Echo Bat.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: weather_seer_card
+  name: Weather Seer Card
+  game_id: 1112
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Weather Seer.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: stormcrow_card
+  name: Stormcrow Card
+  game_id: 1113
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stormcrow.
+
+    It comes from First Hunt boosters.
+- id: spark_mantis_card
+  name: Spark Mantis Card
+  game_id: 1114
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Spark Mantis.
+
+    It comes from First Hunt boosters.
+- id: peak_griffin_card
+  name: Peak Griffin Card
+  game_id: 1115
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Peak Griffin.
+
+    It comes from First Hunt boosters.
+- id: nimbus_guardian_card
+  name: Nimbus Guardian Card
+  game_id: 1116
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Nimbus Guardian.
+
+    It comes from First Hunt boosters.
+- id: windrider_nomad_card
+  name: Windrider Nomad Card
+  game_id: 1117
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Windrider Nomad.
+
+    It comes from First Hunt boosters.
+- id: jetstream_swift_card
+  name: Jetstream Swift Card
+  game_id: 1118
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Jetstream Swift.
+
+    It comes from First Hunt boosters.
+- id: dune_runner_card
+  name: Dune Runner Card
+  game_id: 1119
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dune Runner.
+
+    It comes from First Hunt boosters.
+- id: hurricane_elemental_card
+  name: Hurricane Elemental Card
+  game_id: 1120
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Hurricane Elemental.
+
+    It comes from First Hunt boosters.
+- id: aether_moth_card
+  name: Aether Moth Card
+  game_id: 1121
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Aether Moth.
+
+    It comes from First Hunt boosters.
+- id: thunderbird_card
+  name: Thunderbird Card
+  game_id: 1122
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Thunderbird.
+
+    It comes from First Hunt boosters.
+- id: mistral_stag_card
+  name: Mistral Stag Card
+  game_id: 1123
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mistral Stag.
+
+    It comes from First Hunt boosters.
+- id: sandstorm_djinn_card
+  name: Sandstorm Djinn Card
+  game_id: 1124
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sandstorm Djinn.
+
+    It comes from First Hunt boosters.
+- id: thunderclap_card
+  name: Thunderclap Card
+  game_id: 1125
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Thunderclap.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: scattering_gale_card
+  name: Scattering Gale Card
+  game_id: 1126
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Scattering Gale.
+
+    It comes from First Hunt boosters.
+- id: read_the_winds_card
+  name: Read the Winds Card
+  game_id: 1127
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Read the Winds.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: whirlwind_card
+  name: Whirlwind Card
+  game_id: 1128
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Whirlwind.
+
+    It comes from First Hunt boosters.
+- id: swept_away_card
+  name: Swept Away Card
+  game_id: 1129
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Swept Away.
+
+    It comes from First Hunt boosters.
+- id: storm_front_card
+  name: Storm Front Card
+  game_id: 1130
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Storm Front.
+
+    It comes from First Hunt boosters.
+- id: cyclone_card
+  name: Cyclone Card
+  game_id: 1131
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cyclone.
+
+    It comes from First Hunt boosters.
+- id: eye_of_the_storm_card
+  name: Eye of the Storm Card
+  game_id: 1132
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Eye of the Storm.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: sky_lanterns_card
+  name: Sky Lanterns Card
+  game_id: 1133
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sky Lanterns.
+
+    It comes from First Hunt boosters and the Wind starter deck.
+- id: candle_mouse_card
+  name: Candle Mouse Card
+  game_id: 1134
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Candle Mouse.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: dawn_lark_card
+  name: Dawn Lark Card
+  game_id: 1135
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dawn Lark.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: chapel_hound_card
+  name: Chapel Hound Card
+  game_id: 1136
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Chapel Hound.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: lantern_bearer_card
+  name: Lantern Bearer Card
+  game_id: 1137
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Lantern Bearer.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: oathbound_squire_card
+  name: Oathbound Squire Card
+  game_id: 1138
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Oathbound Squire.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: white_stag_card
+  name: White Stag Card
+  game_id: 1139
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: White Stag.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: temple_lion_card
+  name: Temple Lion Card
+  game_id: 1140
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Temple Lion.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: radiant_pegasus_card
+  name: Radiant Pegasus Card
+  game_id: 1141
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Radiant Pegasus.
+
+    It comes from First Hunt boosters.
+- id: shield_maiden_card
+  name: Shield Maiden Card
+  game_id: 1142
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Shield Maiden.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: sun_priest_card
+  name: Sun Priest Card
+  game_id: 1143
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sun Priest.
+
+    It comes from First Hunt boosters.
+- id: mercy_angel_card
+  name: Mercy Angel Card
+  game_id: 1144
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mercy Angel.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: stone_saint_card
+  name: Stone Saint Card
+  game_id: 1145
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stone Saint.
+
+    It comes from First Hunt boosters.
+- id: blessed_unicorn_card
+  name: Blessed Unicorn Card
+  game_id: 1146
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Blessed Unicorn.
+
+    It comes from First Hunt boosters.
+- id: dawnblade_knight_card
+  name: Dawnblade Knight Card
+  game_id: 1147
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dawnblade Knight.
+
+    It comes from First Hunt boosters.
+- id: reliquary_guard_card
+  name: Reliquary Guard Card
+  game_id: 1148
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Reliquary Guard.
+
+    It comes from First Hunt boosters.
+- id: pilgrim_card
+  name: Pilgrim Card
+  game_id: 1149
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Pilgrim.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: halo_wisp_card
+  name: Halo Wisp Card
+  game_id: 1150
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Halo Wisp.
+
+    It comes from First Hunt boosters.
+- id: archon_of_dawn_card
+  name: Archon of Dawn Card
+  game_id: 1151
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Archon of Dawn.
+
+    It comes from First Hunt boosters.
+- id: seraph_of_judgment_card
+  name: Seraph of Judgment Card
+  game_id: 1152
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Seraph of Judgment.
+
+    It comes from First Hunt boosters.
+- id: eternal_sentinel_card
+  name: Eternal Sentinel Card
+  game_id: 1153
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Eternal Sentinel.
+
+    It comes from First Hunt boosters.
+- id: martyr_card
+  name: Martyr Card
+  game_id: 1154
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Martyr.
+
+    It comes from First Hunt boosters.
+- id: guardian_spirit_card
+  name: Guardian Spirit Card
+  game_id: 1155
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Guardian Spirit.
+
+    It comes from First Hunt boosters.
+- id: sunscale_wyrm_card
+  name: Sunscale Wyrm Card
+  game_id: 1156
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sunscale Wyrm.
+
+    It comes from First Hunt boosters.
+- id: choir_of_three_card
+  name: Choir of Three Card
+  game_id: 1157
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Choir of Three.
+
+    It comes from First Hunt boosters.
+- id: final_rest_card
+  name: Final Rest Card
+  game_id: 1158
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Final Rest.
+
+    It comes from First Hunt boosters.
+- id: guardians_vow_card
+  name: Guardian's Vow Card
+  game_id: 1159
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Guardian's Vow.
+
+    It comes from First Hunt boosters.
+- id: rite_of_renewal_card
+  name: Rite of Renewal Card
+  game_id: 1160
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Rite of Renewal.
+
+    It comes from First Hunt boosters.
+- id: cleansing_light_card
+  name: Cleansing Light Card
+  game_id: 1161
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cleansing Light.
+
+    It comes from First Hunt boosters.
+- id: judgment_ray_card
+  name: Judgment Ray Card
+  game_id: 1162
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Judgment Ray.
+
+    It comes from First Hunt boosters.
+- id: stand_firm_card
+  name: Stand Firm Card
+  game_id: 1163
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stand Firm.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: dawn_chorus_card
+  name: Dawn Chorus Card
+  game_id: 1164
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dawn Chorus.
+
+    It comes from First Hunt boosters.
+- id: blinding_light_card
+  name: Blinding Light Card
+  game_id: 1165
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Blinding Light.
+
+    It comes from First Hunt boosters and the Holy starter deck.
+- id: aura_of_mercy_card
+  name: Aura of Mercy Card
+  game_id: 1166
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Aura of Mercy.
+
+    It comes from First Hunt boosters.
+- id: light_eternal_card
+  name: Light Eternal Card
+  game_id: 1167
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Light Eternal.
+
+    It comes from First Hunt boosters.
+- id: tithe_card
+  name: Tithe Card
+  game_id: 1168
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tithe.
+
+    It comes from First Hunt boosters.
+- id: grave_rat_card
+  name: Grave Rat Card
+  game_id: 1169
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Grave Rat.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: bog_viper_card
+  name: Bog Viper Card
+  game_id: 1170
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bog Viper.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: bloodfly_card
+  name: Bloodfly Card
+  game_id: 1171
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bloodfly.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: crypt_spider_card
+  name: Crypt Spider Card
+  game_id: 1172
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Crypt Spider.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: ghoul_card
+  name: Ghoul Card
+  game_id: 1173
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ghoul.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: night_bat_card
+  name: Night Bat Card
+  game_id: 1174
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Night Bat.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: vampire_thrall_card
+  name: Vampire Thrall Card
+  game_id: 1175
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Vampire Thrall.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: shade_card
+  name: Shade Card
+  game_id: 1176
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Shade.
+
+    It comes from First Hunt boosters.
+- id: marsh_lurker_card
+  name: Marsh Lurker Card
+  game_id: 1177
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Marsh Lurker.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: bone_hound_card
+  name: Bone Hound Card
+  game_id: 1178
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bone Hound.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: plague_bearer_card
+  name: Plague Bearer Card
+  game_id: 1179
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Plague Bearer.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: carrion_crow_card
+  name: Carrion Crow Card
+  game_id: 1180
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Carrion Crow.
+
+    It comes from First Hunt boosters.
+- id: cultist_card
+  name: Cultist Card
+  game_id: 1181
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Cultist.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: soul_collector_card
+  name: Soul Collector Card
+  game_id: 1182
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Soul Collector.
+
+    It comes from First Hunt boosters.
+- id: pit_demon_card
+  name: Pit Demon Card
+  game_id: 1183
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Pit Demon.
+
+    It comes from First Hunt boosters.
+- id: lord_of_dusk_card
+  name: Lord of Dusk Card
+  game_id: 1184
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Lord of Dusk.
+
+    It comes from First Hunt boosters.
+- id: nightmare_card
+  name: Nightmare Card
+  game_id: 1185
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Nightmare.
+
+    It comes from First Hunt boosters.
+- id: wight_card
+  name: Wight Card
+  game_id: 1186
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wight.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: abyss_horror_card
+  name: Abyss Horror Card
+  game_id: 1187
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Abyss Horror.
+
+    It comes from First Hunt boosters.
+- id: skeleton_guard_card
+  name: Skeleton Guard Card
+  game_id: 1188
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Skeleton Guard.
+
+    It comes from First Hunt boosters.
+- id: mind_leech_card
+  name: Mind Leech Card
+  game_id: 1189
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mind Leech.
+
+    It comes from First Hunt boosters.
+- id: assassin_moth_card
+  name: Assassin Moth Card
+  game_id: 1190
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Assassin Moth.
+
+    It comes from First Hunt boosters.
+- id: tomb_sentinel_card
+  name: Tomb Sentinel Card
+  game_id: 1191
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tomb Sentinel.
+
+    It comes from First Hunt boosters.
+- id: bloodbound_brute_card
+  name: Bloodbound Brute Card
+  game_id: 1192
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bloodbound Brute.
+
+    It comes from First Hunt boosters.
+- id: dark_acolyte_card
+  name: Dark Acolyte Card
+  game_id: 1193
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dark Acolyte.
+
+    It comes from First Hunt boosters.
+- id: deathless_knight_card
+  name: Deathless Knight Card
+  game_id: 1194
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Deathless Knight.
+
+    It comes from First Hunt boosters.
+- id: whisper_wraith_card
+  name: Whisper Wraith Card
+  game_id: 1195
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Whisper Wraith.
+
+    It comes from First Hunt boosters.
+- id: siphon_card
+  name: Siphon Card
+  game_id: 1196
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Siphon.
+
+    It comes from First Hunt boosters.
+- id: unmake_card
+  name: Unmake Card
+  game_id: 1197
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Unmake.
+
+    It comes from First Hunt boosters.
+- id: mind_rot_card
+  name: Mind Rot Card
+  game_id: 1198
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mind Rot.
+
+    It comes from First Hunt boosters.
+- id: sapping_curse_card
+  name: Sapping Curse Card
+  game_id: 1199
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sapping Curse.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: play_dead_card
+  name: Play Dead Card
+  game_id: 1200
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Play Dead.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: dark_offering_card
+  name: Dark Offering Card
+  game_id: 1201
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Dark Offering.
+
+    It comes from First Hunt boosters and the Shadow starter deck.
+- id: tainted_fangs_card
+  name: Tainted Fangs Card
+  game_id: 1202
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tainted Fangs.
+
+    It comes from First Hunt boosters.
+- id: fearful_night_card
+  name: Fearful Night Card
+  game_id: 1203
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Fearful Night.
+
+    It comes from First Hunt boosters.
+- id: open_graves_card
+  name: Open Graves Card
+  game_id: 1204
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Open Graves.
+
+    It comes from First Hunt boosters.
+- id: clockwork_scout_card
+  name: Clockwork Scout Card
+  game_id: 1205
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Clockwork Scout.
+
+    It comes from First Hunt boosters.
+- id: straw_dummy_card
+  name: Straw Dummy Card
+  game_id: 1206
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Straw Dummy.
+
+    It comes from First Hunt boosters.
+- id: tin_soldier_card
+  name: Tin Soldier Card
+  game_id: 1207
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Tin Soldier.
+
+    It comes from First Hunt boosters.
+- id: scrap_crawler_card
+  name: Scrap Crawler Card
+  game_id: 1208
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Scrap Crawler.
+
+    It comes from First Hunt boosters.
+- id: stone_sentry_card
+  name: Stone Sentry Card
+  game_id: 1209
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Stone Sentry.
+
+    It comes from First Hunt boosters.
+- id: wandering_trader_card
+  name: Wandering Trader Card
+  game_id: 1210
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wandering Trader.
+
+    It comes from First Hunt boosters.
+- id: sky_skiff_card
+  name: Sky Skiff Card
+  game_id: 1211
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Sky Skiff.
+
+    It comes from First Hunt boosters.
+- id: iron_golem_card
+  name: Iron Golem Card
+  game_id: 1212
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Iron Golem.
+
+    It comes from First Hunt boosters.
+- id: mirror_golem_card
+  name: Mirror Golem Card
+  game_id: 1213
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mirror Golem.
+
+    It comes from First Hunt boosters.
+- id: war_machine_card
+  name: War Machine Card
+  game_id: 1214
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: War Machine.
+
+    It comes from First Hunt boosters.
+- id: siege_tower_card
+  name: Siege Tower Card
+  game_id: 1215
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Siege Tower.
+
+    It comes from First Hunt boosters.
+- id: ancient_colossus_card
+  name: Ancient Colossus Card
+  game_id: 1216
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Ancient Colossus.
+
+    It comes from First Hunt boosters.
+- id: mana_prism_card
+  name: Mana Prism Card
+  game_id: 1217
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Mana Prism.
+
+    It comes from First Hunt boosters.
+- id: wayfinders_compass_card
+  name: Wayfinder's Compass Card
+  game_id: 1218
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Wayfinder's Compass.
+
+    It comes from First Hunt boosters.
+- id: millwheel_card
+  name: Millwheel Card
+  game_id: 1219
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Millwheel.
+
+    It comes from First Hunt boosters.
+- id: healing_font_card
+  name: Healing Font Card
+  game_id: 1220
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Healing Font.
+
+    It comes from First Hunt boosters.
+- id: bulwark_standard_card
+  name: Bulwark Standard Card
+  game_id: 1221
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Bulwark Standard.
+
+    It comes from First Hunt boosters.
+- id: blasting_charge_card
+  name: Blasting Charge Card
+  game_id: 1222
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Blasting Charge.
+
+    It comes from First Hunt boosters.
+- id: scroll_case_card
+  name: Scroll Case Card
+  game_id: 1223
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Scroll Case.
+
+    It comes from First Hunt boosters.
+- id: hungry_engine_card
+  name: Hungry Engine Card
+  game_id: 1224
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Hungry Engine.
+
+    It comes from First Hunt boosters.
+- id: old_map_card
+  name: Old Map Card
+  game_id: 1225
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Old Map.
+
+    It comes from First Hunt boosters.
+- id: crossbow_volley_card
+  name: Crossbow Volley Card
+  game_id: 1226
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Crossbow Volley.
+
+    It comes from First Hunt boosters.
+- id: patch_up_card
+  name: Patch Up Card
+  game_id: 1227
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Patch Up.
+
+    It comes from First Hunt boosters.
+- id: rockfall_card
+  name: Rockfall Card
+  game_id: 1228
+  type: Etc
+  categories: [material]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  value: 3
+  description: |
+    A Bestiarium card of the "First Hunt" set: Rockfall.
+
+    It comes from First Hunt boosters.
