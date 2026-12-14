@@ -433,6 +433,7 @@ protocol. The only randomness is the order of the decks.
 - **Drop rate.** Is 0.01 % per kill right for the number of kills a player makes per hour? Should bosses drop their
   card more often?
 - **Pack contents.** How many cards per pack, how are rarities split, and which cards does the starter deck hold?
+  [Bestiarium Cards (Review)](/docs/mechanics/ideas/bestiarium-cards/) proposes an answer.
 - **Dealer stock and prices.** How many boosters per dealer and week, and what does each good cost?
 - **Matches in the world.** Where do players meet for a match: a tavern table, anywhere, or in the web client too?
   Is there a game against NPCs for players without an opponent?
