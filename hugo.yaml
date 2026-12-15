@@ -56,7 +56,7 @@ params:
     prism: true
     # prismTheme: "lotusdocs"
     repoURL: "https://github.com/tfelix/bestia-docs"
-    repoBranch: "master"
+    repoBranch: "main"
     editPage: true
     lastMod: true
     lastModRelative: true
