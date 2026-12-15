@@ -308,10 +308,11 @@ shuffleSeed_A = H(secret_A || public_B || beacon)
 Player A can compute their own deck order. Player B cannot, because B does not know `secret_A`. A cannot grind,
 because `public_B` and the beacon came after A's commitment.
 
-Some effects need fresh randomness in the middle of a match: a coin flip, or "your opponent discards a random card".
-The seeds cannot help here, because both stay secret until the end. Each player therefore commits to the end of a
-**hash chain** `h^n(x)` at the start, and reveals the next earlier value for each random event. The values of both
-players together give the random result. No extra round of messages is needed.
+Player A knows the whole order of the own deck, so the order alone must not decide the next card. Each draw needs a
+fresh value that A cannot know before. Each player therefore commits to the end of a **hash chain** `h^n(x)` at the
+start, and reveals the next earlier value for each of the opponent's draws. Nobody can compute that value before its
+owner reveals it, and nobody can change it, because it must hash to the value before. See
+[Drawing a Card](#drawing-a-card).
 
 ## Flow
 
@@ -331,6 +332,7 @@ sequenceDiagram
     B->>A: Merkle root of B's deck order
     loop the match
         A->>B: signed move (+ card leaf and Merkle path)
+        B->>A: next hash chain value (picks A's drawn card)
         B->>A: signed move (+ card leaf and Merkle path)
     end
     A->>R: reveal secret_A, deck list, transcript
@@ -344,28 +346,61 @@ sequenceDiagram
    it waits for, for example the current drand round + 2. The order is then fixed by the data, not by trust.
 3. **Reveal and shuffle.** Both reveal `public`, shuffle their own deck and commit to its order as a Merkle root.
 4. **Play.** Every move is a signed message. A played card comes with its leaf and Merkle path, so the opponent checks
-   **at once** that the card really was at that position.
+   **at once** that the card really was at that position. The place of each drawn card is picked by the opponent's
+   next hash chain value.
 5. **End.** Both reveal their `secret` and deck list. Anyone can now replay the whole match.
+
+## Drawing a Card
+
+The owner can compute the own deck order, so a modified client could show the next draws. The order therefore does
+not decide which card comes next. The deck has three parts:
+
+| Part   | What is in it                                        | Order                              |
+| ------ | ---------------------------------------------------- | ---------------------------------- |
+| Top    | Cards the owner put on top, for example with Foresee | Kept, in the order the owner chose |
+| Middle | All other cards that were not drawn                  | None: each draw picks a place      |
+| Bottom | Cards the owner put under the deck                   | Kept, in the order the owner chose |
+
+A draw takes the top first. When the top is empty, it takes a card from a **random place in the middle**. The game
+then waits for the opponent's next hash chain value, and that value picks the place. When the middle is empty too, the
+draw takes the bottom.
+
+- **The owner learns a card only when it is drawn.** The value comes from the opponent's hash chain, which the owner
+  cannot compute.
+- **The opponent learns a card only when it is played.** The opponent knows the picked place, but each place has a salt from the
+  owner's secret.
+- **The check is at once.** When the card is played, its Merkle path shows that it was at the picked place.
+
+**Timing.** The value must come after the owner's last chance to act. Otherwise the owner could know the next card and
+decide, for example, whether to draw at all. So the game waits for the value right after the move that causes the
+draw:
+
+- When the opponent's move causes it, for example the opponent's pass that resolves the owner's draw spell, the value
+  rides on that move. No extra message is needed.
+- The draw at Dawn always costs one message. The owner's own pass ends the turn before, and that pass is the last
+  chance to act.
+
+**Effects that look at cards.** Foresee shows the cards that would come next: the top first, then picks from the
+middle. The master puts each of them on top or under the deck, and they keep that order. A draw that comes later
+takes them in that order.
 
 ## Shuffling During a Match
 
-Many effects shuffle the deck again. A single Merkle root for the whole match is therefore not enough: **every change
-to the deck is a signed move with a new root.**
+A shuffle puts **all cards of the deck back into the middle**. Cards that were on top or under the deck lose their
+place. A card that shuffles the grave into the deck works as "put your grave into your deck, then shuffle".
 
-1. An effect says "shuffle your deck".
-2. The opponent reveals the next value of their hash chain.
-3. The owner shuffles the remaining cards with
-   `H(secret_A || chainValue_B || moveNumber)` and sends the new Merkle root.
-4. From now on, drawn cards are checked against the new root.
+The owner commits to a new order with a new Merkle root, and drawn cards are checked against it from then on. The
+new order needs no fresh value from the opponent: the owner knows it, but every card is picked from the middle
+anyway. At the end the referee rebuilds each order from the owner's secret.
 
-The same pattern covers searching the deck, shuffling a card back in, or putting cards from the top to the bottom.
-All of this stays off-chain: it is only one more message between the two players.
+A card that shuffles must do it as its first effect, and a died effect never shuffles. Otherwise a card could wait for
+its pick while the deck is shuffled, and the pick would land in the new order.
 
 | Check                                                           | When                                                    |
 | --------------------------------------------------------------- | ------------------------------------------------------- |
-| Was the played card really at this position?                    | At once, against the current root                       |
+| Was the played card really at this position?                    | At once, against the current root and the picked place  |
 | Is a new root an honest shuffle of exactly the remaining cards? | At the end, after `secret` is revealed                  |
-| Did the player own all cards in the deck at match start?        | At the end, see [Proving Ownership](#proving-ownership) |
+| Did the player hold every card from the start to the end?       | At the end, see [Proving Ownership](#proving-ownership) |
 
 ## How a Cheat Is Caught
 
@@ -375,8 +410,8 @@ The opponent's own client catches most cheats at once. The referee catches two o
 match: a dishonest shuffle and a card the master does not own. A master who is caught loses the match. The penalty
 must cost more than a won match is worth, so that a cheat does not pay even when it works for a while.
 
-Two problems are not solved yet: [proving ownership](#proving-ownership) and a deck order that
-[the owner can read](#the-owner-knows-the-own-deck-order).
+One problem is not solved yet: [proving ownership](#proving-ownership). The owner can still compute the own deck
+order, but it does not help: each draw is [picked](#drawing-a-card) with the opponent's fresh value.
 
 ## Deck Privacy
 
@@ -389,45 +424,24 @@ strategy before a tournament. This is a possible later extension, not a requirem
 
 ## Proving Ownership
 
-The deck stays hidden during the match, so the opponent cannot check ownership at the start. The check needs the
-owner of each card **at the start of the match**, not at the end: a card may be sold during a match. There are three
-ways:
+The deck stays hidden during the match, so the opponent cannot check ownership at the start. The check runs at the
+end, when the deck list is revealed. A card that the master sold during the match must not count, and neither must a
+card that the master borrowed only for the check. So the rule is: **the master held every card from the start of the
+match to its end.** A master who did not loses the match.
 
-| Way                       | How                                                                                                                                                           | Cost                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Proof against an old root | The commit names a published root of the ownership log, or a block. At the end the master reveals the deck as copy ids, each with a Merkle path to that root. | The referee needs only the published roots, not the old state                   |
-| Archive                   | The referee looks up the owner of each copy at the start time in its own history                                                                              | The referee keeps the whole history, like an archive node                       |
-| Signature at the start    | The server sees the deck list and signs "owned by A at time T". The opponent gets only a hash                                                                 | The server must be online for every match start, and both players must trust it |
+| Referee         | How it checks                                                                                                                                                                                               |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The game server | The cards are items in its database. It checks at the start and again at the end that the master owns every card of the deck                                                                                |
+| A chain         | The card contract stores for each card the block of its last transfer. The commit names the start block. At the end the master must own each card, and its last transfer must be older than the start block |
 
-The first way works with the Bestia server and with a chain alike. It needs two things that do not exist yet: the
-[ownership log](#moving-to-a-chain-later) with published roots, and a proof that "copy X belonged to A under root N".
-Deck lists also name kinds of cards (rules ids) today, not copies. A proof needs the copy ids in the commitment.
+A contract cannot read the state of an old block, so a chain cannot check the start directly. The last-transfer block
+closes that gap. It also stops a **flash loan**: a card that is lent to the master and given back in the same
+transaction as the result still counts as moved, because its last transfer is newer than the start.
 
-A check at the end is enough if a caught master loses and pays a penalty. The opponent learns only at the end that the
-deck was not owned, but the result then goes against the cheater.
-
-## The Owner Knows the Own Deck Order
-
-The deck order follows from the owner's secret, the opponent's value and the beacon. After the beacon the owner knows
-all three. A normal client does not show the order, but a modified client can compute it and show the next draws. The
-same holds after each reshuffle, as soon as the opponent's hash chain link arrives.
-
-The opponent cannot see the order, because each position has a salt from the secret. The owner cannot choose the
-order either: a stacked deck is caught at the end. But knowing the next cards is a real advantage, for example when
-deciding on a mulligan or whether to hold a card back.
-
-Matches on the game server do not have this problem. The zone holds both secrets, and a client gets only its own hand.
-
-Two ways would fix it for matches without a server:
-
-- **A random card per draw.** The master commits to the deck as a set, without an order. Each draw picks one of the
-  remaining cards from the owner's secret and a fresh hash chain link of the opponent. The opponent reveals that link
-  only for this draw. So the owner learns a card only when drawing it, and the opponent never learns it. This reuses
-  the hash chain the engine already has, and it costs one message from the opponent per draw. An effect that looks at
-  the deck top, like Foresee, fixes those top cards when it shows them.
-- **A shared shuffle**, as in "mental poker". Both masters encrypt and shuffle the deck in turn, so nobody knows the
-  order. For each draw the opponent removes their layer from one card. This needs more cryptography, and a proof that
-  each shuffle was honest.
+The chain check needs the deck list as **copies** (token ids), not as kinds of cards. Deck lists name rules ids today,
+so this is a change for the chain step. A
+[zero-knowledge proof](#deck-privacy) against an old root would also work, but it is not needed while the decks are
+revealed at the end anyway.
 
 ## A Player Who Stops
 
@@ -444,13 +458,13 @@ The protocol is verifiable, so nobody must trust the referee blindly. Anyone can
 transcript and check the referee's decision. This is why the Bestia server can do the job of a chain at the start,
 and players never need to send a blockchain transaction.
 
-| Task                           | With a blockchain                    | With the Bestia server                            |
-| ------------------------------ | ------------------------------------ | ------------------------------------------------- |
-| Card ownership                 | NFT in a wallet                      | Item in the account                               |
-| Ownership proof at match start | Archive node or zero-knowledge proof | The server signs "deck X belonged to A at time T" |
-| Outside randomness             | Block hash                           | Public beacon, e.g. drand                         |
-| Timeout and penalty            | Smart contract with a stake          | Server checks the transcript, rating loss         |
-| Rules version                  | Hash stored in a contract            | Hash published by the server                      |
+| Task                        | With a blockchain            | With the Bestia server                          |
+| --------------------------- | ---------------------------- | ----------------------------------------------- |
+| Card ownership              | NFT in a wallet              | Item in the account                             |
+| Ownership from start to end | Last-transfer block per card | The server checks its database at start and end |
+| Outside randomness          | Block hash                   | Public beacon, e.g. drand                       |
+| Timeout and penalty         | Smart contract with a stake  | Server checks the transcript, rating loss       |
+| Rules version               | Hash stored in a contract    | Hash published by the server                    |
 
 The beacon should come from **drand**, not from the Bestia server itself. drand is free and publicly verifiable, so
 nobody can claim the server bent the randomness.
@@ -526,40 +540,42 @@ binding to Godot and C# is much harder. For "open, in the browser, usable by oth
 
 **In the engine.**
 
-| Part               | What it does                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------- |
-| Kernel             | Turn, phases, mana, chain, battle and keywords. It works on the public state only              |
-| Table              | The dealer the zone runs: holds both decks, deals, and gives each master only the own view     |
-| Mulligan           | A master shuffles the start hand back and draws one card fewer                                 |
-| Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                          |
-| Abilities          | A card on the field does something when its master pays mana or exhausts it                    |
-| Keywords           | 17 keywords, like Flying, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune       |
-| Leaving the field  | Destroy, Bury, Banish and Regrow. An ability can sacrifice its own card                        |
-| Costs              | X in a cost, effects that add mana, and an upkeep that a card asks for at each Dawn            |
-| Hidden cards       | Mill and Foresee: the owner proves a milled card, and orders the deck top without showing it   |
-| Packs              | Two attackers fight as one, and the attacker names the one that takes the damage               |
-| Card set           | "First Hunt": 377 cards in six elements, as one data file. Its hash is the rules version       |
-| Commitments        | Shuffle from both masters' random values, Merkle root over the deck order, proof for each card |
-| Shuffle in a match | A new deck order during the match, also for the mulligan, with a fresh random value            |
-| Signed log         | Every message is signed and chained to the one before. A judge finds the result or the cheater |
-| Referee            | Takes the messages in order and runs a chess clock. A master who does not answer loses         |
-| Referee module     | The referee as a WebAssembly module with a JSON interface. A test runs it on the JVM           |
-| Browser demo       | A match against a simple bot, with the signed log and the clocks on the page                   |
-| Test vectors       | One recorded match and one recorded signed match. Any other implementation must reach the same |
+| Part               | What it does                                                                                                                 |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Kernel             | Turn, phases, mana, chain, battle and keywords. It works on the public state only                                            |
+| Table              | The dealer the zone runs: holds both decks, deals, and gives each master only the own view                                   |
+| Mulligan           | A master shuffles the start hand back and draws one card fewer                                                               |
+| Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                                                        |
+| Abilities          | A card on the field does something when its master pays mana or exhausts it                                                  |
+| Keywords           | 17 keywords, like Flying, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune                                     |
+| Leaving the field  | Destroy, Bury, Banish and Regrow. An ability can sacrifice its own card                                                      |
+| Costs              | X in a cost, effects that add mana, and an upkeep that a card asks for at each Dawn                                          |
+| Hidden cards       | Mill and Foresee: the owner proves a milled card, and orders the deck top without showing it                                 |
+| Draws              | Each draw after the start hand comes from a random place in the middle of the deck. The opponent's hash chain value picks it |
+| Packs              | Two attackers fight as one, and the attacker names the one that takes the damage                                             |
+| Card set           | "First Hunt": 377 cards in six elements, as one data file. Its hash is the rules version                                     |
+| Commitments        | Shuffle from both masters' random values, Merkle root over the deck order, proof for each card                               |
+| Shuffle in a match | All cards go back into the middle, also for the mulligan, and the owner commits to a new order                               |
+| Signed log         | Every message is signed and chained to the one before. A judge finds the result or the cheater                               |
+| Referee            | Takes the messages in order and runs a chess clock. A master who does not answer loses                                       |
+| Referee module     | The referee as a WebAssembly module with a JSON interface. A test runs it on the JVM                                         |
+| Browser demo       | A match against a simple bot, with the signed log and the clocks on the page                                                 |
+| Test vectors       | One recorded match and one recorded signed match. Any other implementation must reach the same                               |
 
 The costs follow a rule of thumb: a Bestia gets about two points of attack, health and keywords per mana. Nobody has
 played the set between people yet, so the numbers are a first draft.
 
 By decision the set has no card with a random result, like a coin flip. Such cards cause arguments and need more
-protocol. The only randomness is the order of the decks.
+protocol. The only randomness is the order of the decks and the place each drawn card comes from.
 
 ## Missing
 
 - **An opponent without a master.** There is no match against an NPC yet.
 - **Matches without the zone.** Two masters who play directly, with the [signed log](#a-match-without-a-server).
-  This needs player keys, a real beacon, a time window for the referee, a way to
-  [prove ownership](#proving-ownership), and a deck order that
-  [the owner cannot read](#the-owner-knows-the-own-deck-order).
+  This needs player keys, a real beacon, a time window for the referee, and the
+  [ownership check](#proving-ownership) on a chain.
+- **The ownership check at the end.** The zone checks ownership when a match starts. The check at the end, and the
+  loss for a master who no longer owns a card, are not built yet.
 - **Rules versions.** The rules file has a hash, but nothing publishes a rules file or lets players vote on one.
 - **A chain.** Card ownership and the result on a chain stay a later step, see
   [Moving to a Chain Later](#moving-to-a-chain-later).
@@ -577,7 +593,4 @@ protocol. The only randomness is the order of the decks.
 - **Rewards.** Does winning give anything beyond rating? Real items as prizes would bring back the bot problem.
 - **Governance.** Who votes on a rules hash, and how much weight does each vote have? Votes by token amount favor rich
   players.
-- **Ownership proof.** Which of the [three ways](#proving-ownership) checks ownership in a match without a server?
-- **Hidden deck order.** A random card per draw, or a shared shuffle? See
-  [The Owner Knows the Own Deck Order](#the-owner-knows-the-own-deck-order).
 - **Timing leaks.** Can the time a master needs to answer reveal hidden cards? Does a match need fixed answer windows?
