@@ -361,11 +361,22 @@ to the deck is a signed move with a new root.**
 The same pattern covers searching the deck, shuffling a card back in, or putting cards from the top to the bottom.
 All of this stays off-chain: it is only one more message between the two players.
 
-| Check                                                           | When                                     |
-| --------------------------------------------------------------- | ---------------------------------------- |
-| Was the played card really at this position?                    | At once, against the current root        |
-| Is a new root an honest shuffle of exactly the remaining cards? | At the end, after `secret` is revealed   |
-| Did the player own all cards in the deck at match start?        | At the end, against the ownership record |
+| Check                                                           | When                                                    |
+| --------------------------------------------------------------- | ------------------------------------------------------- |
+| Was the played card really at this position?                    | At once, against the current root                       |
+| Is a new root an honest shuffle of exactly the remaining cards? | At the end, after `secret` is revealed                  |
+| Did the player own all cards in the deck at match start?        | At the end, see [Proving Ownership](#proving-ownership) |
+
+## How a Cheat Is Caught
+
+![How a match without a server catches a cheat](images/bestiarium/cheat-detection.svg "The flow of a match without a server. Each cheat on the right sits beside the step that stops or catches it. The two red ones are not solved yet, see below.")
+
+The opponent's own client catches most cheats at once. The referee catches two only at the end, when it replays the
+match: a dishonest shuffle and a card the master does not own. A master who is caught loses the match. The penalty
+must cost more than a won match is worth, so that a cheat does not pay even when it works for a while.
+
+Two problems are not solved yet: [proving ownership](#proving-ownership) and a deck order that
+[the owner can read](#the-owner-knows-the-own-deck-order).
 
 ## Deck Privacy
 
@@ -375,6 +386,48 @@ check runs at the end.
 
 A zero-knowledge proof is only needed if a deck list must stay secret **after** the match too, for example to hide a
 strategy before a tournament. This is a possible later extension, not a requirement.
+
+## Proving Ownership
+
+The deck stays hidden during the match, so the opponent cannot check ownership at the start. The check needs the
+owner of each card **at the start of the match**, not at the end: a card may be sold during a match. There are three
+ways:
+
+| Way                       | How                                                                                                                                                           | Cost                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Proof against an old root | The commit names a published root of the ownership log, or a block. At the end the master reveals the deck as copy ids, each with a Merkle path to that root. | The referee needs only the published roots, not the old state                   |
+| Archive                   | The referee looks up the owner of each copy at the start time in its own history                                                                              | The referee keeps the whole history, like an archive node                       |
+| Signature at the start    | The server sees the deck list and signs "owned by A at time T". The opponent gets only a hash                                                                 | The server must be online for every match start, and both players must trust it |
+
+The first way works with the Bestia server and with a chain alike. It needs two things that do not exist yet: the
+[ownership log](#moving-to-a-chain-later) with published roots, and a proof that "copy X belonged to A under root N".
+Deck lists also name kinds of cards (rules ids) today, not copies. A proof needs the copy ids in the commitment.
+
+A check at the end is enough if a caught master loses and pays a penalty. The opponent learns only at the end that the
+deck was not owned, but the result then goes against the cheater.
+
+## The Owner Knows the Own Deck Order
+
+The deck order follows from the owner's secret, the opponent's value and the beacon. After the beacon the owner knows
+all three. A normal client does not show the order, but a modified client can compute it and show the next draws. The
+same holds after each reshuffle, as soon as the opponent's hash chain link arrives.
+
+The opponent cannot see the order, because each position has a salt from the secret. The owner cannot choose the
+order either: a stacked deck is caught at the end. But knowing the next cards is a real advantage, for example when
+deciding on a mulligan or whether to hold a card back.
+
+Matches on the game server do not have this problem. The zone holds both secrets, and a client gets only its own hand.
+
+Two ways would fix it for matches without a server:
+
+- **A random card per draw.** The master commits to the deck as a set, without an order. Each draw picks one of the
+  remaining cards from the owner's secret and a fresh hash chain link of the opponent. The opponent reveals that link
+  only for this draw. So the owner learns a card only when drawing it, and the opponent never learns it. This reuses
+  the hash chain the engine already has, and it costs one message from the opponent per draw. An effect that looks at
+  the deck top, like Foresee, fixes those top cards when it shows them.
+- **A shared shuffle**, as in "mental poker". Both masters encrypt and shuffle the deck in turn, so nobody knows the
+  order. For each draw the opponent removes their layer from one card. This needs more cryptography, and a proof that
+  each shuffle was honest.
 
 ## A Player Who Stops
 
@@ -504,7 +557,9 @@ protocol. The only randomness is the order of the decks.
 
 - **An opponent without a master.** There is no match against an NPC yet.
 - **Matches without the zone.** Two masters who play directly, with the [signed log](#a-match-without-a-server).
-  This needs player keys, a real beacon and a time window for the referee.
+  This needs player keys, a real beacon, a time window for the referee, a way to
+  [prove ownership](#proving-ownership), and a deck order that
+  [the owner cannot read](#the-owner-knows-the-own-deck-order).
 - **Rules versions.** The rules file has a hash, but nothing publishes a rules file or lets players vote on one.
 - **A chain.** Card ownership and the result on a chain stay a later step, see
   [Moving to a Chain Later](#moving-to-a-chain-later).
@@ -522,4 +577,7 @@ protocol. The only randomness is the order of the decks.
 - **Rewards.** Does winning give anything beyond rating? Real items as prizes would bring back the bot problem.
 - **Governance.** Who votes on a rules hash, and how much weight does each vote have? Votes by token amount favor rich
   players.
+- **Ownership proof.** Which of the [three ways](#proving-ownership) checks ownership in a match without a server?
+- **Hidden deck order.** A random card per draw, or a shared shuffle? See
+  [The Owner Knows the Own Deck Order](#the-owner-knows-the-own-deck-order).
 - **Timing leaks.** Can the time a master needs to answer reveal hidden cards? Does a match need fixed answer windows?
