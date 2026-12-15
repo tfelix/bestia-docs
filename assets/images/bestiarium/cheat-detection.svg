@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 850" role="img" aria-labelledby="bcd-title bcd-desc" style="width:100%;height:auto;max-width:960px;font-family:inherit">
 <title id="bcd-title">How a Bestiarium match without a server catches a cheat</title>
-<desc id="bcd-desc">Two masters commit, get a beacon, shuffle their own decks, play signed moves with Merkle proofs, reshuffle with the opponent's hash chain link, reveal their secrets and hand everything to a referee who replays the match. Next to each step: the cheats it prevents or catches.</desc>
+<desc id="bcd-desc">Two masters commit, get a beacon, shuffle their own decks, play signed moves with Merkle proofs, take each drawn card from a place picked by the opponent's hash chain link, reshuffle all cards back into the middle, reveal their secrets and hand everything to a referee who replays the match. Next to each step: the cheats it prevents or catches.</desc>
 <defs><marker id="bcd-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
 <line x1="120" y1="62" x2="120" y2="830" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 5"/>
 <rect x="35" y="26" width="170" height="34" rx="6" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.45"/>
@@ -33,17 +33,17 @@
 <rect x="24" y="362" width="612" height="148" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="6 4"/>
 <text x="628" y="380" font-size="11" text-anchor="end" font-weight="normal" fill="currentColor" fill-opacity="0.7">every move</text>
 <line x1="120" y1="406" x2="324" y2="406" stroke="currentColor" stroke-width="1.5" marker-end="url(#bcd-head)"/>
-<text x="225.0" y="399" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">signed move, card, Merkle path</text>
+<text x="225.0" y="399" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">signed, chained move, card, Merkle path</text>
 <rect x="245" y="418" width="170" height="38" rx="6" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.45"/>
 <text x="330.0" y="433.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">checks at once: signature,</text>
 <text x="330.0" y="449.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">Merkle path, rules</text>
 <line x1="330" y1="490" x2="126" y2="490" stroke="currentColor" stroke-width="1.5" marker-end="url(#bcd-head)"/>
-<text x="225.0" y="483" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">signed move, chained to the last</text>
+<text x="225.0" y="483" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">next chain link: picks A's drawn card</text>
 <text x="30" y="540" font-size="12.5" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">5  Reshuffle</text>
-<line x1="330" y1="566" x2="126" y2="566" stroke="currentColor" stroke-width="1.5" marker-end="url(#bcd-head)"/>
-<text x="225.0" y="559" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">next hash chain link</text>
-<line x1="120" y1="594" x2="324" y2="594" stroke="currentColor" stroke-width="1.5" marker-end="url(#bcd-head)"/>
-<text x="225.0" y="587" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">new Merkle root</text>
+<rect x="35" y="552" width="170" height="26" rx="6" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.45"/>
+<text x="120.0" y="569.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">all cards back to the middle</text>
+<line x1="120" y1="602" x2="324" y2="602" stroke="currentColor" stroke-width="1.5" marker-end="url(#bcd-head)"/>
+<text x="225.0" y="595" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">new Merkle root</text>
 <text x="30" y="628" font-size="12.5" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">6  Reveal</text>
 <line x1="120" y1="656" x2="534" y2="656" stroke="currentColor" stroke-width="1.5" marker-end="url(#bcd-head)"/>
 <text x="225" y="649" font-size="11.5" text-anchor="middle" font-weight="normal" fill="currentColor" fill-opacity="1">secret, deck list, signed log</text>
@@ -84,26 +84,26 @@
 <line x1="640" y1="518" x2="662" y2="518" stroke="#4a8fd9" stroke-width="1.5" stroke-dasharray="2 3"/>
 <rect x="662" y="494" width="286" height="48" rx="6" fill="#4a8fd9" fill-opacity="0.13" stroke="#4a8fd9" stroke-opacity="0.8"/>
 <rect x="662" y="494" width="5" height="48" rx="2" fill="#4a8fd9"/>
-<text x="676" y="513" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Rewrites or denies an earlier move</text>
-<text x="676" y="531" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">Every move is signed and chained</text>
-<line x1="640" y1="580" x2="662" y2="580" stroke="#d99a2b" stroke-width="1.5" stroke-dasharray="2 3"/>
-<rect x="662" y="556" width="286" height="48" rx="6" fill="#d99a2b" fill-opacity="0.13" stroke="#d99a2b" stroke-opacity="0.8"/>
-<rect x="662" y="556" width="5" height="48" rx="2" fill="#d99a2b"/>
-<text x="676" y="575" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Stacks the deck on a shuffle</text>
-<text x="676" y="593" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">The shuffle is rebuilt from the secret</text>
-<line x1="640" y1="669" x2="662" y2="669" stroke="#d99a2b" stroke-width="1.5" stroke-dasharray="2 3"/>
-<rect x="662" y="645" width="286" height="48" rx="6" fill="#d99a2b" fill-opacity="0.13" stroke="#d99a2b" stroke-opacity="0.8"/>
-<rect x="662" y="645" width="5" height="48" rx="2" fill="#d99a2b"/>
-<text x="676" y="664" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Stops answering or never reveals</text>
-<text x="676" y="682" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">The clock runs on: the master loses on time</text>
+<text x="676" y="513" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Reads the next draws from the own order</text>
+<text x="676" y="531" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">B's fresh link picks each drawn card</text>
+<line x1="640" y1="574" x2="662" y2="574" stroke="#4a8fd9" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="662" y="550" width="286" height="48" rx="6" fill="#4a8fd9" fill-opacity="0.13" stroke="#4a8fd9" stroke-opacity="0.8"/>
+<rect x="662" y="550" width="5" height="48" rx="2" fill="#4a8fd9"/>
+<text x="676" y="569" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Rewrites or denies an earlier move</text>
+<text x="676" y="587" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">Every move is signed and chained</text>
+<line x1="640" y1="630" x2="662" y2="630" stroke="#d99a2b" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="662" y="606" width="286" height="48" rx="6" fill="#d99a2b" fill-opacity="0.13" stroke="#d99a2b" stroke-opacity="0.8"/>
+<rect x="662" y="606" width="5" height="48" rx="2" fill="#d99a2b"/>
+<text x="676" y="625" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Stacks the deck on a shuffle</text>
+<text x="676" y="643" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">The shuffle is rebuilt from the secret</text>
+<line x1="640" y1="686" x2="662" y2="686" stroke="#d99a2b" stroke-width="1.5" stroke-dasharray="2 3"/>
+<rect x="662" y="662" width="286" height="48" rx="6" fill="#d99a2b" fill-opacity="0.13" stroke="#d99a2b" stroke-opacity="0.8"/>
+<rect x="662" y="662" width="5" height="48" rx="2" fill="#d99a2b"/>
+<text x="676" y="681" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Stops answering or never reveals</text>
+<text x="676" y="699" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">The clock runs on: the master loses on time</text>
 <line x1="640" y1="742" x2="662" y2="742" stroke="#d9534f" stroke-width="1.5" stroke-dasharray="2 3"/>
 <rect x="662" y="718" width="286" height="48" rx="6" fill="#d9534f" fill-opacity="0.13" stroke="#d9534f" stroke-opacity="0.8" stroke-dasharray="5 3"/>
 <rect x="662" y="718" width="5" height="48" rx="2" fill="#d9534f"/>
 <text x="676" y="737" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Plays cards the master does not own</text>
-<text x="676" y="755" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">Needs a proof against the ownership record</text>
-<line x1="640" y1="808" x2="662" y2="808" stroke="#d9534f" stroke-width="1.5" stroke-dasharray="2 3"/>
-<rect x="662" y="784" width="286" height="48" rx="6" fill="#d9534f" fill-opacity="0.13" stroke="#d9534f" stroke-opacity="0.8" stroke-dasharray="5 3"/>
-<rect x="662" y="784" width="5" height="48" rx="2" fill="#d9534f"/>
-<text x="676" y="803" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Knows the own deck order in advance</text>
-<text x="676" y="821" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">The owner's client can compute it</text>
+<text x="676" y="755" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">Not built yet: a check at the end</text>
 </svg>
