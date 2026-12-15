@@ -131,8 +131,9 @@ A master may save a deck that breaks the rules yet, as a **draft**, and build it
 when the rules allow it and the master owns every copy it names. A master owns the copies in the bag and in the card
 albums in the bag, unless they are worn or promised in a trade.
 
-Ownership counts only when a match starts. The cards are not locked during the match, so a master may sell a card
-while playing with it. The next match then refuses the deck.
+Ownership counts when a match starts and when it ends. The cards are not locked during the match, so a master may
+sell a card while playing with it. But a master who no longer owns every card of the deck at the end loses the match,
+and the next match refuses the deck.
 
 # Playing a Match
 
@@ -189,6 +190,10 @@ match waits for runs. Both values are server settings (`cards.match`).
 | Disconnected | A master leaves the game                                                    | The master loses   |
 | Walked away  | A master moves more than 10 m from the table, the spot between both masters | The master loses   |
 | Attacked     | Either master is in combat                                                  | Aborted, no result |
+
+When a match ends with a result, the zone checks that both masters still own every card of their deck. A master who
+does not loses, whatever the match said (reason "cards not owned"). When neither does, the match ends without a
+result.
 
 Every end except an aborted match changes the rating. An attack aborts the match without a result, so nobody can win
 by sending a mob or a friend at the opponent.
@@ -574,8 +579,6 @@ protocol. The only randomness is the order of the decks and the place each drawn
 - **Matches without the zone.** Two masters who play directly, with the [signed log](#a-match-without-a-server).
   This needs player keys, a real beacon, a time window for the referee, and the
   [ownership check](#proving-ownership) on a chain.
-- **The ownership check at the end.** The zone checks ownership when a match starts. The check at the end, and the
-  loss for a master who no longer owns a card, are not built yet.
 - **Rules versions.** The rules file has a hash, but nothing publishes a rules file or lets players vote on one.
 - **A chain.** Card ownership and the result on a chain stay a later step, see
   [Moving to a Chain Later](#moving-to-a-chain-later).

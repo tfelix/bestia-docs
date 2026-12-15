@@ -105,5 +105,5 @@
 <rect x="662" y="718" width="286" height="48" rx="6" fill="#d9534f" fill-opacity="0.13" stroke="#d9534f" stroke-opacity="0.8" stroke-dasharray="5 3"/>
 <rect x="662" y="718" width="5" height="48" rx="2" fill="#d9534f"/>
 <text x="676" y="737" font-size="12" text-anchor="start" font-weight="bold" fill="currentColor" fill-opacity="1">Plays cards the master does not own</text>
-<text x="676" y="755" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">Not built yet: a check at the end</text>
+<text x="676" y="755" font-size="11.5" text-anchor="start" font-weight="normal" fill="currentColor" fill-opacity="0.85">Not built yet: the check on a chain</text>
 </svg>
