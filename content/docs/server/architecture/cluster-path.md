@@ -129,6 +129,13 @@ Each step can ship on its own, and each one also helps a single node.
   `zone.cluster.simulates-world=false` claims nothing. Every node keeps the table in memory and reads it again
   when an owner changed. A new connection goes to a node that owns cells.
 - Nothing moves cells between running nodes yet, so in practice the first node still simulates the whole world.
+- One node speaks for what stands in a chunk: the node that owns its cell. A player near a border holds chunks
+  of another node. The player's node reports each such chunk to the owner (`CHUNK_WATCH` on the node link). The
+  owner takes the account as a subscriber of the chunk, like one of its own players. So its entities, props,
+  structure pieces and ground overlay reach the client with no second copy on the player's node. The messages
+  go back to the player's node (`CHUNK_VIEW_OUT`), which alone writes to the client.
+- Not built yet at a border: the terrain of a foreign chunk still comes from the player's node and misses the
+  edits of the owner; a client keeps what a crashed owner showed it; a player can look across but not act across.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
