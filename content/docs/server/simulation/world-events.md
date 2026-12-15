@@ -145,7 +145,7 @@ A province groups the place regions (`PlaceRegions`, about 6 km, named) around a
 - **Sanctuary:** the provinces of the start towns. No knots and no big events there.
 - **Name:** the capital's ("the Ashford lands") or the landmark's.
 
-Provinces are a pure function of the world, like the place regions. `worldgen/place/Provinces` builds them,
+Provinces are a pure function of the world, like the place regions. `libs/worldgen/place/Provinces` builds them,
 `ProvinceService` in the zone holds them lazily and rebuilds them on `WorldRecreatedEvent`.
 
 **Partition version.** `PlaceRegions` is deliberately not a stage, so a change to `RegionParams` does not invalidate a

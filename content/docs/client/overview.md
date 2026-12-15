@@ -21,7 +21,7 @@ The client talks to three independent backend services (see the
 
 ```mermaid
 graph LR
-  subgraph Client [bestia-client - Godot]
+  subgraph Client [clients/godot - Godot]
     UI[GDScript: UI / Menus / Scene flow]
     NET[C#: BnetSocket + protobuf wrappers]
     TERR[C#: Voxel chunk streaming + meshing]

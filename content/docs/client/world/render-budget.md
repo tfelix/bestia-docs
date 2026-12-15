@@ -143,7 +143,7 @@ Trees are the exception, see [Trees](#trees).
 
 # What the current assets cost
 
-Counted from the `.glb` and `.gltf` files in `bestia-client/src/Game`:
+Counted from the `.glb` and `.gltf` files in `clients/godot/src/Game`:
 
 | Asset                               | Triangles                                  | Against the budget         |
 | ----------------------------------- | ------------------------------------------ | -------------------------- |

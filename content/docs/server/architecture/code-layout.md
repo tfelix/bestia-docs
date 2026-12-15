@@ -13,7 +13,7 @@ plain Kotlin classes, most of them `@Component`/`@Service` beans.
 
 `zone-server` starts up as an ordered chain of Spring `CommandLineRunner`/`ApplicationRunner` beans,
 each carrying a `@Order` that fixes its position in the chain. Most live under
-`zone-server/src/main/kotlin/net/bestia/zone/boot/`, but a few live next to the domain they serve and
+`servers/zone-server/src/main/kotlin/net/bestia/zone/boot/`, but a few live next to the domain they serve and
 simply share the same `@Order` numbering scheme. There are more than fifty; these are the ones that shape
 the order:
 

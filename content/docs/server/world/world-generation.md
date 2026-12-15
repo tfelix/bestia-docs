@@ -5,7 +5,7 @@ aliases: ["/docs/server/world-generation/"]
 description: "The worldgen pipeline that builds Bestia's terrain - its stages from plate tectonics through settlements, dens and living detail, the parameters, biomes, world size and wrapping, how the seed is kept secret, benchmarks and tooling."
 ---
 
-World generation lives in its own Gradle module, `worldgen/` — a pure-function pipeline over data, with no
+World generation lives in its own Gradle module, `libs/worldgen/` — a pure-function pipeline over data, with no
 Spring, no JPA, and no I/O (the one exception, `viewer/`, is dev tooling for inspecting a generated world, not
 part of the running server; a build-time check fails if anything else in the module gains a dependency or
 touches the filesystem). `zone-server` links it and owns the one thing `worldgen` deliberately doesn't: a

@@ -181,7 +181,7 @@ sends as `Authorization: Ticket <ticket>` when it fetches its map from the
 `ConnectionInfoService`. No game entity is spawned yet: that happens once the client sends `SelectMasterCMSG`. See
 [Networking](/docs/server/architecture/networking/) for what happens to messages after this.
 
-`Role` and `Authority` (`shared/.../account/`) are the one piece of account code both servers share. Everything else
+`Role` and `Authority` (`libs/shared/.../account/`) are the one piece of account code both servers share. Everything else
 about an account is kept apart: each server has its own `Account` entity, linked only by the account id.
 
 # Bans, recovery and GM actions
@@ -235,7 +235,7 @@ claims it (`login:claim:<id>`, a key set once) acts.
 Once the termination has been committed, `ZoneKickListener` appends a `KickOrder` (account, reason, kick time) to
 the `kicks` stream in the zone's Valkey. After the commit, because a kick the database then rolled back would leave
 the player kicked with their tokens still valid. The login server connects as the Valkey user `login`, which may
-append to that stream and do nothing else (`zone-server/valkey/users.acl`), and waits at most
+append to that stream and do nothing else (`servers/zone-server/valkey/users.acl`), and waits at most
 `bus.command-timeout-millis` (2 s) inside the request that caused the kick. It is best effort: when Valkey cannot
 take the order, it is logged and lost, and the player keeps playing until they disconnect, but cannot sign in
 again, because their tokens are already gone.

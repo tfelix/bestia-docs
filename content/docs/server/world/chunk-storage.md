@@ -102,7 +102,7 @@ to exist before a hole can be cut through them.
 
 `world/stream/` on the zone-server side owns the running world's `ChunkStore`, saves its edits through
 `ChunkEditJournal`, and streams merged RLE chunks
-to clients over dedicated `bnet-messages` (see [Networking](/docs/server/architecture/networking/)): a `ChunkManifestSMSG`
+to clients over dedicated `libs/protocol` messages (see [Networking](/docs/server/architecture/networking/)): a `ChunkManifestSMSG`
 announces `(position, revision)` pairs for a player's view volume, the client asks only for what it doesn't
 already hold, and a held chunk is withdrawn only once it is one chunk past the view
 (`chunk-stream.release-margin-chunks`), so walking back and forth over the view edge does not re-send a

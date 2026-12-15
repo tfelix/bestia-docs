@@ -218,7 +218,7 @@ Ragnarok Online's Poring. An unarmed master has 130 and swings every 1.3 s; a qu
 
 ## The AI profile
 
-Behaviour lives in AI profiles, `zone-server/src/main/resources/ai/*.yml`. Most species share one of a handful:
+Behaviour lives in AI profiles, `servers/zone-server/src/main/resources/ai/*.yml`. Most species share one of a handful:
 
 - `passive_wanderer`: fights back when hit.
 - `passiv_day_active`: passive by day, holds a grudge.
@@ -402,7 +402,7 @@ Players read the text in their own language, so it is translated in the client, 
 written next to the stats it describes, so it cannot drift away from them:
 
 1. The mob YAML holds the English `name` and `description`.
-2. `./gradlew :zone-server:syncBestiaDb` copies them into `bestia-client/src/Localization/bestias.csv`, under
+2. `./gradlew :zone-server:syncBestiaDb` copies them into `clients/godot/src/Localization/bestias.csv`, under
    `BESTIA_<ID>` and `BESTIA_<ID>_DESC`. It also writes the keys and the kind into the species' `BestiaResource`.
    A kind's display name is the row `BESTIA_KIND_<KIND>`.
 3. Translators fill the other language columns of `bestias.csv`. The sync only ever writes the `en` column.

@@ -6,7 +6,7 @@ description: The hand-rolled ECS that runs the game loop — World, component st
 ---
 
 `zone-server`'s game loop is a **hand-rolled ECS** (no external ECS library). Its kernel lives in
-`zone-server/src/main/kotlin/net/bestia/zone/ecs/core/`; each feature keeps its components and systems
+`servers/zone-server/src/main/kotlin/net/bestia/zone/ecs/core/`; each feature keeps its components and systems
 in its own `ecs` sub-package, such as `battle/ecs/` or `item/ecs/`. Everything gameplay-related —
 position, health, inventory, AI state — is a component on an entity, and every rule that acts on that
 data is a `System`.

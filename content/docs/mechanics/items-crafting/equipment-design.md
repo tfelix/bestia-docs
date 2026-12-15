@@ -329,7 +329,7 @@ A drawback such as `AGI: -2` is allowed. It lowers the points, so the base level
 
 ## Putting It in the Game
 
-**Server data.** Append the item at the end of `zone-server/src/main/resources/items.yml`, with the next id (the
+**Server data.** Append the item at the end of `servers/zone-server/src/main/resources/items.yml`, with the next id (the
 last id in the file plus one). Never fill a gap or hold ids back, see the game repo's `CLAUDE.md`.
 
 ```yaml

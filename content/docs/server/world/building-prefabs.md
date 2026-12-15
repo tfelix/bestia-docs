@@ -37,7 +37,7 @@ all its pieces with it; its walls cannot be broken one at a time yet.
 
 # Prefab files
 
-One file per prefab in `zone-server/src/main/resources/prefabs/`. The prefab's own grid: x runs along the street
+One file per prefab in `servers/zone-server/src/main/resources/prefabs/`. The prefab's own grid: x runs along the street
 front, y runs back from it, z is up, in metres from the south-west corner at floor level. The door is the gap in the
 front wall at `door-x`.
 

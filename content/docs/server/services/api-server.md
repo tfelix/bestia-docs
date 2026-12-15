@@ -40,14 +40,14 @@ graph TB
 ```
 
 A reverse proxy puts the app, `/api/v1/auth/web-client` (login-server) and `/v1/web-client` (api-server) on one
-origin, so nothing is cross-origin and the refresh cookie is first-party. The dev server of `web-client/`
+origin, so nothing is cross-origin and the refresh cookie is first-party. The dev server of `clients/web/`
 plays that proxy on `localhost:5173`.
 
 Every API path starts with its version: `/v1/web-client/...`.
 
 # The bus
 
-Valkey belongs to the zone: `zone-server/compose.yaml` runs it, and `zone-server/valkey/users.acl` gives each
+Valkey belongs to the zone: `servers/zone-server/compose.yaml` runs it, and `servers/zone-server/valkey/users.acl` gives each
 service a user that reaches only its own keys and channels. A cluster of zone nodes needs it anyway; the
 api-server and the login server are its clients. The contract both sides speak lives in the `bus` module: Kotlin classes for
 every request, answer and event, serialized as JSON, with a map tile's PNG framed beside the JSON rather than in
@@ -226,7 +226,7 @@ hold. The api-server therefore cannot mint a zone token.
 | login-server | 8080 | `bestia_login`, 3307    | `login`, which may append kicks and answer GM commands |
 | zone-server | metrics only, 8092 on loopback (game socket 8090) | `bestia_zone`, 3306 | `zone` |
 | api-server | 8095 | `bestia_api`, 3308       | `api`       |
-| Valkey      | 6379 | from `zone-server/compose.yaml` | |
+| Valkey      | 6379 | from `servers/zone-server/compose.yaml` | |
 
 The api-server and the login server need the zone's Valkey, so in development the zone starts first. The login
 server starts without Valkey: it connects on its first kick, and subscribes to GM commands in the background until

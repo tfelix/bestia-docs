@@ -41,7 +41,7 @@ graph LR
 ```
 
 The three servers share no database. Each has its own MariaDB in a Docker container, defined in the server's own
-`compose.yaml`. Valkey, the bus between the servers, belongs to the zone (`zone-server/compose.yaml`). This is why
+`compose.yaml`. Valkey, the bus between the servers, belongs to the zone (`servers/zone-server/compose.yaml`). This is why
 the **zone-server has to start first**: the login-server and the api-server connect to its Valkey when they boot.
 
 You do not have to start a container by hand. Each server uses `spring-boot-docker-compose` under `bootRun`, so
@@ -84,13 +84,13 @@ The first run takes a while, because Gradle downloads its dependencies and build
 
 1. starts its MariaDB and Valkey containers,
 2. creates its schema (the zone uses Hibernate's `ddl-auto: update`, there are no migrations to run),
-3. imports the game data from `zone-server/src/main/resources` (items, skills, mobs, recipes, dialogs, ...),
+3. imports the game data from `servers/zone-server/src/main/resources` (items, skills, mobs, recipes, dialogs, ...),
 4. generates the world, or loads the one it generated before, and
 5. opens the game socket.
 
 It is ready when the log shows `Socket server started on port`. Leave it running in its own terminal.
 
-The world is always the same one. `worldgen.seed` in `zone-server/src/main/resources/application.yml` is fixed in
+The world is always the same one. `worldgen.seed` in `servers/zone-server/src/main/resources/application.yml` is fixed in
 development, so every developer gets the same planet, and the world's centre, where a new Master appears, is dry
 land. A generated world is stored in the zone's database and survives a restart. When a change to the generator
 means this build would make a different world, the zone throws the old one away and generates the new one at the
@@ -120,15 +120,15 @@ from. The client works without it, but its map stays empty.
 
 It starts its own MariaDB and serves on `http://127.0.0.1:8095`.
 
-{{< alert context="info" text="You can run the servers from your IDE as well; their entry points are `ZoneServerApplication`, `LoginServerApplication` and `ApiServerApplication`. If the IDE run does not start the containers, start them once yourself, for example `docker compose -f zone-server/compose.yaml up -d`." />}}
+{{< alert context="info" text="You can run the servers from your IDE as well; their entry points are `ZoneServerApplication`, `LoginServerApplication` and `ApiServerApplication`. If the IDE run does not start the containers, start them once yourself, for example `docker compose -f servers/zone-server/compose.yaml up -d`." />}}
 
 # 4. Build and run the client
 
-The client is a Godot project in `bestia-client/src`, written in GDScript and C#. Build the C# part once before you
+The client is a Godot project in `clients/godot/src`, written in GDScript and C#. Build the C# part once before you
 open it:
 
 ```bash
-dotnet build "bestia-client/src/Bestia Behemoth Client.csproj"
+dotnet build "clients/godot/src/Bestia Behemoth Client.csproj"
 ```
 
 The GDScript code uses the C# message classes (`MasterSMSG`, `ChatCMSG`, ...) as types, and Godot only learns them
@@ -136,7 +136,7 @@ from the built assembly. Without this build every script that touches a message 
 `Could not find type "…SMSG" in the current scope`. Build again after pulling C# changes; Godot's own **Build**
 button does the same.
 
-Then open `bestia-client/src/project.godot` in the Godot editor and press **Run Project** (F5). The client's
+Then open `clients/godot/src/project.godot` in the Godot editor and press **Run Project** (F5). The client's
 default settings (`Settings/default_settings.tres`) already point at the local servers, so there is nothing to
 configure.
 
@@ -156,7 +156,7 @@ The client remembers the session, so later runs sign in without the browser. **S
 it. How the passkey, the tokens and the zone's check fit together is described on
 [Authentication](/docs/server/services/authentication/).
 
-The client has development scenes too: `bestia-client/src/Dev/` holds harnesses that run without a server, to look
+The client has development scenes too: `clients/godot/src/Dev/` holds harnesses that run without a server, to look
 at the terrain shader, the sky, the water or an effect in isolation. See the [Client docs](/docs/client/overview)
 for how the client is built.
 
@@ -194,7 +194,7 @@ A Prometheus and a Grafana for the dev machine are in the zone's compose file, b
 running while you restart the servers:
 
 ```bash
-docker compose -f zone-server/compose.yaml --profile observability up -d prometheus grafana
+docker compose -f servers/zone-server/compose.yaml --profile observability up -d prometheus grafana
 ```
 
 Grafana is on `http://localhost:3000` and opens on the overview dashboard. What is measured is described on
@@ -232,8 +232,8 @@ says which to run for which change.
 
 ## After changing a message
 
-The protocol between client and servers lives in `bnet-messages/` as protobuf files. After editing a `.proto` file,
-run `gen-protobuf.bat` in `bnet-messages/` to regenerate the client's C# classes, commit them with the change, and
+The protocol between client and servers lives in `libs/protocol/` as protobuf files. After editing a `.proto` file,
+run `./gradlew :protocol:genCSharp` to regenerate the client's C# classes, commit them with the change, and
 build the client again. The servers pick the change up on their next build. See
 [Networking](/docs/server/architecture/networking/) for how a message travels.
 
@@ -242,11 +242,11 @@ build the client again. The servers pick the change up on their next build. See
 Pick the smallest reset that does what you need. Stop the servers first.
 
 - **A new world, same accounts and Masters:** change `worldgen.seed` in
-  `zone-server/src/main/resources/application.yml`. The next boot logs `Discarding world 'Genesis' and regenerating.`,
+  `servers/zone-server/src/main/resources/application.yml`. The next boot logs `Discarding world 'Genesis' and regenerating.`,
   builds the new world and moves every Master to a spawn point in it.
-- **A clean game:** `docker compose -f zone-server/compose.yaml down -v` drops the zone's database volume. Masters,
+- **A clean game:** `docker compose -f servers/zone-server/compose.yaml down -v` drops the zone's database volume. Masters,
   items, parties and the world are gone; the accounts are not, they live in the login-server.
-- **Everything:** do the same for `login-server/compose.yaml` and `api-server/compose.yaml`. The zone stores Masters
+- **Everything:** do the same for `servers/login-server/compose.yaml` and `servers/api-server/compose.yaml`. The zone stores Masters
   under the login-server's account ids, so wipe the zone together with the login-server. Remove the old passkey for
   `localhost` from your browser or operating system as well, or it keeps offering a passkey for an account that no
   longer exists.

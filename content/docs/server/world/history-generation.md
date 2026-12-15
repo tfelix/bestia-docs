@@ -11,7 +11,7 @@ The `history` stage of the [world generation pipeline](/docs/server/world/world-
 the settlement sites that the `settlements` stage placed. It does not place settlements. It decides when each one was
 founded, whether it still stands, who holds it, how rich and walled it is, and what happened around it.
 
-Code: `worldgen/src/main/kotlin/net/bestia/worldgen/history/` (`HistoryStage`, `HistorySim`, `SpecialSites`,
+Code: `libs/worldgen/src/main/kotlin/net/bestia/worldgen/history/` (`HistoryStage`, `HistorySim`, `SpecialSites`,
 `Names`, `OrderInfluence`) and `core/Chronicle.kt`.
 
 # Inputs and Outputs
@@ -282,7 +282,7 @@ The chronicle is **not stored**. The zone server runs the whole pipeline at ever
 
 # Tests and Invariants
 
-- `worldgen/src/test/.../history/`: `HistoryStageTest`, `OrderHistoryTest`, `ManaHistoryTest`, `SpecialSitesTest`,
+- `libs/worldgen/src/test/.../history/`: `HistoryStageTest`, `OrderHistoryTest`, `ManaHistoryTest`, `SpecialSitesTest`,
   `VolcanicHistoryTest`, `WasteTombTest`, `QuestThreadsTest`, `HistoryMixTest` (see [History Mix](#history-mix)).
 - `pipeline/Invariants.kt` checks, over a seed sweep, that the history is self-consistent: years within the span, no
   event about a town outside its lifetime, no event cited by an event or a thread pruned, ordered artifact chains, one keeper per artifact,

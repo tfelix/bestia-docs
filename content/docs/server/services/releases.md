@@ -14,8 +14,8 @@ for every module, and Release Please writes it into the other places that carry 
 | File                                             | What reads it                                   |
 | ------------------------------------------------ | ----------------------------------------------- |
 | `version.txt`                                    | every Gradle module, e.g. the zone's `zone.version` |
-| `bestia-client/src/Settings/settings_manager.gd` | the client's version label and handshake        |
-| `web-client/package.json`                     | the web client                               |
+| `clients/godot/src/Settings/settings_manager.gd` | the client's version label and handshake        |
+| `clients/web/package.json`                     | the web client                               |
 | `deploy/compose.yaml`                            | the image tags the deploy bundle runs           |
 
 So the tagged commit describes the release completely; nothing is filled in at build time.
@@ -47,7 +47,7 @@ The numbering continues the old Alpha line. The last release of it was `vAlpha-0
 | -------------------------------------------- | ------------------------------------------------- |
 | `bestia-client-X.Y.Z-windows-x64.zip`        | Godot headless export, preset "Windows Desktop"   |
 | `bestia-client-X.Y.Z-linux-x64.tar.gz`       | Godot headless export, preset "Linux"             |
-| `ghcr.io/tfelix/bestia-zone-server:X.Y.Z`    | `docker/server.Dockerfile`                        |
+| `ghcr.io/tfelix/bestia-zone-server:X.Y.Z`    | `deploy/docker/server.Dockerfile`                        |
 | `ghcr.io/tfelix/bestia-login-server:X.Y.Z`   | same Dockerfile                                   |
 | `ghcr.io/tfelix/bestia-api-server:X.Y.Z`     | same Dockerfile                                   |
 | `bestia-deploy-X.Y.Z.zip`                    | `deploy/` plus the built web client            |
