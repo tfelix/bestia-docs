@@ -13,6 +13,18 @@ This documentation serves as a guide for developers, contributors, and enthusias
 
 The free and open-source MMORPG runs on a Kotlin and Spring backend. Bestia is released under the **GPL v3.0 license**, ensuring that anyone can contribute, modify, and expand upon the game freely.
 
+## Built in the EU, with privacy first
+
+Bestia is developed in the European Union and built to collect as little about its players as possible:
+
+- An account is a self-chosen name and a passkey. There is no email address, no password and no real name on file.
+  The server keeps only the passkey's public key.
+- There is no tracking, no analytics and no advertising, and no third-party service sees a player.
+- Bots are stopped by a [self-hosted proof of work](/docs/server/services/authentication/#bot-check): the player's
+  device solves a small puzzle. There are no picture puzzles and no third-party captcha.
+- IP addresses are used only to fend off abuse. They are held in memory for a short time and not stored with an
+  account.
+
 # The History of Bestia
 
 Bestia is older than most of the technology it runs on today. The first game files date from August 2005, and the code has been rewritten from scratch several times since. Every version chased the same idea: a living world full of strange creatures, the _Bestias_, that players catch, raise and fight with.
