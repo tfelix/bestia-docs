@@ -1,11 +1,11 @@
 ---
-title: Bestiarium Cards (Review)
+title: Bestiarium Cards
 weight: 1101
 aliases: ["/docs/mechanics/ideas/bestiarium-cards/"]
-description: Draft for review. The rules cards for the species that have none, the rarity of every card, what a booster holds, and the six starter decks.
+description: The reviewed card lists of the First Hunt set. The rules cards for the species that have none, the rarity of every card, what a booster holds, and the six starter decks.
 ---
 
-{{< alert context="warning" text="**Draft for review.** Nothing on this page is built. The numbers come from a script and need a human eye. When the list is approved, it goes into `bestiarium/rules/first-hunt.json` and `items.yml`." />}}
+{{< alert context="info" text="**Approved and built.** The lists on this page are in `bestiarium/rules/first-hunt.json`, `items.yml` and `card_packs.yml`. The game reads those files; this page is the record of the review." />}}
 
 This page belongs to [Bestiarium](/docs/mechanics/society/bestiarium/). It holds the card lists the in-game card game needs before it can be built:
 
