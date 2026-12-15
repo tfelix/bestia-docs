@@ -116,9 +116,14 @@ Each step can ship on its own, and each one also helps a single node.
   account has one place of truth, and a second login anywhere in the cluster ends the first.
 - A sim node that loses a gateway takes those players out of the world.
 - A gateway that loses its sim node holds its clients: the sockets stay open, the clients show a waiting screen
-  and their input is dropped. When a node simulates again, the gateway tells the clients to reconnect. The
-  restarted node keeps no session yet, so resuming without a reconnect is the next step. A hold ends after
+  and their input is dropped. When a node simulates again, the gateway reports each held connection to it anew
+  and ends the hold. The client keeps its socket and its web ticket and needs no new login. The restarted node
+  kept no session, so the client selects its master again and loads the scene anew. A hold ends after
   `zone.cluster.hold-time` (3 minutes) with the connection.
+- A node fences itself. Its heartbeat row is the proof that the node id is still its own. When the last written
+  heartbeat is older than `zone.cluster.fence-after` (4 s), the tick stands still and database writes wait; both
+  go on with the next heartbeat. A new start of the same id watches the row for 6 s before it takes it, so the
+  old process stands still first. A node whose row was taken drops its writes, does not save the world, and exits.
 - For now one node simulates the whole world (`zone.cluster.simulates-world`). The cell table replaces this rule.
 - Zone nodes post a notice to Valkey: address, load, and who plays there. The login server returns the address
   of the account's last node, else of the emptiest one. It is a hint: without it the client uses its own address.
