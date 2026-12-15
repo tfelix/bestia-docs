@@ -107,6 +107,29 @@ recovery. It keeps `account.security-event-retention-days` (180).
 The sign-in endpoints are rate limited per client address (`RateLimiter`), behind the TLS proxy by the forwarded
 address, which Tomcat takes from `X-Forwarded-For` only when the proxy sent it.
 
+## Bot check
+
+A per-address limit does not stop a flood spread over many addresses. So the three calls that start a ceremony and
+are open to anyone (`assert/options`, `register/options`, `recover/options`) also need a solved
+[ALTCHA](https://altcha.org/) proof of work in their `altcha` field. ALTCHA is open source (MIT) and made in the EU.
+It runs only on the login server: no third party sees a player, the page sets no cookie for it, and nobody clicks on
+pictures.
+
+1. The page fetches a challenge from `GET /api/v1/webauthn/challenge`, right when it opens, so a click rarely waits.
+2. Workers (`pow-worker.js`, up to four) search the number whose SHA-256 with the challenge's salt is the challenge.
+   A browser tries about 50,000 numbers a second per core.
+3. `ProofOfWorkService` checks the signature, the expiry (`proof-of-work.challenge-ttl-seconds`, 120) and that the
+   solution was not spent before. A refused check answers `400 {"error": "proof_of_work"}`, and the page tries once
+   more with a fresh challenge.
+
+The difficulty is the largest number the search may have to try; it tries half of it on average. It starts at
+`proof-of-work.base-difficulty` (50,000) and follows the accepted solutions of all addresses together over the last
+minute: above `calm-ceremonies-per-minute` (120) it rises in proportion, up to `max-difficulty` (1,000,000). Only
+accepted solutions count, so raising the difficulty costs an attacker real work. A challenge carries the difficulty
+it was issued with, and a solution four times easier than the current difficulty is refused, so challenges
+stockpiled in a calm hour cannot be spent in a burst. `login_pow_difficulty` and `login_pow_verified_total` show
+both on Prometheus.
+
 Every route of the login-server is listed in the [Login Server API](/docs/api/login-server/) reference.
 
 # Tokens
@@ -260,15 +283,18 @@ end the session.
 
 `LoginDeploymentGuard` refuses to boot outside the `dev` and `test` profiles with settings that are only safe on a
 developer's machine: a sign-up role above `USER`, the committed `jwt.secret` or one shorter than 32 bytes, relaxed
-WebAuthn origin ports, the committed Valkey password, and, with web client login on, a web client key that is the
+WebAuthn origin ports, the committed Valkey password, the committed `proof-of-work.hmac-key` or one shorter than 32
+bytes, and, with web client login on, a web client key that is the
 committed one, shorter than 32 bytes or the same as `jwt.secret`. A server started without a profile runs as `dev`.
 
 # Known gaps
 
 - The zone token is signed with a secret both servers hold. It is meant to move to a key pair, the login server
   signing and the zones only verifying, before production.
-- Rate limits and `KickedAccounts` are kept per process, so a second login server, zone node or API Server keeps its
-  own.
+- Rate limits, the bot check's load and its spent solutions, and `KickedAccounts` are kept per process, so a second
+  login server, zone node or API Server keeps its own.
+- `POST /api/v1/auth/game/start` and the web client's `start` need no bot check yet: the game and the app call them
+  before the page opens. They are limited per address only, and each one writes a login session row.
 - A kick that Valkey cannot take is lost rather than retried (see above).
 - `AuthenticationSuccess.permissions` is defined in the protobuf schema but never filled
   (`// TODO Send the available permissions to the client` in `ClientMessageHandler`).
