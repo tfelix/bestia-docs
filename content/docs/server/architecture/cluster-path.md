@@ -134,8 +134,15 @@ Each step can ship on its own, and each one also helps a single node.
   owner takes the account as a subscriber of the chunk, like one of its own players. So its entities, props,
   structure pieces and ground overlay reach the client with no second copy on the player's node. The messages
   go back to the player's node (`CHUNK_VIEW_OUT`), which alone writes to the client.
-- Not built yet at a border: the terrain of a foreign chunk still comes from the player's node and misses the
-  edits of the owner; a client keeps what a crashed owner showed it; a player can look across but not act across.
+- The owner also sends the terrain of the chunk, and counts the account as a subscriber once the payload is
+  out. So payload and later patches come from one node, in order. The manifest still comes from the player's
+  node.
+- When an owner is lost, the player's node removes the owner's entities at the client; the terrain stays. It
+  knows them because it reads the entity ids off the frames it passes on. It then tells the owner once a second
+  to start over and which chunks are held, until all of it was sent. A restarted owner so shows what stands
+  there now.
+- Not built yet at a border: a player can look across but not act across. The player's node does not have the
+  owner's terrain edits for its own use, for example for a walk across the border.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
