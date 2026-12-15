@@ -141,8 +141,18 @@ Each step can ship on its own, and each one also helps a single node.
   knows them because it reads the entity ids off the frames it passes on. It then tells the owner once a second
   to start over and which chunks are held, until all of it was sent. A restarted owner so shows what stands
   there now.
-- Not built yet at a border: a player can look across but not act across. The player's node does not have the
-  owner's terrain edits for its own use, for example for a walk across the border.
+- A node copies its entities in the last chunk before a border to the node across it. The copy is a **ghost**:
+  a real entity with the same id and a `Ghost` marker. It is in the area index, so the neighbour's entities can
+  find and aim at it. No query yields it, so the neighbour does not move, heal, save or show it.
+- Copied are the entities that can be hurt. An image goes out when it changed, ten times a second at most, and
+  once a second when nothing changed. The neighbour drops a ghost after three silent seconds, when the owner
+  says it left the band, and when the owner is lost. So a lost message or a restart needs no repair.
+- A hit on a ghost is not applied. It is sent to the owner, which stages it like a hit of its own. The owner's
+  wards, death and loot rules decide; the ghost shows the result with its next image. A hit sent to an owner
+  that is gone is lost.
+- Not built yet at a border: heal, aggro, loot, capture and exp share across it; honor for a kill across it;
+  an entity that walks over the border. The player's node does not have the owner's terrain edits for its own
+  use, for example for a walk across the border.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
