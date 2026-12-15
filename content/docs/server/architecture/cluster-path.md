@@ -124,7 +124,14 @@ Each step can ship on its own, and each one also helps a single node.
   heartbeat is older than `zone.cluster.fence-after` (4 s), the tick stands still and database writes wait; both
   go on with the next heartbeat. A new start of the same id watches the row for 6 s before it takes it, so the
   old process stands still first. A node whose row was taken drops its writes, does not save the world, and exits.
-- For now one node simulates the whole world (`zone.cluster.simulates-world`). The cell table replaces this rule.
+- The table `cluster_cell` says which node simulates which cell of 2 km. A booting node claims the cells that
+  have no owner: all of them on a new database, none when other nodes hold them. A node with
+  `zone.cluster.simulates-world=false` claims nothing. Every node keeps the table in memory and reads it again
+  when an owner changed. A new connection goes to a node that owns cells.
+- Nothing moves cells between running nodes yet, so in practice the first node still simulates the whole world.
+- Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
+  share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
+  appears later, such as a new player town, joins at the next boot or before the next move.
 - Zone nodes post a notice to Valkey: address, load, and who plays there. The login server returns the address
   of the account's last node, else of the emptiest one. It is a hint: without it the client uses its own address.
 - The client reconnects by itself when the socket drops without a reason from the zone. It gets a new token
