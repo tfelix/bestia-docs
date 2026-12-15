@@ -92,6 +92,12 @@ the match lock while it waits for the world. A marker that outlives its match is
 A disconnect listener (`AccountDisconnectedEvent`) withdraws a pending challenge and makes a master who leaves a
 running match lose (`DISCONNECTED`).
 
+# Ownership at the End
+
+The cards are not locked during a match. So `CardMatchService.finish` checks every rated ending again: each master must
+still own the deck as the table dealt it (`CardDecks.ownsAll`). A master who does not loses (`CARDS_NOT_OWNED`), even
+after a won match. When neither does, the match ends unrated. An aborted match is not checked, since it has no result.
+
 # Rating
 
 The `card_rating` table holds one row per master: rating, wins, losses and draws. A master without a row has the start
@@ -118,5 +124,6 @@ expired.
 # Tests
 
 `CardMatchScenarios` runs over the real message path: refused decks, challenge, decline and expiry, a whole match
-played to its end by a simple autopilot, and concede, timeout, walking away, an attack and a disconnect.
+played to its end by a simple autopilot, and concede, timeout, walking away, an attack, a disconnect and a card given
+away during the match.
 `CardMatchWireTest` plays a whole match through the typed messages.
