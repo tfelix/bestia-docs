@@ -5,7 +5,7 @@ aliases: ["/docs/server/ai/"]
 description: The NPC AI pipeline in zone-server — GOAP chooses and sequences goals, behaviour trees carry each step out, and five ECS systems drive perception, senses, drives, planning and execution.
 ---
 
-NPC AI lives in `zone-server/.../ai/` and rests on one sentence:
+NPC AI lives in `servers/zone-server/.../ai/` and rests on one sentence:
 
 > **GOAP chooses and sequences goals; behaviour trees carry each step out.**
 

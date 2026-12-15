@@ -205,7 +205,7 @@ You need Docker, about 8 GB of free memory and 6 GB of disk for the model.
 3. Read the texts in the database:
 
    ```sh
-   docker compose -f zone-server/compose.yaml exec mariadb mariadb -ubestia -pbestia bestia_zone \
+   docker compose -f servers/zone-server/compose.yaml exec mariadb mariadb -ubestia -pbestia bestia_zone \
      -e "select subject, locale, state, attempts, body from world_text order by subject, locale"
    ```
 

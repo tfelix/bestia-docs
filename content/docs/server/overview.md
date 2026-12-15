@@ -5,7 +5,7 @@ description: Technical map of Bestia's server side — independent Kotlin/Spring
 ---
 
 The server side of Bestia is **not** Godot — Godot only exists on the client
-([bestia-client](/docs/client/overview)). The backend is independent **Kotlin / Spring Boot**
+([clients/godot](/docs/client/overview)). The backend is independent **Kotlin / Spring Boot**
 JVM services with no shared database:
 
 - **`login-server`** — a REST service. Its job is turning a passkey sign-in into signed tokens. It never
@@ -17,7 +17,7 @@ JVM services with no shared database:
 
 ```mermaid
 graph LR
-  subgraph Client [bestia-client - Godot]
+  subgraph Client [clients/godot - Godot]
     C[GDScript + C#]
   end
 
@@ -55,7 +55,7 @@ To run all of this on your own machine, follow the [Quickstart](/docs/quickstart
 | Game loop                     | Custom [ECS](/docs/server/architecture/ecs/), single dedicated tick thread, default 20 Hz                                                    |
 | Metrics                       | Micrometer, scraped as Prometheus text from a loopback port — see [Metrics and Logs](/docs/server/services/observability/)                   |
 | World generation              | Standalone `worldgen` Gradle module, invoked at boot — see [World Generation](/docs/server/world/world-generation/)                          |
-| Wire protocol source of truth | `bnet-messages`, a Gradle module generating both the Kotlin (server) and C# (client) protobuf classes from the same `.proto` files           |
+| Wire protocol source of truth | `protocol` (`libs/protocol/`), a Gradle module generating both the Kotlin (server) and C# (client) protobuf classes from the same `.proto` files           |
 
 This corrects an older version of these docs, which described an Akka actor-cluster with a
 Cassandra/MariaDB backend. That design was abandoned; nothing in the current codebase uses Akka,
@@ -63,20 +63,20 @@ Cassandra, or a graph database.
 
 # Repository layout
 
-The server code lives in the `bestia-behemoth` monorepo (Gradle multi-module, `settings.gradle`),
-alongside the client:
+The server code lives in the `bestia-behemoth` monorepo (Gradle multi-module, `settings.gradle`), alongside the client.
+Folders are grouped by kind into `servers/`, `libs/` and `clients/`; Gradle project names stay flat (`:zone-server`, `:protocol`):
 
-| Module          | Role                                                                                                                         |
+| Folder          | Role                                                                                                                         |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `zone-server`   | The game server: sockets, ECS, AI, combat, world                                                                             |
-| `login-server`  | REST auth with passkeys — see [Authentication](/docs/server/services/authentication/)                                       |
-| `api-server`    | REST and WebSocket for the web client, and the game client's map — see [API Server](/docs/server/services/api-server/)   |
-| `bus`           | The contract and Valkey transport between zone, api-server and login-server                                                  |
-| `bnet-messages` | Protobuf message contracts — the wire format shared by client and server                                                     |
-| `shared`        | A handful of Kotlin types shared by the servers (`Role`, `Authority`, `KickReason`) — **not** a shared database              |
-| `worldgen`      | Standalone terrain/world generation pipeline, consumed by `zone-server` at boot                                              |
-| `web-client` | The web client (SvelteKit PWA, npm; not a Gradle subproject) — see [Web Client](/docs/mechanics/web-client/)    |
-| `bestia-client` | The Godot (C#/GDScript) game client (separate build, not a Gradle subproject) — see the [client docs](/docs/client/overview) |
+| `servers/zone-server` | The game server: sockets, ECS, AI, combat, world                                                                             |
+| `servers/login-server` | REST auth with passkeys — see [Authentication](/docs/server/services/authentication/)                                       |
+| `servers/api-server` | REST and WebSocket for the web client, and the game client's map — see [API Server](/docs/server/services/api-server/)   |
+| `libs/bus` | The contract and Valkey transport between zone, api-server and login-server                                                  |
+| `libs/protocol` | Protobuf message contracts — the wire format shared by client and server                                                     |
+| `libs/shared` | A handful of Kotlin types shared by the servers (`Role`, `Authority`, `KickReason`) — **not** a shared database              |
+| `libs/worldgen` | Standalone terrain/world generation pipeline, consumed by `zone-server` at boot                                              |
+| `clients/web` | The web client (SvelteKit PWA, npm; not a Gradle subproject) — see [Web Client](/docs/mechanics/web-client/)    |
+| `clients/godot` | The Godot (C#/GDScript) game client (separate build, not a Gradle subproject) — see the [client docs](/docs/client/overview) |
 
 # The sections
 

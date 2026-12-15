@@ -7,7 +7,7 @@ description: How the world generator names lands, regions, towns and their forme
 
 {{< alert context="info" text="**Built.** Every reader shows English names today. The German forms exist in `Names`, but nothing in the zone or the client asks for them yet." />}}
 
-Every generated name in a world comes from one file: `worldgen/src/main/kotlin/net/bestia/worldgen/history/Names.kt`.
+Every generated name in a world comes from one file: `libs/worldgen/src/main/kotlin/net/bestia/worldgen/history/Names.kt`.
 The German words live next to it in `GermanNames.kt`. This page says what each kind of name is built from and why it
 stays the same. The history that gives most names a reason is on [History Generation](/docs/server/world/history-generation/).
 
@@ -85,7 +85,7 @@ Some details:
   (`cartography/render/PlaceNames.kt`), not with `Names.site`. So the map calls a battlefield by a place name, while
   the event lines call it "Bortedag Battlefield".
 - **A world boss** and **a Wound** belong to no people, so their words come from pools outside the culture styles.
-- **Townsfolk** (`zone-server/.../townsfolk/ecs/TownsfolkNaming.kt`) get a given name from the world seed and their
+- **Townsfolk** (`servers/zone-server/.../townsfolk/ecs/TownsfolkNaming.kt`) get a given name from the world seed and their
   identity, in the culture of the people who hold their town. A plain headstone uses `person` the same way.
 - **Bestias, mobs and items** are not generated. Their names come from the YAML data and the client's localisation
   files.
@@ -144,7 +144,7 @@ The event lines stay neutral ("their parent").
 # Names in Other Languages
 
 `Names` renders every name in a `NameLocale`: `EN` (the default) or `DE`. The locale codes match the columns of the
-client's localisation files (`bestia-client/src/Localization/*.csv`, which has only `en` today).
+client's localisation files (`clients/godot/src/Localization/*.csv`, which has only `en` today).
 
 - **Same seeds, same picks.** `Names` always picks the English word. A German name then looks up the German form of
   the picked word in `GermanNames`. So the English and the German name are the same name.

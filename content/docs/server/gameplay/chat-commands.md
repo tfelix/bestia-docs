@@ -21,7 +21,7 @@ to zone-server as a command line (`ChatType.COMMAND`). There, `ChatCommandHandle
   `chunk-stream.allow-debug-edits` switched on in the server config. Otherwise they are refused, even for
   a GM.
 
-The source of each command is `zone-server/src/main/kotlin/net/bestia/zone/chat/net/<Name>ChatCommand.kt`.
+The source of each command is `servers/zone-server/src/main/kotlin/net/bestia/zone/chat/net/<Name>ChatCommand.kt`.
 
 # Client prefixes
 

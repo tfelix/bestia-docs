@@ -381,7 +381,7 @@ The rule underneath all of them: **the app never grants a power that exists only
 
 Honest about where this stands:
 
-- **Most of it waits for the game.** Version 1 is a web app (`web-client/`) on the
+- **Most of it waits for the game.** Version 1 is a web app (`clients/web/`) on the
   [API Server](/docs/server/services/api-server/): sign-in, Masters, Bestia, bags, the map, live events, stance orders,
   party, guild and whisper chat, each Master's guild, and the Bestia Compendium.
   Most of what the rest of this page reads — post, auctions, quests, guilds, covenants, the whole economy — is

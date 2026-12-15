@@ -202,7 +202,7 @@ encoded cache is too small.
 
 # Where the code is
 
-- `zone-server/.../world/stream/ChunkService.kt`: `loadBase` (what the hot cache calls on a miss),
+- `servers/zone-server/.../world/stream/ChunkService.kt`: `loadBase` (what the hot cache calls on a miss),
   `storeBase`, `readyDataMessage` (the wire path with workers), `buildDerivedOnWorker` (walkable tiles).
-- `zone-server/.../world/stream/EncodedChunkCache.kt`: the encoded cache.
-- `worldgen/.../store/ChunkCache.kt`: the hot cache.
+- `servers/zone-server/.../world/stream/EncodedChunkCache.kt`: the encoded cache.
+- `libs/worldgen/.../store/ChunkCache.kt`: the hot cache.

@@ -107,7 +107,7 @@ it never shows one. A butterfly wing goes far, so it does.
 - lay a status tint underneath, and switch the weather between dry, rain and snow.
 
 ```bash
-godot --path bestia-client/src res://Dev/EntityFxHarness/EntityFxHarness.tscn
+godot --path clients/godot/src res://Dev/EntityFxHarness/EntityFxHarness.tscn
 ```
 
 With `-- --out=DIR --shots=name:KIND:progress[:weather],...` it renders screenshots and quits instead.

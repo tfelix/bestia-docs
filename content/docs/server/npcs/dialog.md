@@ -20,7 +20,7 @@ hundreds of thousands of people in it. And it has to be **translatable**, which 
 the wire.
 
 A note on spelling before anything else: this page says _dialog_, as the code does — the package
-is `zone-server/.../dialog/`, the catalog is `dialogs.yml`, the translation source is `dialogs.csv`.
+is `servers/zone-server/.../dialog/`, the catalog is `dialogs.yml`, the translation source is `dialogs.csv`.
 The one exception is the event voicing file, `townsfolk/dialogue.yml`, which is quoted under its
 real name.
 
@@ -34,14 +34,14 @@ text.**
 
 | Piece                        | Where                               | What it does                                                                                      |
 | ---------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `DialogService`              | `zone-server/.../dialog/`           | The only builder of a dialog message. Rejects a send whose argument keys do not match the catalog |
-| `dialogs.yml`                | `zone-server/src/main/resources/`   | The catalog: numeric id, identifier, type, declared argument names. No text                       |
-| `DialogCatalogBootValidator` | `zone-server/.../dialog/`           | Fails the boot on catalog ↔ `DialogId` drift, in **both** directions                              |
-| `DialogSMSG`                 | `bnet-messages/.../system/`         | `dialog_id`, type, `map<string, TextArg>`, an informative `source_entity_id`                    |
+| `DialogService`              | `servers/zone-server/.../dialog/`           | The only builder of a dialog message. Rejects a send whose argument keys do not match the catalog |
+| `dialogs.yml`                | `servers/zone-server/src/main/resources/`   | The catalog: numeric id, identifier, type, declared argument names. No text                       |
+| `DialogCatalogBootValidator` | `servers/zone-server/.../dialog/`           | Fails the boot on catalog ↔ `DialogId` drift, in **both** directions                              |
+| `DialogSMSG`                 | `libs/protocol/.../system/`         | `dialog_id`, type, `map<string, TextArg>`, an informative `source_entity_id`                    |
 | `TextArg`                  | both sides                          | A `oneof` — `text`, `number`, `entity_id`, `item_id`, `skill_id`                                  |
-| `DialogManager`              | `bestia-client/src/Manager/`        | Autoload queue, one dialog at a time, holds behind a loading screen                               |
-| `DialogText`                 | `bestia-client/src/Game/UI/Dialog/` | Resolves `DIALOG_<id>_TEXT` through `tr()`, then fills `{named}` placeholders                     |
-| `dialogs.csv`                | `bestia-client/src/Localization/`   | The text, per locale, compiled to a `.translation` at import                                      |
+| `DialogManager`              | `clients/godot/src/Manager/`        | Autoload queue, one dialog at a time, holds behind a loading screen                               |
+| `DialogText`                 | `clients/godot/src/Game/UI/Dialog/` | Resolves `DIALOG_<id>_TEXT` through `tr()`, then fills `{named}` placeholders                     |
+| `dialogs.csv`                | `clients/godot/src/Localization/`   | The text, per locale, compiled to a `.translation` at import                                      |
 
 {{< /table >}}
 
@@ -68,13 +68,13 @@ What has been added since, all of it running on the server:
 
 | Piece                  | Where                                               | What it does                                                                |
 | ---------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
-| `KnowledgeService`     | `zone-server/.../townsfolk/knowledge/`              | Who in a town holds which memory, built lazily per settlement               |
-| `ConversationService`  | `zone-server/.../townsfolk/conversation/`           | The only builder of a conversation node; samples the root                   |
+| `KnowledgeService`     | `servers/zone-server/.../townsfolk/knowledge/`              | Who in a town holds which memory, built lazily per settlement               |
+| `ConversationService`  | `servers/zone-server/.../townsfolk/conversation/`           | The only builder of a conversation node; samples the root                   |
 | `DialogTopicProvider`  | same                                                | The extension point — standing, knowledge, occupation, small talk, farewell |
-| `HistoryLineCatalogue` | `zone-server/.../townsfolk/knowledge/`              | How many ways each `EventKind` can be said, and with which slots            |
-| `SmallTalkCatalogue`   | `zone-server/.../townsfolk/conversation/smalltalk/` | The mundane pool and the one knob that rations it                           |
-| `RumourRegistry`       | `zone-server/.../townsfolk/rumour/`                 | What each town has heard lately, the only durable table here                |
-| `ConversationSMSG`     | `bnet-messages/.../system/`                         | Speaker, a speech `Line`, `repeated Option`                                 |
+| `HistoryLineCatalogue` | `servers/zone-server/.../townsfolk/knowledge/`              | How many ways each `EventKind` can be said, and with which slots            |
+| `SmallTalkCatalogue`   | `servers/zone-server/.../townsfolk/conversation/smalltalk/` | The mundane pool and the one knob that rations it                           |
+| `RumourRegistry`       | `servers/zone-server/.../townsfolk/rumour/`                 | What each town has heard lately, the only durable table here                |
+| `ConversationSMSG`     | `libs/protocol/.../system/`                         | Speaker, a speech `Line`, `repeated Option`                                 |
 
 {{< /table >}}
 

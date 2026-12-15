@@ -7,7 +7,7 @@ aliases:
 ---
 
 The client speaks to three backend services. The game itself runs over one TCP socket to the zone, in the
-protobuf message contracts defined in `bnet-messages` — see the server's
+protobuf message contracts defined in `libs/protocol` — see the server's
 [Networking](/docs/server/architecture/networking/) page for the authoritative wire-format description. This page
 covers the client side of that protocol. How the client gets the token it opens the socket with is on
 [Sign-in](/docs/client/architecture/sign-in/); the HTTP routes are in the [REST API](/docs/api/) reference.
@@ -94,8 +94,8 @@ public void SendMessage(ICMSG message)
 
 ## Message Wrappers
 
-Generated protobuf classes live under `src/Bnet/Proto/` (regenerated from `.proto` files by
-`bnet-messages/gen-protobuf.bat` — see the server docs' protobuf notes). They're never touched
+Generated protobuf classes live under `src/Protocol/` (regenerated from `.proto` files by
+`./gradlew :protocol:genCSharp` — see the server docs' protobuf notes). They're never touched
 directly outside this wrapper layer. Every hand-written wrapper implements exactly one of:
 
 - **`ICMSG`** (outgoing) — implements `ToEnvelope()`.
@@ -105,7 +105,7 @@ directly outside this wrapper layer. Every hand-written wrapper implements exact
 // AttackEntityCMSG.cs — client → server
 public override Envelope ToEnvelope()
 {
-  var attackEntityCmsg = new global::Bnet.AttackEntityCMSG
+  var attackEntityCmsg = new global::Protocol.AttackEntityCMSG
   {
     EntityId = EntityId, UsedAttackId = UsedAttackId, SkillLevel = SkillLevel
   };
@@ -115,7 +115,7 @@ public override Envelope ToEnvelope()
 
 ```csharp
 // DamageEntitySMSG.cs — server → client
-public static DamageEntitySMSG FromProto(global::Bnet.DamageEntitySMSG proto)
+public static DamageEntitySMSG FromProto(global::Protocol.DamageEntitySMSG proto)
 {
   return new DamageEntitySMSG {
     EntityId = proto.EntityId, SourceEntityId = proto.SourceEntityId,
@@ -218,5 +218,5 @@ the client-side steps are:
    `connection_manager.gd` that instantiates the C# class and calls `_socket.SendMessage(...)`.
    Incoming `EntitySMSG` subclasses need no extra branch — they're already caught generically by
    the `entity_received` signal.
-4. Regenerate the C# protobuf classes with `bnet-messages/gen-protobuf.bat` and commit them
+4. Regenerate the C# protobuf classes with `./gradlew :protocol:genCSharp` and commit them
    alongside the `.proto` change.
