@@ -2,23 +2,27 @@
 title: Bestiarium
 weight: 1100
 aliases: ["/docs/mechanics/ideas/bestiarium/"]
-description: A collectible card game inside the game. Mobs drop rare species cards, a dealer sells packs, and two players can play a match that needs no server and still proves who cheated. Ownership starts on the Bestia server and can move to a blockchain later.
+description: A collectible card game inside the game. Mobs drop rare species cards, a dealer sells packs and starter decks, and two masters play a match on a full-screen board. The zone deals the cards and judges the match, and every result changes both masters' rating.
 ---
 
-{{< alert context="warning" text="**Idea, not designed.** Nothing on this page is decided or built. It records a design discussion so it can grow into a real feature later." />}}
-
 **Bestiarium** is a collectible card game played inside Bestia. The cards show the creatures of the world. Wild mobs
-drop the card of their species very rarely, and a card dealer sells packs. A player collects cards, trades them,
-builds a deck and plays against other players.
+drop the card of their species very rarely, and a card dealer sells packs. A master collects cards, trades them,
+builds a deck and challenges other masters to a match.
 
-The idea has three goals:
+The game has three goals:
 
 1. **A chase in the world.** Like the cards of older MMOs, a rare drop gives players a reason to hunt: "today it
    could happen".
 2. **An open game.** The rules are public and machine-readable. Other people can build their own clients, deck
    builders or tournament tools that play with the same cards.
-3. **Matches without a trusted server.** Two players can play a match only by sending messages to each other. Each
-   player can check afterwards that the other one played fair, and can prove it if not.
+3. **Fair matches.** In the game the zone deals the cards, so no client ever sees the opponent's hand. A
+   [match without a server](#a-match-without-a-server), which each master can check afterwards, is built in the engine
+   but not used in the game yet.
+
+The rules of a match, the card terms (Wellspring, Quick, Ritual, Chain, Initiative and more) and the list of all cards
+are in the [engine README](https://github.com/tfelix/bestia-behemoth/tree/main/bestiarium). The card lists, rarities
+and starter decks are on [Bestiarium Cards](/docs/mechanics/society/bestiarium-cards/). How the zone runs a match is
+on [Card Matches](/docs/server/gameplay/card-matches/).
 
 # The Cards in the World
 
@@ -30,7 +34,7 @@ There are two ways to get cards. Wild mobs drop them, and a card dealer sells th
 
 Every species in the [Bestia Compendium](/docs/mechanics/bestias/bestia/#bestia-compendium) has its own card, for
 example the Wolf Card. A wild mob drops the card of its own species with a chance of **0.01 %** per kill. NPCs like
-guards and townsfolk have no card.
+guards and townsfolk have no card. Species cards are Rare or Ultra Rare, and they never come from a pack.
 
 A player who wants one card must hunt that creature, often in one biome or region. This is the chase: "today it could
 happen".
@@ -45,24 +49,23 @@ A card dealer stands beside the market hall in each of the **three largest settl
 sells for coin and buys nothing back. The coin goes to the world reserve, so the dealer is a
 [coin sink](/docs/mechanics/towns-trade/economy-trade/).
 
-| Good                      | Content                                                         | Stock             |
-| ------------------------- | --------------------------------------------------------------- | ----------------- |
-| First Hunt Starter Deck   | A fixed deck of the "First Hunt" set to start playing          | Unlimited         |
-| First Hunt Booster        | A sealed pack of random "First Hunt" cards                      | Limited each week |
-| Card Album                | Holds a collection of cards, see [below](#card-album)           | Unlimited         |
+| Good                    | Content                                                 | Price | Stock       |
+| ----------------------- | ------------------------------------------------------- | ----- | ----------- |
+| First Hunt Starter Deck | A fixed 60-card deck of one element, six to choose from | 2,500 | Unlimited   |
+| First Hunt Booster      | A sealed pack of 15 random "First Hunt" cards           | 1,000 | 50 per week |
+| Card Album              | Holds a collection of cards, see [below](#card-album)   | 5,000 | Unlimited   |
 
-The prices are server settings. Each dealer has a **weekly booster stock**. It fills up again at the start of each
-real week. The limit keeps the sink steady and makes it harder for bots to turn farmed coin into packs. The first
-values are 1,000 coins for a booster, 2,500 for a starter deck, 5,000 for an album, and 50 boosters per dealer and
-week. Nobody may harm the dealer.
+Prices and stock are server settings (`cards.dealer`). The **weekly booster stock** fills up again at the start of
+each real week. The limit keeps the sink steady and makes it harder for bots to turn farmed coin into packs. Nobody
+may harm the dealer. A dealer who dies anyway, of the cold for example, comes back after an hour.
 
 A double click opens a pack, and its cards go into the bag. A pack whose cards do not fit stays sealed. A booster
 holds 15 cards: one Wellspring, ten Common, three Uncommon and one Rare. In one booster of eight, the Rare is Ultra
 Rare instead. The booster's item text shows the chance to find one given card. A starter deck holds a fixed list of
 60 cards, and opening it also saves the list as a deck.
 
-The rarest cards should come from the world, not from the dealer. If packs held every rare card, the price of a card
-at the auction house would fall to the price of a pack, and the drops would stop mattering.
+The rarest cards come from the world, not from the dealer. If packs held every rare card, the price of a card at the
+auction house would fall to the price of a pack, and the drops would stop mattering.
 
 ### Card Album
 
@@ -109,6 +112,98 @@ Cards could be NFTs from day one. This idea starts without a chain, for these re
 
 The [match protocol](#a-match-without-a-server) does not need a chain. The Bestia server takes the role of the chain
 until players want more. The path to a chain [stays open](#moving-to-a-chain-later).
+
+# Decks
+
+A master builds decks in the **deck builder** window. It opens from the Decks button of the Card Album and of the
+master profile. The owned cards are on the left, with filters for element, kind and rarity, and the deck is on the
+right. The window counts the cards, warns about too many copies or missing cards, and shows the master's
+[rating](#rating) and record in its header.
+
+| Rule             | Value                                |
+| ---------------- | ------------------------------------ |
+| Cards in a deck  | At least 60, no maximum              |
+| Copies of a card | At most 4. Wellsprings have no limit |
+| Decks per master | 10                                   |
+| Deck name        | Up to 32 characters                  |
+
+A master may save a deck that breaks the rules yet, as a **draft**, and build it over time. A deck is **playable**
+when the rules allow it and the master owns every copy it names. A master owns the copies in the bag and in the card
+albums in the bag, unless they are worn or promised in a trade.
+
+Ownership counts only when a match starts. The cards are not locked during the match, so a master may sell a card
+while playing with it. The next match then refuses the deck.
+
+# Playing a Match
+
+## The Challenge
+
+Matches happen anywhere in the world, between two masters who stand close together. A master right-clicks another
+master and picks **Challenge to a card match**, then picks one of the own playable decks. The challenge fails when
+the other master is more than 10 m away, already plays or answers another challenge, or when the deck is not playable.
+
+The challenged master sees the challenge in the invitation tray, with the challenger's rating. The challenge stands
+for **30 seconds** on the server. The prompt runs out after 25 seconds and declines, so a Yes always leaves a few
+seconds to pick a deck:
+
+- A master may name a **default deck** in the deck picker ("Always play this deck when challenged"). It is kept on
+  this computer only. With a playable default deck, a Yes accepts at once.
+- Without one, a Yes opens the deck picker, with a bar for the time left. Cancel declines.
+
+A decline or an expired challenge tells the challenger. On an accept the zone checks both decks again, shuffles them
+and deals. The challenger sits first.
+
+## The Board
+
+The match opens on a board over the whole screen, like the [world map](/docs/mechanics/world/world-exploration/). The
+opponent sits at the top, the master at the bottom, and the chain is in the middle. A side panel shows both masters'
+health, mana, deck, hand, grave and clock, the phase tracker (Dawn, First Main, Attack, Guard, Second Main, Dusk) and
+a log of the moves. The chat stays open over the board, so the masters can talk.
+
+The world goes on behind the board. A master at the table can be attacked, which [ends the match](#how-a-match-ends).
+
+- **Cards that can be used now** wear a ring. Hovering a card shows it large, with its full text.
+- **Aiming.** A card that needs a target is pressed and dragged: a glowing beam follows the mouse and snaps onto a
+  ringed target. A click on the card, then on the target, works too. The beam is cyan for spells and abilities,
+  orange for guards and green for packs.
+- **Attack.** A click marks an attacker. Dragging an attacker onto another Bestia forms a pack, where the rules allow
+  one.
+- **Guard.** The defender drags each guard onto the attacker it blocks. Each attacker and its guards then stand face
+  to face.
+- **Prompts** ask for the mulligan, an upkeep, an X cost, a discard, and the order of the deck's top cards.
+
+The client only offers moves the rules allow, and the zone decides. A move the zone refuses changes nothing.
+
+## The Clock
+
+Each master has a chess clock: **10 minutes**, plus **15 seconds** for each move. Only the clock of the master the
+match waits for runs. Both values are server settings (`cards.match`).
+
+## How a Match Ends
+
+| End          | When                                                                        | Result             |
+| ------------ | --------------------------------------------------------------------------- | ------------------ |
+| Played out   | The rules end the match: a master falls to 0 health or cannot draw          | Win, loss or draw  |
+| Conceded     | A master concedes: the Concede button or Escape, after a question           | The master loses   |
+| Timeout      | A master's clock runs out                                                   | The master loses   |
+| Disconnected | A master leaves the game                                                    | The master loses   |
+| Walked away  | A master moves more than 10 m from the table, the spot between both masters | The master loses   |
+| Attacked     | Either master is in combat                                                  | Aborted, no result |
+
+Every end except an aborted match changes the rating. An attack aborts the match without a result, so nobody can win
+by sending a mob or a friend at the opponent.
+
+A result screen shows the result, the reason, the rating before and after, and the master's record.
+
+## Rating
+
+Each master has a card rating, starting at **1000**. A finished match changes both ratings by the
+[Elo](https://en.wikipedia.org/wiki/Elo_rating_system) rule with **K = 32**: a win against a stronger master gains
+more than a win against a weaker one. Each master also keeps a record of wins, losses and draws. The rating shows in
+the challenge prompt, in the deck builder and on the result screen.
+
+A win gives nothing but rating. Real items as prizes would bring back the bot problem, see
+[Open Questions](#open-questions).
 
 # Rules as Data
 
@@ -181,6 +276,8 @@ version. The document can live on IPFS, so anyone can fetch a version by its has
 
 A rule change proposal should carry evidence, not only an opinion. A bot plays a few thousand matches with the old and
 the new rules, and the proposal shows the win rates before and after.
+
+{{< alert context="info" text="**Not used in the game yet.** The engine builds the protocol in this section and the next two, and its test vectors prove it. The game plays the simpler way: the [zone deals](#playing-a-match)." />}}
 
 # A Match Without a Server
 
@@ -328,12 +425,12 @@ The engine is a separate artifact in **Rust**, compiled to **WebAssembly**. One 
 best conformance: all clients compute with the same code and get the same result. The test vectors then mainly check
 foreign implementations.
 
-| Target                                  | How                                                                          |
-| --------------------------------------- | ---------------------------------------------------------------------------- |
-| Browser game                            | WebAssembly directly                                                         |
-| Zone server (JVM, verifies transcripts) | WebAssembly through **Chicory** (pure Java, no native library), or JNI / FFM |
-| Godot client                            | GDExtension (godot-rust), or native through P/Invoke from C#                 |
-| Third-party apps                        | WebAssembly or the Rust crate                                                |
+| Target                               | How                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------- |
+| Browser game                         | WebAssembly directly                                                |
+| Zone server (JVM, deals the matches) | WebAssembly through **Chicory** (pure Java, no native library)      |
+| Godot client                         | None: the zone deals, and the client reads the typed views it sends |
+| Third-party apps                     | WebAssembly or the Rust crate                                       |
 
 **What goes in:** only pure logic, no I/O. The state, `step(state, action)`, the parser and validator for the card
 language, shuffling, Merkle commitments, transcript verification and the test vectors. Networking, UI and storage stay
@@ -358,88 +455,71 @@ binding to Godot and C# is much harder. For "open, in the browser, usable by oth
 
 # What Is Built and What Is Missing
 
-The engine is a proof of concept. It plays a full match, proves it and judges it. It is not connected to the game.
-
 ## Built
 
-| Part               | What it does                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------- |
-| Kernel             | Turn, phases, mana, chain, battle and keywords. It works on the public state only               |
-| Mulligan           | A master shuffles the start hand back and draws one card fewer                                  |
-| Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                           |
-| Abilities          | A card on the field does something when its master pays mana or exhausts it                     |
-| Keywords           | 17 keywords, like Flying, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune        |
-| Leaving the field  | Destroy, Bury, Banish and Regrow. An ability can sacrifice its own card                         |
-| Costs              | X in a cost, effects that add mana, and an upkeep that a card asks for at each Dawn             |
-| Hidden cards       | Mill and Foresee: the owner proves a milled card, and orders the deck top without showing it    |
-| Packs              | Two attackers fight as one, and the attacker names the one that takes the damage                |
-| Card set           | "First Hunt": 304 cards in six elements, as one data file. Its hash is the rules version        |
-| Commitments        | Shuffle from both masters' random values, Merkle root over the deck order, proof for each card  |
-| Shuffle in a match | A new deck order during the match, also for the mulligan, with a fresh random value             |
-| Signed log         | Every message is signed and chained to the one before. A judge finds the result or the cheater  |
-| Referee            | Takes the messages in order and runs a chess clock. A master who does not answer loses          |
-| Referee module     | The referee as a WebAssembly module with a JSON interface. A test runs it on the JVM            |
-| Browser demo       | A match against a simple bot, with the signed log and the clocks on the page                    |
-| Test vectors       | One recorded match and one recorded signed match. Any other implementation must reach the same  |
+**In the game.**
+
+| Part             | What it does                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| Card items       | 377 cards, each an item with a rarity and a link to its rules card                     |
+| Drops and dealer | Species cards drop from mobs. Dealers in the three largest towns sell packs and albums |
+| Packs            | Boosters and six starter decks open into the bag                                       |
+| Card Album       | Holds up to 1000 cards as one item                                                     |
+| Decks            | Up to 10 decks per master, drafts included, with the rules and ownership checked       |
+| Deck builder     | A client window to build and save decks                                                |
+| Matches          | Challenge, answer, deal, clock and the early ends, run by the zone with the engine     |
+| Board            | The full-screen board with aiming, guards, prompts and the result screen               |
+| Rating           | Elo rating and record per master                                                       |
+
+**In the engine.**
+
+| Part               | What it does                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| Kernel             | Turn, phases, mana, chain, battle and keywords. It works on the public state only              |
+| Table              | The dealer the zone runs: holds both decks, deals, and gives each master only the own view     |
+| Mulligan           | A master shuffles the start hand back and draws one card fewer                                 |
+| Relics and Sigils  | Cards that stay on the field and boost Bestias or give them a keyword                          |
+| Abilities          | A card on the field does something when its master pays mana or exhausts it                    |
+| Keywords           | 17 keywords, like Flying, Venom, Leech, Warded, Unbreakable, Daunting, Stride and Immune       |
+| Leaving the field  | Destroy, Bury, Banish and Regrow. An ability can sacrifice its own card                        |
+| Costs              | X in a cost, effects that add mana, and an upkeep that a card asks for at each Dawn            |
+| Hidden cards       | Mill and Foresee: the owner proves a milled card, and orders the deck top without showing it   |
+| Packs              | Two attackers fight as one, and the attacker names the one that takes the damage               |
+| Card set           | "First Hunt": 377 cards in six elements, as one data file. Its hash is the rules version       |
+| Commitments        | Shuffle from both masters' random values, Merkle root over the deck order, proof for each card |
+| Shuffle in a match | A new deck order during the match, also for the mulligan, with a fresh random value            |
+| Signed log         | Every message is signed and chained to the one before. A judge finds the result or the cheater |
+| Referee            | Takes the messages in order and runs a chess clock. A master who does not answer loses         |
+| Referee module     | The referee as a WebAssembly module with a JSON interface. A test runs it on the JVM           |
+| Browser demo       | A match against a simple bot, with the signed log and the clocks on the page                   |
+| Test vectors       | One recorded match and one recorded signed match. Any other implementation must reach the same |
 
 The costs follow a rule of thumb: a Bestia gets about two points of attack, health and keywords per mana. Nobody has
-played the set between people yet, so the numbers are a first draft. The engine README lists every card and names the
-common card game word for each term.
+played the set between people yet, so the numbers are a first draft.
 
 By decision the set has no card with a random result, like a coin flip. Such cards cause arguments and need more
 protocol. The only randomness is the order of the decks.
 
 ## Missing
 
-**In the game.** None of this exists yet.
-
-- **Messages.** There are no card game messages between client and server. The server would pass the signed entries
-  between the two masters and feed them to the referee.
-- **Server.** No server runs the referee. Open: which server does it, where a running match is kept, and what happens
-  to a match when the server restarts.
-- **Shipping the module.** The built referee module is not part of a server image. The build must produce it, because
-  no built binary is kept in the repository.
-- **Client.** There is no binding for Godot and no card table in the client. The client needs the engine too: it
-  holds the master's secret deck order and signs the moves.
-- **Player keys.** Each master signs with a key. Open: where the key comes from, where the client keeps it, and how
-  the server knows that a key belongs to an account.
-
-**Cards as property.** The match works with any deck list today.
-
-- **Deck building.** The zone saves decks, and opening a starter deck saves one. A window to build them is missing.
-- **Ownership check.** At the start of a match the server must check that the master owns the cards of the deck.
-- **Trade.** Cards in trades, by post and in the auction house.
-- **The result.** A finished match changes nothing: no rating, no reward, no record.
-
-**Protocol.**
-
-- **A real beacon.** The public random value both masters mix into the shuffle is a fixed test value. It must come
-  from a source that neither master controls.
-- **A match without a server.** Two masters who play directly would hand in their logs afterwards. The referee then
-  needs a time window, so that the other master can answer with a longer log.
+- **An opponent without a master.** There is no match against an NPC yet.
+- **Matches without the zone.** Two masters who play directly, with the [signed log](#a-match-without-a-server).
+  This needs player keys, a real beacon and a time window for the referee.
 - **Rules versions.** The rules file has a hash, but nothing publishes a rules file or lets players vote on one.
 - **A chain.** Card ownership and the result on a chain stay a later step, see
   [Moving to a Chain Later](#moving-to-a-chain-later).
-
-**The game itself.**
-
-- **Balance.** The cards are a test set. Nobody has tuned costs and numbers.
+- **Balance.** The cards are a first draft. Nobody has tuned costs and numbers.
 - **More rules.** Lasting effects only change Bestias. There are no effects that change costs or the rules of a turn,
   no cards with several chosen targets, and no effects that trigger on events other than "played" and "died".
-- **A better bot.** The bot plays the most expensive card it can pay. It is good enough for tests, not as an opponent.
+- **Art.** The cards show a placeholder in the art box.
 
 # Open Questions
 
 - **Name.** Bestiarium is a working title.
 - **Drop rate.** Is 0.01 % per kill right for the number of kills a player makes per hour? Should bosses drop their
   card more often?
-- **Pack contents.** How many cards per pack, how are rarities split, and which cards does the starter deck hold?
-  [Bestiarium Cards (Review)](/docs/mechanics/society/bestiarium-cards/) proposes an answer.
-- **Dealer stock and prices.** How many boosters per dealer and week, and what does each good cost?
-- **Matches in the world.** Where do players meet for a match: a tavern table, anywhere, or in the web client too?
-  Is there a game against NPCs for players without an opponent?
+- **An NPC opponent.** Who plays it, how strong is it, and does a match against it count for the rating?
 - **Rewards.** Does winning give anything beyond rating? Real items as prizes would bring back the bot problem.
 - **Governance.** Who votes on a rules hash, and how much weight does each vote have? Votes by token amount favor rich
   players.
-- **Timing leaks.** Can the time a player needs to answer reveal hidden cards? Does the protocol need fixed answer
-  windows?
+- **Timing leaks.** Can the time a master needs to answer reveal hidden cards? Does a match need fixed answer windows?
