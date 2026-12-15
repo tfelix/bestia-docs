@@ -1,12 +1,13 @@
 ---
 title: Bestiarium Cards (Review)
-weight: 101
+weight: 1101
+aliases: ["/docs/mechanics/ideas/bestiarium-cards/"]
 description: Draft for review. The rules cards for the species that have none, the rarity of every card, what a booster holds, and the six starter decks.
 ---
 
 {{< alert context="warning" text="**Draft for review.** Nothing on this page is built. The numbers come from a script and need a human eye. When the list is approved, it goes into `bestiarium/rules/first-hunt.json` and `items.yml`." />}}
 
-This page belongs to [Bestiarium](/docs/mechanics/ideas/bestiarium/). It holds the card lists the in-game card game needs before it can be built:
+This page belongs to [Bestiarium](/docs/mechanics/society/bestiarium/). It holds the card lists the in-game card game needs before it can be built:
 
 1. [New species cards](#new-species-cards): 73 rules cards for species that have a card item but no rules card yet.
 2. [Species with a rules card](#species-with-a-rules-card): the 37 species whose rules card already exists.

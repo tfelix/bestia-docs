@@ -1,6 +1,7 @@
 ---
 title: Bestiarium
-weight: 100
+weight: 1100
+aliases: ["/docs/mechanics/ideas/bestiarium/"]
 description: A collectible card game inside the game. Mobs drop rare species cards, a dealer sells packs, and two players can play a match that needs no server and still proves who cheated. Ownership starts on the Bestia server and can move to a blockchain later.
 ---
 
@@ -433,7 +434,7 @@ protocol. The only randomness is the order of the decks.
 - **Drop rate.** Is 0.01 % per kill right for the number of kills a player makes per hour? Should bosses drop their
   card more often?
 - **Pack contents.** How many cards per pack, how are rarities split, and which cards does the starter deck hold?
-  [Bestiarium Cards (Review)](/docs/mechanics/ideas/bestiarium-cards/) proposes an answer.
+  [Bestiarium Cards (Review)](/docs/mechanics/society/bestiarium-cards/) proposes an answer.
 - **Dealer stock and prices.** How many boosters per dealer and week, and what does each good cost?
 - **Matches in the world.** Where do players meet for a match: a tavern table, anywhere, or in the web client too?
   Is there a game against NPCs for players without an opponent?
