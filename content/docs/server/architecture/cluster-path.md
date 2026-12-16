@@ -161,8 +161,21 @@ Each step can ship on its own, and each one also helps a single node.
   that node's world until the next image.
 - Capture across a border waits for the handoff: a trap that springs there stands on the other node's ground,
   so the trap has to live on that node. Until then a trap does not spring for a ghost.
-- Not built yet at a border: quest counts, honor, party share and party loot for a kill across it; an entity that walks over the border. The player's node does not
-  have the owner's terrain edits for its own use, for example for a walk across the border.
+- An entity that nobody plays and that walks over a border changes its node (`cluster/handoff`). Its old node
+  looks ten times a second for entities on ground of another node. Such an entity leaves the old world at
+  once, so two nodes never simulate it. Its image goes to the new node as a call on the link. That node
+  removes the ghost, creates the entity under the same id with all its components, and raises its epoch, so a
+  late write of the old node is refused.
+- The old node keeps the image until the answer. It asks again when no answer comes; the new node answers
+  the same a second time. After four tries, or when the link to that node drops, the entity comes back into
+  the old world. A saved entity is offered only after the old node's writes about it are in the database.
+- No client sees the entity vanish at the border. Who saw it on the old node keeps seeing it until the new
+  node shows it. A viewer who does not hold the chunk across the border is told it left sight.
+- A den and a ground fire belong to their node and are not handed over.
+- Not built yet at a border: a master or an owned bestia that walks over it (it stays with its node; the
+  session has to change its node with it); quest counts, honor, party share and party loot for a kill across
+  it. A hit sent to the old node while the entity changes its node is lost. The player's node does not have
+  the owner's terrain edits for its own use, for example for a walk across the border.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
