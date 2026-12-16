@@ -95,6 +95,7 @@ Folders are grouped by kind into `servers/`, `libs/` and `clients/`; Gradle proj
 - [Authentication](/docs/server/services/authentication/): passkeys, tokens, the zone's own check, bans and kicks
 - [API Server](/docs/server/services/api-server/): the web client's REST API and WebSocket, push notifications and the map
 - [Map Markers](/docs/server/services/map-markers/): shapes on the world map, kept by the zone and served by the api-server
+- [Maps, Charts & Notebook](/docs/server/services/maps-and-notebook/): charts and the fog, map tiles and what they may show, points of interest, and the notebook both clients share
 - [Metrics and Logs](/docs/server/services/observability/): what the zone measures about itself and how to add a meter
 - [Releases and Deployment](/docs/server/services/releases/): cutting a release and running it on one host
 
@@ -104,11 +105,20 @@ Folders are grouped by kind into `servers/`, `libs/` and `clients/`; Gradle proj
 - [Chunk Storage & Streaming](/docs/server/world/chunk-storage/): what is stored and what is regenerated, and how a chunk reaches the client
 - [Chunk Caching](/docs/server/world/chunk-caching/): the hot and encoded chunk caches
 - [Structure Collision](/docs/server/world/structure-collision/): how player-built structures block movement, sight and water
+- [Movement & Pathfinding](/docs/server/world/movement/): from a click to a path, walking on the tick, and the local and macro tiers of pathfinding
+- [Weather & World Time](/docs/server/world/weather-and-time/): the Bestia calendar, the weather field, how it reaches a player, and what it does to bodies and creatures
 - [History Generation](/docs/server/world/history-generation/) and [Name Generation](/docs/server/world/name-generation/): the thousand years before play, and the names of everything in it
 
 **[Gameplay Systems](/docs/server/gameplay/)** — rules the zone enforces.
 
-- [Battle System](/docs/server/gameplay/battle/), [Item Stats](/docs/server/gameplay/item-stats/), [Item Enchantments](/docs/server/gameplay/item-enchantments/), [Honor](/docs/server/gameplay/honor/) and [Chat Commands](/docs/server/gameplay/chat-commands/)
+- [Battle System](/docs/server/gameplay/battle/): how an attack resolves, the damage formulas, line of sight and how modifiers stack
+- [Party, Guild & Chat](/docs/server/gameplay/party-guild-chat/): rosters, EXP and loot shares, ranks and the guild tax, chat routing and bad words
+- [Items & Inventory](/docs/server/gameplay/items-and-inventory/): containers and instances, the live bag and the database, equipment, item scripts and loot
+- [Item Stats](/docs/server/gameplay/item-stats/) and [Item Enchantments](/docs/server/gameplay/item-enchantments/): random stats and enchantments on gear
+- [Crafting, Work EXP & Fishing](/docs/server/gameplay/crafting/): recipes, crafts and station queues, discovery and repair, EXP for work, fishing
+- [Capture & Breeding](/docs/server/gameplay/capture-and-breeding/): traps and the catch, breeding farms, eggs and incubators
+- [Mail, Trade & Markets](/docs/server/gameplay/mail-trade-markets/): letters, parcels and couriers, face-to-face trades, street stalls and auction houses
+- [Honor](/docs/server/gameplay/honor/), [Chat Commands](/docs/server/gameplay/chat-commands/) and [Card Matches](/docs/server/gameplay/card-matches/)
 
 **[Quests & Stories](/docs/server/quests/)** — how a generated world gets its stories.
 
@@ -122,6 +132,7 @@ Folders are grouped by kind into `servers/`, `libs/` and `clients/`; Gradle proj
 
 - [Artificial Intelligence](/docs/server/npcs/ai/): the GOAP and behaviour-tree pipeline behind every creature
 - [Long-Distance Travel](/docs/server/npcs/long-distance-travel/): journeys of masters, bestias and NPCs across the world
+- [Spawning & World Bosses](/docs/server/npcs/spawning/): dens, ambient sites and haunts, sleeping dens, what a kill pays, and the world bosses in lairs and seals
 - [Townsfolk AI](/docs/server/npcs/townsfolk-ai/): occupations, daily schedules, homes and workplaces
 - [Dialog & NPC Conversation](/docs/server/npcs/dialog/): stateless conversations, what a person knows, rumours
 
@@ -131,21 +142,6 @@ Folders are grouped by kind into `servers/`, `libs/` and `clients/`; Gradle proj
 - [Economy Simulation](/docs/server/simulation/economy/) and [Money Supply](/docs/server/simulation/money-supply/): treasuries, the NPC gold pool and how much gold a world holds
 - [World Events](/docs/server/simulation/world-events/): the living mana field, provinces, the World Event Director and rifts
 - [Doomsday](/docs/server/simulation/doomsday/): the doom clock, the world end and the rebirth
-
-# Not documented yet
-
-These systems exist and work but have no server page of their own. Most follow the same CMSG/handler pattern
-as everything else, and the rules they enforce are on the matching [Design Guidelines](/docs/mechanics/) page:
-
-- party, guild and chat (`party/`, `guild/`, `chat/`)
-- items, inventory, equipment and loot (`item/`)
-- crafting and work EXP (`crafting/`, `workexp/`), fishing (`fishing/`)
-- capture and breeding of bestias (`capture/`, `breeding/`)
-- movement and route planning (`movement/`, `navigation/`, `travel/`)
-- spawning of wild creatures, dens and world bosses (`spawn/`, `worldboss/`)
-- weather and world time on the server (`weather/`, `world/`)
-- the map, charts and the notebook (`cartography/`, `notebook/`, `poi/`)
-- mail, trade, stalls and auctions (`postal/`, `trade/`, `auction/`)
 
 # Known gaps
 
