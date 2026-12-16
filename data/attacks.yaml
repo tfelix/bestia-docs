@@ -23,7 +23,7 @@
   skill: minor_heal
   skillId: 2001
   description: |
-    Heals a friend a little. The first spell every healer learns.
+    Heals a friend or itself: heal ×1.
 
 - id: mending_light
   name: Mending Light
@@ -40,7 +40,7 @@
   skill: mending_light
   skillId: 2002
   description: |
-    Heals a friend for a fair amount. Used to treat wounds.
+    Heals a friend or itself: heal ×2.2.
 
 - id: greater_heal
   name: Greater Heal
@@ -57,7 +57,7 @@
   skill: greater_heal
   skillId: 2003
   description: |
-    Heals a friend for a great amount.
+    Heals a friend or itself: heal ×3.5.
 
 - id: tackle
   name: Tackle
@@ -73,10 +73,12 @@
   skill: tackle
   skillId: 2004
   description: |
-    Quick attack which uses the body weight in a short range melee attack. It does only little damage but is quick and cheap.
+    130% ATK.
 
 - id: ember
   name: Ember
+  flavor: |
+    A weak fire attack which leaves a patch of burning coals on the ground which can hurt if someone steps in.
   level: 3
   mana: 6
   archetype: dot
@@ -84,7 +86,7 @@
   skill: ember
   skillId: 2000
   description: |
-    A weak fire attack which leaves a patch of burning coals on the ground which can hurt if someone steps in. It is said this is often a source of forrest fires. Lasts for `10s`.
+    Lasts 9.6 s and burns friend and foe alike, only the caster's side is spared. Can start local fires: dry grass catches, and the fire may spread.
 
 - id: banished_from_the_citadel
   name: Banished From The Citadel
@@ -284,7 +286,7 @@
   range: 3
   mechanics: {dash: 3}
   description: |
-    Rushes up to three tiles at the target and drives the skull into it.
+    Rushes up to 3 tiles to the target, then 130% ATK.
 
 - id: pounce
   name: Pounce
@@ -303,7 +305,7 @@
   coef: 1.0
   mechanics: {leap: 5, landingRadius: 1, onHit: [{status: STUN, chance: 30, durationSeconds: 1.5}]}
   description: |
-    Leaps up to five tiles onto the target. Everything within a tile of the landing may be stunned for a moment.
+    Leaps up to 5 tiles onto the target for 100% ATK. 30% chance to stun it, and every foe within 1 tile of the landing, for 1.5 s.
 
 - id: body_slam
   name: Body Slam
@@ -320,7 +322,7 @@
   skillId: 2007
   mechanics: {weightScaling: true}
   description: |
-    Throws its whole body against the target. The heavier the bestia and its load, the harder it lands.
+    130% ATK, scaled by √((body weight + load in kg) / 60), from ×0.5 to ×3.
 
 - id: thrash
   name: Thrash
@@ -338,7 +340,7 @@
   coef: 0.35
   mechanics: {hitsMin: 5, hitsMax: 5}
   description: |
-    Five quick, light blows on the target, one after the other.
+    5 hits of 35% ATK each.
 
 - id: ram
   name: Ram
@@ -356,7 +358,7 @@
   range: 10
   mechanics: {dash: 10, dashBonusPerTile: 0.1}
   description: |
-    Charges up to ten tiles at the target. The longer the run-up, the harder it hits.
+    Rushes up to 10 tiles to the target, then 200% ATK, +10% for every tile rushed.
 
 - id: crushing_blow
   name: Crushing Blow
@@ -372,7 +374,7 @@
   skill: crushing_blow
   skillId: 2010
   description: |
-    A heavy blow aimed to crush rather than cut. Shields and bones bend under it.
+    200% ATK.
 
 - id: hammer_blow
   name: Hammer Blow
@@ -388,7 +390,7 @@
   skill: hammer_blow
   skillId: 2011
   description: |
-    Brings its full weight down in one blow, like a smith's hammer on the anvil.
+    200% ATK.
 
 - id: savage_maul
   name: Savage Maul
@@ -404,7 +406,7 @@
   skill: savage_maul
   skillId: 2012
   description: |
-    Grabs the target and tears at it with everything it has.
+    200% ATK.
 
 - id: rampage
   name: Rampage
@@ -420,7 +422,7 @@
   skill: rampage
   skillId: 2013
   description: |
-    Charges in a straight line and tramples the target into the ground.
+    200% ATK.
 
 - id: skull_breaker
   name: Skull Breaker
@@ -437,7 +439,7 @@
   skillId: 2014
   mechanics: {onHit: [{status: STUN, chance: 70, durationSeconds: 2.5}]}
   description: |
-    A blow to the head that very likely leaves the target stunned.
+    200% ATK. 70% chance to stun for 2.5 s.
 
 - id: titan_blow
   name: Titan Blow
@@ -454,7 +456,7 @@
   skillId: 2015
   mechanics: {knockback: 3}
   description: |
-    One blow with the strength of a landslide. It throws the target three tiles back.
+    200% ATK. Throws the target up to 3 tiles back.
 
 - id: pebble_toss
   name: Pebble Toss
@@ -473,7 +475,7 @@
   cooldown: 2
   mechanics: {interruptChance: 30}
   description: |
-    Flings a small stone. Weak, but quick, and it often breaks off what the target was casting.
+    140% ATK. 30% chance to break off the target's cast.
 
 - id: quill_shot
   name: Quill Shot
@@ -491,7 +493,7 @@
   range: 9
   mechanics: {critBonus: 20}
   description: |
-    A long, aimed shot with a single quill. It reaches far and finds weak spots.
+    140% ATK, 20% more likely to crit.
 
 - id: spine_volley
   name: Spine Volley
@@ -509,7 +511,7 @@
   coef: 0.6
   mechanics: {hitsMin: 2, hitsMax: 3}
   description: |
-    Two or three spines at the same target, each weaker than a single shot.
+    2 to 3 hits of 60% ATK each.
 
 - id: piercing_spike
   name: Piercing Spike
@@ -526,7 +528,7 @@
   skillId: 2019
   mechanics: {ignoreDefense: true}
   description: |
-    A long, hardened spike that goes straight through armour.
+    140% ATK, ignores DEF.
 
 - id: barbed_barrage
   name: Barbed Barrage
@@ -543,7 +545,7 @@
   skillId: 2020
   mechanics: {onHit: [{status: BLEEDING, chance: 15}]}
   description: |
-    A storm of barbed darts. Now and then one sticks and leaves a bleeding wound.
+    140% ATK. 15% chance to cause Bleeding for 30 s.
 
 - id: thorn_volley
   name: Thorn Volley
@@ -559,7 +561,7 @@
   skill: thorn_volley
   skillId: 2021
   description: |
-    A wave of thorns as long as daggers, shot with deadly aim.
+    140% ATK.
 
 
 # Arcane
@@ -582,7 +584,7 @@
   castTime: 0
   mechanics: {onHit: [{status: BLEEDING, chance: 80}]}
   description: |
-    A deep cut that very likely keeps bleeding while the target moves or fights.
+    100% ATK. 80% chance to cause Bleeding for 30 s.
 
 - id: shockwave
   name: Shockwave
@@ -599,7 +601,7 @@
   skillId: 2023
   mechanics: {selfCentred: true, knockback: 3}
   description: |
-    Slams the ground and throws everyone close by three tiles away.
+    Magic ×0.7 on every foe within 2 tiles of itself, and throws each up to 3 tiles away.
 
 - id: mana_storm
   name: Mana Storm
@@ -616,7 +618,7 @@
   skillId: 2024
   mechanics: {manaPercentPerTick: 3}
   description: |
-    Raw mana rains down on an area. It hurts everyone inside and fills their mana a little.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot. Everyone there, friend or foe, regains 3% of max mana.
 
 - id: flame_dart
   name: Flame Dart
@@ -632,7 +634,7 @@
   skill: flame_dart
   skillId: 2025
   description: |
-    Spits a small dart of flame at a single target. Quick to cast and hard to dodge.
+    Magic ×1.
 
 - id: flame_fang
   name: Flame Fang
@@ -648,7 +650,7 @@
   skill: flame_fang
   skillId: 2026
   description: |
-    Bites with jaws that glow like coals. The wound keeps smoking afterwards.
+    130% ATK.
 
 - id: burning_ground
   name: Burning Ground
@@ -665,7 +667,7 @@
   skillId: 2027
   mechanics: {onHit: [{status: BURNING, chance: 3}]}
   description: |
-    Sets the ground ablaze. Whatever stands in the flames burns, and may catch fire itself.
+    Patch for 9.6 s: 8 patch hits on every foe in it, each with a 3% chance to cause Burning for 8 s. Sets the grass alight.
 
 - id: fire_ball
   name: Fire Ball
@@ -682,7 +684,7 @@
   skillId: 2028
   mechanics: {igniteChance: 35}
   description: |
-    A ball of fire that bursts on impact. It may set the ground alight.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot. 35% chance to set the ground there alight.
 
 - id: blazing_charge
   name: Blazing Charge
@@ -698,7 +700,7 @@
   skill: blazing_charge
   skillId: 2029
   description: |
-    Wraps itself in flame and crashes into the target.
+    200% ATK.
 
 - id: searing_ray
   name: Searing Ray
@@ -715,7 +717,7 @@
   skillId: 2030
   mechanics: {ignoreDefense: true}
   description: |
-    A thin ray of white-hot fire that burns straight through any magic guard.
+    Magic ×1, ignores MDEF.
 
 - id: inferno
   name: Inferno
@@ -733,7 +735,7 @@
   castTime: 2
   mechanics: {channelSeconds: 4, channelInterval: 0.5, pillars: true}
   description: |
-    While the caster holds the spell, pillars of fire strike the area one after another.
+    Magic ×2.5 on one target, then the caster stands still for 4 s. Not in effect yet: the pillars of fire over an area.
 
 # Water
 - id: ice_shard
@@ -750,7 +752,7 @@
   skill: ice_shard
   skillId: 2032
   description: |
-    Flings a sharp shard of ice at a single target.
+    Magic ×1.
 
 - id: water_jet
   name: Water Jet
@@ -767,7 +769,7 @@
   skillId: 2033
   mechanics: {onHit: [{status: SLOWED, chance: 35, durationSeconds: 2, level: 3}]}
   description: |
-    Spits a hard jet of water. It may slow the target for a moment.
+    140% ATK. 35% chance to slow the target by 30% for 2 s.
 
 - id: frost_bite
   name: Frost Bite
@@ -783,7 +785,7 @@
   skill: frost_bite
   skillId: 2034
   description: |
-    A bite so cold it numbs the flesh around it.
+    130% ATK.
 
 - id: frost_breath
   name: Frost Breath
@@ -799,7 +801,7 @@
   skill: frost_breath
   skillId: 2035
   description: |
-    Breathes a cone of freezing air over everyone in front of it.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot.
 
 - id: chilling_mist
   name: Chilling Mist
@@ -816,7 +818,7 @@
   skillId: 2036
   mechanics: {onHit: [{status: FROZEN, chance: 8}]}
   description: |
-    A cold fog settles on the ground. Whatever stands in it may freeze solid.
+    Patch for 9.6 s: 8 patch hits on every foe in it, each with an 8% chance to freeze it for 4 s.
 
 - id: tidal_slam
   name: Tidal Slam
@@ -832,7 +834,7 @@
   skill: tidal_slam
   skillId: 2037
   description: |
-    Strikes with the weight of a breaking wave.
+    200% ATK.
 
 - id: hailstone
   name: Hailstone
@@ -848,7 +850,7 @@
   skill: hailstone
   skillId: 2038
   description: |
-    Hurls a hailstone the size of a fist. It hits hard and leaves the target shivering.
+    Magic ×1.
 
 - id: torrent
   name: Torrent
@@ -864,7 +866,7 @@
   skill: torrent
   skillId: 2039
   description: |
-    A rushing stream of water that slams into the target.
+    Magic ×1.
 
 - id: blizzard
   name: Blizzard
@@ -881,7 +883,7 @@
   skillId: 2040
   mechanics: {channelSeconds: 4, channelInterval: 1}
   description: |
-    While the caster holds the spell, a howling blizzard batters the area.
+    Magic ×2.5 on one target, then the caster stands still for 4 s. Not in effect yet: the storm over an area.
 
 # Earth
 - id: stone_dart
@@ -898,7 +900,7 @@
   skill: stone_dart
   skillId: 2041
   description: |
-    Shoots a sharp splinter of stone out of the ground at a single target.
+    Magic ×1.
 
 - id: rock_throw
   name: Rock Throw
@@ -914,7 +916,7 @@
   skill: rock_throw
   skillId: 2042
   description: |
-    Tears a rock out of the ground and throws it.
+    140% ATK.
 
 - id: stone_fist
   name: Stone Fist
@@ -930,7 +932,7 @@
   skill: stone_fist
   skillId: 2043
   description: |
-    A blow with a fist or hoof hardened like stone.
+    130% ATK.
 
 - id: sand_tomb
   name: Sand Tomb
@@ -947,7 +949,7 @@
   skillId: 2044
   mechanics: {onHit: [{status: IMMOBILIZED, chance: 3, durationSeconds: 3}]}
   description: |
-    Whirling sand grinds at the target and may trap it in place.
+    Patch for 9.6 s: 8 patch hits on every foe in it, each with a 3% chance to hold it in place for 3 s.
 
 - id: tremor
   name: Tremor
@@ -964,7 +966,7 @@
   skillId: 2045
   mechanics: {selfCentred: true, onHit: [{status: SLOWED, chance: 100, durationSeconds: 3, level: 5}]}
   description: |
-    Stamps until the ground shakes. Everyone close by is hurt and slowed to half speed.
+    Magic ×0.7 on every foe within 2 tiles of itself, and slows each by 50% for 3 s.
 
 - id: boulder_slam
   name: Boulder Slam
@@ -980,7 +982,7 @@
   skill: boulder_slam
   skillId: 2046
   description: |
-    Lifts a boulder, or becomes one, and brings it down on the target.
+    200% ATK.
 
 - id: stone_lance
   name: Stone Lance
@@ -997,7 +999,7 @@
   skillId: 2047
   mechanics: {onHit: [{status: IMMOBILIZED, chance: 35, durationSeconds: 3}]}
   description: |
-    A lance of stone impales the target and may pin it in place for three seconds.
+    Magic ×1. 35% chance to hold the target in place for 3 s.
 
 - id: fissure
   name: Fissure
@@ -1013,7 +1015,7 @@
   skill: fissure
   skillId: 2048
   description: |
-    The ground opens up under an area and swallows what stands on it.
+    Magic ×2.5. Not in effect yet: the area, it hits one target.
 
 
 # Wind
@@ -1031,7 +1033,7 @@
   skill: shock
   skillId: 2049
   description: |
-    A small arc of lightning that jumps to a single target.
+    Magic ×1.
 
 - id: wind_cutter
   name: Wind Cutter
@@ -1047,7 +1049,7 @@
   skill: wind_cutter
   skillId: 2050
   description: |
-    A blade of wind that cuts at range.
+    140% ATK.
 
 - id: wing_buffet
   name: Wing Buffet
@@ -1063,7 +1065,7 @@
   skill: wing_buffet
   skillId: 2051
   description: |
-    Beats its wings against the target with the force of a gust.
+    130% ATK.
 
 - id: static_field
   name: Static Field
@@ -1079,7 +1081,7 @@
   skill: static_field
   skillId: 2052
   description: |
-    Charges the air in an area. Anyone inside is shocked again and again.
+    Patch for 9.6 s: 8 patch hits on every foe in it.
 
 - id: cyclone
   name: Cyclone
@@ -1095,7 +1097,7 @@
   skill: cyclone
   skillId: 2053
   description: |
-    A spinning wind that sweeps over an area and throws everyone about.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot.
 
 - id: tempest_dive
   name: Tempest Dive
@@ -1111,7 +1113,7 @@
   skill: tempest_dive
   skillId: 2054
   description: |
-    Dives from above, carried by a howling wind.
+    200% ATK.
 
 - id: chain_lightning
   name: Chain Lightning
@@ -1128,7 +1130,7 @@
   skillId: 2055
   mechanics: {chainTargets: 2, chainHop: 4}
   description: |
-    A bolt of lightning that jumps on to up to two more foes close to each other.
+    Magic ×1, then jumps on to up to 2 more foes, each within 4 tiles of the last, for 80% of the hit before.
 
 - id: hurricane
   name: Hurricane
@@ -1145,7 +1147,7 @@
   skillId: 2056
   mechanics: {drift: 1, areaSeconds: 6}
   description: |
-    A hurricane breaks loose and moves away from its caster, tearing at everything in its path.
+    Magic ×2.5 on one target. Not in effect yet: the storm that drifts away over an area for 6 s.
 
 # Poison
 - id: venom_spit
@@ -1163,7 +1165,7 @@
   skillId: 2057
   mechanics: {onHit: [{status: BLIND, chance: 35}]}
   description: |
-    Spits venom into the target's eyes. It may blind it.
+    140% ATK. 35% chance to blind the target for 10 s (HIT -25%).
 
 - id: poison_sting
   name: Poison Sting
@@ -1180,7 +1182,7 @@
   skillId: 2058
   mechanics: {onHit: [{status: POISON, chance: 15}]}
   description: |
-    A quick sting that leaves a little poison behind.
+    130% ATK. 15% chance to poison for 30 s.
 
 - id: venom_bolt
   name: Venom Bolt
@@ -1197,7 +1199,7 @@
   skillId: 2059
   mechanics: {onHit: [{status: POISON, chance: 35}]}
   description: |
-    A bolt of green venom that may poison the target.
+    Magic ×1. 35% chance to poison for 30 s.
 
 - id: poison_cloud
   name: Poison Cloud
@@ -1214,7 +1216,7 @@
   skillId: 2060
   mechanics: {onHit: [{status: POISON, chance: 3}]}
   description: |
-    A cloud of foul gas hangs over the ground and may poison whoever breathes it.
+    Patch for 9.6 s: 8 patch hits on every foe in it, each with a 3% chance to poison it for 30 s.
 
 - id: toxic_rend
   name: Toxic Rend
@@ -1231,7 +1233,7 @@
   skillId: 2061
   mechanics: {onHit: [{status: POISON, chance: 70}]}
   description: |
-    Tears into the target with claws dripping with venom. It is very likely poisoned.
+    200% ATK. 70% chance to poison for 30 s.
 
 - id: miasma
   name: Miasma
@@ -1248,7 +1250,7 @@
   skillId: 2062
   mechanics: {selfCentred: true, onHit: [{status: POISON, chance: 70}]}
   description: |
-    Exhales a sickly haze around itself. Everyone in it is very likely poisoned.
+    Magic ×0.7 on every foe within 2 tiles of itself, each with a 70% chance to be poisoned for 30 s.
 
 - id: acid_lance
   name: Acid Lance
@@ -1264,7 +1266,7 @@
   skill: acid_lance
   skillId: 2063
   description: |
-    A stream of acid that eats through armor and flesh.
+    Magic ×1.
 
 - id: pestilence
   name: Pestilence
@@ -1281,7 +1283,7 @@
   skillId: 2064
   mechanics: {onHit: [{status: POISON, chance: 70}]}
   description: |
-    Spreads a plague across an area. Everyone in it is very likely poisoned.
+    Magic ×2.5. 70% chance to poison for 30 s. Not in effect yet: the area, it hits one target.
 
 # Holy
 - id: sunbeam
@@ -1298,7 +1300,7 @@
   skill: sunbeam
   skillId: 2065
   description: |
-    Focuses light into a single, searing beam.
+    Magic ×1.
 
 - id: smite
   name: Smite
@@ -1314,7 +1316,7 @@
   skill: smite
   skillId: 2066
   description: |
-    A strike blessed with holy light. The unnatural fear it.
+    130% ATK.
 
 - id: hallowed_ground
   name: Hallowed Ground
@@ -1331,7 +1333,7 @@
   skillId: 2067
   mechanics: {onHit: [{status: BURNING, chance: 20}], affectsKinds: [UNDEAD, DEMON], affectsElements: [UNDEAD]}
   description: |
-    Consecrates the ground. Only the undead and demons on it are hurt, and they often catch fire.
+    Patch for 9.6 s: 8 patch hits on every foe in it, each with a 20% chance to cause Burning for 8 s. Touches only Undead and Demons.
 
 - id: judgement
   name: Judgement
@@ -1347,7 +1349,7 @@
   skill: judgement
   skillId: 2068
   description: |
-    A heavy blow that falls like a verdict.
+    200% ATK.
 
 - id: divine_nova
   name: Divine Nova
@@ -1363,7 +1365,7 @@
   skill: divine_nova
   skillId: 2069
   description: |
-    A ring of holy light bursts out from the caster.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot.
 
 - id: purifying_ray
   name: Purifying Ray
@@ -1379,7 +1381,7 @@
   skill: purifying_ray
   skillId: 2070
   description: |
-    A ray of pure light that burns away the unnatural. The undead fear it most.
+    Magic ×1.
 
 - id: pillar_of_dawn
   name: Pillar of Dawn
@@ -1395,7 +1397,7 @@
   skill: pillar_of_dawn
   skillId: 2071
   description: |
-    A pillar of light erupts and sears everything in it, the undead and demons worst of all.
+    Magic ×2.5. Not in effect yet: the area, it hits one target.
 
 
 # Shadow
@@ -1413,7 +1415,7 @@
   skill: shadow_bolt
   skillId: 2072
   description: |
-    A bolt of living darkness that chills the soul.
+    Magic ×1.
 
 - id: shadow_rake
   name: Shadow Rake
@@ -1429,7 +1431,7 @@
   skill: shadow_rake
   skillId: 2073
   description: |
-    Rakes the target with claws made of shadow.
+    130% ATK.
 
 - id: creeping_dark
   name: Creeping Dark
@@ -1445,7 +1447,7 @@
   skill: creeping_dark
   skillId: 2074
   description: |
-    Darkness pools on the ground and gnaws at anyone inside.
+    Patch for 9.6 s: 8 patch hits on every foe in it.
 
 - id: umbral_wave
   name: Umbral Wave
@@ -1461,7 +1463,7 @@
   skill: umbral_wave
   skillId: 2075
   description: |
-    A wave of darkness rolls out and swallows the light.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot.
 
 - id: eclipse_strike
   name: Eclipse Strike
@@ -1477,7 +1479,7 @@
   skill: eclipse_strike
   skillId: 2076
   description: |
-    For a moment the light goes out, and then the blow lands.
+    200% ATK.
 
 - id: abyssal_lance
   name: Abyssal Lance
@@ -1493,7 +1495,7 @@
   skill: abyssal_lance
   skillId: 2077
   description: |
-    A spear of darkness pulled from somewhere far below.
+    Magic ×1.
 
 - id: endless_night
   name: Endless Night
@@ -1510,7 +1512,7 @@
   skillId: 2078
   mechanics: {areaSeconds: 6, onHit: [{status: BLIND, chance: 30}]}
   description: |
-    Night falls on an area. Everything in it is hurt and blinded while it lasts.
+    Magic ×2.5 on one target. 30% chance to blind it for 10 s (HIT -25%). Not in effect yet: the night over an area for 6 s.
 
 # Ghost
 - id: soul_strike
@@ -1527,7 +1529,7 @@
   skill: soul_strike
   skillId: 2079
   description: |
-    Hurls a fragment of spirit at the target. It passes through armor as if it were not there.
+    Magic ×1.
 
 - id: spectral_touch
   name: Spectral Touch
@@ -1543,7 +1545,7 @@
   skill: spectral_touch
   skillId: 2080
   description: |
-    A cold touch from a hand that is not quite there.
+    130% ATK.
 
 - id: haunt
   name: Haunt
@@ -1559,7 +1561,7 @@
   skill: haunt
   skillId: 2081
   description: |
-    Restless spirits cling to an area and claw at the living.
+    Patch for 9.6 s: 8 patch hits on every foe in it.
 
 - id: spirit_burst
   name: Spirit Burst
@@ -1575,7 +1577,7 @@
   skill: spirit_burst
   skillId: 2082
   description: |
-    A burst of spirit energy that tears at everyone close by.
+    Magic ×0.7 on every foe within 2 tiles of the aimed spot.
 
 - id: phantom_rush
   name: Phantom Rush
@@ -1591,7 +1593,7 @@
   skill: phantom_rush
   skillId: 2083
   description: |
-    Rushes through the target. Its body passes, the pain stays.
+    200% ATK.
 
 - id: soul_rend
   name: Soul Rend
@@ -1607,7 +1609,7 @@
   skill: soul_rend
   skillId: 2084
   description: |
-    Tears at the target's spirit and rips away some of its mana.
+    Magic ×1. Not in effect yet: the mana it rips away.
 
 - id: soul_harvest
   name: Soul Harvest
@@ -1624,7 +1626,7 @@
   skillId: 2085
   mechanics: {lifesteal: 0.3}
   description: |
-    Reaches for every soul in an area. The caster heals for part of what it takes.
+    Magic ×2.5. Heals the caster for 30% of the damage. Not in effect yet: the area, it hits one target.
 
 # Undead
 - id: bone_shard
@@ -1641,7 +1643,7 @@
   skill: bone_shard
   skillId: 2086
   description: |
-    Flings a sharp splinter of bone.
+    140% ATK.
 
 - id: rotting_grasp
   name: Rotting Grasp
@@ -1658,7 +1660,7 @@
   skillId: 2087
   mechanics: {onHit: [{status: POISON, chance: 10}]}
   description: |
-    Grabs with a cold, rotting hand. Now and then the wound festers into poison.
+    130% ATK. 10% chance to poison for 30 s.
 
 - id: necrotic_bolt
   name: Necrotic Bolt
@@ -1674,7 +1676,7 @@
   skill: necrotic_bolt
   skillId: 2088
   description: |
-    A bolt of grave energy that withers what it touches.
+    Magic ×1.
 
 - id: blight
   name: Blight
@@ -1691,7 +1693,7 @@
   skillId: 2089
   mechanics: {onHit: [{status: SICK, chance: 8}]}
   description: |
-    Rot spreads across the ground. Whatever stands in it may sicken, and heals do it only half the good.
+    Patch for 9.6 s: 8 patch hits on every foe in it, each with an 8% chance to make it Sick for 20 s: heals do only half.
 
 - id: bone_crusher
   name: Bone Crusher
@@ -1707,7 +1709,7 @@
   skill: bone_crusher
   skillId: 2090
   description: |
-    A blow with a club of fused bones.
+    200% ATK.
 
 - id: drain_life
   name: Drain Life
@@ -1723,7 +1725,7 @@
   skill: drain_life
   skillId: 2091
   description: |
-    Pulls the life out of the target, one heartbeat at a time.
+    Magic ×1. Not in effect yet: the life it pulls back to the caster.
 
 - id: grave_tide
   name: Grave Tide
@@ -1739,7 +1741,7 @@
   skill: grave_tide
   skillId: 2092
   description: |
-    The dead rise for a moment and drag the living down with them.
+    Magic ×2.5. Not in effect yet: the area, it hits one target.
 
 
 # Healing
@@ -1757,7 +1759,7 @@
   skill: lick_wounds
   skillId: 2093
   description: |
-    Licks its own wounds. Not much, but it keeps a young bestia going.
+    Heals itself or a friend: heal ×1.
 
 - id: regenerate
   name: Regenerate
@@ -1775,7 +1777,7 @@
   script: BestiaBuffSkill
   status: REGENERATING
   description: |
-    Knits its own flesh together over the next seconds.
+    A friend or itself regains 3% of max HP every 2 s for 10 s.
 
 - id: renewal
   name: Renewal
@@ -1792,7 +1794,7 @@
   skillId: 2095
   script: BestiaCleansingHeal
   description: |
-    Heals a friend and washes out poison, wounds, fire, sickness and blindness.
+    Heals a friend or itself: heal ×1. Also ends Poisoned, Bleeding, Burning, Sick, Blind, Confused and Stoning.
 
 # Buffs
 - id: howl
@@ -1810,7 +1812,7 @@
   skillId: 2096
   status: EMPOWERED
   description: |
-    A long howl that makes its blood run hot. It hits harder for a while.
+    A friend or itself gets STR, DEX and INT +25% for 15 s.
 
 - id: enrage
   name: Enrage
@@ -1827,7 +1829,7 @@
   skillId: 2097
   status: ENRAGED
   description: |
-    Hits harder and shrugs off blows for a while. Afterwards it is worn out for a few seconds.
+    A friend or itself gets ATK, MATK and DEF +25% for 15 s, then ATK, MATK, DEF and ASPD -20% for 8 s.
 
 - id: bless_weapon
   name: Bless Weapon
@@ -1844,7 +1846,7 @@
   skillId: 2098
   status: ENDOWED
   description: |
-    Blesses a friend's weapon. Its plain blows hit as Holy for a while.
+    A friend's or its own plain blows hit as Holy for 3 min.
 
 - id: tailwind
   name: Tailwind
@@ -1861,7 +1863,7 @@
   skillId: 2099
   status: TAILWIND
   description: |
-    A wind at its back makes every step and every swing quicker.
+    A friend or itself gets ASPD +20% and movement speed +25% for 30 s.
 
 - id: war_cry
   name: War Cry
@@ -1879,7 +1881,7 @@
   status: EMPOWERED
   mechanics: {selfCentred: true, reach: 10}
   description: |
-    A roar that makes every friend within ten tiles hit harder.
+    Itself and every friend within 10 tiles get STR, DEX and INT +25% for 15 s.
 
 - id: bloodlust
   name: Bloodlust
@@ -1896,7 +1898,7 @@
   skillId: 2101
   status: LIFESTEAL
   description: |
-    For a while every blow heals it by half the damage it deals.
+    For 10 s the blows of a friend or itself heal it for 50% of the damage they deal.
 
 - id: berserk
   name: Berserk
@@ -1913,7 +1915,7 @@
   skillId: 2102
   status: BERSERK
   description: |
-    Drops all defence for raw strength and quicker swings.
+    A friend or itself gets ATK and MATK +60% and ASPD +30%, but no DEF at all, for 15 s.
 
 - id: growl
   name: Growl
@@ -1930,7 +1932,7 @@
   skillId: 2103
   mechanics: {selfCentred: true, reach: 3, onHit: [{status: WEAKENED, chance: 100}]}
   description: |
-    A low growl that makes every foe close by hit softer.
+    Every foe within 3 tiles: ATK and MATK -20% for 10 s.
 
 - id: screech
   name: Screech
@@ -1947,7 +1949,7 @@
   skillId: 2104
   mechanics: {selfCentred: true, reach: 3, onHit: [{status: HIT_DOWN, chance: 100}]}
   description: |
-    A piercing screech that throws off the aim of every foe close by.
+    Every foe within 3 tiles: HIT -25% for 10 s.
 
 - id: hamstring
   name: Hamstring
@@ -1966,7 +1968,7 @@
   castTime: 0
   mechanics: {onHit: [{status: ASPD_DOWN, chance: 100}]}
   description: |
-    Bites at the target's legs. Its swings come much slower for a while.
+    The target's ASPD -40% for 10 s.
 
 - id: quagmire
   name: Quagmire
@@ -1986,7 +1988,7 @@
   aoeRadius: 2.0
   mechanics: {zoneStatus: QUAGMIRED, areaSeconds: 10}
   description: |
-    Turns a 5×5 patch into a mire. Whoever stands in it is clumsy, slow and loses any haste.
+    A mire within 2 tiles of the aimed spot for 10 s. Foes in it: DEX and AGI halved, movement speed -30%, and Swiftness and Tailwind end.
 
 - id: stone_curse
   name: Stone Curse
@@ -2003,7 +2005,7 @@
   skillId: 2107
   mechanics: {onHit: [{status: STONING, chance: 60}]}
   description: |
-    The target starts turning to stone. If nothing cures it within ten seconds, it is stone for thirty.
+    60% chance to start Stoning. Uncured after 10 s, the target turns to Stone for 30 s: it cannot act, counts as Earth and has DEF +90%.
 
 - id: terrifying_roar
   name: Terrifying Roar
@@ -2020,7 +2022,7 @@
   skillId: 2108
   mechanics: {selfCentred: true, reach: 4, onHit: [{status: FEARED, chance: 60, durationSeconds: 3}]}
   description: |
-    A roar so fierce that foes close by may run away in fear.
+    60% chance to fear every foe within 4 tiles for 3 s.
 
 - id: withering_curse
   name: Withering Curse
@@ -2037,7 +2039,7 @@
   skillId: 2109
   mechanics: {onHit: [{status: WITHERED, chance: 70, durationSeconds: 30}]}
   description: |
-    Ages the target's body by years: less health, less vitality, slower healing.
+    70% chance, for 30 s: VIT -20%, max HP -20% (masters and owned bestias only), HP regeneration -50%.
 
 # Utility: what a caught bestia does outside a fight. A role never picks these; a species takes them in place of
 # an attack slot, see /docs/mechanics/bestias/bestia-design/#the-learnset. script names the zone-server script, and the
@@ -2058,7 +2060,7 @@
   coef: 0.6
   mechanics: {onHit: [{status: FROZEN, chance: 50}]}
   description: |
-    A shard of ice that does little harm but often freezes the target solid.
+    Magic ×0.6. 50% chance to freeze for 4 s.
 
 - id: frost_nova
   name: Frost Nova
@@ -2076,7 +2078,7 @@
   coef: 0.5
   mechanics: {selfCentred: true, onHit: [{status: FROZEN, chance: 30}]}
   description: |
-    A burst of frost around the caster that may freeze everyone close by.
+    Magic ×0.5 on every foe within 2 tiles of itself, each with a 30% chance to freeze for 4 s.
 
 - id: turn_undead
   name: Turn Undead
@@ -2093,7 +2095,7 @@
   skillId: 2112
   script: TurnUndead
   description: |
-    Only for the undead: it may destroy one outright, else it burns with holy light. Bosses are never destroyed.
+    Only on the Undead. 9% chance to destroy a target that is no boss outright, otherwise Magic ×1.
 
 - id: great_exorcism
   name: Great Exorcism
@@ -2113,7 +2115,7 @@
   coef: 1.2
   mechanics: {channelSeconds: 3, channelInterval: 1, affectsKinds: [UNDEAD, DEMON], affectsElements: [GHOST, UNDEAD], reagent: {item: mana_crystal, amount: 1}}
   description: |
-    While the caster holds the spell, holy light strikes the area again and again. It hurts only the undead, ghosts and demons. Uses up a mana crystal.
+    Magic ×1.2 on every foe within 2 tiles of the aimed spot, then 3 more strikes, one a second, while the caster channels. Touches only the Undead, Demons and Ghosts. A player's bestia uses up a Mana Crystal.
 
 - id: control_undead
   name: Control Undead
@@ -2131,7 +2133,7 @@
   script: ControlUndead
   cooldown: 60
   description: |
-    Bends a wild undead to fight its own kind for a while. Bosses and the much stronger resist.
+    Turns a wild Undead against its own kind for 22 s. Not a boss, nor one more than 5 levels above the caster, and the target may resist.
 
 - id: ultima
   name: Ultima
@@ -2150,7 +2152,7 @@
   castTime: 4
   cooldown: 120
   description: |
-    Takes a quarter of the target's health, whatever its guard. A boss loses a twentieth.
+    Takes 25% of the target's max HP, 5% from a boss, ignoring every defence.
 
 - id: ultima_fist
   name: Ultima Fist
@@ -2168,7 +2170,7 @@
   script: UltimaFist
   cooldown: 60
   description: |
-    Only while berserk and with half its mana: pours all of it into one devastating blow. Afterwards the mana does not come back for five minutes.
+    Only while Berserk with at least half its mana. Spends all its mana on one blow of ATK × (4 + mana spent / 10). Then Berserk ends and mana does not regenerate for 5 min.
 
 - id: divine_heal
   name: Divine Heal
@@ -2185,7 +2187,7 @@
   skillId: 2117
   coef: 1.6
   description: |
-    Heals a friend for a huge amount.
+    Heals a friend or itself: heal ×1.6.
 
 - id: healing_circle
   name: Healing Circle
@@ -2205,7 +2207,7 @@
   aoeRadius: 2.0
   range: 6
   description: |
-    Heals every friend in a small circle.
+    Heals every friend within 2 tiles of the aimed spot: heal ×1.
 
 - id: sanctuary
   name: Sanctuary
@@ -2227,7 +2229,7 @@
   cooldown: 60
   mechanics: {areaSeconds: 10, reagent: {item: mana_crystal, amount: 1}}
   description: |
-    Hallows a large patch of ground that heals every friend in it for ten seconds. Uses up a mana crystal.
+    Every friend within 3 tiles of the aimed spot heals by heal ×0.1 every second for 10 s. A player's bestia uses up a Mana Crystal.
 
 - id: mirror_veil
   name: Mirror Veil
@@ -2245,7 +2247,7 @@
   status: REFLECT
   cooldown: 60
   description: |
-    A friend turns single-target skills back on their caster, a few times.
+    For 30 s, the next single-target skill that hits a friend or itself turns back on its caster.
 
 - id: bone_armor
   name: Bone Armor
@@ -2264,7 +2266,7 @@
   cooldown: 60
   mechanics: {reagent: {item: bone_shard, amount: 1}}
   description: |
-    Wraps a friend in plates of bone that soak up the next few blows. Uses up a bone shard.
+    A friend or itself gets a barrier for 2 min that soaks up to 17% of max HP, over at most 3 hits. A player's bestia uses up a Bone Shard.
 
 - id: acid_skin
   name: Acid Skin
@@ -2281,7 +2283,7 @@
   skillId: 2122
   status: CORROSIVE
   description: |
-    Its hide turns acid. Weapons that hit it wear down.
+    For 60 s, every melee blow on a friend or itself costs the weapon 2 durability.
 
 - id: flame_weapon
   name: Flame Weapon
@@ -2298,7 +2300,7 @@
   skillId: 2123
   status: ENDOWED
   description: |
-    A friend's weapon burns: its plain blows hit as Fire.
+    A friend's or its own plain blows hit as Fire for 3 min.
 
 - id: frost_weapon
   name: Frost Weapon
@@ -2315,7 +2317,7 @@
   skillId: 2124
   status: ENDOWED
   description: |
-    A friend's weapon freezes over: its plain blows hit as Water.
+    A friend's or its own plain blows hit as Water for 3 min.
 
 - id: quake_weapon
   name: Quake Weapon
@@ -2332,7 +2334,7 @@
   skillId: 2125
   status: ENDOWED
   description: |
-    A friend's weapon grows heavy as stone: its plain blows hit as Earth.
+    A friend's or its own plain blows hit as Earth for 3 min.
 
 - id: storm_weapon
   name: Storm Weapon
@@ -2349,7 +2351,7 @@
   skillId: 2126
   status: ENDOWED
   description: |
-    A friend's weapon crackles: its plain blows hit as Wind.
+    A friend's or its own plain blows hit as Wind for 3 min.
 
 - id: flame_coat
   name: Flame Coat
@@ -2366,7 +2368,7 @@
   skillId: 2127
   status: ARMOR_ENDOWED
   description: |
-    A friend is wrapped in fire: hits on it are weighed as against Fire.
+    A friend or itself counts as Fire against hits for 3 min.
 
 - id: frost_coat
   name: Frost Coat
@@ -2383,7 +2385,7 @@
   skillId: 2128
   status: ARMOR_ENDOWED
   description: |
-    A friend is wrapped in frost: hits on it are weighed as against Water.
+    A friend or itself counts as Water against hits for 3 min.
 
 - id: stone_coat
   name: Stone Coat
@@ -2400,7 +2402,7 @@
   skillId: 2129
   status: ARMOR_ENDOWED
   description: |
-    A friend is wrapped in stone: hits on it are weighed as against Earth.
+    A friend or itself counts as Earth against hits for 3 min.
 
 - id: storm_coat
   name: Storm Coat
@@ -2417,7 +2419,7 @@
   skillId: 2130
   status: ARMOR_ENDOWED
   description: |
-    A friend is wrapped in wind: hits on it are weighed as against Wind.
+    A friend or itself counts as Wind against hits for 3 min.
 
 - id: wind_ward
   name: Wind Ward
@@ -2438,7 +2440,7 @@
   range: 6
   mechanics: {zoneStatus: SHELTERED, areaSeconds: 10}
   description: |
-    A 3×3 wall of wind for ten seconds. Shots and arrows at anyone inside miss.
+    For 10 s, every ranged physical hit on a friend within 1 tile of the aimed spot misses.
 
 - id: bewilder
   name: Bewilder
@@ -2455,7 +2457,7 @@
   skillId: 2132
   mechanics: {onHit: [{status: CONFUSED, chance: 60}]}
   description: |
-    Muddles the target's head. It may walk the wrong way for a while.
+    60% chance to confuse the target for 5 s.
 
 - id: dispel
   name: Dispel
@@ -2472,7 +2474,7 @@
   skillId: 2133
   script: Dispel
   description: |
-    Strips the target of its buffs.
+    Removes every buff a dispel can lift. Aimed at an enchanted item on the ground: 60% chance to break each enchantment.
 
 - id: disarm
   name: Disarm
@@ -2491,7 +2493,7 @@
   range: 1
   castTime: 0
   description: |
-    Knocks the weapon out of the target's hand, and it stays empty for a while. A wild bestia hits softer instead.
+    Puts the target's weapon into its bag, and it cannot take one up for 15 s. A target without a weapon gets ATK and MATK -20% for 10 s instead.
 
 - id: strip_armor
   name: Strip Armor
@@ -2510,7 +2512,7 @@
   range: 1
   castTime: 0
   description: |
-    Tears the target's armour off. Nothing can be worn in its place for a while.
+    Puts the target's armour into its bag, and it cannot put armour on for 15 s.
 
 - id: corrode
   name: Corrode
@@ -2527,7 +2529,7 @@
   skillId: 2136
   mechanics: {gearWearPercent: 15}
   description: |
-    A blow with acid on its claws. The target's weapon and armour lose a good part of their durability.
+    130% ATK. Wears 15% of the max durability off the target's weapon and armour.
 
 - id: forage
   name: Forage
@@ -2545,7 +2547,7 @@
   cooldown: 300
   yields: [{ item: grain, chance: 4000 }, { item: bramble_berries, chance: 4000 }, { item: wild_herb, chance: 2000 }]
   description: |
-    Snuffles through the undergrowth and turns up grain, berries or herbs at its feet. Works once every five minutes.
+    Once every 5 min. Each rolls on its own: Grain 40%, Bramble Berries 40%, Wild Herb 20%.
 
 - id: shed_wool
   name: Shed Wool
@@ -2563,7 +2565,7 @@
   cooldown: 600
   yields: [{ item: wool, chance: 10000 }, { item: soft_fur, chance: 3000 }]
   description: |
-    Shakes out a fleece of wool, and sometimes a tuft of soft fur. Works once every ten minutes.
+    Once every 10 min. Wool, and Soft Fur at 30%.
 
 - id: unearth
   name: Unearth
@@ -2581,7 +2583,7 @@
   cooldown: 600
   yields: [{ item: clay, chance: 5000 }, { item: rough_gem, chance: 1500 }]
   description: |
-    Digs where it smells something buried: clay, and now and then a rough gem.
+    Once every 10 min. Each rolls on its own: Clay 50%, Rough Gem 15%.
 
 - id: gather_herbs
   name: Gather Herbs
@@ -2599,7 +2601,7 @@
   cooldown: 300
   yields: [{ item: wild_herb, chance: 8000 }, { item: spore_dust, chance: 2000 }, { item: medicine, chance: 500 }]
   description: |
-    Picks the herbs it knows are good to eat, and a few you would not have known about.
+    Once every 5 min. Each rolls on its own: Wild Herb 80%, Spore Dust 20%, Medicine 5%.
 
 - id: spin_silk
   name: Spin Silk
@@ -2617,7 +2619,7 @@
   cooldown: 600
   yields: [{ item: silk_thread, chance: 10000 }]
   description: |
-    Spins a spool of fine silk thread for tailors.
+    Once every 10 min. One Silk Thread.
 
 - id: collect_honey
   name: Collect Honey
@@ -2635,7 +2637,7 @@
   cooldown: 600
   yields: [{ item: honeycomb, chance: 8000 }]
   description: |
-    Raids a wild hive and brings back a dripping honeycomb, stings and all.
+    Once every 10 min. Honeycomb at 80%.
 
 - id: mine_ore
   name: Mine Ore
@@ -2653,7 +2655,7 @@
   cooldown: 600
   yields: [{ item: iron_ore, chance: 6000 }, { item: coal, chance: 4000 }, { item: gold_ore, chance: 800 }]
   description: |
-    Breaks a lump of ore out of the nearest rock. It never asks which rock is yours.
+    Once every 10 min. Each rolls on its own: Iron Ore 60%, Coal 40%, Gold Ore 8%.
 
 - id: uproot
   name: Uproot
@@ -2671,7 +2673,7 @@
   cooldown: 300
   yields: [{ item: log, chance: 10000 }]
   description: |
-    Tears a young tree out by its roots for firewood or timber.
+    Once every 5 min. One Log.
 
 - id: drip_jelly
   name: Drip Jelly
@@ -2689,7 +2691,7 @@
   cooldown: 300
   yields: [{ item: jelly, chance: 10000 }]
   description: |
-    Wobbles until a blob of jelly drips off. It does not seem to mind.
+    Once every 5 min. One Jelly.
 
 - id: salt_crust
   name: Salt Crust
@@ -2707,7 +2709,7 @@
   cooldown: 600
   yields: [{ item: salt, chance: 8000 }]
   description: |
-    Scrapes the salt that dries on its hide after a swim in the sea.
+    Once every 10 min. Salt at 80%.
 
 - id: warm_fur
   name: Warm Fur
@@ -2726,7 +2728,7 @@
   cooldown: 120
   status: WARMED
   description: |
-    Huddles up against a friend. For five minutes and more, the cold has to be `15 °C` colder before it hurts them.
+    For 6 min, a friend or itself bears 15 °C more cold.
 
 - id: cooling_mist
   name: Cooling Mist
@@ -2745,7 +2747,7 @@
   cooldown: 120
   status: COOLED
   description: |
-    Wraps a friend in cool mist. For five minutes and more, the heat has to be `15 °C` hotter before it hurts them.
+    For 6 min, a friend or itself bears 15 °C more heat. Ends Burning.
 
 - id: gale_step
   name: Gale Step
@@ -2764,7 +2766,7 @@
   cooldown: 60
   status: SWIFTNESS
   description: |
-    Puts the wind at a friend's back, so they run faster for a while.
+    A friend or itself gets movement speed +10% for 30 s.
 
 - id: benediction
   name: Blessing
@@ -2783,7 +2785,7 @@
   cooldown: 120
   mechanics: {onHit: [{status: BLESSING, chance: 100, level: 5}]}
   description: |
-    Blessing 5 on a friend: more strength, dexterity and intelligence for a while.
+    Blessing Lv. 5 on a friend or itself for 4 min: STR, DEX and INT +10, HIT +20, ATK and MATK +15. An Undead or Demon has its DEX and INT halved instead.
 
 - id: sniff_trail
   name: Sniff Trail
@@ -2801,7 +2803,7 @@
   target: GROUND
   cooldown: 30
   description: |
-    Puts its nose to the ground and reads the tracks there: who passed, how many and how long ago.
+    Reads the tracks within 3 tiles of the aimed spot: how fresh, how often something passed and how many. Not which way they lead, nor who left them.
 
 - id: keen_eye
   name: Keen Eye
@@ -2819,7 +2821,7 @@
   target: GROUND
   cooldown: 30
   description: |
-    Circles above and reads the tracks below from the air.
+    Reads the tracks within 3 tiles of the aimed spot: how fresh, how often something passed and how many. Not which way they lead, nor who left them.
 
 - id: splash
   name: Splash
@@ -2841,7 +2843,7 @@
     - "*flops around with great pride* Nothing happened."
     - "*splash!* It is very pleased with itself."
   description: |
-    Splashes around with all its might. Nothing happens. Nothing ever happens.
+    Says one of 3 lines at random. No other effect.
 
 - id: cackle
   name: Cackle
@@ -2863,7 +2865,7 @@
     - "Ha-HAAA! Ha-ha-ha!"
     - "*laughs at something only it finds funny*"
   description: |
-    Laughs out loud. Everyone nearby hears it, and nobody likes it.
+    Says one of 3 lines at random. No other effect.
 
 - id: mock
   name: Mock
@@ -2885,7 +2887,7 @@
     - "*sticks out its tongue at you*"
     - "*waves something shiny it just took from you*"
   description: |
-    Makes rude faces and noises at whoever is looking.
+    Says one of 3 lines at random, such as "Oo-oo-AA-AA!". No other effect.
 
 - id: wail
   name: Wail
@@ -2907,7 +2909,7 @@
     - "Why... why did you leave me in the bog..."
     - "*a wail that freezes the blood*"
   description: |
-    Wails in grief. It frightens nobody it is fond of.
+    Says one of 3 lines at random. No other effect.
 
 - id: proclaim_doom
   name: Proclaim Doom
@@ -2931,7 +2933,7 @@
     - "Doom, doom, doom-di-doom..."
     - "Kneel before the Doommaster of Doom!"
   description: |
-    Announces the doom of everyone nearby, at length. The doom never quite arrives.
+    Says one of 5 lines at random. No other effect.
 
 - id: greater_blessing
   name: Greater Blessing
@@ -2950,7 +2952,7 @@
   cooldown: 120
   mechanics: {onHit: [{status: BLESSING, chance: 100, level: 10}]}
   description: |
-    Blessing 10 on a friend: much more strength, dexterity and intelligence for a while.
+    Blessing Lv. 10 on a friend or itself for 7 min 20 s: STR, DEX and INT +20, HIT +40, ATK and MATK +30. An Undead or Demon has its DEX and INT halved instead.
 
 - id: detect
   name: Detect
@@ -2968,7 +2970,7 @@
   target: FRIENDLY
   cooldown: 60
   description: |
-    Senses masters and their bestia within fifteen tiles, hidden ones too, and marks them on the map for thirty seconds.
+    For 30 s, marks every master and player bestia within 15 tiles on its player's map. Hidden ones too, but the better they hide, the closer they must be. Nothing is revealed in the world.
 
 - id: burrow
   name: Burrow
@@ -2987,7 +2989,7 @@
   status: HIDDEN
   cooldown: 30
   description: |
-    Digs in out of sight. It cannot move, but area attacks pass over it. Staying hidden costs mana, and any action gives it away.
+    Hidden for 60 s: other players cannot see it, it cannot move, and area attacks pass over it. Costs 1% of max mana a second; attacking, casting or using an item ends it.
 
 - id: shadow_cloak
   name: Shadow Cloak
@@ -3006,7 +3008,7 @@
   status: CLOAKED
   cooldown: 30
   description: |
-    Moves unseen and slower. Any blow, an area one too, gives it away. Staying hidden costs mana.
+    Cloaked for 60 s: other players cannot see it, movement speed -30%. Costs 1% of max mana a second; attacking, casting, using an item or being hit ends it.
 
 - id: keepsake_ward
   name: Keepsake Ward
@@ -3025,7 +3027,7 @@
   status: KEEPSAKE_WARD
   cooldown: 60
   description: |
-    Wards a bestia's bag until it falls. Then the bag drops as one bundle that only its master may take, and after a minute it goes home by post. A strong Dispel can break the ward first.
+    Lasts until the bestia falls. Then its bag drops as one bundle that only its master may take, and after a minute it goes home by post. A strong Dispel can break the ward first.
 
 - id: suppress_aura
   name: Suppress Aura
