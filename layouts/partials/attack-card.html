@@ -2,7 +2,7 @@
 {{ $id := replace (lower .name) " " "-" }}
 <div class="col" id="{{ $id }}" data-name="{{ .name }}" data-search="{{ lower .name }} {{ lower .description | strings.TrimSpace }}"
   data-level="{{ .level }}" data-element="{{ .element }}" data-archetype="{{ .archetype }}"
-  data-learner="{{ if eq .bestia false }}master{{ else }}bestia{{ end }}" data-in-game="{{ if .skill }}yes{{ end }}">
+  data-learner="{{ if eq .bestia false }}master{{ else }}bestia{{ end }}">
   <div class="card text-light shadow h-100">
     <div class="row g-0">
       <div class="col-4 d-flex align-items-center justify-content-center p-3">
@@ -22,16 +22,13 @@
             <span class="me-2"><strong>Mana:</strong> {{ . }}</span>
             {{- end }}
             {{- with .element }}
-            <span class="badge text-bg-secondary">{{ lower . | title }}</span>
+            <span class="badge element-badge element-{{ lower . }}">{{ lower . | title }}</span>
             {{- end }}
             {{- range where site.Data.bestia_blueprint.archetypes "id" .archetype }}
             <span class="badge text-bg-secondary">{{ .label }}</span>
             {{- end }}
             {{- if eq .bestia false }}
             <span class="badge text-bg-secondary">Masters only</span>
-            {{- end }}
-            {{- if .skill }}
-            <span class="badge text-bg-success">In game</span>
             {{- end }}
           </p>
           {{- with .flavor }}

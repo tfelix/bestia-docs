@@ -319,6 +319,30 @@ i {
     font-size: small;
 }
 
+// Element badge of an attack card, one color per entry of `elements` in data/bestia_blueprint.yaml.
+// The light colors take dark text to stay readable.
+$element-colors: (
+    normal: (#8a7f6a, #000),
+    water: (#1565c0, #fff),
+    earth: (#8d5524, #fff),
+    fire: (#c62828, #fff),
+    wind: (#2e7d32, #fff),
+    poison: (#7b1fa2, #fff),
+    holy: (#ffca28, #000),
+    shadow: (#35245c, #fff),
+    ghost: (#b9c2f0, #000),
+    undead: (#55611f, #fff),
+);
+
+.docs-content .main-content {
+    @each $element, $colors in $element-colors {
+        .element-badge.element-#{$element} {
+            background-color: nth($colors, 1);
+            color: nth($colors, 2);
+        }
+    }
+}
+
 // Skill / item / equipment / attack cards
 //
 // The theme's default `.card:hover .card-title { color: #fff }` (see
