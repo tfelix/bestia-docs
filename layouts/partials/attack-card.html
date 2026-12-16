@@ -1,6 +1,6 @@
 <!-- attack-card.html: one attack card, from an entry of data/attacks.yaml -->
 {{ $id := replace (lower .name) " " "-" }}
-<div class="col" id="{{ $id }}" data-name="{{ .name }}" data-search="{{ lower .name }} {{ lower .description | strings.TrimSpace }}"
+<div class="col" id="{{ $id }}" data-name="{{ .name }}" data-search="{{ lower .name }} {{ lower (.flavor | default "") | strings.TrimSpace }} {{ lower .description | strings.TrimSpace }}"
   data-level="{{ .level }}" data-element="{{ .element }}" data-archetype="{{ .archetype }}"
   data-learner="{{ if eq .bestia false }}master{{ else }}bestia{{ end }}">
   <div class="card text-light shadow h-100">
