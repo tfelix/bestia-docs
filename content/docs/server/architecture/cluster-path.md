@@ -154,12 +154,14 @@ Each step can ship on its own, and each one also helps a single node.
   remembered (five minutes). So the target turns on it and its kill counts.
 - A one-off event about a ghost, such as a hit number, goes to the owner. The owner sends it to everyone who
   watches the entity, also to the players of the node that raised it.
-- What a node grants to a ghost is carried to the owner ten times a second: experience and heals so far. The
-  owner applies it with the entity's own modifiers. A new kind plugs in through `OwedToOwner`.
+- What a node does to a ghost is carried to the owner ten times a second: experience, heals, status effects
+  put on or taken off, mana changes, and pushes, pulls and blinks. The owner applies it with the entity's own
+  modifiers and scripts. A new kind plugs in through `OwedToOwner`.
 - Nothing on a node can end a ghost. A trap does not spring for one, and destroying one only takes it out of
   that node's world until the next image.
-- Not built yet at a border: capture; status effects, mana and pushes on a ghost; quest counts, honor, party
-  share and party loot for a kill across it; an entity that walks over the border. The player's node does not
+- Capture across a border waits for the handoff: a trap that springs there stands on the other node's ground,
+  so the trap has to live on that node. Until then a trap does not spring for a ghost.
+- Not built yet at a border: quest counts, honor, party share and party loot for a kill across it; an entity that walks over the border. The player's node does not
   have the owner's terrain edits for its own use, for example for a walk across the border.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
