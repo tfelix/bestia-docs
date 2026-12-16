@@ -2,16 +2,18 @@
 title: Attack Database
 aliases: ["/docs/mechanics/combat/attack-list/"]
 weight: 9000
-description: Those who master the tools of survival will thrive in a dangerous world. A list of all available attacks.
+description: Those who master the tools of survival will thrive in a dangerous world. A list of all attacks and Master skills.
 ---
 
 Here find an overview of the available attacks Bestias can learn. A Bestia will only learn a certain subset of those attacks. Finding out which Bestia will learn which attack is part of the fun for the players to explore.
+
+It also holds every skill of the [Master skill trees](/docs/mechanics/master/), with the text the game shows. Pick _Masters only_ to see just those, and search for a tree such as "Priest" to narrow them down.
 
 The list also holds the skills of the [Orders](/docs/mechanics/society/factions/): [Banished from the Citadel](#banished-from-the-citadel), the rite to leave an Order, and the [rank skills](/docs/mechanics/society/factions/#order-rank). They are marked _Masters only_. Search for "Order rank" to see the rank skills.
 
 For a better overview the attack list is on a sperate page. If you are interested in general information checkout the dedicated section about [attacks and skill](/docs/mechanics/bestias/bestia/#attacks).
 
-{{< alert context="info" text="The list here might not be always up to date. Add a missing attack to `data/attacks.yaml`: this page and the [Bestia Blueprint Calculator](/docs/mechanics/bestias/bestia-design/#bestia-blueprint-calculator) both read that file." />}}
+{{< alert context="info" text="The list here might not be always up to date. Add a missing attack to `data/attacks.yaml`: this page and the [Bestia Blueprint Calculator](/docs/mechanics/bestias/bestia-design/#bestia-blueprint-calculator) both read that file. Master skills and the icons come from the game: do not edit `data/master_skills.yaml` or `static/attacks/game/` by hand." />}}
 
 # Attack Database
 

@@ -1,0 +1,56 @@
+<!-- master-skill-card.html: one Master skill, from an entry of data/master_skills.yaml -->
+<div class="col" id="master-{{ urlize .name }}" data-name="{{ .name }}"
+  data-search="{{ lower .name }} {{ lower .tree }} {{ lower (.subTree | default "") }} {{ lower (.flavor | default "") }} {{ lower (.description | default "" | plainify) }}"
+  data-level="" data-element="{{ .element }}" data-archetype="" data-learner="master">
+  <div class="card text-light shadow h-100">
+    <div class="row g-0">
+      <div class="col-4 d-flex align-items-center justify-content-center p-3">
+        {{- if .icon }}
+        <img src="{{ printf "attacks/game/%s" .icon | relURL }}" class="img-fluid rounded game-icon" loading="lazy" alt="Icon for skill {{ .name }}" />
+        {{- else }}
+        <img src="/attacks/128.svg" class="img-fluid rounded" loading="lazy" alt="Placeholder icon for skill {{ .name }}" />
+        {{- end }}
+      </div>
+      <div class="col-8">
+        <div class="card-body">
+          <h5 class="card-title">{{ .name }} <small class="text-body-secondary">Max Lv. {{ .maxLevel }}</small></h5>
+          <p class="card-text mb-1 d-flex flex-wrap gap-2 align-items-center">
+            {{- with .mana }}
+            <span><strong>Mana:</strong> {{ . }}</span>
+            {{- end }}
+            {{- with .castTime }}
+            <span><strong>Cast:</strong> {{ . }} s</span>
+            {{- end }}
+            {{- with .cooldown }}
+            <span><strong>Cooldown:</strong> {{ . }} s</span>
+            {{- end }}
+            {{- with .range }}
+            <span><strong>Range:</strong> {{ . }}</span>
+            {{- end }}
+            {{- with .area }}
+            <span><strong>Area:</strong> {{ . }}</span>
+            {{- end }}
+            {{- with .element }}
+            <span class="badge element-badge element-{{ lower . }}">{{ lower . | title }}</span>
+            {{- end }}
+            {{- if .passive }}
+            <span class="badge text-bg-secondary">Passive</span>
+            {{- end }}
+            <a class="badge text-bg-secondary text-decoration-none"
+              href="{{ printf "docs/mechanics/master/%s-tree/" (lower .tree) | relURL }}">{{ .tree }}{{ with .subTree }}: {{ . }}{{ end }}</a>
+            <span class="badge text-bg-secondary">Masters only</span>
+          </p>
+          {{- with .requires }}
+          <p class="card-text small text-body-secondary mb-1">Requires {{ . }}</p>
+          {{- end }}
+          {{- with .flavor }}
+          <p class="card-text small fst-italic mb-1">{{ . }}</p>
+          {{- end }}
+          <div class="card-text small">
+            {{ .description | default "" | safeHTML }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

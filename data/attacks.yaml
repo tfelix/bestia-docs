@@ -5,7 +5,8 @@
 # data/bestia_blueprint.yaml. skill and skillId name the attack's row in zone-server's skills.yml, if it
 # has one; a mob YAML's learnset refers to it by skill.
 # bestia: false marks an attack a bestia cannot learn.
-# Master skills stay on the Master page, never here: a Master levels a skill up, a bestia does not.
+# Master skills are not written here: a Master levels a skill up, a bestia does not. The page lists them from
+# data/master_skills.yaml, which bestia-behemoth generates.
 # Order rank skills are the exception: an Order rank unlocks them, and they have no levels.
 
 - id: minor_heal
@@ -15,7 +16,6 @@
     Every healer starts with a warm palm and a quiet word. The rest is only patience. — Sister Wenna Lark, Primer for Young Menders
   flavor_de: |
     Jeder Heiler beginnt mit einer warmen Hand und einem leisen Wort. Der Rest ist nur Geduld. — Schwester Wenna Lark, Fibel für junge Heiler
-  icon: minor-heal.png
   level: 10
   mana: 10
   archetype: heal
@@ -32,7 +32,6 @@
     Soft golden light pours over the wound like warm water, and torn skin knits itself shut beneath it.
   flavor_de: |
     Sanftes goldenes Licht fließt wie warmes Wasser über die Wunde, und darunter schließt sich die zerrissene Haut.
-  icon: heal.png
   level: 45
   mana: 25
   archetype: heal
@@ -67,7 +66,6 @@
     Head down, legs pumping, the creature throws its weight forward and bowls into its foe.
   flavor_de: |
     Kopf gesenkt, Beine stampfend, wirft sich das Tier nach vorn und rempelt seinen Gegner um.
-  icon: tackle.png
   level: 1
   mana: 2
   archetype: strike

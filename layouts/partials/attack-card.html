@@ -6,12 +6,16 @@
   <div class="card text-light shadow h-100">
     <div class="row g-0">
       <div class="col-4 d-flex align-items-center justify-content-center p-3">
-          {{ $icon := .icon }}
-          {{ if $icon }}
-            <img src="/attacks/{{ $icon }}" class="img-fluid rounded" alt="Icon for attack {{ .name }}" />
-          {{ else }}
-            <img src="/attacks/128.svg" class="img-fluid rounded" alt="Placeholder icon for attack {{ .name }}" />
-          {{ end }}
+          {{- /* The game's icon, exported by exportAttackDocs, wins over one kept here. Order skills are FACTION_* there. */}}
+          {{- $skill := .skill | default (cond (eq .bestia false) (printf "faction_%s" .id) "") }}
+          {{- $game := printf "attacks/game/%s.png" $skill }}
+          {{- if fileExists (printf "static/%s" $game) }}
+            <img src="{{ $game | relURL }}" class="img-fluid rounded game-icon" loading="lazy" alt="Icon for attack {{ .name }}" />
+          {{- else if .icon }}
+            <img src="/attacks/{{ .icon }}" class="img-fluid rounded" loading="lazy" alt="Icon for attack {{ .name }}" />
+          {{- else }}
+            <img src="/attacks/128.svg" class="img-fluid rounded" loading="lazy" alt="Placeholder icon for attack {{ .name }}" />
+          {{- end }}
       </div>
       <div class="col-8">
         <div class="card-body">
