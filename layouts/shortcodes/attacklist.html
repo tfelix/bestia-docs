@@ -45,10 +45,6 @@
       <input class="form-check-input" type="checkbox" name="learner" value="bestia" id="attack-bestia-only">
       <label class="form-check-label small" for="attack-bestia-only">Bestias can learn</label>
     </div>
-    <div class="form-check mb-0">
-      <input class="form-check-input" type="checkbox" name="game" value="yes" id="attack-in-game">
-      <label class="form-check-label small" for="attack-in-game">In game</label>
-    </div>
     <div class="ms-auto small text-body-secondary" id="attack-count" role="status"></div>
   </div>
 </form>
@@ -65,7 +61,7 @@
     const cards = [...container.querySelectorAll(':scope > .col')];
     const count = document.getElementById('attack-count');
     const none = document.getElementById('attack-none');
-    const FILTERS = ['q', 'element', 'type', 'min', 'max', 'sort', 'learner', 'game'];
+    const FILTERS = ['q', 'element', 'type', 'min', 'max', 'sort', 'learner'];
 
     function readFilters() {
       const f = Object.fromEntries(new FormData(form));
@@ -77,7 +73,6 @@
         max: Number(f.max) || 100,
         sort: f.sort,
         learner: f.learner,
-        game: f.game,
       };
     }
 
@@ -88,8 +83,7 @@
         (!f.element || d.element === f.element) &&
         (!f.type || d.archetype === f.type) &&
         level >= f.min && level <= f.max &&
-        (!f.learner || d.learner === f.learner) &&
-        (!f.game || d.inGame === f.game);
+        (!f.learner || d.learner === f.learner);
     }
 
     const byLevel = (a, b) => a.dataset.level - b.dataset.level || a.dataset.name.localeCompare(b.dataset.name);
