@@ -343,6 +343,23 @@ $element-colors: (
     }
 }
 
+// The game's skill icons are 64 px pixel art (a few 128 px), scaled up without blurring.
+.docs-content .main-content .game-icon {
+    width: 6rem;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+// The level table inside a Master skill card, denser than a page table.
+.docs-content .main-content .card .card-text table {
+    margin-bottom: 0.5rem;
+
+    th,
+    td {
+        padding: 0.15rem 0.4rem;
+    }
+}
+
 // Skill / item / equipment / attack cards
 //
 // The theme's default `.card:hover .card-title { color: #fff }` (see

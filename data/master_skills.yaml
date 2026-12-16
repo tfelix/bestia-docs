@@ -1,0 +1,2457 @@
+# Generated from bestia-behemoth by `./gradlew :zone-server:exportAttackDocs`. Do not edit: change the skill there.
+
+- skill: "m_basic_skill"
+  name: "Basic Skill"
+  tree: "Novice"
+  maxLevel: 5
+  passive: true
+  icon: "m_basic_skill.png"
+  flavor: "First you learn to listen, then to speak, then to bargain. Only then does the world teach you anything else. — Gatekeeper Hollis, Sayings of the Crossroads"
+  description: |-
+    <p>A ladder of permissions. It is never cast. Each level unlocks:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Unlocks</th></tr></thead><tbody><tr><td>1</td><td>Trading with players</td></tr><tr><td>2</td><td>Chat, whispers, letters, emotes</td></tr><tr><td>3</td><td>Trade posts and street stalls</td></tr><tr><td>4</td><td>Sitting doubles HP and Mana recovery</td></tr><tr><td>5</td><td>Creating a party; all other skill trees</td></tr></tbody></table>
+    <p>Lv. 1 also unlocks the first recipes: stone tools, torches and the Workbench Kit.</p>
+- skill: "m_call_bestia"
+  name: "Call Bestia"
+  tree: "Novice"
+  maxLevel: 1
+  passive: false
+  icon: "m_call_bestia.png"
+  element: "NORMAL"
+  mana: 10
+  castTime: 5.0
+  cooldown: 300.0
+  requires: "Basic Skill Lv. 1"
+  flavor: "A whistle every Bestia learns to answer, however far it has wandered."
+  description: "<p>When the channel ends, every Bestia you own that is out in the world appears around you, unless it is fighting, dead or in storage.</p>"
+- skill: "m_sprint"
+  name: "Sprint"
+  tree: "Novice"
+  maxLevel: 3
+  passive: false
+  icon: "m_sprint.png"
+  element: "NORMAL"
+  cooldown: 30.0
+  requires: "Basic Skill Lv. 2"
+  flavor: "A burst of speed for when walking away is not fast enough: the first escape every wanderer learns, and the one they never stop using."
+  description: |-
+    <p>Costs 20 stamina instead of mana. Raises your movement speed for 5 s; attacking or casting ends it early.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Movement speed</th></tr></thead><tbody><tr><td>1</td><td>+30%</td></tr><tr><td>2</td><td>+40%</td></tr><tr><td>3</td><td>+50%</td></tr></tbody></table>
+- skill: "m_first_aid"
+  name: "First Aid"
+  tree: "Novice"
+  maxLevel: 3
+  passive: false
+  icon: "m_first_aid.png"
+  element: "NORMAL"
+  cooldown: 180.0
+  range: 2
+  requires: "Basic Skill Lv. 3"
+  flavor: "A quick knot, a firm bandage, and steady hands that keep pressure on the wound until the bleeding slows."
+  description: |-
+    <p>Bandages yourself or a friend, using up a Bandage, and heals a share of the target's max HP over 10 s, up to a cap:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Max HP</th><th>Cap</th><th>Mana</th></tr></thead><tbody><tr><td>1</td><td>30%</td><td>100 HP</td><td>12</td></tr><tr><td>2</td><td>60%</td><td>200 HP</td><td>16</td></tr><tr><td>3</td><td>100%</td><td>350 HP</td><td>20</td></tr></tbody></table>
+    <p>A target can receive First Aid only once every 60 s.</p>
+- skill: "m_cooking"
+  name: "Cooking"
+  tree: "Novice"
+  maxLevel: 3
+  passive: false
+  icon: "m_cooking.png"
+  element: "NORMAL"
+  range: 2
+  requires: "Basic Skill Lv. 3"
+  flavor: "Smoke, sizzle and the smell of something good: a meal over open flame keeps a Master and their Bestias on their feet."
+  description: |-
+    <p>Cooks meals at a burning Campfire; Lv. 1 also makes the Campfire Kit. Every recipe is discovered first and needs only Lv. 1.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Cooking time</th><th>Success</th></tr></thead><tbody><tr><td>1</td><td>-</td><td>-</td></tr><tr><td>2</td><td>-20%</td><td>+20%</td></tr><tr><td>3</td><td>-40%</td><td>+40%</td></tr></tbody></table>
+    <p>Not in effect yet: a stamina cost of 5, 8 and 11.</p>
+- skill: "m_carpentry"
+  name: "Carpentry"
+  tree: "Craftsman"
+  maxLevel: 10
+  passive: false
+  icon: "m_carpentry.png"
+  element: "NORMAL"
+  mana: 20
+  range: 2
+  flavor: "The rasp of the saw, the knock of the mallet: timber becomes the benches, kits and halls a settlement stands on."
+  description: |-
+    <p>Crafts station kits and wooden goods, at a Workbench or by hand:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>Item level</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>10</td></tr><tr><td>2</td><td>+10%</td><td>20</td></tr><tr><td>3</td><td>+15%</td><td>30</td></tr><tr><td>4</td><td>+20%</td><td>40</td></tr><tr><td>5</td><td>+25%</td><td>50</td></tr><tr><td>6</td><td>+30%</td><td>60</td></tr><tr><td>7</td><td>+35%</td><td>70</td></tr><tr><td>8</td><td>+40%</td><td>80</td></tr><tr><td>9</td><td>+45%</td><td>90</td></tr><tr><td>10</td><td>+50%</td><td>any</td></tr></tbody></table>
+    <p>Lv. 1 to 5 unlock the station kits, from the Forge and Furnace at Lv. 1 to the Auction House at Lv. 5.</p>
+- skill: "m_master_craftsman"
+  name: "Master Craftsman"
+  tree: "Craftsman"
+  maxLevel: 5
+  passive: true
+  icon: "m_master_craftsman.png"
+  requires: "Carpentry Lv. 3"
+  flavor: "\"Measure twice, cut once, and never apologise to the wood.\" — Guild-Elder Torvin, Workshop Sayings"
+  description: |-
+    <p>Raises success on Carpentry and Item Customization, and shortens every craft except Cooking and Alchemy:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>Crafting time</th></tr></thead><tbody><tr><td>1</td><td>+2%</td><td>-10%</td></tr><tr><td>2</td><td>+4%</td><td>-20%</td></tr><tr><td>3</td><td>+6%</td><td>-30%</td></tr><tr><td>4</td><td>+8%</td><td>-40%</td></tr><tr><td>5</td><td>+10%</td><td>-50%</td></tr></tbody></table>
+    <p>A Bestia crafting for you uses your levels.</p>
+- skill: "m_item_customization"
+  name: "Item Customization"
+  tree: "Craftsman"
+  maxLevel: 10
+  passive: false
+  icon: "m_item_customization.png"
+  element: "NORMAL"
+  mana: 23
+  range: 2
+  requires: "Carpentry Lv. 3"
+  flavor: "A fine chisel and a held breath: a hollow is cut into the item's frame, ready to cradle an essence."
+  description: |-
+    <p>At a Workbench, cuts a rune slot into an item you carry, using up an Engraving Set and 2 Mana Dust. Base chance 25%; a failure may destroy the item:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>Destroyed</th><th>Slots</th></tr></thead><tbody><tr><td>1</td><td>+10%</td><td>30%</td><td>1</td></tr><tr><td>2</td><td>+20%</td><td>28%</td><td>1</td></tr><tr><td>3</td><td>+30%</td><td>26%</td><td>1</td></tr><tr><td>4</td><td>+40%</td><td>24%</td><td>3</td></tr><tr><td>5</td><td>+50%</td><td>22%</td><td>3</td></tr><tr><td>6</td><td>+60%</td><td>20%</td><td>3</td></tr><tr><td>7</td><td>+70%</td><td>18%</td><td>3</td></tr><tr><td>8</td><td>+80%</td><td>16%</td><td>3</td></tr><tr><td>9</td><td>+90%</td><td>14%</td><td>3</td></tr><tr><td>10</td><td>+100%</td><td>12%</td><td>3</td></tr></tbody></table>
+    <p>A slot holds an Essence Gem from Runic Etching.</p>
+- skill: "m_upgrade_equipment"
+  name: "Upgrade Equipment"
+  tree: "Craftsman"
+  maxLevel: 1
+  passive: false
+  icon: "m_upgrade_equipment.png"
+  element: "NORMAL"
+  mana: 18
+  range: 2
+  flavor: "Time far from any settlement teaches a Craftsman to rework weapons and armor in the field, one careful fitting at a time."
+  description: "<p>Opens the crafting window, no station needed. Raises an unequipped piece of equipment by one upgrade level, up to +10, for 2 Iron Ingot and 1 Mana Dust. A weapon gains 2 ATK per upgrade level.<br>Success chance 30%, +8% per level of Weaponry Research and +5% per level of Master Smith. A failure loses the materials, not the item.</p>"
+- skill: "m_ore_refinement"
+  name: "Ore Refinement"
+  tree: "Craftsman"
+  subTree: "Blacksmith"
+  maxLevel: 3
+  passive: false
+  icon: "m_ore_refinement.png"
+  element: "NORMAL"
+  mana: 18
+  castTime: 10.0
+  range: 2
+  flavor: "The bellows roar, the crucible glows white, and out of the slag runs a thin bright stream of metal."
+  description: |-
+    <p>Smelts ore into metal at a Furnace, mostly burning Coal or Charcoal:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>Metals</th></tr></thead><tbody><tr><td>1</td><td>+30%</td><td>Common</td></tr><tr><td>2</td><td>+60%</td><td>+ Silver, steel</td></tr><tr><td>3</td><td>+90%</td><td>+ Rare metals</td></tr></tbody></table>
+    <p>Rare metals (mithril, palladium, adamantium, blackiron, quicksilver) start from a negative base chance. Smelting chance grows with STR and WIL, not DEX.</p>
+- skill: "m_forge_weapon"
+  name: "Forge Weapon"
+  tree: "Craftsman"
+  subTree: "Blacksmith"
+  maxLevel: 10
+  passive: false
+  icon: "m_forge_weapon.png"
+  element: "NORMAL"
+  mana: 23
+  castTime: 10.0
+  range: 2
+  requires: "Ore Refinement Lv. 1, Item Customization Lv. 5"
+  flavor: "Ringing hammer, hissing quench: glowing metal is beaten flat, folded and drawn out into an edge."
+  description: |-
+    <p>Forges weapons, metal ones at a Forge and the rest at a Workbench. Each recipe is discovered first.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Item level</th><th>Success</th></tr></thead><tbody><tr><td>1</td><td>up to 10</td><td>+2%</td></tr><tr><td>2</td><td>up to 20</td><td>+4%</td></tr><tr><td>3</td><td>up to 30</td><td>+6%</td></tr><tr><td>4</td><td>up to 40</td><td>+8%</td></tr><tr><td>5</td><td>up to 50</td><td>+10%</td></tr><tr><td>6</td><td>up to 60</td><td>+12%</td></tr><tr><td>7</td><td>up to 70</td><td>+14%</td></tr><tr><td>8</td><td>up to 80</td><td>+16%</td></tr><tr><td>9</td><td>up to 90</td><td>+18%</td></tr><tr><td>10</td><td>any</td><td>+20%</td></tr></tbody></table>
+    <p>Also forges parts such as Nails, Cogs and the Clockwork Core.</p>
+- skill: "m_forge_armor"
+  name: "Forge Armor"
+  tree: "Craftsman"
+  subTree: "Blacksmith"
+  maxLevel: 10
+  passive: false
+  icon: "m_forge_armor.png"
+  element: "NORMAL"
+  mana: 23
+  castTime: 10.0
+  range: 2
+  requires: "Ore Refinement Lv. 1, Item Customization Lv. 5"
+  flavor: "Plate by plate and ring by ring, the smith hammers out the shell that will stand between a fighter and the blade."
+  description: |-
+    <p>Forges armor, metal pieces at a Forge and the rest at a Workbench. Each recipe is discovered first.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Item level</th><th>Success</th></tr></thead><tbody><tr><td>1</td><td>up to 10</td><td>+2%</td></tr><tr><td>2</td><td>up to 20</td><td>+4%</td></tr><tr><td>3</td><td>up to 30</td><td>+6%</td></tr><tr><td>4</td><td>up to 40</td><td>+8%</td></tr><tr><td>5</td><td>up to 50</td><td>+10%</td></tr><tr><td>6</td><td>up to 60</td><td>+12%</td></tr><tr><td>7</td><td>up to 70</td><td>+14%</td></tr><tr><td>8</td><td>up to 80</td><td>+16%</td></tr><tr><td>9</td><td>up to 90</td><td>+18%</td></tr><tr><td>10</td><td>any</td><td>+20%</td></tr></tbody></table>
+- skill: "m_equipment_repair"
+  name: "Equipment Repair"
+  tree: "Craftsman"
+  subTree: "Blacksmith"
+  maxLevel: 5
+  passive: false
+  icon: "m_equipment_repair.png"
+  element: "NORMAL"
+  mana: 33
+  castTime: 3.0
+  range: 2
+  requires: "Ore Refinement Lv. 3"
+  flavor: "Dents hammered out, rivets set anew, a fresh edge drawn along the blade: worn gear leaves the anvil ready for another season."
+  description: |-
+    <p>At a Forge, restores a worn weapon or armor piece to full durability for 1 Iron Ingot and 1 Coal. Highest item level plus upgrade level:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Item level</th></tr></thead><tbody><tr><td>1</td><td>20</td></tr><tr><td>2</td><td>40</td></tr><tr><td>3</td><td>60</td></tr><tr><td>4</td><td>80</td></tr><tr><td>5</td><td>any</td></tr></tbody></table>
+    <p>Lv. 2 also makes the Weapon and Armor Repair Kits, which mend one item anywhere. Take gear off before repairing it.</p>
+- skill: "m_weaponry_research"
+  name: "Weaponry Research"
+  tree: "Craftsman"
+  subTree: "Blacksmith"
+  maxLevel: 5
+  passive: true
+  icon: "m_weaponry_research.png"
+  requires: "Equipment Repair Lv. 3, Upgrade Equipment Lv. 1"
+  flavor: "The grain of good steel, the balance of a hilt, the weak seam in a plate: a smith who studies the work learns where it breaks."
+  description: |-
+    <p>Raises success chance on Upgrade Equipment and on Forge Weapon and Forge Armor:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Upgrade</th><th>Forging</th></tr></thead><tbody><tr><td>1</td><td>+8%</td><td>+2%</td></tr><tr><td>2</td><td>+16%</td><td>+4%</td></tr><tr><td>3</td><td>+24%</td><td>+6%</td></tr><tr><td>4</td><td>+32%</td><td>+8%</td></tr><tr><td>5</td><td>+40%</td><td>+10%</td></tr></tbody></table>
+- skill: "m_master_smith"
+  name: "Master Smith"
+  tree: "Craftsman"
+  subTree: "Blacksmith"
+  maxLevel: 5
+  passive: true
+  icon: "m_master_smith.png"
+  requires: "Forge Weapon Lv. 8, Forge Armor Lv. 8"
+  flavor: "Under a master's hand even mithril and adamantium yield, and the hammer seems to know where to fall."
+  description: |-
+    <p>Raises success chance on Forge Weapon, Forge Armor and Upgrade Equipment:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th></tr></thead><tbody><tr><td>1</td><td>+5%</td></tr><tr><td>2</td><td>+10%</td></tr><tr><td>3</td><td>+15%</td></tr><tr><td>4</td><td>+20%</td></tr><tr><td>5</td><td>+25%</td></tr></tbody></table>
+- skill: "m_mana_harvester"
+  name: "Mana Harvester"
+  tree: "Craftsman"
+  subTree: "Artificer"
+  maxLevel: 10
+  passive: false
+  icon: "m_mana_harvester.png"
+  element: "NORMAL"
+  mana: 19
+  castTime: 10.0
+  cooldown: 30.0
+  range: 2
+  flavor: "Copper coils hum, the glass sweats cold light, and slowly a crystal blooms out of the essence in the tray."
+  description: |-
+    <p>Lv. 1 makes a Mana Harvester Kit. Loaded with Mana Essence, it grows mana crystals, faster and finer where the land holds more mana. Best crystal, harvesters you may run and chance of a second crystal:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Best</th><th>Max</th><th>2nd</th></tr></thead><tbody><tr><td>1</td><td>Blue</td><td>1</td><td>3%</td></tr><tr><td>2</td><td>Blue</td><td>1</td><td>6%</td></tr><tr><td>3</td><td>Yellow</td><td>1</td><td>9%</td></tr><tr><td>4</td><td>Yellow</td><td>2</td><td>12%</td></tr><tr><td>5</td><td>Red</td><td>2</td><td>15%</td></tr><tr><td>6</td><td>Red</td><td>2</td><td>18%</td></tr><tr><td>7</td><td>Blackstar</td><td>3</td><td>21%</td></tr><tr><td>8</td><td>Blackstar</td><td>3</td><td>24%</td></tr><tr><td>9</td><td>Eternity</td><td>3</td><td>27%</td></tr><tr><td>10</td><td>Eternity</td><td>4</td><td>30%</td></tr></tbody></table>
+    <p>Growing time reduced by 5% / Lv. On land with almost no mana it stands still.</p>
+- skill: "m_manaflow_expert"
+  name: "Manaflow Expert"
+  tree: "Craftsman"
+  subTree: "Artificer"
+  maxLevel: 5
+  passive: false
+  icon: "m_manaflow_expert.png"
+  element: "NORMAL"
+  mana: 22
+  castTime: 10.0
+  range: 2
+  requires: "Mana Harvester Lv. 3"
+  flavor: "Held to the light, a crystal shows its grain. The cutter follows it, and the mana flows where the cut leads."
+  description: |-
+    <p>At a Gem Cut Station, cuts mana crystals into trap cores, Altar Foci and the runes Teleport and Warp Portal burn. Each part is discovered first.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>New parts</th></tr></thead><tbody><tr><td>1</td><td>+4%</td><td>Blue, Teleport Rune</td></tr><tr><td>2</td><td>+8%</td><td>Yellow, Portal Rune</td></tr><tr><td>3</td><td>+12%</td><td>Red</td></tr><tr><td>4</td><td>+16%</td><td>Blackstar</td></tr><tr><td>5</td><td>+20%</td><td>Eternity, Riftborn</td></tr></tbody></table>
+    <p>Yellow, Eternity and Riftborn come as Altar Foci only.</p>
+- skill: "m_runic_etching"
+  name: "Runic Etching"
+  tree: "Craftsman"
+  subTree: "Artificer"
+  maxLevel: 10
+  passive: false
+  icon: "m_runic_etching.png"
+  element: "NORMAL"
+  mana: 25
+  castTime: 10.0
+  range: 2
+  requires: "Item Customization Lv. 3"
+  flavor: "Under the etcher's stylus the runes take light, and the Bestia's essence pours into the gem like water into a cup."
+  description: |-
+    <p>Lv. 1 makes a Carving Table Kit. There you etch a Bestia its owner locked in into a cut gem; the Bestia is gone, and its owner gets the Essence Gem by post. Each Bestia level above your reliable one costs 5%:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th><th>Reliable level</th></tr></thead><tbody><tr><td>1</td><td>55%</td><td>10</td></tr><tr><td>2</td><td>60%</td><td>20</td></tr><tr><td>3</td><td>65%</td><td>30</td></tr><tr><td>4</td><td>70%</td><td>40</td></tr><tr><td>5</td><td>75%</td><td>50</td></tr><tr><td>6</td><td>80%</td><td>60</td></tr><tr><td>7</td><td>85%</td><td>70</td></tr><tr><td>8</td><td>90%</td><td>80</td></tr><tr><td>9</td><td>95%</td><td>90</td></tr><tr><td>10</td><td>100%</td><td>any</td></tr></tbody></table>
+    <p>Gem by Bestia level: Amethyst 1+, Emerald 21+, Ruby 41+, Pyrelith 61+ (and a Red Mana Crystal), Diamond 81+ (and a Blackstar Crystal). A failure shatters the gem; the Bestia is unharmed.</p>
+- skill: "m_magic_artisan"
+  name: "Magic Artisan"
+  tree: "Craftsman"
+  subTree: "Artificer"
+  maxLevel: 10
+  passive: false
+  icon: "m_magic_artisan.png"
+  element: "NORMAL"
+  mana: 38
+  castTime: 10.0
+  range: 2
+  requires: "Runic Etching Lv. 5, Manaflow Expert Lv. 3"
+  flavor: "Crystal, focus and a sliver of something wild meet on the Altar, and for one bright moment the item drinks the light."
+  description: |-
+    <p>Lv. 1 makes an Enchantment Altar Kit. At the Altar, binds a permanent enchantment into an item you are not wearing, using the tier's crystal, its Altar Focus and the enchantment's material. Each binding is discovered first.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>New tier</th><th>Chance</th><th>Destroyed</th></tr></thead><tbody><tr><td>1</td><td>Blue</td><td>+4%</td><td>40%</td></tr><tr><td>2</td><td>-</td><td>+8%</td><td>37%</td></tr><tr><td>3</td><td>Yellow</td><td>+12%</td><td>34%</td></tr><tr><td>4</td><td>-</td><td>+16%</td><td>31%</td></tr><tr><td>5</td><td>Red</td><td>+20%</td><td>28%</td></tr><tr><td>6</td><td>-</td><td>+24%</td><td>25%</td></tr><tr><td>7</td><td>Blackstar</td><td>+28%</td><td>22%</td></tr><tr><td>8</td><td>-</td><td>+32%</td><td>19%</td></tr><tr><td>9</td><td>Eternity</td><td>+36%</td><td>16%</td></tr><tr><td>10</td><td>Riftborn</td><td>+40%</td><td>13%</td></tr></tbody></table>
+    <p>Base chance by tier: 60%, 50%, 40%, 30%, 20%, 15%; higher tiers need a higher item level. "Destroyed" is the risk on a failed binding.</p>
+- skill: "m_herbalism"
+  name: "Herbalism"
+  tree: "Craftsman"
+  subTree: "Alchemist"
+  maxLevel: 5
+  passive: true
+  icon: "m_herbalism.png"
+  flavor: "Which leaf heals and which one kills, where the frost-herb hides and when the sun-herb opens: the herbalist reads a meadow like a book."
+  description: |-
+    <p>Raises the highest herb level you can pick, from herbs and forage patches:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Herb level</th></tr></thead><tbody><tr><td>0</td><td>10</td></tr><tr><td>1</td><td>20</td></tr><tr><td>2</td><td>40</td></tr><tr><td>3</td><td>60</td></tr><tr><td>4</td><td>80</td></tr><tr><td>5</td><td>any</td></tr></tbody></table>
+    <p>Your Bestias pick with your level.</p>
+- skill: "m_alchemy"
+  name: "Alchemy"
+  tree: "Craftsman"
+  subTree: "Alchemist"
+  maxLevel: 10
+  passive: false
+  icon: "m_alchemy.png"
+  element: "NORMAL"
+  mana: 24
+  castTime: 10.0
+  range: 2
+  requires: "Herbalism Lv. 2"
+  flavor: "Glass clinks, the alembic bubbles, and a measure of green turns to gold as the reagents give up their virtue."
+  description: |-
+    <p>At an Alchemy Laboratory, brews potions, elixirs, salves, poisons and other consumables. Each brew needs Alchemy at its own level and is discovered first.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>Reliable</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>10</td></tr><tr><td>2</td><td>+10%</td><td>20</td></tr><tr><td>3</td><td>+15%</td><td>30</td></tr><tr><td>4</td><td>+20%</td><td>40</td></tr><tr><td>5</td><td>+25%</td><td>50</td></tr><tr><td>6</td><td>+30%</td><td>60</td></tr><tr><td>7</td><td>+35%</td><td>70</td></tr><tr><td>8</td><td>+40%</td><td>80</td></tr><tr><td>9</td><td>+45%</td><td>90</td></tr><tr><td>10</td><td>+50%</td><td>any</td></tr></tbody></table>
+    <p>Each item level above Reliable costs 5% chance.</p>
+- skill: "m_transmutation"
+  name: "Transmutation"
+  tree: "Craftsman"
+  subTree: "Alchemist"
+  maxLevel: 10
+  passive: false
+  icon: "m_transmutation.png"
+  element: "NORMAL"
+  mana: 34
+  castTime: 10.0
+  range: 2
+  requires: "Alchemy Lv. 5"
+  flavor: "Lead dulls, silver brightens, and plain matter remembers that it was once something rarer."
+  description: |-
+    <p>At a Transmutation Workbench, reshapes matter into rare magical materials. Each is discovered first.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Unlocks</th><th>Success</th></tr></thead><tbody><tr><td>1</td><td>Pure Mana Essence</td><td>+5%</td></tr><tr><td>2</td><td>-</td><td>+10%</td></tr><tr><td>3</td><td>Mana Concentrate</td><td>+15%</td></tr><tr><td>4</td><td>-</td><td>+20%</td></tr><tr><td>5</td><td>Yellow Mana Crystal</td><td>+25%</td></tr><tr><td>6</td><td>Quicksilver</td><td>+30%</td></tr><tr><td>7</td><td>Red Mana Crystal</td><td>+35%</td></tr><tr><td>8</td><td>Arcane Flux</td><td>+40%</td></tr><tr><td>9</td><td>Blackstar Crystal</td><td>+45%</td></tr><tr><td>10</td><td>Philosopher's Stone</td><td>+50%</td></tr></tbody></table>
+    <p>Each item level above 10 × your skill level costs 5% chance; at Lv. 10 there is no limit.</p>
+- skill: "m_alchemy_mastery"
+  name: "Alchemy Mastery"
+  tree: "Craftsman"
+  subTree: "Alchemist"
+  maxLevel: 5
+  passive: true
+  icon: "m_alchemy_mastery.png"
+  requires: "Alchemy Lv. 5"
+  flavor: "\"The cauldron forgives nothing, but it remembers a patient hand.\" — Mother Isolde, The Stillroom Book"
+  description: |-
+    <p>Raises Alchemy success chance and shortens brewing:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success</th><th>Brewing time</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>-10%</td></tr><tr><td>2</td><td>+10%</td><td>-20%</td></tr><tr><td>3</td><td>+15%</td><td>-30%</td></tr><tr><td>4</td><td>+20%</td><td>-40%</td></tr><tr><td>5</td><td>+25%</td><td>-50%</td></tr></tbody></table>
+- skill: "m_potion_pitcher"
+  name: "Potion Pitcher"
+  tree: "Craftsman"
+  subTree: "Alchemist"
+  maxLevel: 5
+  passive: false
+  icon: "m_potion_pitcher.png"
+  element: "NORMAL"
+  mana: 1
+  cooldown: 1.0
+  range: 7
+  requires: "Alchemy Lv. 3"
+  flavor: "A flick of the wrist, a glint of glass in the air, and the potion bursts over the ally right where it is needed."
+  description: |-
+    <p>Throws a potion from your bag at an ally, where it works as if they had drunk it. Every potion can be thrown.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>HP, mana, stamina</th></tr></thead><tbody><tr><td>1</td><td>110%</td></tr><tr><td>2</td><td>120%</td></tr><tr><td>3</td><td>130%</td></tr><tr><td>4</td><td>140%</td></tr><tr><td>5</td><td>150%</td></tr></tbody></table>
+    <p>Cures and other effects work in full at every level.</p>
+- skill: "m_weather_resistance"
+  name: "Weather Resistance"
+  tree: "Survival"
+  maxLevel: 5
+  passive: true
+  icon: "m_weather_resistance.png"
+  flavor: "Nights in the snow and noons in the desert teach a Master and their Bestia to shrug off the weather."
+  description: |-
+    <p>Widens the band of temperatures you and your Bestias bear unharmed, on the cold and the hot side alike:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Each side</th></tr></thead><tbody><tr><td>1</td><td>+3 °C</td></tr><tr><td>2</td><td>+6 °C</td></tr><tr><td>3</td><td>+9 °C</td></tr><tr><td>4</td><td>+12 °C</td></tr><tr><td>5</td><td>+15 °C</td></tr></tbody></table>
+- skill: "m_quick_travel"
+  name: "Quick Travel"
+  tree: "Survival"
+  maxLevel: 5
+  passive: true
+  icon: "m_quick_travel.png"
+  flavor: "Years on the road teach a Master and their Bestia to cross any terrain without losing a step."
+  description: |-
+    <p>Raises the movement speed of you and every Bestia you own:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Speed</th></tr></thead><tbody><tr><td>1</td><td>+3%</td></tr><tr><td>2</td><td>+6%</td></tr><tr><td>3</td><td>+9%</td></tr><tr><td>4</td><td>+12%</td></tr><tr><td>5</td><td>+15%</td></tr></tbody></table>
+- skill: "m_fishing"
+  name: "Fishing"
+  tree: "Survival"
+  maxLevel: 5
+  passive: true
+  icon: "m_fishing.png"
+  flavor: "A patient hand with rod and line pulls supper from any water worth casting into, and now and then something stranger."
+  description: |-
+    <p>Anyone with a fishing rod can fish. The skill raises your catch level cap and opens bait recipes:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Catch level</th><th>Bait</th></tr></thead><tbody><tr><td>0</td><td>10</td><td>-</td></tr><tr><td>1</td><td>20</td><td>Minnow Bait</td></tr><tr><td>2</td><td>40</td><td>Chum Ball</td></tr><tr><td>3</td><td>60</td><td>Glowgrub Lure</td></tr><tr><td>4</td><td>80</td><td>-</td></tr><tr><td>5</td><td>100</td><td>-</td></tr></tbody></table>
+    <p>Above the cap, a catch's odds halve for every 5 levels it lies over it.</p>
+- skill: "m_resource_sense"
+  name: "Resource Sense"
+  tree: "Survival"
+  maxLevel: 5
+  passive: false
+  icon: "m_resource_sense.png"
+  element: "NORMAL"
+  mana: 15
+  castTime: 2.0
+  cooldown: 60.0
+  flavor: "An instinct for what the land holds: the pull of ore underground, the scent of rare herbs, the shade of timber and the stir of game, long before any of it comes into view."
+  description: |-
+    <p>Marks for 60 s the nearest ore deposit that still holds ore, land with rare herbs, forest and living wild Bestia in range. A mark can sit off its true spot by part of its distance:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Range</th><th>Off by up to</th></tr></thead><tbody><tr><td>1</td><td>1 km</td><td>36%</td></tr><tr><td>2</td><td>2 km</td><td>32%</td></tr><tr><td>3</td><td>3 km</td><td>28%</td></tr><tr><td>4</td><td>4 km</td><td>24%</td></tr><tr><td>5</td><td>5 km</td><td>20%</td></tr></tbody></table>
+- skill: "m_maximize_carry_capacity"
+  name: "Maximize Carry Capacity"
+  tree: "Survival"
+  maxLevel: 5
+  passive: true
+  icon: "m_maximize_carry_capacity.png"
+  flavor: "Smarter packing, better-fitted saddlebags and a stronger back: everything a Master and their Bestia shoulder gets easier to shoulder."
+  description: |-
+    <p>Raises the weight limit of you and every Bestia you own:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Weight limit</th></tr></thead><tbody><tr><td>1</td><td>+15%</td></tr><tr><td>2</td><td>+30%</td></tr><tr><td>3</td><td>+45%</td></tr><tr><td>4</td><td>+60%</td></tr><tr><td>5</td><td>+75%</td></tr></tbody></table>
+- skill: "m_lumberjack"
+  name: "Lumberjack"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 5
+  passive: true
+  flavor: "An axeman's read of the forest: which trunks fall clean, which grain splits true, and where to strike to bring both down."
+  description: |-
+    <p>With an axe in hand, you and every Bestia you own fell trees faster, and whoever did the most to a tree may get each stack it drops doubled:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Felling time</th><th>Doubled</th></tr></thead><tbody><tr><td>1</td><td>-10%</td><td>20%</td></tr><tr><td>2</td><td>-20%</td><td>40%</td></tr><tr><td>3</td><td>-30%</td><td>60%</td></tr><tr><td>4</td><td>-40%</td><td>80%</td></tr><tr><td>5</td><td>-50%</td><td>100%</td></tr></tbody></table>
+- skill: "m_replanting"
+  name: "Replanting"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 3
+  passive: false
+  icon: "m_replanting.png"
+  element: "NORMAL"
+  mana: 5
+  castTime: 3.0
+  range: 2
+  requires: "Lumberjack Lv. 2"
+  flavor: "A green shoot set into an old stump, a handful of earth pressed around it: the forest owes the Forester a tree."
+  description: |-
+    <p>Plants a sapling in a tree stump near the aimed spot. Uses up one Log. It grows at once, and each growth stage takes part of the usual time:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Growth time</th></tr></thead><tbody><tr><td>1</td><td>75%</td></tr><tr><td>2</td><td>50%</td></tr><tr><td>3</td><td>25%</td></tr></tbody></table>
+    <p>At Lv. 3 the grown tree gives one more Log.</p>
+- skill: "m_trapping"
+  name: "Trapping"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 5
+  passive: true
+  icon: "m_trapping.png"
+  flavor: "Knowing where to set a trap, how to bait it and the moment it will spring."
+  description: |-
+    <p>Raises the catch chance of every Bestia trap you set, to at most 95%, and builds traps at a Workbench:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Catch</th><th>New trap</th></tr></thead><tbody><tr><td>1</td><td>+6%</td><td>Bestia Trap</td></tr><tr><td>2</td><td>+12%</td><td>Super Trap</td></tr><tr><td>3</td><td>+18%</td><td>Mega Trap</td></tr><tr><td>4</td><td>+24%</td><td>Master Trap</td></tr><tr><td>5</td><td>+30%</td><td>-</td></tr></tbody></table>
+    <p>Super, Mega and Master Trap are discovered first.</p>
+- skill: "m_track_reading"
+  name: "Track Reading"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 5
+  passive: false
+  icon: "m_track_reading.png"
+  element: "NORMAL"
+  mana: 8
+  range: 4
+  requires: "Trapping Lv. 3"
+  flavor: "Bent grass, a smeared print, a stride too long for any traveller on foot: the ground remembers who passed, for those who know how to ask."
+  description: |-
+    <p>Reads the trail of whoever left most prints around the aimed point: how fresh, how many prints, how many others walked there. Rock, paving and ice keep none.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Tiles</th><th>Also tells</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>-</td></tr><tr><td>2</td><td>6</td><td>the direction</td></tr><tr><td>3</td><td>9</td><td>what made it, its level</td></tr><tr><td>4</td><td>12</td><td>a Master's name</td></tr><tr><td>5</td><td>15</td><td>-</td></tr></tbody></table>
+- skill: "m_expert_taming"
+  name: "Expert Taming"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 5
+  passive: true
+  icon: "m_expert_taming.png"
+  flavor: |-
+    "The wild kin learn nothing from the whip. They learn from the hand that stays."
+    — Warden Ysolde, Field Notes on the Wild Kin
+  description: |-
+    <p>For your Bestias only, not for you: more EXP, and less stamina lost to skills, weather and work.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>EXP</th><th>Stamina loss</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>−2%</td></tr><tr><td>2</td><td>+10%</td><td>−4%</td></tr><tr><td>3</td><td>+15%</td><td>−6%</td></tr><tr><td>4</td><td>+20%</td><td>−8%</td></tr><tr><td>5</td><td>+25%</td><td>−10%</td></tr></tbody></table>
+- skill: "m_beastfriend"
+  name: "Beastfriend"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 5
+  passive: true
+  icon: "m_beastfriend.png"
+  requires: "Expert Taming Lv. 3"
+  flavor: "A lifetime spent reading Bestia down to the last twitch of an ear: when one will step into a snare, and which pair will pass on its best."
+  description: |-
+    <p>Raises the catch chance of every Bestia trap you set, and in breeding the chance that each of the father's attacks passes to the clutch:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Catch</th><th>Inheritance</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>+2%</td></tr><tr><td>2</td><td>+10%</td><td>+4%</td></tr><tr><td>3</td><td>+15%</td><td>+6%</td></tr><tr><td>4</td><td>+20%</td><td>+8%</td></tr><tr><td>5</td><td>+25%</td><td>+10%</td></tr></tbody></table>
+- skill: "m_bloodline_study"
+  name: "Bloodline Study"
+  tree: "Survival"
+  subTree: "Forester"
+  maxLevel: 5
+  passive: true
+  icon: "m_bloodline_study.png"
+  requires: "Beastfriend Lv. 3"
+  flavor: |-
+    "A clutch is a letter written by two parents. The breeder's art is knowing what it will say before the ink is dry."
+    — Mother Aveline, The Breeder's Ledger
+  description: |-
+    <p>Works at your own Breeding Farms and Incubators. From Lv. 1 you read individual values exactly instead of as grades.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Breed and hatch time</th><th>Dominant IVs</th></tr></thead><tbody><tr><td>1</td><td>−5%</td><td>3</td></tr><tr><td>2</td><td>−10%</td><td>3</td></tr><tr><td>3</td><td>−15%</td><td>3</td></tr><tr><td>4</td><td>−20%</td><td>4</td></tr><tr><td>5</td><td>−25%</td><td>4</td></tr></tbody></table>
+    <p>A dominant IV takes the better parent's value.</p>
+- skill: "m_cartography"
+  name: "Cartography"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 5
+  passive: false
+  icon: "m_cartography.png"
+  element: "NORMAL"
+  mana: 50
+  castTime: 3.0
+  requires: "Resource Sense Lv. 1"
+  flavor: "Brass, tripod and a steady eye: the land is measured, and what is measured can be shared, traded and built on."
+  description: |-
+    <p>Surveys the land around your own idle theodolite into a chart, using up 1 Empty Paper and 1 Ink. Stop the swinging needle inside its arc three times, and the chart is ready at the theodolite 10 minutes later.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Reach</th><th>Difficulty</th></tr></thead><tbody><tr><td>1</td><td>1 km</td><td>−10</td></tr><tr><td>2</td><td>1 km</td><td>−20</td></tr><tr><td>3</td><td>3 km</td><td>−30</td></tr><tr><td>4</td><td>3 km</td><td>−40</td></tr><tr><td>5</td><td>5 km</td><td>−50</td></tr></tbody></table>
+    <p>A longer reach, land far from the charts you carry and mana at the theodolite make the needle harder.</p>
+- skill: "m_weather_sense"
+  name: "Weather Sense"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 3
+  passive: true
+  icon: "m_weather_sense.png"
+  requires: "Cartography Lv. 2"
+  flavor: |-
+    "The sky writes its intentions in the wind long before it acts. Most of us simply never learned to read the hand."
+    — Surveyor Hallam Rees, A Prospector's Almanac
+  description: |-
+    <p>Shows the next change of weather where you stand and reads the mana there. From Lv. 2 it also points to the nearest clearly stronger and weaker mana field.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Forecast</th><th>Mana pointers</th></tr></thead><tbody><tr><td>1</td><td>5 min</td><td>none</td></tr><tr><td>2</td><td>10 min</td><td>1 km</td></tr><tr><td>3</td><td>15 min</td><td>2 km</td></tr></tbody></table>
+- skill: "m_copy_chart"
+  name: "Copy Chart"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 1
+  passive: false
+  element: "NORMAL"
+  castTime: 5.0
+  requires: "Cartography Lv. 2"
+  flavor: "Line by line the copy grows under the pen, until even the smudge in the corner sits where it belongs."
+  description: "<p>Copies a chart from your bag, so you can sell it without giving up its ground. Uses up one Empty Paper and one Ink.<br>You learn it by yourself at Cartography Lv. 2.</p>"
+- skill: "m_founder"
+  name: "Founder"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 1
+  passive: false
+  icon: "m_founder.png"
+  element: "NORMAL"
+  mana: 100
+  castTime: 60.0
+  cooldown: 86400.0
+  requires: "Cartography Lv. 3"
+  flavor: "A post driven into empty ground, a name spoken over it, and the wilderness gains a place that people will one day call home."
+  description: "<p>Name the settlement, then cast where you stand to plant the site of a city sign. After 10 minutes of building, the town exists and grows around it.<br>One town per player, not within 5 km of another town or settlement.</p>"
+- skill: "m_base_camp"
+  name: "Base Camp"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 3
+  passive: false
+  icon: "m_base_camp.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 5.0
+  cooldown: 300.0
+  range: 2
+  requires: "Weather Sense Lv. 1"
+  flavor: "A ring of stones, a pot over the coals, bedrolls close to the warmth: out in the wild, this is home for the night."
+  description: |-
+    <p>Turns a burning campfire (yours or a party member's) into a camp. You, your party and your Bestias near the fire are Camped.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Duration</th><th>Effect</th></tr></thead><tbody><tr><td>1</td><td>30 min</td><td>Heat and cold 5 °C easier</td></tr><tr><td>2</td><td>60 min</td><td>No heat or cold harm, +50% HP and stamina regen</td></tr><tr><td>3</td><td>90 min</td><td>As Lv. 2, and the party respawns at the camp</td></tr></tbody></table>
+- skill: "m_treasure_sense"
+  name: "Treasure Sense"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 5
+  passive: false
+  icon: "m_treasure_sense.png"
+  element: "NORMAL"
+  mana: 15
+  castTime: 2.0
+  cooldown: 30.0
+  requires: "Resource Sense Lv. 2"
+  flavor: "The Prospector kneels, palm flat on the earth, and feels for what someone buried and never came back for."
+  description: |-
+    <p>Makes the ground above every buried treasure cache around you shimmer for 60 s, and tells how many there are and the direction and distance of the nearest.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Also tells</th></tr></thead><tbody><tr><td>1</td><td>20 m</td><td>-</td></tr><tr><td>2</td><td>40 m</td><td>-</td></tr><tr><td>3</td><td>60 m</td><td>depth of the nearest</td></tr><tr><td>4</td><td>80 m</td><td>depth of the nearest</td></tr><tr><td>5</td><td>100 m</td><td>depth and richness of the nearest</td></tr></tbody></table>
+- skill: "m_echo_sounding"
+  name: "Echo Sounding"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 5
+  passive: false
+  icon: "m_echo_sounding.png"
+  element: "NORMAL"
+  mana: 20
+  castTime: 2.0
+  cooldown: 20.0
+  requires: "Treasure Sense Lv. 2"
+  flavor: "Three sharp knocks on the ground, and the Prospector listens for where the echo comes back hollow."
+  description: |-
+    <p>Marks the hollows under the ground around you for 20 s: caves, cellars, buried chambers.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Depth, size</th></tr></thead><tbody><tr><td>1</td><td>10 m</td><td>-</td></tr><tr><td>2</td><td>15 m</td><td>-</td></tr><tr><td>3</td><td>20 m</td><td>yes</td></tr><tr><td>4</td><td>25 m</td><td>yes</td></tr><tr><td>5</td><td>30 m</td><td>yes</td></tr></tbody></table>
+- skill: "m_treasure_map"
+  name: "Treasure Map"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 3
+  passive: false
+  icon: "m_treasure_map.png"
+  element: "NORMAL"
+  mana: 20
+  castTime: 5.0
+  requires: "Treasure Sense Lv. 3, Cartography Lv. 1"
+  flavor: "Charcoal lines, a few landmarks, a circle and a cross: enough for whoever holds it to go digging."
+  description: |-
+    <p>Draws the nearest cache you sensed with Treasure Sense in the last 10 minutes onto Empty Paper (used up). The map can be traded; it crumbles once anyone digs the cache up.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>The map shows</th></tr></thead><tbody><tr><td>1</td><td>a circle of 50 m</td></tr><tr><td>2</td><td>a circle of 25 m</td></tr><tr><td>3</td><td>the exact spot</td></tr></tbody></table>
+- skill: "m_excavation"
+  name: "Excavation"
+  tree: "Survival"
+  subTree: "Prospector"
+  maxLevel: 3
+  passive: true
+  icon: "m_excavation.png"
+  requires: "Treasure Sense Lv. 1"
+  flavor: "Dig like a thief and you find shards. Dig like a scholar and you find history. — Chronicle of the Lowland Barrows"
+  description: |-
+    <p>Passive. Digging out a treasure cache goes faster, and it more often holds gear. Dig time in % of the usual 20 s per metre:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Dig time</th><th>Gear</th></tr></thead><tbody><tr><td>1</td><td>80%</td><td>30%</td></tr><tr><td>2</td><td>60%</td><td>35%</td></tr><tr><td>3</td><td>40%</td><td>40%</td></tr></tbody></table>
+- skill: "m_mining"
+  name: "Mining"
+  tree: "Survival"
+  subTree: "Miner"
+  maxLevel: 5
+  passive: true
+  flavor: "A pickaxe, a steady lamp and a nose for where the rock is worth breaking."
+  description: |-
+    <p>Anyone with a Pickaxe in hand can mine. Mining sets the highest ore level you can break and shortens each swing:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Max ore level</th><th>Swing time</th></tr></thead><tbody><tr><td>0</td><td>10</td><td>100%</td></tr><tr><td>1</td><td>20</td><td>90%</td></tr><tr><td>2</td><td>40</td><td>80%</td></tr><tr><td>3</td><td>60</td><td>70%</td></tr><tr><td>4</td><td>80</td><td>60%</td></tr><tr><td>5</td><td>no limit</td><td>50%</td></tr></tbody></table>
+    <p>Lv. 1 opens the Pickaxe recipe. A Mining Shaft you own digs only while you know Mining: 8 m around it, 40 m deep / Lv., 10% faster / Lv.</p>
+- skill: "m_gem_cutting"
+  name: "Gem Cutting"
+  tree: "Survival"
+  subTree: "Miner"
+  maxLevel: 5
+  passive: false
+  icon: "m_gem_cutting.png"
+  element: "NORMAL"
+  mana: 20
+  castTime: 10.0
+  range: 2
+  requires: "Mining Lv. 3"
+  flavor: "A steady hand at the wheel turns a dull stone into a facet-bright gem, or into a pinch of glittering grit."
+  description: |-
+    <p>Opens the crafting window for cutting gems at a Gem Cut Station; Lv. 1 opens the Gem Cut Station Kit. A failed cut shatters the gem.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Cuts (base success chance)</th></tr></thead><tbody><tr><td>1</td><td>Amethyst, Garnet (90%)</td></tr><tr><td>2</td><td>Emerald, Sapphire, Jade (75%), Tiger's Eye (70%)</td></tr><tr><td>3</td><td>Ruby, Onyx, Opal (60%)</td></tr><tr><td>4</td><td>Pyrelith (50%)</td></tr><tr><td>5</td><td>Diamond (40%)</td></tr></tbody></table>
+    <p>Not in effect yet: a success bonus per level and a reliable gem level.</p>
+- skill: "m_rich_veins"
+  name: "Rich Veins"
+  tree: "Survival"
+  subTree: "Miner"
+  maxLevel: 5
+  passive: true
+  icon: "m_rich_veins.png"
+  requires: "Mining Lv. 3"
+  flavor: "A Miner learns to follow a vein instead of hacking at it, and the rock gives up more for every swing."
+  description: |-
+    <p>A mined ore or gem block can give one more piece, for you and every Bestia you own. Gold never does.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th></tr></thead><tbody><tr><td>1</td><td>10%</td></tr><tr><td>2</td><td>20%</td></tr><tr><td>3</td><td>30%</td></tr><tr><td>4</td><td>40%</td></tr><tr><td>5</td><td>50%</td></tr></tbody></table>
+- skill: "m_resource_sonar"
+  name: "Resource Sonar"
+  tree: "Survival"
+  subTree: "Miner"
+  maxLevel: 3
+  passive: true
+  icon: "m_resource_sonar.png"
+  requires: "Rich Veins Lv. 3"
+  flavor: "A feel for what lies underfoot, sharp enough to map a shaft before the first swing of the pick."
+  description: |-
+    <p>While you hold a Pickaxe, every ore and gem block around you glows through the rock.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th></tr></thead><tbody><tr><td>1</td><td>5 m</td></tr><tr><td>2</td><td>10 m</td></tr><tr><td>3</td><td>15 m</td></tr></tbody></table>
+- skill: "m_blasting"
+  name: "Blasting"
+  tree: "Survival"
+  subTree: "Miner"
+  maxLevel: 5
+  passive: false
+  icon: "m_blasting.png"
+  element: "NORMAL"
+  mana: 10
+  castTime: 2.0
+  cooldown: 10.0
+  range: 3
+  requires: "Mining Lv. 3"
+  flavor: "A hiss, a fizzing fuse, three heartbeats of silence, and then the rock is simply gone."
+  description: |-
+    <p>Sets a Blasting Charge (used up). 3 s later it breaks every block around it and hits every enemy inside. Damage in % of (ATK + weapon ATK):</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>2 m</td><td>120%</td></tr><tr><td>2</td><td>3 m</td><td>140%</td></tr><tr><td>3</td><td>4 m</td><td>160%</td></tr><tr><td>4</td><td>5 m</td><td>180%</td></tr><tr><td>5</td><td>6 m</td><td>200%</td></tr></tbody></table>
+    <p>Refused on claimed ground and on ore too hard for your Mining.</p>
+- skill: "m_gem_lore"
+  name: "Gem Lore"
+  tree: "Survival"
+  subTree: "Miner"
+  maxLevel: 3
+  passive: true
+  icon: "m_gem_lore.png"
+  requires: "Gem Cutting Lv. 1"
+  flavor: "Turned against the light, the dull grey stone shows a spark of colour deep inside, and the Miner knows its name."
+  description: "<p>Lets you appraise a Rough Gem: using one turns it into Rough Amethyst (50%), Emerald (25%), Ruby (15%), Pyrelith (8%) or Diamond (2%).<br>Not in effect yet: levels above 1 add nothing.</p>"
+- skill: "m_magic_sense"
+  name: "Magic Sense"
+  tree: "Scholar"
+  maxLevel: 5
+  passive: false
+  icon: "m_magic_sense.png"
+  element: "NORMAL"
+  mana: 12
+  castTime: 2.0
+  cooldown: 10.0
+  flavor: "A prickle at the back of the neck, a taste of copper on the tongue: somewhere close, mana is at work."
+  description: |-
+    <p>Marks every source of mana around you for 15 s: spell fields, creatures under a buff or debuff, enchanted items on the ground, mana crystals, aetherite shards and mana circles.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Range</th><th>Shows</th></tr></thead><tbody><tr><td>1</td><td>10 m</td><td>a rough mark</td></tr><tr><td>2</td><td>20 m</td><td>exact spot, strength</td></tr><tr><td>3</td><td>30 m</td><td>+ element</td></tr><tr><td>4</td><td>40 m</td><td>+ exact spell</td></tr><tr><td>5</td><td>50 m</td><td>+ a Spell Binding's trigger, filter, binder</td></tr></tbody></table>
+    <p>The weaker your Potency against a Spell Binding's, the closer you must be to find it.</p>
+- skill: "m_sense"
+  name: "Sense"
+  tree: "Scholar"
+  maxLevel: 1
+  passive: false
+  icon: "m_sense.png"
+  element: "NORMAL"
+  mana: 6
+  castTime: 1.0
+  cooldown: 3.0
+  range: 12
+  requires: "Magic Sense Lv. 1"
+  flavor: "Every beast tells you what it is, if you are quiet long enough to listen. — Wendel Haskamp, A Field Guide to Things That Bite"
+  description: "<p>Reads one creature and shows its level, element, kind and size, HP and mana, STR, VIT, INT, AGI, WIL, DEX, DEF and MDEF in a window.</p>"
+- skill: "m_ruwach"
+  name: "Ruwach"
+  tree: "Scholar"
+  maxLevel: 1
+  passive: false
+  icon: "m_ruwach.png"
+  element: "NORMAL"
+  mana: 14
+  cooldown: 10.0
+  requires: "Magic Sense Lv. 2"
+  flavor: "A ring of pale light rolls out from the caster, and every shadow it touches gives up what it hides."
+  description: "<p>For 10\_s, once a second, ends Hide and Cloak on everything within 10\_m of you, players and bestias alike.</p>"
+- skill: "m_observation"
+  name: "Observation"
+  tree: "Scholar"
+  maxLevel: 5
+  passive: false
+  icon: "m_observation.png"
+  element: "NORMAL"
+  mana: 20
+  castTime: 5.0
+  cooldown: 60.0
+  requires: "Magic Sense Lv. 3"
+  flavor: "From a lookout of poles and planks the Scholar listens to the land, and hears trouble stir long before the roads bring word of it."
+  description: |-
+    <p>Cast within 5 m of a finished Observation Outpost: marks the world events brewing around it for 120 s. Lv. 1 lets you build the outpost from its kit.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Reach</th><th>Tells</th></tr></thead><tbody><tr><td>1</td><td>1 km</td><td>the direction</td></tr><tr><td>2</td><td>2 km</td><td>+ near or far</td></tr><tr><td>3</td><td>3 km</td><td>+ distance, kind; on your map</td></tr><tr><td>4</td><td>4 km</td><td>+ how far along</td></tr><tr><td>5</td><td>5 km</td><td>+ exactly what, hours left</td></tr></tbody></table>
+    <p>Big events are felt further: seals and raids twice, rifts three times, a doomsday ten times as far.</p>
+- skill: "m_augury"
+  name: "Augury"
+  tree: "Scholar"
+  maxLevel: 3
+  passive: false
+  icon: "m_augury.png"
+  element: "NORMAL"
+  mana: 10
+  castTime: 2.0
+  cooldown: 30.0
+  requires: "Observation Lv. 2"
+  flavor: "The land does not speak in words. It speaks in birds that will not land and dogs that will not sleep. — Augur Thessaly Brand, Signs Before the Storm"
+  description: |-
+    <p>Reads how restless the land is, anywhere, for 60 s: calm, uneasy or ominous. It never says where something is.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Reads</th></tr></thead><tbody><tr><td>1</td><td>your own region</td></tr><tr><td>2</td><td>also whether a neighbouring region reads worse</td></tr><tr><td>3</td><td>every neighbouring region by name</td></tr></tbody></table>
+- skill: "m_scavenger"
+  name: "Scavenger"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: true
+  icon: "m_scavenger.png"
+  flavor: "Where others see a broken blade, the scrapper sees a hilt, a rivet and a good length of steel."
+  description: |-
+    <p>Raises the chance that recycling a piece of gear succeeds:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Success chance</th></tr></thead><tbody><tr><td>1</td><td>+10%</td></tr><tr><td>2</td><td>+20%</td></tr><tr><td>3</td><td>+30%</td></tr><tr><td>4</td><td>+40%</td></tr><tr><td>5</td><td>+50%</td></tr></tbody></table>
+- skill: "m_minting"
+  name: "Minting"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: false
+  icon: "m_minting.png"
+  element: "NORMAL"
+  mana: 15
+  castTime: 10.0
+  range: 2
+  requires: "Scavenger Lv. 3"
+  flavor: "A ring of the hammer, a hiss of the die, and a heavy bar becomes coin that every merchant will take."
+  description: |-
+    <p>Opens the crafting window. At a Mint it strikes a 10,000-gold bar into gold coins, and never fails. Lv. 1 also lets you make a Mint Kit in Handiwork.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Coins per bar</th></tr></thead><tbody><tr><td>1</td><td>6,000</td></tr><tr><td>2</td><td>7,000</td></tr><tr><td>3</td><td>8,000</td></tr><tr><td>4</td><td>9,000</td></tr><tr><td>5</td><td>10,000</td></tr></tbody></table>
+- skill: "m_trade_post_owner"
+  name: "Trade Post Owner"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: false
+  icon: "m_trade_post_owner.png"
+  element: "NORMAL"
+  mana: 40
+  castTime: 10.0
+  range: 2
+  flavor: "Stalls become counters, counters become ledgers, and one day the whole town comes to your hall to buy and sell."
+  description: |-
+    <p>Builds an auction house where you aim, in a founded town with a player post office; one per town. Consumes an Auction House Kit.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Houses</th><th>Fee up to</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>5%</td></tr><tr><td>2</td><td>2</td><td>10%</td></tr><tr><td>3</td><td>3</td><td>15%</td></tr><tr><td>4</td><td>4</td><td>20%</td></tr><tr><td>5</td><td>5</td><td>25%</td></tr></tbody></table>
+    <p>Half of each fee goes to the house's till, which you empty in person.</p>
+- skill: "m_trade_agreement"
+  name: "Trade Agreement"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: false
+  icon: "m_trade_agreement.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 5.0
+  cooldown: 60.0
+  range: 10
+  requires: "Trade Post Owner Lv. 3"
+  flavor: "Two honest ledgers are worth more than ten clever ones. — Saying of the Open Scale, a traders' fellowship"
+  description: |-
+    <p>Cast on another auction house owner who knows Trade Agreement to offer a link. If they accept, every house of either of you also shows the other's listings.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Partners</th></tr></thead><tbody><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td></tr><tr><td>3</td><td>3</td></tr><tr><td>4</td><td>4</td></tr><tr><td>5</td><td>5</td></tr></tbody></table>
+- skill: "m_honorable_citizen"
+  name: "Honorable Citizen"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: true
+  icon: "m_honorable_citizen.png"
+  requires: "Minting Lv. 2, Trade Agreement Lv. 1"
+  flavor: "Rob a beggar and the street forgets by morning. Rob a merchant and the whole town keeps the account. — Proverb of the market towns"
+  description: |-
+    <p>Whoever takes your spilled goods loses more honor: the contents of your destroyed chests, stations, farms and incubators, your auction house till, and a parcel broken open.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Honor loss</th></tr></thead><tbody><tr><td>1</td><td>+20%</td></tr><tr><td>2</td><td>+40%</td></tr><tr><td>3</td><td>+60%</td></tr><tr><td>4</td><td>+80%</td></tr><tr><td>5</td><td>+100%</td></tr></tbody></table>
+- skill: "m_haggling"
+  name: "Haggling"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: true
+  icon: "m_haggling.png"
+  flavor: "The price on the sign is where the talking starts. — saying of the Velm harbour traders"
+  description: |-
+    <p>Passive. Better prices at every merchant.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Buying</th><th>Selling</th></tr></thead><tbody><tr><td>1</td><td>-2%</td><td>+2%</td></tr><tr><td>2</td><td>-4%</td><td>+4%</td></tr><tr><td>3</td><td>-6%</td><td>+6%</td></tr><tr><td>4</td><td>-8%</td><td>+8%</td></tr><tr><td>5</td><td>-10%</td><td>+10%</td></tr></tbody></table>
+- skill: "m_street_stall"
+  name: "Street Stall"
+  tree: "Scholar"
+  subTree: "Trader"
+  maxLevel: 5
+  passive: false
+  icon: "m_street_stall.png"
+  element: "NORMAL"
+  mana: 10
+  castTime: 5.0
+  requires: "Haggling Lv. 2"
+  flavor: "A cloth on the cobbles, a few crates, a voice that carries: and the street is a market."
+  description: |-
+    <p>Sets up a stall where you stand for 1 h. List items from your bag at your own prices; players nearby buy them, and the coins go straight into your bag.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Listings</th></tr></thead><tbody><tr><td>1</td><td>3</td></tr><tr><td>2</td><td>5</td></tr><tr><td>3</td><td>7</td></tr><tr><td>4</td><td>9</td></tr><tr><td>5</td><td>11</td></tr></tbody></table>
+    <p>It packs up when you go more than 5 tiles away.</p>
+- skill: "m_spell_training"
+  name: "Spell Training"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: false
+  icon: "m_spell_training.png"
+  element: "NORMAL"
+  mana: 25
+  castTime: 10.0
+  range: 2
+  requires: "Magic Sense Lv. 3"
+  flavor: "The Sage reads the scroll aloud, slowly, again and again, until the words settle in the bestia's mind - or crumble to ash on the page."
+  description: |-
+    <p>Teaches the attack on a spell scroll to one of your own bestias, at the scroll's level, if the bestia's level is at least the attack's. The scroll is spent, also when it fails.<br>Chance: a base chance by attack level, plus a bonus by skill level:</p>
+    <table class="table table-sm"><thead><tr><th>Attack level</th><th>Base chance</th></tr></thead><tbody><tr><td>up to 20</td><td>80%</td></tr><tr><td>21-40</td><td>70%</td></tr><tr><td>41-60</td><td>60%</td></tr><tr><td>61-80</td><td>50%</td></tr><tr><td>81-90</td><td>10%</td></tr><tr><td>91-100</td><td>-20%</td></tr><tr><td>above 100</td><td>-40%</td></tr></tbody></table>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Bonus</th></tr></thead><tbody><tr><td>1</td><td>+10%</td></tr><tr><td>2</td><td>+20%</td></tr><tr><td>3</td><td>+30%</td></tr><tr><td>4</td><td>+40%</td></tr><tr><td>5</td><td>+50%</td></tr></tbody></table>
+- skill: "m_free_cast"
+  name: "Free Cast"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: true
+  icon: "m_free_cast.png"
+  flavor: "The incantation flows on while the feet keep walking, as easily as humming a tune on the road."
+  description: |-
+    <p>Lets you walk while casting, and gives a hit a chance not to break the cast. A channelled skill still breaks when you move.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Walk speed</th><th>Hit ignored</th></tr></thead><tbody><tr><td>1</td><td>20%</td><td>10%</td></tr><tr><td>2</td><td>40%</td><td>20%</td></tr><tr><td>3</td><td>60%</td><td>30%</td></tr><tr><td>4</td><td>80%</td><td>40%</td></tr><tr><td>5</td><td>100%</td><td>50%</td></tr></tbody></table>
+- skill: "m_scry"
+  name: "Scry"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: false
+  icon: "m_scry.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 5.0
+  cooldown: 60.0
+  requires: "Observation Lv. 3"
+  flavor: "The Sage's eyes glaze over, and far away a hidden eye opens over a valley the body has never walked."
+  description: |-
+    <p>Looks at a far place for 20 s: any spot a chart in your bag covers, or a party member who is playing. Your body stays in a trance; any action or hit ends the sight.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>View radius</th></tr></thead><tbody><tr><td>1</td><td>20 m</td></tr><tr><td>2</td><td>40 m</td></tr><tr><td>3</td><td>60 m</td></tr><tr><td>4</td><td>80 m</td></tr><tr><td>5</td><td>100 m</td></tr></tbody></table>
+    <p>The sight can drift up to 500 m off target, more so far away, in restless mana or near a rift, unless your Potency is strong enough.</p>
+- skill: "m_dispel"
+  name: "Dispel"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: false
+  icon: "m_dispel.png"
+  element: "NORMAL"
+  mana: 40
+  castTime: 2.0
+  cooldown: 15.0
+  range: 9
+  requires: "Spell Training Lv. 2"
+  flavor: "One sharp word, and every glamour and curse on the target comes apart like wet paper."
+  description: |-
+    <p>Rolls once for every buff and debuff on the target and removes each that succeeds. Consumes a Yellow Mana Crystal.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th></tr></thead><tbody><tr><td>1</td><td>60%</td></tr><tr><td>2</td><td>70%</td></tr><tr><td>3</td><td>80%</td></tr><tr><td>4</td><td>90%</td></tr><tr><td>5</td><td>100%</td></tr></tbody></table>
+    <p>An effect cast with a higher Potency than yours is harder to remove.</p>
+- skill: "m_magic_rod"
+  name: "Magic Rod"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 3
+  passive: false
+  icon: "m_magic_rod.png"
+  element: "NORMAL"
+  mana: 20
+  cooldown: 20.0
+  requires: "Dispel Lv. 2"
+  flavor: "A raised palm, a ripple in the air, and the incoming spell folds into the caster's hand as harmless warmth."
+  description: |-
+    <p>Wards you: the next hostile magic spell that targets you is caught whole, and part of its mana cost comes back to you. Ground spells and physical attacks pass through.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Lasts</th><th>Mana back</th></tr></thead><tbody><tr><td>1</td><td>10 s</td><td>50%</td></tr><tr><td>2</td><td>15 s</td><td>75%</td></tr><tr><td>3</td><td>20 s</td><td>100%</td></tr></tbody></table>
+- skill: "m_mana_drain"
+  name: "Mana Drain"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 3
+  passive: false
+  icon: "m_mana_drain.png"
+  element: "NORMAL"
+  mana: 25
+  castTime: 1.0
+  cooldown: 15.0
+  requires: "Magic Rod Lv. 1"
+  flavor: "Faint blue threads pull loose from every foe nearby and wind slowly into the Sage's own chest."
+  description: |-
+    <p>Every second, each creature or player in range not allied with you loses a share of its max mana to you.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Range</th><th>Per s</th><th>Lasts</th></tr></thead><tbody><tr><td>1</td><td>2 m</td><td>1%</td><td>10 s</td></tr><tr><td>2</td><td>4 m</td><td>2%</td><td>20 s</td></tr><tr><td>3</td><td>6 m</td><td>3%</td><td>30 s</td></tr></tbody></table>
+- skill: "m_land_protector"
+  name: "Land Protector"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 3
+  passive: false
+  icon: "m_land_protector.png"
+  element: "NORMAL"
+  mana: 55
+  castTime: 3.0
+  cooldown: 40.0
+  range: 6
+  requires: "Magic Rod Lv. 2"
+  flavor: "The Sage traces a square of holy sigils, and the ground inside refuses to listen to anyone else's magic."
+  description: |-
+    <p>Wards a square of ground against friend and foe, you included: a skill aimed inside fails unless its caster wins a Potency contest against the ward.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Lasts</th></tr></thead><tbody><tr><td>1</td><td>3 m</td><td>15 s</td></tr><tr><td>2</td><td>4 m</td><td>25 s</td></tr><tr><td>3</td><td>5 m</td><td>35 s</td></tr></tbody></table>
+- skill: "m_spell_inscription"
+  name: "Spell Inscription"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: false
+  icon: "m_spell_inscription.png"
+  element: "NORMAL"
+  mana: 35
+  castTime: 15.0
+  range: 2
+  requires: "Spell Training Lv. 3"
+  flavor: "The Sage draws the spell out of the bestia's memory thread by thread and lays it down in ink - delicate work that can tear the mind apart."
+  description: |-
+    <p>Copies an attack one of your own bestias knows onto a new spell scroll, at the level it knows it; the bestia keeps the attack. Consumes a Blank Spell Scroll, also when it fails.<br>Chance: the base chance of Spell Training + INT / 2 + WIL / 4, plus:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Bonus</th></tr></thead><tbody><tr><td>1</td><td>+10%</td></tr><tr><td>2</td><td>+20%</td></tr><tr><td>3</td><td>+30%</td></tr><tr><td>4</td><td>+40%</td></tr><tr><td>5</td><td>+50%</td></tr></tbody></table>
+    <p>A failure breaks the bestia's mind half the time: it is lost for good.</p>
+- skill: "m_spell_binding"
+  name: "Spell Binding"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: false
+  icon: "m_spell_binding.png"
+  element: "NORMAL"
+  mana: 45
+  castTime: 10.0
+  range: 2
+  requires: "Spell Inscription Lv. 3"
+  flavor: "The scroll burns away and leaves only a faint glyph on the ground, waiting patiently for the wrong step."
+  description: |-
+    <p>Binds the attack on a spell scroll in your bag to the aimed spot, or to a non-stacking item you carry. You pick a trigger and who may set it off; it fires once, with your stats at binding time. The scroll is spent.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Bindings</th><th>Attack up to</th><th>New trigger</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Lv. 20</td><td>steps on it</td></tr><tr><td>2</td><td>2</td><td>Lv. 40</td><td>comes within 5 m</td></tr><tr><td>3</td><td>3</td><td>Lv. 60</td><td>delay 5-300 s</td></tr><tr><td>4</td><td>4</td><td>Lv. 80</td><td>holder struck or strikes</td></tr><tr><td>5</td><td>5</td><td>any</td><td>holder below 30% HP, stranger picks up</td></tr></tbody></table>
+- skill: "m_teleport"
+  name: "Teleport"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 2
+  passive: false
+  icon: "m_teleport.png"
+  element: "NORMAL"
+  mana: 35
+  castTime: 2.0
+  cooldown: 30.0
+  requires: "Scry Lv. 5"
+  flavor: "A flash, a smell of ozone, and the spot where the Sage stood is empty."
+  description: |-
+    <p>Takes you and your own bestias within 10 m away. Consumes a Teleport Rune.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Destination</th></tr></thead><tbody><tr><td>1</td><td>random spot within 150 m</td></tr><tr><td>2</td><td>your save point</td></tr></tbody></table>
+- skill: "m_warp_portal"
+  name: "Warp Portal"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 5
+  passive: false
+  icon: "m_warp_portal.png"
+  element: "NORMAL"
+  mana: 70
+  castTime: 5.0
+  cooldown: 120.0
+  range: 3
+  requires: "Teleport Lv. 2"
+  flavor: "The air splits along a seam of light, and through the gap blows the wind of somewhere else entirely."
+  description: |-
+    <p>Opens a portal where you aim, to your save point or a marked spot, for 30 s; anyone may pass. Consumes a Portal Rune. Marking is free: it saves where you stand, or where your Scry looks.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Marks</th><th>Passes</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>4</td></tr><tr><td>3</td><td>3</td><td>6</td></tr><tr><td>4</td><td>4</td><td>8</td></tr><tr><td>5</td><td>5</td><td>10</td></tr></tbody></table>
+    <p>A portal to a mark can drift up to 1.5 km off unless your Potency is strong enough.</p>
+- skill: "m_endow"
+  name: "Endow"
+  tree: "Scholar"
+  subTree: "Sage"
+  maxLevel: 3
+  passive: false
+  icon: "m_endow.png"
+  element: "NORMAL"
+  mana: 28
+  castTime: 2.0
+  cooldown: 5.0
+  range: 5
+  requires: "Free Cast Lv. 2"
+  flavor: "Flame, tide, gale or stone crawls up the blade at the Sage's word and settles there, humming."
+  description: |-
+    <p>Gives an ally's weapon the element you pick, Fire, Water, Wind or Earth, and more ATK. Plain melee strikes hit with that element. Consumes a Blue Mana Crystal.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>ATK</th><th>Lasts</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>60 s</td></tr><tr><td>2</td><td>+10%</td><td>120 s</td></tr><tr><td>3</td><td>+15%</td><td>180 s</td></tr></tbody></table>
+- skill: "m_heal"
+  name: "Heal"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 10
+  passive: false
+  icon: "m_heal.png"
+  element: "NORMAL"
+  castTime: 1.5
+  range: 9
+  flavor: "A warm light gathers in the Priest's palm and sinks into the wound, which closes as if it had never been."
+  description: |-
+    <p>Heals a friend, or yourself, by a multiple of (BaseLv + INT) / 8:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Heal</th><th>Mana</th></tr></thead><tbody><tr><td>1</td><td>× 12</td><td>13</td></tr><tr><td>2</td><td>× 20</td><td>16</td></tr><tr><td>3</td><td>× 28</td><td>19</td></tr><tr><td>4</td><td>× 36</td><td>22</td></tr><tr><td>5</td><td>× 44</td><td>25</td></tr><tr><td>6</td><td>× 52</td><td>28</td></tr><tr><td>7</td><td>× 60</td><td>31</td></tr><tr><td>8</td><td>× 68</td><td>34</td></tr><tr><td>9</td><td>× 76</td><td>37</td></tr><tr><td>10</td><td>× 84</td><td>40</td></tr></tbody></table>
+    <p>Deals half as much Holy damage to an Undead foe. Hold Shift to aim at a monster.</p>
+- skill: "m_suffragium"
+  name: "Suffragium"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_suffragium.png"
+  element: "NORMAL"
+  mana: 18
+  cooldown: 20.0
+  range: 9
+  requires: "Magic Sense Lv. 2"
+  flavor: "The Priest lays two fingers on an ally's brow and murmurs a short prayer, and the next spell rises to their lips already half-formed."
+  description: "<p>Blesses one ally for 30\_s: the next skill they start that has a cast bar gets a 30% shorter cast time.</p>"
+- skill: "m_gloria"
+  name: "Gloria"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_gloria.png"
+  element: "NORMAL"
+  mana: 22
+  castTime: 2.0
+  cooldown: 30.0
+  range: 9
+  requires: "Magic Sense Lv. 2"
+  flavor: "A hymn of praise hums over the workbench, and every chisel stroke seems to land where the grain wanted it."
+  description: "<p>Blesses you and every party member within 30\_m, with their bestias, for 90\_s. Every item a blessed master or bestia starts crafting rolls each random stat slot and socket with 15 percentage points more chance.</p>"
+- skill: "m_status_recovery"
+  name: "Status Recovery"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_status_recovery.png"
+  element: "NORMAL"
+  mana: 20
+  cooldown: 10.0
+  range: 9
+  requires: "Heal Lv. 2"
+  flavor: "A cool hand, a quiet word, and the fog lifts from behind the eyes."
+  description: "<p>Removes Blind, Confused and Feared from one ally.</p>"
+- skill: "m_aqua_benedicta"
+  name: "Aqua Benedicta"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_aqua_benedicta.png"
+  element: "NORMAL"
+  mana: 12
+  castTime: 3.0
+  cooldown: 5.0
+  requires: "Signum Crucis Lv. 1"
+  flavor: "Knee-deep in the stream, the Priest holds a bottle under the surface and speaks the old blessing until the water inside glows faintly."
+  description: "<p>Turns one Empty Bottle into one Holy Water, the reagent of Aspersio. You must stand in water when the cast starts and ends.</p>"
+- skill: "m_aspersio"
+  name: "Aspersio"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_aspersio.png"
+  element: "NORMAL"
+  mana: 22
+  castTime: 2.0
+  cooldown: 10.0
+  range: 2
+  requires: "Aqua Benedicta Lv. 1"
+  flavor: "The Priest sprinkles holy water along the blade, and where it runs the steel takes on a pale, steady shine."
+  description: |-
+    <p>Anoints one ally's weapon so its attacks strike as Holy. Consumes one Holy Water.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>60 s</td></tr><tr><td>2</td><td>120 s</td></tr><tr><td>3</td><td>180 s</td></tr></tbody></table>
+- skill: "m_resurrection"
+  name: "Resurrection"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_resurrection.png"
+  element: "NORMAL"
+  mana: 120
+  castTime: 10.0
+  cooldown: 600.0
+  range: 5
+  requires: "Heal Lv. 8, Status Recovery Lv. 1"
+  flavor: "\"Not yet,\" the Priest tells the fallen, and the light that left them turns back at the door."
+  description: "<p>Raises a fallen master or bestia where it lies, with 30% of its max HP.</p>"
+- skill: "m_blessing"
+  name: "Blessing"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 5
+  passive: false
+  icon: "m_blessing.png"
+  element: "NORMAL"
+  mana: 28
+  castTime: 2.0
+  range: 9
+  requires: "Heal Lv. 3"
+  flavor: "A soft chime and a shimmer of gold settle over the target. Muscles steady, and thoughts run clear."
+  description: |-
+    <p>Blesses a friend, or yourself: raises STR, DEX and INT (Stats), HIT, and ATK and MATK:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Stats</th><th>HIT</th><th>ATK, MATK</th><th>Time</th></tr></thead><tbody><tr><td>1</td><td>+2</td><td>+4</td><td>+3</td><td>80 s</td></tr><tr><td>2</td><td>+4</td><td>+8</td><td>+6</td><td>120 s</td></tr><tr><td>3</td><td>+6</td><td>+12</td><td>+9</td><td>160 s</td></tr><tr><td>4</td><td>+8</td><td>+16</td><td>+12</td><td>200 s</td></tr><tr><td>5</td><td>+10</td><td>+20</td><td>+15</td><td>240 s</td></tr></tbody></table>
+    <p>Curses an Undead or Demon foe instead, halving its DEX and INT. Hold Shift to aim at a monster.</p>
+- skill: "m_increase_agi"
+  name: "Increase AGI"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_increase_agi.png"
+  element: "NORMAL"
+  mana: 20
+  range: 9
+  flavor: "Borrowed haste settles into the target's legs like a spring breeze, and step and swing alike come quicker."
+  description: |-
+    <p>Hastens one ally: +15% movement speed at every level, plus AGI and attack speed:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>AGI</th><th>Attack speed</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>+4</td><td>+1%</td><td>80 s</td></tr><tr><td>2</td><td>+6</td><td>+3%</td><td>120 s</td></tr><tr><td>3</td><td>+8</td><td>+5%</td><td>160 s</td></tr></tbody></table>
+- skill: "m_kyrie_eleison"
+  name: "Kyrie Eleison"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_kyrie_eleison.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 1.0
+  cooldown: 15.0
+  range: 9
+  flavor: "A pane of shimmering light hangs before the target and takes the edge off every blow that falls on it, until it cracks."
+  description: |-
+    <p>Wards one ally for 60 s. Each of its next hits, blow or spell, is reduced by a share of its max HP:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Hits</th><th>Reduced by</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>10%</td></tr><tr><td>2</td><td>2</td><td>20%</td></tr><tr><td>3</td><td>3</td><td>30%</td></tr></tbody></table>
+- skill: "m_pneuma"
+  name: "Pneuma"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_pneuma.png"
+  element: "NORMAL"
+  mana: 25
+  castTime: 1.0
+  cooldown: 10.0
+  range: 6
+  area: 1.0
+  requires: "Kyrie Eleison Lv. 2"
+  flavor: "The air over the spot goes utterly still; arrows that enter it lose their flight and drop harmlessly to the grass."
+  description: "<p>Lays still air over the target area for 20\_s. Everyone in it, friend or foe, is Sheltered: arrows, bolts and thrown weapons aimed at them miss.</p>"
+- skill: "m_magnificat"
+  name: "Magnificat"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_magnificat.png"
+  element: "NORMAL"
+  mana: 35
+  castTime: 3.0
+  cooldown: 60.0
+  range: 9
+  requires: "Kyrie Eleison Lv. 3, Blessing Lv. 3"
+  flavor: "The hymn of thanksgiving carries across the field, and tired allies breathe easier with every verse."
+  description: |-
+    <p>Blesses you and party members within 30 m, with their bestias, for 90 s: faster HP and mana regeneration.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Regeneration</th></tr></thead><tbody><tr><td>1</td><td>+10%</td></tr><tr><td>2</td><td>+20%</td></tr><tr><td>3</td><td>+30%</td></tr></tbody></table>
+- skill: "m_sanctuary"
+  name: "Sanctuary"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_sanctuary.png"
+  element: "HOLY"
+  mana: 50
+  castTime: 3.0
+  cooldown: 30.0
+  range: 6
+  area: 2.0
+  requires: "Magnificat Lv. 3, Pneuma Lv. 1"
+  flavor: "The ground turns warm and golden; the wounded who stand on it mend, and the unholy blister."
+  description: |-
+    <p>Consecrates the target area for 30 s. Every second it heals each master and owned bestia in it by a share of their max HP, and Demons and the Undead in it take holy damage of that share of your max HP:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Per second</th></tr></thead><tbody><tr><td>1</td><td>5%</td></tr><tr><td>2</td><td>10%</td></tr><tr><td>3</td><td>15%</td></tr></tbody></table>
+- skill: "m_signum_crucis"
+  name: "Signum Crucis"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_signum_crucis.png"
+  element: "NORMAL"
+  mana: 16
+  castTime: 1.0
+  cooldown: 8.0
+  range: 9
+  flavor: "A sigil of light burns into the target's armor and the guard behind it sags; the unholy writhe beneath it."
+  description: |-
+    <p>Marks one foe with a sigil that cuts its physical DEF. Demons and the Undead lose twice as much:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>DEF cut</th><th>Demon / Undead</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>10%</td><td>20%</td><td>30 s</td></tr><tr><td>2</td><td>20%</td><td>40%</td><td>45 s</td></tr><tr><td>3</td><td>30%</td><td>60%</td><td>60 s</td></tr></tbody></table>
+- skill: "m_holy_light"
+  name: "Holy Light"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 5
+  passive: false
+  icon: "m_holy_light.png"
+  element: "HOLY"
+  mana: 24
+  castTime: 1.5
+  range: 9
+  requires: "Signum Crucis Lv. 2"
+  flavor: "Holy mana gathers in the Priest's open palm and leaves it as a single searing beam."
+  description: |-
+    <p>Strikes one foe with holy magic damage:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>110% MATK</td></tr><tr><td>2</td><td>120% MATK</td></tr><tr><td>3</td><td>130% MATK</td></tr><tr><td>4</td><td>140% MATK</td></tr><tr><td>5</td><td>150% MATK</td></tr></tbody></table>
+- skill: "m_demon_bane"
+  name: "Demon Bane"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 5
+  passive: true
+  icon: "m_demon_bane.png"
+  requires: "Signum Crucis Lv. 2"
+  flavor: "Learn where the dead are stitched together, and you need not strike hard, only true. — Sister Maud, Litany of the Long Watch"
+  description: |-
+    <p>Passive. You deal more damage to Demons and the Undead and take less from them:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Dealt</th><th>Taken</th></tr></thead><tbody><tr><td>1</td><td>+5%</td><td>-6%</td></tr><tr><td>2</td><td>+10%</td><td>-12%</td></tr><tr><td>3</td><td>+15%</td><td>-18%</td></tr><tr><td>4</td><td>+20%</td><td>-24%</td></tr><tr><td>5</td><td>+25%</td><td>-30%</td></tr></tbody></table>
+- skill: "m_lex_aeterna"
+  name: "Lex Aeterna"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 1
+  passive: false
+  icon: "m_lex_aeterna.png"
+  element: "NORMAL"
+  mana: 18
+  cooldown: 15.0
+  range: 9
+  requires: "Holy Light Lv. 3"
+  flavor: "A seal of law glows on the foe's chest, patient as a ledger; the next blow to land is written down twice."
+  description: "<p>Marks one foe for 20\_s: the next hit it takes, blow or spell, deals double damage.</p>"
+- skill: "m_turn_undead"
+  name: "Turn Undead"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_turn_undead.png"
+  element: "HOLY"
+  mana: 30
+  castTime: 2.0
+  cooldown: 5.0
+  range: 9
+  requires: "Demon Bane Lv. 3, Holy Light Lv. 3"
+  flavor: "The Priest raises a hand and speaks the word of judgment, and the dead remember that they are dead."
+  description: |-
+    <p>Strikes one foe with holy magic damage that ignores MDEF. A non-boss Undead may be destroyed outright instead:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Destroy base</th></tr></thead><tbody><tr><td>1</td><td>110% MATK</td><td>8%</td></tr><tr><td>2</td><td>120% MATK</td><td>24%</td></tr><tr><td>3</td><td>130% MATK</td><td>40%</td></tr></tbody></table>
+    <p>Destroy chance in % = base + BaseLv / 10 + INT / 10 + WIL / 10 + 20 × share of HP lost.</p>
+- skill: "m_magnus_exorcismus"
+  name: "Magnus Exorcismus"
+  tree: "Scholar"
+  subTree: "Priest"
+  maxLevel: 3
+  passive: false
+  icon: "m_magnus_exorcismus.png"
+  element: "HOLY"
+  mana: 60
+  castTime: 5.0
+  cooldown: 30.0
+  range: 12
+  area: 3.0
+  requires: "Turn Undead Lv. 3, Holy Light Lv. 5"
+  flavor: "A pillar of white fire splits the ground, and wave after wave of holy light rolls out from it."
+  description: |-
+    <p>Raises a pillar of holy light at the target spot: five waves, one every 3 s, each hitting every foe inside. MDEF does not reduce it. Damage per wave in % of MATK:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Per wave</th><th>Demon, Undead</th></tr></thead><tbody><tr><td>1</td><td>115%</td><td>+10%</td></tr><tr><td>2</td><td>130%</td><td>+20%</td></tr><tr><td>3</td><td>145%</td><td>+30%</td></tr></tbody></table>
+- skill: "m_meditation"
+  name: "Meditation"
+  tree: "Warrior"
+  maxLevel: 5
+  passive: true
+  icon: "m_meditation.png"
+  flavor: "Slow breaths, a still mind, and the body quietly knits itself back together."
+  description: |-
+    <p>Raises your HP and Mana regeneration (not your Bestias'):</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Regeneration</th></tr></thead><tbody><tr><td>1</td><td>+6%</td></tr><tr><td>2</td><td>+12%</td></tr><tr><td>3</td><td>+18%</td></tr><tr><td>4</td><td>+24%</td></tr><tr><td>5</td><td>+30%</td></tr></tbody></table>
+- skill: "m_endure"
+  name: "Endure"
+  tree: "Warrior"
+  maxLevel: 1
+  passive: true
+  icon: "m_endure.png"
+  flavor: "A soldier who waits for the fight to end before he breathes will not see it end. — Captain Rhosk, Drill of the Ninth Wall"
+  description: "<p>Passive. HP and mana keep regenerating in combat.</p>"
+- skill: "m_iron_skin"
+  name: "Iron Skin"
+  tree: "Warrior"
+  maxLevel: 5
+  passive: true
+  icon: "m_iron_skin.png"
+  flavor: "Years of bruises have left the warrior's hide as tough as boiled leather; a blade that should bite merely glances off."
+  description: |-
+    <p>Passive. You take less physical damage:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage taken</th></tr></thead><tbody><tr><td>1</td><td>-3%</td></tr><tr><td>2</td><td>-6%</td></tr><tr><td>3</td><td>-9%</td></tr><tr><td>4</td><td>-12%</td></tr><tr><td>5</td><td>-15%</td></tr></tbody></table>
+- skill: "m_magic_armor"
+  name: "Magic Armor"
+  tree: "Warrior"
+  maxLevel: 3
+  passive: false
+  icon: "m_magic_armor.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 5.0
+  cooldown: 10.0
+  flavor: "Raw mana wraps the warrior like a second skin, flaring blue wherever blade or spell strikes it."
+  description: |-
+    <p>Wards you for 5 min against blows and spells. Each hit costs 2% of current mana; the ward breaks below 20% mana.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage taken</th></tr></thead><tbody><tr><td>1</td><td>-10%</td></tr><tr><td>2</td><td>-20%</td></tr><tr><td>3</td><td>-30%</td></tr></tbody></table>
+- skill: "m_firebolt"
+  name: "Fire Bolt"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 5
+  passive: false
+  element: "FIRE"
+  mana: 18
+  range: 9
+  flavor: "A spark leaps from the fingertips, swells into a spear of flame and bursts against its target in a gout of heat."
+  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+- skill: "m_ice_bolt"
+  name: "Ice Bolt"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 5
+  passive: false
+  icon: "m_ice_bolt.png"
+  element: "WATER"
+  mana: 18
+  range: 9
+  flavor: "Frost gathers on the fingertips and leaves them as one shard of ice, whistling as it flies."
+  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+- skill: "m_thunder_bolt"
+  name: "Thunder Bolt"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 5
+  passive: false
+  icon: "m_thunder_bolt.png"
+  element: "WIND"
+  mana: 18
+  range: 9
+  flavor: "The air tightens, every hair stands on end, and a white crack of lightning drops onto the target."
+  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+- skill: "m_earth_spike"
+  name: "Earth Spike"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 5
+  passive: false
+  icon: "m_earth_spike.png"
+  element: "EARTH"
+  mana: 18
+  range: 9
+  flavor: "Stone remembers being a mountain. For a heartbeat it rises under the target as a jagged spar."
+  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+- skill: "m_arcane_mastery"
+  name: "Arcane Mastery"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: true
+  icon: "m_arcane_mastery.png"
+  flavor: "Fire, water, wind and earth are only the clothes that mana wears. Learn to touch it bare, and the clothes stop mattering. — Archmage Severin Dahl, On the Undressed Flame"
+  description: |-
+    <p>Passive. Raises the damage of Soul Break and the MATK bonus of Mindbreak:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Bonus</th></tr></thead><tbody><tr><td>1</td><td>+5%</td></tr><tr><td>2</td><td>+15%</td></tr><tr><td>3</td><td>+25%</td></tr></tbody></table>
+- skill: "m_fire_wall"
+  name: "Fire Wall"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_fire_wall.png"
+  element: "FIRE"
+  mana: 35
+  castTime: 2.0
+  cooldown: 10.0
+  range: 6
+  requires: "Fire Bolt Lv. 3"
+  flavor: "Flame springs up in a straight, roaring line, and whatever tries to cross it is flung back scorched."
+  description: |-
+    <p>Raises a wall of fire 3 tiles long for 20 s, across the line to the aimed tile. Every 0.5 s each tile burns the foe on it and throws it back:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Per tick</th><th>Knockback</th></tr></thead><tbody><tr><td>1</td><td>110% MATK</td><td>1 tile</td></tr><tr><td>2</td><td>130% MATK</td><td>2 tiles</td></tr><tr><td>3</td><td>150% MATK</td><td>3 tiles</td></tr></tbody></table>
+- skill: "m_meteor_storm"
+  name: "Meteor Storm"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_meteor_storm.png"
+  element: "FIRE"
+  mana: 70
+  castTime: 6.0
+  cooldown: 30.0
+  range: 12
+  area: 3.0
+  requires: "Fire Bolt Lv. 5"
+  flavor: "The sky reddens, and burning stones come down one after another, each leaving a crater of fire."
+  description: |-
+    <p>Over 10 s, meteors fall on random spots of the aimed area, each burning every foe within 3 tiles:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Meteors</th><th>Damage each</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>110% MATK</td></tr><tr><td>2</td><td>5</td><td>130% MATK</td></tr><tr><td>3</td><td>7</td><td>150% MATK</td></tr></tbody></table>
+- skill: "m_frost_nova"
+  name: "Frost Nova"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_frost_nova.png"
+  element: "WATER"
+  mana: 40
+  castTime: 2.0
+  cooldown: 15.0
+  requires: "Ice Bolt Lv. 1"
+  flavor: "Cold bursts from the caster in a silent ring, and the air itself turns to rime."
+  description: |-
+    <p>A burst of cold around you. It does no damage, but may freeze every foe it reaches:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Freeze</th></tr></thead><tbody><tr><td>1</td><td>2 tiles</td><td>15%</td></tr><tr><td>2</td><td>4 tiles</td><td>35%</td></tr><tr><td>3</td><td>6 tiles</td><td>55%</td></tr></tbody></table>
+    <p>Frozen: for 4 s the foe cannot move or act, until the next blow shatters the ice. Fire creatures cannot be frozen.</p>
+- skill: "m_storm_gust"
+  name: "Storm Gust"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_storm_gust.png"
+  element: "WATER"
+  mana: 65
+  castTime: 5.0
+  cooldown: 25.0
+  range: 12
+  area: 4.0
+  requires: "Ice Bolt Lv. 5"
+  flavor: "A howling white gale sweeps the ground. Ice forms on armour, on fur, and on anyone too slow to leave."
+  description: |-
+    <p>A freezing gale covers the aimed area for 10 s. Every second a wave hits every foe in it and may freeze it:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Per wave</th><th>Freeze</th></tr></thead><tbody><tr><td>1</td><td>108% MATK</td><td>5%</td></tr><tr><td>2</td><td>124% MATK</td><td>15%</td></tr><tr><td>3</td><td>140% MATK</td><td>25%</td></tr></tbody></table>
+    <p>Frozen: for 4 s the foe cannot move or act, until the next blow shatters the ice. Fire creatures cannot be frozen.</p>
+- skill: "m_quagmire"
+  name: "Quagmire"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_quagmire.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 2.0
+  cooldown: 20.0
+  range: 9
+  area: 2.0
+  requires: "Thunder Bolt Lv. 2"
+  flavor: "The ground softens into black, sucking mud. Every step costs twice the effort, and every hand turns clumsy."
+  description: |-
+    <p>Turns the aimed area into mud for 30 s. Every foe in it loses AGI and DEX:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>AGI and DEX</th></tr></thead><tbody><tr><td>1</td><td>-10%</td></tr><tr><td>2</td><td>-30%</td></tr><tr><td>3</td><td>-50%</td></tr></tbody></table>
+    <p>At most -25% on a master or a player's bestia.</p>
+- skill: "m_thunder_storm"
+  name: "Thunder Storm"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_thunder_storm.png"
+  element: "WIND"
+  mana: 60
+  castTime: 4.0
+  cooldown: 20.0
+  range: 12
+  area: 2.0
+  requires: "Thunder Bolt Lv. 3"
+  flavor: "Clouds boil together overhead, and lightning stabs down at random until the storm is spent."
+  description: |-
+    <p>Over 8 s, lightning strikes random spots of the aimed area, each hitting every foe within 1 tile:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Strikes</th><th>Damage each</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>110% MATK</td></tr><tr><td>2</td><td>5</td><td>130% MATK</td></tr><tr><td>3</td><td>7</td><td>150% MATK</td></tr></tbody></table>
+- skill: "m_earthquake"
+  name: "Earthquake"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_earthquake.png"
+  element: "EARTH"
+  mana: 60
+  castTime: 4.0
+  cooldown: 25.0
+  requires: "Earth Spike Lv. 3"
+  flavor: "The caster stamps once, and the earth answers: the ground heaves and splits in a widening ring."
+  description: |-
+    <p>Splits the ground around you for 8 s, hitting every foe in the area each second:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Per second</th></tr></thead><tbody><tr><td>1</td><td>2 tiles</td><td>110% MATK</td></tr><tr><td>2</td><td>4 tiles</td><td>130% MATK</td></tr><tr><td>3</td><td>6 tiles</td><td>150% MATK</td></tr></tbody></table>
+- skill: "m_safety_wall"
+  name: "Safety Wall"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_safety_wall.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 1.0
+  cooldown: 10.0
+  range: 6
+  requires: "Magic Armor Lv. 3"
+  flavor: "A column of pale, glassy mana rises from the ground, and steel rings off it like a struck bell."
+  description: |-
+    <p>Raises a wall of mana on one tile. It stops every physical blow, melee or ranged, against the allies on it, until its hits or its time run out:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Hits</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>20 s</td></tr><tr><td>2</td><td>6</td><td>36 s</td></tr><tr><td>3</td><td>10</td><td>52 s</td></tr></tbody></table>
+- skill: "m_stone_curse"
+  name: "Stone Curse"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_stone_curse.png"
+  element: "NORMAL"
+  mana: 25
+  castTime: 1.0
+  cooldown: 15.0
+  range: 6
+  requires: "Safety Wall Lv. 3"
+  flavor: "Grey creeps up from the feet, slow as frost on a window, until the skin is cold and hard and still."
+  description: |-
+    <p>Tries to curse one target with Stoning, using up one Red Mana Crystal. After 10 s, unless cured, it turns to Stone: it cannot move or act, counts as Earth and has +90% DEF.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th><th>Stone</th></tr></thead><tbody><tr><td>1</td><td>20%</td><td>15 s</td></tr><tr><td>2</td><td>40%</td><td>30 s</td></tr><tr><td>3</td><td>60%</td><td>45 s</td></tr></tbody></table>
+- skill: "m_suppress_magic"
+  name: "Suppress Magic"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_suppress_magic.png"
+  element: "NORMAL"
+  mana: 30
+  cooldown: 20.0
+  range: 9
+  requires: "Stone Curse Lv. 2"
+  flavor: "A knot of counter-mana snaps shut around the half-spoken words, and the spell dies in the throat."
+  description: |-
+    <p>Tries to Silence one target and break the spell it is casting. Silenced, it cannot cast but can still move and attack.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>20%</td><td>3 s</td></tr><tr><td>2</td><td>40%</td><td>5 s</td></tr><tr><td>3</td><td>60%</td><td>7 s</td></tr></tbody></table>
+- skill: "m_soul_break"
+  name: "Soul Break"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_soul_break.png"
+  element: "NORMAL"
+  mana: 45
+  castTime: 2.0
+  cooldown: 15.0
+  range: 9
+  requires: "Arcane Mastery Lv. 2"
+  flavor: "Raw mana, with no element to soften it, tears through flesh and the spirit beneath."
+  description: |-
+    <p>Hits one target with raw mana, which has no element, and drains part of its current mana:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Mana drained</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>5%</td></tr><tr><td>2</td><td>160% MATK</td><td>15%</td></tr><tr><td>3</td><td>200% MATK</td><td>25%</td></tr></tbody></table>
+- skill: "m_mindbreak"
+  name: "Mindbreak"
+  tree: "Warrior"
+  subTree: "Wizard"
+  maxLevel: 3
+  passive: false
+  icon: "m_mindbreak.png"
+  element: "NORMAL"
+  mana: 50
+  castTime: 3.0
+  cooldown: 60.0
+  range: 5
+  requires: "Soul Break Lv. 3"
+  flavor: "Too much magic poured through one body. The bestia's eyes blaze, and its guard cracks under the strain."
+  description: |-
+    <p>Only on one of your own bestias: for 60 s its MATK rises and its soft MDEF, from attributes, falls:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>MATK</th><th>Soft MDEF</th></tr></thead><tbody><tr><td>1</td><td>+20%</td><td>-20%</td></tr><tr><td>2</td><td>+60%</td><td>-60%</td></tr><tr><td>3</td><td>+100%</td><td>-100%</td></tr></tbody></table>
+- skill: "m_strip_equipment"
+  name: "Strip Equipment"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: false
+  icon: "m_strip_equipment.png"
+  element: "NORMAL"
+  mana: 22
+  cooldown: 12.0
+  range: 2
+  flavor: "A flick of the wrist, a cut strap, and a helmet or a blade clatters to the ground."
+  description: |-
+    <p>Tries to knock a random worn piece, never an accessory, off one target into its bag, and locks the slot:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th><th>Locked</th></tr></thead><tbody><tr><td>1</td><td>20%</td><td>5 s</td></tr><tr><td>2</td><td>30%</td><td>10 s</td></tr><tr><td>3</td><td>40%</td><td>15 s</td></tr><tr><td>4</td><td>50%</td><td>20 s</td></tr><tr><td>5</td><td>60%</td><td>25 s</td></tr></tbody></table>
+    <p>A creature with no gear loses 25% ATK or DEF for that time instead.</p>
+- skill: "m_dual_wield"
+  name: "Dual Wield"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: true
+  icon: "m_dual_wield.png"
+  requires: "Strip Equipment Lv. 2"
+  flavor: "A second blade in the off hand, never quite as quick or as sure as the first, but always right behind it."
+  description: |-
+    <p>Passive. Lets you hold a one-handed weapon, but no sling, in the off hand. After every melee hit it strikes too, for part of the damage, and swings come slower:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Off hand</th><th>Attack speed</th></tr></thead><tbody><tr><td>1</td><td>30%</td><td>-25%</td></tr><tr><td>2</td><td>40%</td><td>-20%</td></tr><tr><td>3</td><td>50%</td><td>-15%</td></tr><tr><td>4</td><td>60%</td><td>-10%</td></tr><tr><td>5</td><td>70%</td><td>-5%</td></tr></tbody></table>
+- skill: "m_equipment_coating"
+  name: "Equipment Coating"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 3
+  passive: false
+  icon: "m_equipment_coating.png"
+  element: "NORMAL"
+  mana: 26
+  castTime: 2.0
+  requires: "Strip Equipment Lv. 3"
+  flavor: "A thin film of oil, worked into every buckle and seam, leaves nothing for a grasping hand to hold."
+  description: |-
+    <p>Coats your worn gear for 10 min: Strip Equipment always fails against you, and the gear wears less:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Wear</th></tr></thead><tbody><tr><td>1</td><td>-20%</td></tr><tr><td>2</td><td>-60%</td></tr><tr><td>3</td><td>none</td></tr></tbody></table>
+- skill: "m_gut_punch"
+  name: "Gut Punch"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 3
+  passive: false
+  icon: "m_gut_punch.png"
+  element: "NORMAL"
+  mana: 20
+  cooldown: 30.0
+  range: 1
+  requires: "Strip Equipment Lv. 2"
+  flavor: "One short fist below the ribs, and the target folds up, gasping for breath."
+  description: |-
+    <p>Stuns one target without dealing damage; it always lands unless the target is immune.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Stun</th><th>On a boss</th></tr></thead><tbody><tr><td>1</td><td>4 s</td><td>2 s</td></tr><tr><td>2</td><td>5 s</td><td>2.5 s</td></tr><tr><td>3</td><td>6 s</td><td>3 s</td></tr></tbody></table>
+- skill: "m_sonic_blow"
+  name: "Sonic Blow"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: false
+  icon: "m_sonic_blow.png"
+  element: "NORMAL"
+  mana: 20
+  cooldown: 5.0
+  range: 1
+  requires: "Dual Wield Lv. 3"
+  flavor: "Steel flickers faster than the eye can follow, and eight wounds open before the first one bleeds."
+  description: |-
+    <p>Eight quick weapon blows on one target that share the damage:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Total damage</th></tr></thead><tbody><tr><td>1</td><td>340% ATK</td></tr><tr><td>2</td><td>380% ATK</td></tr><tr><td>3</td><td>420% ATK</td></tr><tr><td>4</td><td>460% ATK</td></tr><tr><td>5</td><td>500% ATK</td></tr></tbody></table>
+- skill: "m_hide"
+  name: "Hide"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: false
+  icon: "m_hide.png"
+  element: "NORMAL"
+  mana: 18
+  cooldown: 5.0
+  flavor: "Pressed flat against stone or bark, breath held, the Assassin becomes part of the scenery."
+  description: |-
+    <p>Hides you: players and monsters lose sight of you, nothing can target you, and area attacks pass over you. Moving, attacking or casting ends it.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Mana/s</th><th>Detect reach</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>-10%</td></tr><tr><td>2</td><td>2.5</td><td>-20%</td></tr><tr><td>3</td><td>2</td><td>-30%</td></tr><tr><td>4</td><td>1.5</td><td>-40%</td></tr><tr><td>5</td><td>1</td><td>-50%</td></tr></tbody></table>
+    <p>Detect reach shortens the range at which the bestia skill Detect finds you.</p>
+- skill: "m_cloak"
+  name: "Cloak"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 3
+  passive: false
+  icon: "m_cloak.png"
+  element: "NORMAL"
+  mana: 30
+  cooldown: 8.0
+  requires: "Hide Lv. 3"
+  flavor: "The shadows come along. The Assassin walks unseen, if a little slower than before."
+  description: |-
+    <p>Hides you while you keep walking, slower. Players and monsters lose sight of you and nothing can target you, but area attacks still hit. Attacking or casting ends it.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Speed</th><th>Mana/s</th></tr></thead><tbody><tr><td>1</td><td>50%</td><td>6</td></tr><tr><td>2</td><td>70%</td><td>5</td></tr><tr><td>3</td><td>90%</td><td>4</td></tr></tbody></table>
+- skill: "m_backstab"
+  name: "Backstab"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: false
+  icon: "m_backstab.png"
+  element: "NORMAL"
+  mana: 16
+  cooldown: 8.0
+  range: 1
+  requires: "Hide Lv. 2"
+  flavor: "No warning and no sound: only a blade between the shoulders, out of a shadow that was empty a moment ago."
+  description: |-
+    <p>A weapon blow from behind the target, only from Hide or Cloak; it ends the hiding.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>200% ATK</td></tr><tr><td>2</td><td>250% ATK</td></tr><tr><td>3</td><td>300% ATK</td></tr><tr><td>4</td><td>350% ATK</td></tr><tr><td>5</td><td>400% ATK</td></tr></tbody></table>
+- skill: "m_shadow_step"
+  name: "Shadow Step"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 3
+  passive: false
+  icon: "m_shadow_step.png"
+  element: "NORMAL"
+  mana: 15
+  cooldown: 20.0
+  requires: "Backstab Lv. 3, Cloak Lv. 1"
+  flavor: "One moment the Assassin is a shadow at the edge of sight; the next, a breath on the back of the neck."
+  description: |-
+    <p>Only from Hide or Cloak: you blink onto the tile behind one target and stay hidden, ready for a Backstab.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Range</th></tr></thead><tbody><tr><td>1</td><td>4 tiles</td></tr><tr><td>2</td><td>6 tiles</td></tr><tr><td>3</td><td>8 tiles</td></tr></tbody></table>
+- skill: "m_poison_research"
+  name: "Poison Research"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: true
+  icon: "m_poison_research.png"
+  flavor: "Every poison is a cure that has not yet met the right patient. I have met a great many patients. — Mother Ysolde, Ledger of the Quiet Trade"
+  description: |-
+    <p>Passive. Resistance to Poison, and a stronger drain from the poison your weapon leaves under Enchant Poison.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Resistance</th><th>Drain</th></tr></thead><tbody><tr><td>1</td><td>+10%</td><td>+20%</td></tr><tr><td>2</td><td>+20%</td><td>+40%</td></tr><tr><td>3</td><td>+30%</td><td>+60%</td></tr><tr><td>4</td><td>+40%</td><td>+80%</td></tr><tr><td>5</td><td>+50%</td><td>+100%</td></tr></tbody></table>
+- skill: "m_enchant_poison"
+  name: "Enchant Poison"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: false
+  icon: "m_enchant_poison.png"
+  element: "NORMAL"
+  mana: 24
+  castTime: 2.0
+  range: 2
+  requires: "Poison Research Lv. 3"
+  flavor: "A few drops of murky green venom are worked into the edge until the steel itself smells of bitter almonds."
+  description: |-
+    <p>Works poison into your weapon or an ally's for 5 min, using up one Basic Poison. Every plain hit may then poison the target:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th></tr></thead><tbody><tr><td>1</td><td>5%</td></tr><tr><td>2</td><td>10%</td></tr><tr><td>3</td><td>15%</td></tr><tr><td>4</td><td>20%</td></tr><tr><td>5</td><td>25%</td></tr></tbody></table>
+    <p>The poison lasts 30 s, drains 1% of max HP every 2 s and lowers DEF by 25%.</p>
+- skill: "m_plagiarism"
+  name: "Plagiarism"
+  tree: "Warrior"
+  subTree: "Assassin"
+  maxLevel: 5
+  passive: true
+  icon: "m_plagiarism.png"
+  flavor: "Do not learn the spell. Learn the one who casts it, and the spell comes along. — Teodor the Quiet, as recorded at his trial"
+  description: |-
+    <p>Passive. A spell or bestia attack that hurts you may be copied, to be cast once. Copies up to:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th><th>Spell</th><th>Bestia</th></tr></thead><tbody><tr><td>1</td><td>10%</td><td>Lv. 2</td><td>Lv. 20</td></tr><tr><td>2</td><td>20%</td><td>Lv. 4</td><td>Lv. 40</td></tr><tr><td>3</td><td>30%</td><td>Lv. 6</td><td>Lv. 60</td></tr><tr><td>4</td><td>40%</td><td>Lv. 8</td><td>Lv. 80</td></tr><tr><td>5</td><td>50%</td><td>any</td><td>any</td></tr></tbody></table>
+    <p>A spell above the cap is copied at the cap; a bestia attack above it is not copied.</p>
+- skill: "m_heavy_weapon_mastery"
+  name: "Heavy Weapon Mastery"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 10
+  passive: true
+  icon: "m_heavy_weapon_mastery.png"
+  flavor: "Years of drill with sword, axe, mace and spear, until the weight of the steel stops mattering."
+  description: |-
+    <p>ATK with a sword, greatsword, axe, greataxe, mace, hammer, spear or polearm in your main hand:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>ATK</th></tr></thead><tbody><tr><td>1</td><td>+3</td></tr><tr><td>2</td><td>+6</td></tr><tr><td>3</td><td>+9</td></tr><tr><td>4</td><td>+12</td></tr><tr><td>5</td><td>+15</td></tr><tr><td>6</td><td>+18</td></tr><tr><td>7</td><td>+21</td></tr><tr><td>8</td><td>+24</td></tr><tr><td>9</td><td>+27</td></tr><tr><td>10</td><td>+30</td></tr></tbody></table>
+- skill: "m_heavy_armor_mastery"
+  name: "Heavy Armor Mastery"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 10
+  passive: true
+  icon: "m_heavy_armor_mastery.png"
+  flavor: "Plate is not worn, it is endured, until the day you forget it is there. — Ser Hadric of the Grey March, Notes from the Drill Yard"
+  description: |-
+    <p>Hard DEF for each piece of heavy armor you wear; a heavy shield counts as a piece too:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Hard DEF per piece</th></tr></thead><tbody><tr><td>1</td><td>+2</td></tr><tr><td>2</td><td>+4</td></tr><tr><td>3</td><td>+6</td></tr><tr><td>4</td><td>+8</td></tr><tr><td>5</td><td>+10</td></tr><tr><td>6</td><td>+12</td></tr><tr><td>7</td><td>+14</td></tr><tr><td>8</td><td>+16</td></tr><tr><td>9</td><td>+18</td></tr><tr><td>10</td><td>+20</td></tr></tbody></table>
+- skill: "m_provoke"
+  name: "Provoke"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 5
+  passive: false
+  icon: "m_provoke.png"
+  element: "NORMAL"
+  mana: 14
+  cooldown: 10.0
+  range: 6
+  flavor: "A roar, a blade rung against a shield, and the beast forgets everyone else on the field."
+  description: |-
+    <p>Forces a monster or a Bestia, wild or owned, to fight only you. Masters cannot be provoked.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>4 s</td></tr><tr><td>2</td><td>5 s</td></tr><tr><td>3</td><td>6 s</td></tr><tr><td>4</td><td>7 s</td></tr><tr><td>5</td><td>8 s</td></tr></tbody></table>
+- skill: "m_bash"
+  name: "Bash"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 5
+  passive: false
+  icon: "m_bash.png"
+  element: "NORMAL"
+  mana: 18
+  cooldown: 6.0
+  range: 2
+  requires: "Heavy Weapon Mastery Lv. 3"
+  flavor: "No feint, no finesse: one committed swing that lands like a falling portcullis."
+  description: |-
+    <p>A weapon blow on an enemy that may stun it for 1 s.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Stun chance</th></tr></thead><tbody><tr><td>1</td><td>120% ATK</td><td>5%</td></tr><tr><td>2</td><td>140% ATK</td><td>10%</td></tr><tr><td>3</td><td>160% ATK</td><td>15%</td></tr><tr><td>4</td><td>180% ATK</td><td>20%</td></tr><tr><td>5</td><td>200% ATK</td><td>25%</td></tr></tbody></table>
+- skill: "m_brandish_spear"
+  name: "Brandish Spear"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 5
+  passive: false
+  icon: "m_brandish_spear.png"
+  element: "NORMAL"
+  mana: 12
+  cooldown: 4.0
+  range: 1
+  requires: "Heavy Weapon Mastery Lv. 3"
+  flavor: "The shaft whistles through a wide arc, and everything in front of the Knight is swept aside."
+  description: |-
+    <p>Needs a spear or a polearm. A weapon blow on every enemy in the 3×3 tiles in front of you.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>120% ATK</td></tr><tr><td>2</td><td>160% ATK</td></tr><tr><td>3</td><td>200% ATK</td></tr><tr><td>4</td><td>240% ATK</td></tr><tr><td>5</td><td>280% ATK</td></tr></tbody></table>
+- skill: "m_charge"
+  name: "Charge"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 5
+  passive: false
+  icon: "m_charge.png"
+  element: "NORMAL"
+  mana: 22
+  range: 12
+  requires: "Bash Lv. 3"
+  flavor: "Armor thunders, the ground shakes, and the distance between Knight and foe is simply gone."
+  description: |-
+    <p>Dashes next to an enemy in sight, strikes it for 150% ATK and provokes it for 3 s; a master is not provoked.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Cooldown</th></tr></thead><tbody><tr><td>1</td><td>14.5 s</td></tr><tr><td>2</td><td>14 s</td></tr><tr><td>3</td><td>13.5 s</td></tr><tr><td>4</td><td>13 s</td></tr><tr><td>5</td><td>12.5 s</td></tr></tbody></table>
+- skill: "m_shield_wall"
+  name: "Shield Wall"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 5
+  passive: false
+  icon: "m_shield_wall.png"
+  element: "NORMAL"
+  mana: 25
+  cooldown: 15.0
+  requires: "Heavy Armor Mastery Lv. 2"
+  flavor: "Feet planted, shield up, shoulder behind it: for as long as it stands, the Knight is part of the battlement."
+  description: |-
+    <p>A toggle that needs a shield: you take less physical damage but move slower. Cast it again to lower the wall.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage taken</th><th>Speed</th></tr></thead><tbody><tr><td>1</td><td>-15%</td><td>-50%</td></tr><tr><td>2</td><td>-20%</td><td>-40%</td></tr><tr><td>3</td><td>-25%</td><td>-30%</td></tr><tr><td>4</td><td>-30%</td><td>-30%</td></tr><tr><td>5</td><td>-35%</td><td>-30%</td></tr></tbody></table>
+    <p>Lv. 5 also returns 10% of the stopped damage to the attacker.</p>
+- skill: "m_auto_guard"
+  name: "Auto Guard"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 5
+  passive: true
+  icon: "m_auto_guard.png"
+  requires: "Shield Wall Lv. 2"
+  flavor: "The shield arm moves before the mind does, and the blow rings off iron instead of bone."
+  description: |-
+    <p>While you hold a shield, a chance to block a weapon blow completely, melee or ranged. Spells are never blocked.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Block chance</th></tr></thead><tbody><tr><td>1</td><td>4%</td></tr><tr><td>2</td><td>8%</td></tr><tr><td>3</td><td>12%</td></tr><tr><td>4</td><td>16%</td></tr><tr><td>5</td><td>20%</td></tr></tbody></table>
+- skill: "m_devotion"
+  name: "Devotion"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 3
+  passive: false
+  icon: "m_devotion.png"
+  element: "NORMAL"
+  mana: 25
+  cooldown: 30.0
+  range: 7
+  requires: "Shield Wall Lv. 2"
+  flavor: "The Knight steps into the blow's path without a thought. The ally hears the clang and never feels the steel."
+  description: |-
+    <p>Shields a party member or one of your own Bestias, never yourself: every blow and spell that would hurt the ally hurts you instead.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>15 s</td></tr><tr><td>2</td><td>30 s</td></tr><tr><td>3</td><td>45 s</td></tr></tbody></table>
+    <p>It ends when you are more than 7 m apart.</p>
+- skill: "m_juggernaut"
+  name: "Juggernaut"
+  tree: "Warrior"
+  subTree: "Knight"
+  maxLevel: 3
+  passive: false
+  icon: "m_juggernaut.png"
+  element: "NORMAL"
+  mana: 60
+  requires: "Heavy Armor Mastery Lv. 5, Charge Lv. 3, Auto Guard Lv. 3"
+  flavor: "For a few heartbeats the Knight is wall and weapon at once, and nothing on the field can halt the advance."
+  description: |-
+    <p>+20% ATK and +20 hard DEF for a short time.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Duration</th><th>Cooldown</th></tr></thead><tbody><tr><td>1</td><td>10 s</td><td>120 s</td></tr><tr><td>2</td><td>15 s</td><td>120 s</td></tr><tr><td>3</td><td>15 s</td><td>90 s</td></tr></tbody></table>
+    <p>From Lv. 2 you are immune to stun and knockback. At Lv. 3 a blow your shield blocks restarts the duration.</p>
+- skill: "m_tough_guy"
+  name: "Tough Guy"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 5
+  passive: true
+  icon: "m_tough_guy.png"
+  flavor: "Tired is a feeling, and feelings can wait. — saying of the pit fighters of Harrowgate"
+  description: |-
+    <p>Lowers the stamina cost of skills and the stamina drained by weather and work, and raises stamina regeneration, each by:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Each</th></tr></thead><tbody><tr><td>1</td><td>10%</td></tr><tr><td>2</td><td>20%</td></tr><tr><td>3</td><td>30%</td></tr><tr><td>4</td><td>40%</td></tr><tr><td>5</td><td>50%</td></tr></tbody></table>
+- skill: "m_second_wind"
+  name: "Second Wind"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 3
+  passive: false
+  icon: "m_second_wind.png"
+  element: "NORMAL"
+  requires: "Tough Guy Lv. 3"
+  flavor: "Knees in the mud, lungs on fire, then one long breath, and the fighter is back on their feet."
+  description: |-
+    <p>Restores 50% of max stamina at once, and from Lv. 2 also heals part of your max HP.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>HP healed</th><th>Cooldown</th></tr></thead><tbody><tr><td>1</td><td>-</td><td>180 s</td></tr><tr><td>2</td><td>20%</td><td>180 s</td></tr><tr><td>3</td><td>20%</td><td>120 s</td></tr></tbody></table>
+- skill: "m_unbreakable"
+  name: "Unbreakable"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 3
+  passive: true
+  icon: "m_unbreakable.png"
+  requires: "Iron Skin Lv. 3, Second Wind Lv. 2"
+  flavor: "The blow should have ended it. The Brawler spits blood, grins, and stays standing."
+  description: |-
+    <p>Once per cooldown, a hit that would kill you leaves you at 1 HP instead.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Cooldown</th></tr></thead><tbody><tr><td>1</td><td>10 min</td></tr><tr><td>2</td><td>10 min</td></tr><tr><td>3</td><td>6 min</td></tr></tbody></table>
+    <p>From Lv. 2, while above 50% HP, a stun lasts half as long and a knockback goes half as far.</p>
+- skill: "m_iron_fist"
+  name: "Iron Fist"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 10
+  passive: true
+  icon: "m_iron_fist.png"
+  flavor: "Knuckles hardened on posts, walls and the occasional jaw."
+  description: |-
+    <p>Raises ATK with a fist weapon or nothing in your main hand:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>ATK</th></tr></thead><tbody><tr><td>1</td><td>+3</td></tr><tr><td>2</td><td>+6</td></tr><tr><td>3</td><td>+9</td></tr><tr><td>4</td><td>+12</td></tr><tr><td>5</td><td>+15</td></tr><tr><td>6</td><td>+18</td></tr><tr><td>7</td><td>+21</td></tr><tr><td>8</td><td>+24</td></tr><tr><td>9</td><td>+27</td></tr><tr><td>10</td><td>+30</td></tr></tbody></table>
+- skill: "m_triple_blow"
+  name: "Triple Blow"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 10
+  passive: true
+  icon: "m_triple_blow.png"
+  requires: "Iron Fist Lv. 3"
+  flavor: "One punch becomes three before the first has finished landing."
+  description: |-
+    <p>A basic melee attack that lands may become three blows dealing 200% of its damage in all, and opens Chain Combo for 1.5 s.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Chance</th></tr></thead><tbody><tr><td>1</td><td>3%</td></tr><tr><td>2</td><td>6%</td></tr><tr><td>3</td><td>9%</td></tr><tr><td>4</td><td>12%</td></tr><tr><td>5</td><td>15%</td></tr><tr><td>6</td><td>18%</td></tr><tr><td>7</td><td>21%</td></tr><tr><td>8</td><td>24%</td></tr><tr><td>9</td><td>27%</td></tr><tr><td>10</td><td>30%</td></tr></tbody></table>
+- skill: "m_chain_combo"
+  name: "Chain Combo"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 5
+  passive: false
+  icon: "m_chain_combo.png"
+  element: "NORMAL"
+  mana: 15
+  range: 1
+  requires: "Triple Blow Lv. 5"
+  flavor: "The rhythm of the first three blows carries straight on into four more: elbow, knee, fist, fist."
+  description: |-
+    <p>Only within 1.5 s after a Triple Blow: four weapon blows on an enemy that share the damage:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Total damage</th></tr></thead><tbody><tr><td>1</td><td>300% ATK</td></tr><tr><td>2</td><td>350% ATK</td></tr><tr><td>3</td><td>400% ATK</td></tr><tr><td>4</td><td>450% ATK</td></tr><tr><td>5</td><td>500% ATK</td></tr></tbody></table>
+- skill: "m_staff_sweep"
+  name: "Staff Sweep"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 5
+  passive: false
+  icon: "m_staff_sweep.png"
+  element: "NORMAL"
+  mana: 20
+  cooldown: 6.0
+  flavor: "The staff whirls a full circle, and everyone standing too close is suddenly standing a little further away."
+  description: |-
+    <p>Needs a staff. A weapon blow on every enemy around you that knocks each one hit back 1 m.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>120% ATK</td></tr><tr><td>2</td><td>140% ATK</td></tr><tr><td>3</td><td>160% ATK</td></tr><tr><td>4</td><td>180% ATK</td></tr><tr><td>5</td><td>200% ATK</td></tr></tbody></table>
+- skill: "m_rush"
+  name: "Rush"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 1
+  passive: false
+  icon: "m_rush.png"
+  element: "NORMAL"
+  mana: 12
+  cooldown: 10.0
+  range: 6
+  requires: "Staff Sweep Lv. 2"
+  flavor: "A low crouch, a burst of dust, and the Brawler is already there."
+  description: "<p>Dashes next to an enemy in sight and lands one basic blow (100% ATK) on arrival.</p>"
+- skill: "m_battle_fury"
+  name: "Battle Fury"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 3
+  passive: false
+  icon: "m_battle_fury.png"
+  element: "NORMAL"
+  mana: 20
+  cooldown: 60.0
+  requires: "Tough Guy Lv. 3"
+  flavor: "The red mist rises, and every thought but the next blow burns away."
+  description: |-
+    <p>You go Berserk: +60% ATK and +30% attack speed, but no DEF and no hard MDEF.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>10 s</td></tr><tr><td>2</td><td>20 s</td></tr><tr><td>3</td><td>30 s</td></tr></tbody></table>
+- skill: "m_ultima_fist"
+  name: "Ultima Fist"
+  tree: "Warrior"
+  subTree: "Brawler"
+  maxLevel: 5
+  passive: false
+  icon: "m_ultima_fist.png"
+  element: "NORMAL"
+  mana: 10
+  range: 1
+  requires: "Battle Fury Lv. 3, Chain Combo Lv. 3"
+  flavor: "Everything the Brawler has left, poured into one fist, and the world goes quiet around the impact."
+  description: |-
+    <p>Only while Berserk and with at least half your max mana. Spends all your mana on one weapon blow of ATK × (4 + mana spent / 10), raised by:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Factor</th></tr></thead><tbody><tr><td>1</td><td>× 1.1</td></tr><tr><td>2</td><td>× 1.2</td></tr><tr><td>3</td><td>× 1.3</td></tr><tr><td>4</td><td>× 1.4</td></tr><tr><td>5</td><td>× 1.5</td></tr></tbody></table>
+    <p>Then Berserk ends and your mana does not regenerate for 5 min.</p>
+- skill: "m_camouflage"
+  name: "Camouflage"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 3
+  passive: true
+  icon: "m_camouflage.png"
+  flavor: "The deer does not see the hunter. It sees a stump that breathes very slowly. — Old Wenna, A Trapper's Almanac"
+  description: |-
+    <p>Wild creatures notice you later. It does not hide you.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Notice range</th></tr></thead><tbody><tr><td>1</td><td>-10%</td></tr><tr><td>2</td><td>-20%</td></tr><tr><td>3</td><td>-30%</td></tr></tbody></table>
+- skill: "m_trailblazer"
+  name: "Trailblazer"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: true
+  icon: "m_trailblazer.png"
+  flavor: "Where the road gives out, the Hunter's stride only lengthens; roots, scree and bracken pass underfoot without a stumble."
+  description: |-
+    <p>You walk faster off roads, paving, bridges and built floors. Your Bestias do not gain it.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Walk speed</th></tr></thead><tbody><tr><td>1</td><td>+3%</td></tr><tr><td>2</td><td>+6%</td></tr><tr><td>3</td><td>+9%</td></tr><tr><td>4</td><td>+12%</td></tr><tr><td>5</td><td>+15%</td></tr></tbody></table>
+- skill: "m_hunters_mark"
+  name: "Hunter's Mark"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: false
+  icon: "m_hunters_mark.png"
+  element: "NORMAL"
+  mana: 15
+  cooldown: 10.0
+  range: 9
+  requires: "Camouflage Lv. 2"
+  flavor: "A smear of ash, a whispered name, and the prey may run as far as it likes."
+  description: |-
+    <p>Marks an enemy as prey for 30 s. It shows on your map, cannot hide from you, and you crit it more often:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Crit</th></tr></thead><tbody><tr><td>1</td><td>+3%</td></tr><tr><td>2</td><td>+6%</td></tr><tr><td>3</td><td>+9%</td></tr><tr><td>4</td><td>+12%</td></tr><tr><td>5</td><td>+15%</td></tr></tbody></table>
+- skill: "m_javelin"
+  name: "Javelin"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: false
+  icon: "m_javelin.png"
+  element: "NORMAL"
+  mana: 14
+  cooldown: 3.0
+  range: 7
+  requires: "Trailblazer Lv. 2"
+  flavor: "Weight back, arm high, and the shaft leaves the hand like a bolt from a storm cloud."
+  description: |-
+    <p>Hurls the spear in your hand at an enemy, and it comes back. With an empty hand you throw one piece of thrown ammo from the quiver instead.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>180% ATK</td></tr><tr><td>2</td><td>210% ATK</td></tr><tr><td>3</td><td>240% ATK</td></tr><tr><td>4</td><td>270% ATK</td></tr><tr><td>5</td><td>300% ATK</td></tr></tbody></table>
+- skill: "m_pack_hunt"
+  name: "Pack Hunt"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 3
+  passive: true
+  icon: "m_pack_hunt.png"
+  requires: "Hunter's Mark Lv. 3"
+  flavor: "The master points, and the pack understands: that one, and no other."
+  description: |-
+    <p>Passive. Your own Bestias deal more damage to the target of your Hunter's Mark.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>+10%</td></tr><tr><td>2</td><td>+20%</td></tr><tr><td>3</td><td>+30%</td></tr></tbody></table>
+- skill: "m_owls_eye"
+  name: "Owl's Eye"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: true
+  icon: "m_owls_eye.png"
+  flavor: "Eyes trained on far and small things, until the aim follows them by itself."
+  description: |-
+    <p>Raises DEX:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>DEX</th></tr></thead><tbody><tr><td>1</td><td>+1</td></tr><tr><td>2</td><td>+2</td></tr><tr><td>3</td><td>+3</td></tr><tr><td>4</td><td>+4</td></tr><tr><td>5</td><td>+5</td></tr></tbody></table>
+- skill: "m_vultures_eye"
+  name: "Vulture's Eye"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: true
+  icon: "m_vultures_eye.png"
+  requires: "Owl's Eye Lv. 3"
+  flavor: "Patience on the draw, until the shot lands where the eye already is."
+  description: |-
+    <p>With a bow, crossbow or sling, or throwing from the quiver:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Range</th><th>HIT</th></tr></thead><tbody><tr><td>1</td><td>+1 m</td><td>+2</td></tr><tr><td>2</td><td>+2 m</td><td>+4</td></tr><tr><td>3</td><td>+3 m</td><td>+6</td></tr><tr><td>4</td><td>+4 m</td><td>+8</td></tr><tr><td>5</td><td>+5 m</td><td>+10</td></tr></tbody></table>
+- skill: "m_double_strafe"
+  name: "Double Strafe"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 10
+  passive: false
+  icon: "m_double_strafe.png"
+  element: "NORMAL"
+  mana: 12
+  requires: "Owl's Eye Lv. 3"
+  flavor: "The bowstring sings twice in one heartbeat, and two shafts bite where only one was nocked."
+  description: |-
+    <p>Needs a bow. Two shots at the target, using one arrow:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Per shot</th></tr></thead><tbody><tr><td>1</td><td>110% ATK</td></tr><tr><td>2</td><td>120% ATK</td></tr><tr><td>3</td><td>130% ATK</td></tr><tr><td>4</td><td>140% ATK</td></tr><tr><td>5</td><td>150% ATK</td></tr><tr><td>6</td><td>160% ATK</td></tr><tr><td>7</td><td>170% ATK</td></tr><tr><td>8</td><td>180% ATK</td></tr><tr><td>9</td><td>190% ATK</td></tr><tr><td>10</td><td>200% ATK</td></tr></tbody></table>
+- skill: "m_arrow_shower"
+  name: "Arrow Shower"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: false
+  icon: "m_arrow_shower.png"
+  element: "NORMAL"
+  mana: 15
+  cooldown: 1.0
+  area: 1.0
+  requires: "Double Strafe Lv. 5"
+  flavor: "Loosed high into the sky, the arrow comes down as a hissing rain."
+  description: |-
+    <p>Needs a bow. Hits every enemy in the area and knocks each one back 1 m, using one arrow.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>90% ATK</td></tr><tr><td>2</td><td>100% ATK</td></tr><tr><td>3</td><td>110% ATK</td></tr><tr><td>4</td><td>120% ATK</td></tr><tr><td>5</td><td>130% ATK</td></tr></tbody></table>
+- skill: "m_charge_arrow"
+  name: "Charge Arrow"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 1
+  passive: false
+  icon: "m_charge_arrow.png"
+  element: "NORMAL"
+  mana: 15
+  castTime: 1.5
+  cooldown: 10.0
+  requires: "Vulture's Eye Lv. 3"
+  flavor: "Drawn until the bow groans, the shot strikes like a battering ram."
+  description: "<p>Needs a bow. One shot for 150% ATK that knocks the target back 6\_m, using one arrow.</p>"
+- skill: "m_improve_concentration"
+  name: "Improve Concentration"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: false
+  icon: "m_improve_concentration.png"
+  element: "NORMAL"
+  mana: 25
+  requires: "Vulture's Eye Lv. 1"
+  flavor: "Breath slows, the world sharpens, and nothing hiding nearby stays hidden for long."
+  description: |-
+    <p>Raises AGI and DEX for 60 s. When cast, it reveals everyone Hidden or Cloaked within 3 m of you.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>AGI, DEX</th></tr></thead><tbody><tr><td>1</td><td>+2</td></tr><tr><td>2</td><td>+4</td></tr><tr><td>3</td><td>+6</td></tr><tr><td>4</td><td>+8</td></tr><tr><td>5</td><td>+10</td></tr></tbody></table>
+- skill: "m_arrow_crafting"
+  name: "Arrow Crafting"
+  tree: "Warrior"
+  subTree: "Hunter"
+  maxLevel: 5
+  passive: false
+  icon: "m_arrow_crafting.png"
+  element: "NORMAL"
+  range: 2
+  flavor: "Reed, feather and a steady knife by the fire: a Hunter's quiver never stays empty for long."
+  description: |-
+    <p>Opens the arrow recipes; needs no station. Each makes 20 arrows and always succeeds; a special arrow takes 20 plain arrows and one material.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Arrows</th><th>Material</th></tr></thead><tbody><tr><td>1</td><td>Arrow</td><td>2 Reed Stalks, 1 Feather</td></tr><tr><td>2</td><td>Steel, Sharp</td><td>Steel Ingot, Sharp Fang</td></tr><tr><td>3</td><td>Fire, Crystal, Wind, Stone</td><td>Ember Core, Frost Crystal, Storm Feather, Earth Crystal</td></tr><tr><td>4</td><td>Silver, Shadow, Poison</td><td>Silver Ingot, Shadow Shard, Venom Sac</td></tr><tr><td>5</td><td>Stun</td><td>Lodestone</td></tr></tbody></table>
+- skill: "m_instrument_mastery"
+  name: "Instrument Mastery"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 10
+  passive: true
+  icon: "m_instrument_mastery.png"
+  flavor: "A lute string and a whip crack teach the same lesson: timing. — Ilse Varrow, The Wandering Stage"
+  description: |-
+    <p>Raises ATK while your main hand holds an instrument or a whip.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>ATK</th></tr></thead><tbody><tr><td>1</td><td>+2</td></tr><tr><td>2</td><td>+4</td></tr><tr><td>3</td><td>+6</td></tr><tr><td>4</td><td>+8</td></tr><tr><td>5</td><td>+10</td></tr><tr><td>6</td><td>+12</td></tr><tr><td>7</td><td>+14</td></tr><tr><td>8</td><td>+16</td></tr><tr><td>9</td><td>+18</td></tr><tr><td>10</td><td>+20</td></tr></tbody></table>
+- skill: "m_nimble_steps"
+  name: "Nimble Steps"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: true
+  icon: "m_nimble_steps.png"
+  flavor: "Plate clanks and drags. A Bard in soft leather is already a step to the side when the blade comes down."
+  description: |-
+    <p>Passive. While your body armor is light, cloth or none:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>FLEE</th></tr></thead><tbody><tr><td>1</td><td>+2</td></tr><tr><td>2</td><td>+4</td></tr><tr><td>3</td><td>+6</td></tr><tr><td>4</td><td>+8</td></tr><tr><td>5</td><td>+10</td></tr></tbody></table>
+- skill: "m_hobbling_lash"
+  name: "Hobbling Lash"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_hobbling_lash.png"
+  element: "NORMAL"
+  mana: 15
+  cooldown: 6.0
+  range: 4
+  requires: "Instrument Mastery Lv. 3"
+  flavor: "The whip cracks low and coils around an ankle, and the foe limps on with every step a struggle."
+  description: |-
+    <p>Needs a whip. A weapon blow that leaves the enemy Slowed (20% less movement speed).</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Slowed</th></tr></thead><tbody><tr><td>1</td><td>140% ATK</td><td>4 s</td></tr><tr><td>2</td><td>160% ATK</td><td>5 s</td></tr><tr><td>3</td><td>180% ATK</td><td>6 s</td></tr><tr><td>4</td><td>200% ATK</td><td>7 s</td></tr><tr><td>5</td><td>220% ATK</td><td>8 s</td></tr></tbody></table>
+- skill: "m_discord_strike"
+  name: "Discord Strike"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_discord_strike.png"
+  element: "NORMAL"
+  mana: 18
+  castTime: 1.0
+  cooldown: 2.0
+  range: 9
+  requires: "Instrument Mastery Lv. 3"
+  flavor: "One wrong note, played on purpose and far too loud. It hits like a thrown stone."
+  description: |-
+    <p>Needs an instrument. A sound wave strikes an enemy as a ranged physical attack.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>180% ATK</td></tr><tr><td>2</td><td>210% ATK</td></tr><tr><td>3</td><td>240% ATK</td></tr><tr><td>4</td><td>270% ATK</td></tr><tr><td>5</td><td>300% ATK</td></tr></tbody></table>
+- skill: "m_dissonant_chord"
+  name: "Dissonant Chord"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_dissonant_chord.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 2.0
+  cooldown: 20.0
+  requires: "Discord Strike Lv. 3"
+  flavor: "The chord grinds like a rusted gate. Every foe nearby flinches, and their swings lose all rhythm."
+  description: |-
+    <p>Needs an instrument. Every enemy around you suffers Dissonance for 20 s: it attacks slower and aims worse.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>ASPD</th><th>HIT</th></tr></thead><tbody><tr><td>1</td><td>-5%</td><td>-3%</td></tr><tr><td>2</td><td>-10%</td><td>-6%</td></tr><tr><td>3</td><td>-15%</td><td>-9%</td></tr><tr><td>4</td><td>-20%</td><td>-12%</td></tr><tr><td>5</td><td>-25%</td><td>-15%</td></tr></tbody></table>
+- skill: "m_voice_training"
+  name: "Voice Training"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: true
+  icon: "m_voice_training.png"
+  flavor: "A song that dies before the second row was never a song. Sing for the back of the hall. — Mistress Ilse Varrow, The Singer's Breath"
+  description: |-
+    <p>Passive. Your songs reach further and play longer.</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Radius</th><th>Duration</th></tr></thead><tbody><tr><td>1</td><td>4 tiles</td><td>110%</td></tr><tr><td>2</td><td>5 tiles</td><td>120%</td></tr><tr><td>3</td><td>6 tiles</td><td>130%</td></tr><tr><td>4</td><td>7 tiles</td><td>140%</td></tr><tr><td>5</td><td>8 tiles</td><td>150%</td></tr></tbody></table>
+- skill: "m_battle_hymn"
+  name: "Battle Hymn"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_battle_hymn.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 2.0
+  cooldown: 5.0
+  flavor: "Drums in the chest, brass in the blood: the hymn makes every arm swing as if the battle were already won."
+  description: |-
+    <p>A song: needs an instrument in hand. For 60 s you and every player and player-owned Bestia near you gain:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>ATK, MATK</th></tr></thead><tbody><tr><td>1</td><td>+3%</td></tr><tr><td>2</td><td>+6%</td></tr><tr><td>3</td><td>+9%</td></tr><tr><td>4</td><td>+12%</td></tr><tr><td>5</td><td>+15%</td></tr></tbody></table>
+    <p>It ends when you put the instrument away.</p>
+- skill: "m_war_march"
+  name: "War March"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_war_march.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 2.0
+  cooldown: 5.0
+  requires: "Battle Hymn Lv. 2"
+  flavor: "A steady, stamping beat that feet cannot help but follow, a little faster with every bar."
+  description: |-
+    <p>A song: needs an instrument in hand. For 60 s you and every player and player-owned Bestia near you gain:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Speed, ASPD</th></tr></thead><tbody><tr><td>1</td><td>+2%</td></tr><tr><td>2</td><td>+4%</td></tr><tr><td>3</td><td>+6%</td></tr><tr><td>4</td><td>+8%</td></tr><tr><td>5</td><td>+10%</td></tr></tbody></table>
+    <p>It ends when you put the instrument away.</p>
+- skill: "m_mirage_dance"
+  name: "Mirage Dance"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_mirage_dance.png"
+  element: "NORMAL"
+  mana: 30
+  castTime: 2.0
+  cooldown: 5.0
+  requires: "Voice Training Lv. 3"
+  flavor: "The melody shimmers like heat over sand, and no one who hears it stands quite where the eye says."
+  description: |-
+    <p>A song: needs an instrument in hand. For 60 s you and every player and player-owned Bestia near you gain:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>FLEE</th></tr></thead><tbody><tr><td>1</td><td>+3</td></tr><tr><td>2</td><td>+6</td></tr><tr><td>3</td><td>+9</td></tr><tr><td>4</td><td>+12</td></tr><tr><td>5</td><td>+15</td></tr></tbody></table>
+    <p>It ends when you put the instrument away.</p>
+- skill: "m_wanderers_tune"
+  name: "Wanderer's Tune"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 5
+  passive: false
+  icon: "m_wanderers_tune.png"
+  element: "NORMAL"
+  mana: 20
+  castTime: 2.0
+  cooldown: 5.0
+  flavor: "An old walking song with no last verse, made for long roads. The miles pass and the legs barely notice."
+  description: |-
+    <p>A song: needs an instrument in hand. For 10 min you and every player and player-owned Bestia near you lose less stamina to heat, cold and work:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Stamina loss</th></tr></thead><tbody><tr><td>1</td><td>-10%</td></tr><tr><td>2</td><td>-20%</td></tr><tr><td>3</td><td>-30%</td></tr><tr><td>4</td><td>-40%</td></tr><tr><td>5</td><td>-50%</td></tr></tbody></table>
+    <p>It ends when you put the instrument away.</p>
+- skill: "m_grand_performance"
+  name: "Grand Performance"
+  tree: "Warrior"
+  subTree: "Bard"
+  maxLevel: 3
+  passive: true
+  icon: "m_grand_performance.png"
+  requires: "Battle Hymn Lv. 5, War March Lv. 5"
+  flavor: "The Bard no longer plays for the fight, but for the ballads that will be sung about it."
+  description: |-
+    <p>Passive. Your songs work more strongly:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Song bonus</th></tr></thead><tbody><tr><td>1</td><td>110%</td></tr><tr><td>2</td><td>120%</td></tr><tr><td>3</td><td>130%</td></tr></tbody></table>
