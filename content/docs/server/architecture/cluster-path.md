@@ -172,9 +172,22 @@ Each step can ship on its own, and each one also helps a single node.
 - No client sees the entity vanish at the border. Who saw it on the old node keeps seeing it until the new
   node shows it. A viewer who does not hold the chunk across the border is told it left sight.
 - A den and a ground fire belong to their node and are not handed over.
-- Not built yet at a border: a master or an owned bestia that walks over it (it stays with its node; the
-  session has to change its node with it); quest counts, honor, party share and party loot for a kill across
-  it. A hit sent to the old node while the entity changes its node is lost. The player's node does not have
+- A master that walks over a border takes its session along. The group is the master, the entity the player
+  drives, and the owned bestias on the same ground. The session follows the master: when the player drives a
+  bestia over the border alone, nothing changes its node. A bestia that stays behind follows alone when it
+  steps over, and joins the session it finds.
+- The client keeps its connection and is not told to wait. The new node gets who plays which master, the
+  ticket, and the chunks the client holds. It tells the node with the connection (`CLIENT_MOVED`), which
+  sends the client's messages there from then on. What the client sends during the change is kept by the old
+  node and sent after (`MovingSessions`).
+- The old node drops the account's stream without a word to the client. The new node holds the chunks of its
+  own ground already, because the client watched them. It asks the old node for the others, and that node
+  sends their terrain once more.
+- On the old node the session ends before the offer leaves. A trade or a card match there ends as for a
+  player who went away. Party and guild members see the master go offline and come online.
+- Not built yet at a border: a bestia the player drives over it alone; orders for a bestia that stayed on
+  the other node; a scry view, which closes; quest counts, honor, party share and party loot for a kill
+  across it. A hit sent to the old node while the entity changes its node is lost. The player's node does not have
   the owner's terrain edits for its own use, for example for a walk across the border.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
