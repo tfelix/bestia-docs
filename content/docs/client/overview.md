@@ -56,41 +56,35 @@ To build and run the client against a local server, follow the [Quickstart](/doc
 - [App Structure](/docs/client/architecture/app-structure/): the four autoloads, how other nodes are wired, `SceneManager`'s transitions and loading screen, and the `Resource` + `*DB` pattern for items, attacks and bestia species
 - [Networking](/docs/client/architecture/networking/): the `Envelope` wire format, `BnetSocket`, the CMSG/SMSG wrappers, `ConnectionManager`, liveness and disconnects
 - [Sign-in](/docs/client/architecture/sign-in/): the passkey in the system browser, the stored session, and the socket handshake
+- [Audio](/docs/client/architecture/audio/): the buses and volumes, the music library, and the music director
+- [Localization](/docs/client/architecture/localization/): the CSV tables, the `.translation` files, and the tasks that fill the English column
+- [Development Scenes](/docs/client/architecture/dev-scenes/): the harnesses under `Dev/` and the render debug panel
 
 **[World & Rendering](/docs/client/world/)** — how the world appears on screen.
 
 - [Entities](/docs/client/world/entities/): server entities as Godot nodes, movement prediction and long walks, Master vs. Bestia
 - [Terrain](/docs/client/world/terrain/): voxel chunk streaming, decoding, meshing and colliders
+- [World Detail](/docs/client/world/world-detail/): ground marks and fire, grass, trees and other props, water and shore, buildings
 - [Entity Effects](/docs/client/world/entity-effects/): the uber material, `EntityFx`, and the health and cast bars
 - [Render Budget](/docs/client/world/render-budget/): triangle and draw call budgets for new art, and optimizations for later
+- [Environment](/docs/client/world/environment/): the world clock, sun, moon and sky, weather, precipitation, lightning and cloud shadows
 
 **[UI & Input](/docs/client/ui/)** — everything the player clicks.
 
 - [Boot Flow & Menus](/docs/client/ui/menus/): from the main menu through Master Select into the world, and the ESC menu
 - [HUD & Windows](/docs/client/ui/hud-and-windows/): every HUD widget and window under `Game/UI`, and the `WidgetWindow` pattern
+- [Dialogs & Conversations](/docs/client/ui/dialogs/): the dialog queue, text from translation keys, and NPC conversations
+- [Map](/docs/client/ui/map/): the minimap and full map, tiles from the api-server, marks and the notebook
 - [Mouse & Camera](/docs/client/ui/mouse-and-camera/): the mouse state machine (move, attack, loot, targeting) and the orbit camera
 - [Shortcuts](/docs/client/ui/shortcuts/): the hotbar and its saved slots
 - [Tutorial Hints](/docs/client/ui/tutorial-hints/): short hints that point at the right button at the right moment
-
-# Not documented yet
-
-These parts of the client work but have no page of their own yet:
-
-- **Environment:** the sky, sun and moon (`Game/Environment/Sky`, `Game/World/DayCycle.cs`, `MoonCycle.cs`), weather
-  and precipitation, lightning, cloud shadows and wind (`Game/Environment`, `Game/World/Weather*.cs`).
-- **World detail beyond the chunk mesh:** ground marks, footprints and ground fire (`Game/World/Ground*.cs`), grass and
-  trees (`Game/Terrain`), water and shore, built structures and props (`StructurePieceVisual.cs`,
-  `PropVisualBuilder.cs`) and points of interest (`Game/World/Poi`).
-- **The map** (`Game/UI/Map`), which draws tiles from the api-server.
-- **Audio and dialogs:** `AudioManager` with its music library, and `DialogManager` with the conversation UI.
-- **Localization:** the CSV tables in `Localization/` and the `.translation` files Godot builds from them.
-- **Development scenes:** the harnesses under `Dev/` that show one thing without a server.
 
 # Known rough edges
 
 A few areas are intentionally incomplete or provisional — worth knowing before you go looking for
 something that isn't there yet:
 
-- The client pings the zone every 10 s so the zone can detect a dead client, but the client does
-  not use the pong to detect a dead server. It notices a lost connection only when the TCP stream
+- The client pings the zone every 10 s so the zone can detect a dead client. It uses the pong only to
+  measure latency, not to detect a dead server: it notices a lost connection only when the TCP stream
   errors or closes.
+- The world has almost no sound effects yet; see [Audio](/docs/client/architecture/audio/).
