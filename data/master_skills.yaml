@@ -536,6 +536,7 @@
   subTree: "Prospector"
   maxLevel: 1
   passive: false
+  icon: "m_copy_chart.png"
   element: "NORMAL"
   castTime: 5.0
   requires: "Cartography Lv. 2"
