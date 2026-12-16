@@ -150,9 +150,17 @@ Each step can ship on its own, and each one also helps a single node.
 - A hit on a ghost is not applied. It is sent to the owner, which stages it like a hit of its own. The owner's
   wards, death and loot rules decide; the ghost shows the result with its next image. A hit sent to an owner
   that is gone is lost.
-- Not built yet at a border: heal, aggro, loot, capture and exp share across it; honor for a kill across it;
-  an entity that walks over the border. The player's node does not have the owner's terrain edits for its own
-  use, for example for a walk across the border.
+- The attacker is shown to the owner before its hit, wherever it stands, and for as long as the hit is
+  remembered (five minutes). So the target turns on it and its kill counts.
+- A one-off event about a ghost, such as a hit number, goes to the owner. The owner sends it to everyone who
+  watches the entity, also to the players of the node that raised it.
+- What a node grants to a ghost is carried to the owner ten times a second: experience and heals so far. The
+  owner applies it with the entity's own modifiers. A new kind plugs in through `OwedToOwner`.
+- Nothing on a node can end a ghost. A trap does not spring for one, and destroying one only takes it out of
+  that node's world until the next image.
+- Not built yet at a border: capture; status effects, mana and pushes on a ghost; quest counts, honor, party
+  share and party loot for a kill across it; an entity that walks over the border. The player's node does not
+  have the owner's terrain edits for its own use, for example for a walk across the border.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
