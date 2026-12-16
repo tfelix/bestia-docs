@@ -1,6 +1,6 @@
 ---
 weight: 10
-title: Design Guidelines Overview
+title: Overview
 description: High-level description of the design goals of the game and the philosophy behind it.
 ---
 
