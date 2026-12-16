@@ -20,7 +20,7 @@ For a better overview the attack list is on a sperate page. If you are intereste
 A bestia attack's text gives its numbers at skill level 1, the level a bestia casts at, in a short form:
 
 - _130% ATK_ is a physical hit, reduced by DEF.
-- _Magic ×1_ deals (BaseLv / 4 + INT + MATK) × 1, reduced by MDEF.
+- _Magic ×1_ deals (BaseLv / 4 + INT + MATK) × 1. On a single target MDEF reduces it; on an area it does not.
 - A _patch hit_ deals BaseLv / 8 + INT / 2 + MATK / 4 to every foe in the patch. MDEF does not reduce it.
 - _Heal ×1_ restores (BaseLv + INT) / 8 × 12 HP.
 

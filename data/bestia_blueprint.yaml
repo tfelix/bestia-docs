@@ -243,6 +243,7 @@ archetypes:
     castTime: 3.0
     cooldown: 30
     range: 8
+    aoe: true
     mana: { base: 30, perSkillLevel: 4 }
   - id: heal
     label: Heal

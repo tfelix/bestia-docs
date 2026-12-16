@@ -735,7 +735,7 @@
   castTime: 2
   mechanics: {channelSeconds: 4, channelInterval: 0.5, pillars: true}
   description: |
-    Magic ×2.5 on one target, then the caster stands still for 4 s. Not in effect yet: the pillars of fire over an area.
+    Magic ×2.5 on every foe within 2 tiles of the aimed spot. Then, while the caster channels for 4 s, a pillar of fire strikes one random tile of the area every 0.5 s for Magic ×2.5.
 
 # Water
 - id: ice_shard
@@ -881,9 +881,10 @@
   element: WATER
   skill: blizzard
   skillId: 2040
+  coef: 0.5
   mechanics: {channelSeconds: 4, channelInterval: 1}
   description: |
-    Magic ×2.5 on one target, then the caster stands still for 4 s. Not in effect yet: the storm over an area.
+    Magic ×0.5 on every foe within 2 tiles of the aimed spot, then 4 more times, once a second, while the caster channels.
 
 # Earth
 - id: stone_dart
@@ -1015,7 +1016,7 @@
   skill: fissure
   skillId: 2048
   description: |
-    Magic ×2.5. Not in effect yet: the area, it hits one target.
+    Magic ×2.5 on every foe within 2 tiles of the aimed spot.
 
 
 # Wind
@@ -1145,9 +1146,10 @@
   element: WIND
   skill: hurricane
   skillId: 2056
+  coef: 0.5
   mechanics: {drift: 1, areaSeconds: 6}
   description: |
-    Magic ×2.5 on one target. Not in effect yet: the storm that drifts away over an area for 6 s.
+    A storm 2 tiles wide that drifts away from the caster at 1 tile a second. For 6 s it deals Magic ×0.5 every second to every foe inside.
 
 # Poison
 - id: venom_spit
@@ -1283,7 +1285,7 @@
   skillId: 2064
   mechanics: {onHit: [{status: POISON, chance: 70}]}
   description: |
-    Magic ×2.5. 70% chance to poison for 30 s. Not in effect yet: the area, it hits one target.
+    Magic ×2.5 on every foe within 2 tiles of the aimed spot, each with a 70% chance to be poisoned for 30 s.
 
 # Holy
 - id: sunbeam
@@ -1397,7 +1399,7 @@
   skill: pillar_of_dawn
   skillId: 2071
   description: |
-    Magic ×2.5. Not in effect yet: the area, it hits one target.
+    Magic ×2.5 on every foe within 2 tiles of the aimed spot.
 
 
 # Shadow
@@ -1510,9 +1512,10 @@
   element: SHADOW
   skill: endless_night
   skillId: 2078
+  coef: 0.4
   mechanics: {areaSeconds: 6, onHit: [{status: BLIND, chance: 30}]}
   description: |
-    Magic ×2.5 on one target. 30% chance to blind it for 10 s (HIT -25%). Not in effect yet: the night over an area for 6 s.
+    Night within 2 tiles of the aimed spot for 6 s. Every second it deals Magic ×0.4 to every foe inside, with a 30% chance to blind it for 10 s (HIT -25%).
 
 # Ghost
 - id: soul_strike
@@ -1608,8 +1611,9 @@
   element: GHOST
   skill: soul_rend
   skillId: 2084
+  mechanics: {manaDrainPercent: 15}
   description: |
-    Magic ×1. Not in effect yet: the mana it rips away.
+    Magic ×1. Takes 15% of the target's current mana.
 
 - id: soul_harvest
   name: Soul Harvest
@@ -1626,7 +1630,7 @@
   skillId: 2085
   mechanics: {lifesteal: 0.3}
   description: |
-    Magic ×2.5. Heals the caster for 30% of the damage. Not in effect yet: the area, it hits one target.
+    Magic ×2.5 on every foe within 2 tiles of the aimed spot. Heals the caster for 30% of the damage dealt.
 
 # Undead
 - id: bone_shard
@@ -1724,8 +1728,9 @@
   element: UNDEAD
   skill: drain_life
   skillId: 2091
+  mechanics: {lifesteal: 0.5}
   description: |
-    Magic ×1. Not in effect yet: the life it pulls back to the caster.
+    Magic ×1. Heals the caster for 50% of the damage dealt.
 
 - id: grave_tide
   name: Grave Tide
@@ -1741,7 +1746,7 @@
   skill: grave_tide
   skillId: 2092
   description: |
-    Magic ×2.5. Not in effect yet: the area, it hits one target.
+    Magic ×2.5 on every foe within 2 tiles of the aimed spot.
 
 
 # Healing
@@ -2149,6 +2154,7 @@
   skill: ultima
   skillId: 2115
   script: Ultima
+  targetType: ENEMY
   castTime: 4
   cooldown: 120
   description: |
