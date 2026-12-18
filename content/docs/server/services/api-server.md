@@ -203,7 +203,7 @@ The fog of a Master's charts is not part of the stored tile. It is laid over the
 tile is sent, so prerendered tiles serve every player.
 
 The tiles lie in a folder named after the world's seed and size, the generator version and the two map styles.
-A world born after a [doomsday](/docs/server/doomsday/) has a new seed, so it starts with an empty folder: its
+A world born after a [doomsday](/docs/server/simulation/doomsday/) has a new seed, so it starts with an empty folder: its
 tiles are rendered anew, and the prerender job starts again after that boot. The same boot deletes the folders of
 all older worlds.
 
