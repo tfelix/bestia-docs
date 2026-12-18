@@ -1,10 +1,8 @@
 ---
 weight: 343
 title: Town Layout
-description: "The rework of how the world generator lays out a town: one street system from quarter edges, main streets to an open market square, plots that face the street, houses on the world grid, bridges, rectangular fields with tracks - and the generators and papers the design is taken from."
+description: "How the world generator lays out a town: one street system from quarter edges, main streets to an open market square, plots that face the street, houses on the world grid, bridges, fields with tracks - and the generators and papers the design is taken from."
 ---
-
-{{< alert context="warning" text="Design. The steps below are being built one by one; until a step lands, towns still use the grown street network." />}}
 
 A town is laid out by the `towns` stage of [World Generation](/docs/server/world/world-generation/). Its houses are
 [prefabs](/docs/server/world/building-prefabs/) set square to the world. This page says what a town should look
@@ -20,7 +18,7 @@ like, which rules get it there, and where the rules come from.
 - Houses stand on the world grid. A house may be L or T shaped, but it is still made of grid cells so it can be
   placed as props.
 - Bridges where townsfolk need to cross a river.
-- Fields are mostly rectangles on the grid, smaller than today, with tracks between them and lanes to the town.
+- Fields are mostly rectangles on the grid, of many sizes, with tracks between them and lanes to the town.
 - Density varies: tight rows in a slum or a craft street, loose plots in a rich quarter.
 
 # Why the old layout fell short
@@ -40,14 +38,22 @@ layout broke each one.
 1. **One street system and an open square.** Quarters cover the whole built area of a town or city. Short edges
    and near-junctions are merged, and a junction sharper than about 30° is refused. Main streets are the shortest
    paths from each approach road to the square. The central quarter stays open.
-2. **Places for important buildings.** Large plots on the square are reserved before any housing.
+2. **Places for important buildings.** Large plots on the square are reserved before any housing. The market hall
+   (the auction house), the temples, the halls and the inns are placed first. Each takes the best plot it really
+   stands on: level, dry and clear of roads. Where no plot is large enough, two neighbours are joined. The post
+   office and the bestia center each get a hall, so every village has both.
 3. **Plots that face the street.** A block is cut into a ring of plots along its streets; the inside is yards.
    Frontage, depth, side gap and setback are set per quarter.
-4. **Grid-shaped houses.** A footprint is a set of 2 m cells grown from the street side.
+4. **Grid-shaped houses.** A house is a prefab of 2 m pieces. An L or a T plan is two rectangles, its wings; the
+   corner they leave free is the yard. About three plots in ten that can hold such a house get one. Dwellings,
+   shops and workshops come in every size their plot holds, from a 6 m hut to a manor, and about one plot in
+   eight is two joined, for a larger house.
 5. **Bridges in town.** Every main street that meets the river gets one, and lanes add more so no long stretch of
    river in town is without a crossing.
-6. **Fields.** The field belt is cut into rectangles, mostly on the grid, with tracks between the blocks and lanes
-   to the town.
+6. **Fields.** Fields lie on one or two sides of a town, the most level and open ones, not all round it. The
+   ground is cut into uneven rectangles on the grid, so hardly two fields are the same size, and now and then one
+   has a corner cut off. A field never stands alone, and slivers beside a road or a wood are dropped. Tracks run
+   between the fields and join the town's streets. No tree grows on a field.
 7. **Ways out of town.** A street that reaches the edge continues as a lane or trail to a real target, or is cut
    back to its last junction.
 
