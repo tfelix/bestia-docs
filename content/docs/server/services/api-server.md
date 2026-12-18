@@ -202,6 +202,11 @@ job has not reached yet is rendered at once, as before.
 The fog of a Master's charts is not part of the stored tile. It is laid over the stored tile as a mask when the
 tile is sent, so prerendered tiles serve every player.
 
+The tiles lie in a folder named after the world's seed and size, the generator version and the two map styles.
+A world born after a [doomsday](/docs/server/doomsday/) has a new seed, so it starts with an empty folder: its
+tiles are rendered anew, and the prerender job starts again after that boot. The same boot deletes the folders of
+all older worlds.
+
 Fine levels are large. Level 0 of a 128 km world is about 250,000 tiles; level 3 is about 4,000.
 
 The api-server keeps tile bytes by ETag. A repeat request goes to the zone as a conditional one, and a 304 from
