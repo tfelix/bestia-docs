@@ -189,6 +189,15 @@ Each step can ship on its own, and each one also helps a single node.
   the other node; a scry view, which closes; quest counts, honor, party share and party loot for a kill
   across it. A hit sent to the old node while the entity changes its node is lost. The player's node does not have
   the owner's terrain edits for its own use, for example for a walk across the border.
+- Each node tells its neighbours where its players stand, for every player within 1 km of the neighbour's
+  ground: on a change, and once a second without one. A den, the wildlife, the townsfolk and the detail of an
+  AI count these players like their own. A node that hears nothing for 3 s forgets them.
+- A den raises its creatures on its own node's ground only. A den creature that walks over a border leaves
+  its den's count, and the den may raise another. On the other node it is a stray: it is taken out when no
+  player is within 220 m for a minute. One that comes home takes a free place in its den, or stays a stray.
+- Not built yet for dens and paths at a border: a den does not hear of a creature that dies on the other
+  node; a path search across a border reads the terrain as this node last knew it, without the owner's
+  later edits. World events and the enter-home check still see the players of their own node only.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
