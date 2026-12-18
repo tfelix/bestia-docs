@@ -189,7 +189,7 @@ from level 3 to level 6.
 
 | Key (`cartography.*`) | Default             | Meaning                                                                  |
 |-----------------------|---------------------|--------------------------------------------------------------------------|
-| `levels`              | `[]`                | The levels with tiles, such as `[0, 3, 6]`. Empty serves every level.    |
+| `levels`              | `[0, 2, 4, 6]`      | The levels with tiles. Empty serves every level, 0 to 7.                 |
 | `prerender`           | `false`             | Render every tile of every level in the background after boot.           |
 | `prerender-threads`   | `1`                 | Threads of that job. They run at the lowest priority.                    |
 | `cache-dir`           | `./build/map-cache` | Where the tiles are kept, under one folder per world and map style.      |
@@ -202,12 +202,16 @@ job has not reached yet is rendered at once, as before.
 The fog of a Master's charts is not part of the stored tile. It is laid over the stored tile as a mask when the
 tile is sent, so prerendered tiles serve every player.
 
-The tiles lie in a folder named after the world's seed and size, the generator version and the two map styles.
-A world born after a [doomsday](/docs/server/simulation/doomsday/) has a new seed, so it starts with an empty folder: its
-tiles are rendered anew, and the prerender job starts again after that boot. The same boot deletes the folders of
-all older worlds.
+The tiles lie in a folder named after the world's seed and size, the generator version and the version of the
+code that draws the map. Every boot deletes all other folders in `cache-dir`. So a world born after a
+[doomsday](/docs/server/simulation/doomsday/), a changed generator and a changed map drawing all start with an
+empty folder: the tiles are rendered anew, and the prerender job starts again after that boot.
 
-Fine levels are large. Level 0 of a 128 km world is about 250,000 tiles; level 3 is about 4,000.
+Both clients draw shops, inns and other services on levels 0 to 3 only, so the list should hold one or two of
+those. Houses and streets are drawn up to level 3; coarser levels show terrain.
+
+Fine levels are large. Level 0 of a 128 km world is about 250,000 tiles; the default four levels are about
+267,000. `prerender` is off by default, so a local run does not write them for every new world.
 
 The api-server keeps tile bytes by ETag. A repeat request goes to the zone as a conditional one, and a 304 from
 the zone is enough to answer from the cache, so a PNG crosses the bus once. A `ChartsChanged` event drops the
