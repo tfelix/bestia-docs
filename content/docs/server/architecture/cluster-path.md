@@ -210,6 +210,17 @@ Each step can ship on its own, and each one also helps a single node.
 - Not tested yet: a buyer at a stall that stands on another node.
 - Not built yet for trade: player auction houses, trade links and trade offers are lists in the memory of one
   node. Trade has no cluster-wide claim in the database: the claim lives on the node the player plays on.
+- Each node tells every other node which accounts play on it, and which master each plays: a change within
+  200 ms, the whole list every 5 s. It travels over the node link, so it needs no Valkey. A node that is
+  silent for 15 s loses its players on the others.
+- A message for an account that plays on another node goes to that node, which passes it to the socket.
+- Party and guild reach members on any node: party health and mana, both beacons, party and guild chat, and
+  whispers. "Is this player there" asks all nodes; the entity itself is still only on its own node.
+- A change of a party or guild sets the membership on each member's master on the node that plays it. A party
+  roster asks each member's node for place and vitals. An invitation lives on the node that made it; the
+  answer on another node takes it out of there.
+- Not built yet for groups across nodes: the guild beacon positions and guild skills that look for members
+  near a place still read one node's world; so do party EXP share, loot turns and party skills.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
