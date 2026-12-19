@@ -412,6 +412,7 @@
   subTree: "Forester"
   maxLevel: 5
   passive: true
+  icon: "m_lumberjack.png"
   flavor: "An axeman's read of the forest: which trunks fall clean, which grain splits true, and where to strike to bring both down."
   description: |-
     <p>With an axe in hand, you and every Bestia you own fell trees faster, and whoever did the most to a tree may get each stack it drops doubled:</p>
@@ -638,6 +639,7 @@
   subTree: "Miner"
   maxLevel: 5
   passive: true
+  icon: "m_mining.png"
   flavor: "A pickaxe, a steady lamp and a nose for where the rock is worth breaking."
   description: |-
     <p>Anyone with a Pickaxe in hand can mine. Mining sets the highest ore level you can break and shortens each swing:</p>
@@ -1422,6 +1424,7 @@
   subTree: "Wizard"
   maxLevel: 5
   passive: false
+  icon: "m_firebolt.png"
   element: "FIRE"
   mana: 18
   range: 9
