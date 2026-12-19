@@ -244,6 +244,17 @@ Each step can ship on its own, and each one also helps a single node.
   once, by the node that saw it fall.
 - Still open: which homes are on offer is judged by every node from its own copy of the ground. Stronghold
   dues and attack windows still run on every node.
+- The api-server asks the node its directory names for an account. The directory is up to ten seconds behind
+  a handover, so a zone node that gets a question for an account that plays on another node passes it on
+  over the node link and returns that node's answer. If the other node does not answer, the reply is "busy".
+- For an account that is not in the world, the api-server reads which nodes are up. It asks the node the
+  account last played on, else the configured node, else any node that is up. When the chosen node does not
+  listen, it asks one other node.
+- A question about a thing in the world of an account that is not playing (a bestia left at work, a station)
+  is answered right only by the node that simulates the thing. This is not routed yet.
+- Map markers: each node tells the others its layers, so every node holds all markers. The holder of the
+  marker lease counts the revision and sends the marker events. The others follow the revision it tells. When
+  the lease moves, the count jumps, and the api-server reads all markers again.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
