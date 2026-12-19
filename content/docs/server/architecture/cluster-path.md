@@ -255,6 +255,21 @@ Each step can ship on its own, and each one also helps a single node.
 - Map markers: each node tells the others its layers, so every node holds all markers. The holder of the
   marker lease counts the revision and sends the marker events. The others follow the revision it tells. When
   the lease moves, the count jumps, and the api-server reads all markers again.
+- The mana field and the corruption each have one keeper: the node that directs the world. Mana creeps over
+  the whole world, so the field is not split by cell. The keeper lets the field move and saves it. Every other
+  node holds a copy, takes the keeper's tiles (mana once a minute, corruption every half minute) and tells the
+  keeper what its own play changed. When another node takes over the directing, it goes on from its copy.
+- What a field causes at a place is done by the node that owns the ground: a tier change tells the town and
+  raises the omen there, and each node raises the Withering's crystals, kills the plants and saves the wards
+  of its own ground. The directing node only decides where crystals stand.
+- The world's end is decided by the directing node. Every other node reads the window and the end from the
+  database every ten seconds: it announces the countdown, plays the final sequence, sends its players away and
+  stops. A node on whose ground the Avatar falls wins the Last Stand itself.
+- A node that boots into an ended world waits until no other node still runs it. Only then the new world is
+  born. A node that started again is not waited for: it stands at the boot lock and loads the new world.
+- Not built yet: world events and the other two doom threats still act in the directing node's world only.
+  An event creature that is raised on another node's ground is handed over, and the directing node then
+  takes it for defeated.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
