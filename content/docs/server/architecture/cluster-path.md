@@ -229,8 +229,21 @@ Each step can ship on its own, and each one also helps a single node.
 - A node that misses such a change is stale until its restart. Nothing repairs it earlier yet.
 - A rumour id is a small conversation topic number, so it is still counted per node. Each node counts on from
   the ids it hears, but two nodes that post in the same moment can pick the same id.
-- Still one copy per node with no news: settlement economy and treasuries, the world reserve, settlement fate,
-  home offers and the contribution ledger.
+- A town's ledger and treasury are kept by the node that owns the ground at the town's centre. Only that
+  node steps the town and saves its rows. After each save it tells the others, which hold a copy to read
+  prices from.
+- Coin or goods that move at a town on another node are shown there at once and sent to the keeper as a
+  difference. The keeper books it.
+- The daily balancing of all treasuries runs on one node, under the directing lease. It sets its own towns
+  and sends a difference to every other town. The day it balanced through is told to all nodes, so a node
+  that takes over the lease does not balance a day twice.
+- The world reserve is saved as a difference by every node. A node learns the other nodes' changes only with
+  its own next save, so its view of the reserve can lag.
+- What a master did for a world event is told to every node, because one node saves the ledger.
+- A town's fall is told as a fact. What follows from it (the rumour, the new home of its masters) is done
+  once, by the node that saw it fall.
+- Still open: which homes are on offer is judged by every node from its own copy of the ground. Stronghold
+  dues and attack windows still run on every node.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
