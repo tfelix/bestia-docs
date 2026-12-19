@@ -2,15 +2,31 @@
 weight: 180
 title: Path to a Cluster
 aliases: ["/docs/server/cluster-path/"]
-description: What keeps zone-server on one process today, which seams already help, the two ways to grow (realm shards, spatial cells) and the order of work. Design only; none of it is built.
+description: How zone-server came to run one world on several nodes - what stood in the way, the two ways to grow (realm shards, spatial cells), what is built, how to run it, and what is still open.
 ---
 
-{{< alert context="warning" text="Nothing on this page is built. zone-server runs as one process today. This page lists what stands in the way and the order in which to remove it." />}}
+{{< alert context="info" text="Spatial cells are built: several zone nodes run one world. A single node still runs with no extra service. The list under 'Already in the code' says what each part does and where its limits are." />}}
 
-One process owns all players, all rows and all global counters. There is little cluster infrastructure yet: the
-zone runs a Valkey for the [API Server](/docs/server/services/api-server/) and the login server's kicks, with a directory
-of which node holds an account, but there is no etcd and no link between two zones. Some seams already help, and
-a few pieces of state stand in the way.
+zone-server started as one process that owned all players, all rows and all global counters. This page keeps the
+analysis of what stood in the way, and then lists what was built. Several zone nodes now share one world: each
+simulates a part of the ground, players cross between them without a reconnect, and ground moves between
+running nodes.
+
+# Running a cluster
+
+1. The first host runs `compose.yaml` with `compose.cluster.yaml`. It holds the database and Valkey. Its zone
+   node owns the whole world at first.
+2. Each further host runs `compose.node.yaml` with its own `NODE_NUMBER`. The node boots after the first one
+   (one node boots at a time), connects to the others and owns no ground yet.
+3. A GM with the `CLUSTER` right gives it ground in the game. `/cells` shows how many cells each node owns and
+   the move group the GM stands in. `/cells move here 2` gives that group to node 2, `/cells move 130 2` gives
+   group 130.
+4. Or set `CLUSTER_BALANCER=true` on every host. The nodes then move ground by themselves, see below.
+5. A node that stops is started again by Docker and loads its own ground. No other node takes it over. Players
+   on that ground are held and go on when it is back.
+
+A move of ground costs the players on it a moment: their bestias and the wild ones around them stand still
+until the other node has loaded the ground, about as long as the load takes. Nobody is disconnected.
 
 # A target shape
 
@@ -40,7 +56,9 @@ the gateway role and the handoff. The web client does not use the gateway. A sep
 [API Server](/docs/server/services/api-server/) serves its REST calls and live pushes, as a second client of the
 directory and the bus.
 
-# What blocks it today
+# What blocked it
+
+This table is the state before the work. Most rows are solved; "Already in the code" below says how.
 
 Each row is state that assumes one process. The last column says which way to grow needs it fixed. A realm is
 one node with its own database, so state that stays inside one node is fine there.
@@ -283,6 +301,20 @@ Each step can ship on its own, and each one also helps a single node.
   ground. Each node tells where its masters stand every five seconds.
 - Limits: an order is lost when the directing node stops before it was answered. A creature on a node that
   never comes back stays "alive" for its event until the event's own time is up.
+- A move group goes to another running node by `CellMove`. The giving node stops simulating the cells and
+  writes what stood in them. Then the cell table names the other node, which is the moment the move is done.
+  The other node loads the cells and answers, and only then the giving node reads the table and hands its
+  players on that ground over. A node that missed the call finds its new cells at its next heartbeat. If the
+  writes take longer than a minute, nothing is given and the node loads the cells again.
+- The balancer is off by default. Every node tells how much of its tick budget it uses. The node with the
+  balancing lease looks once a minute. When the same two nodes stood out for three looks (the busiest above
+  60 % of its budget and 25 points above the idlest), the busiest gives one move group: the largest that fits
+  half the gap, next to the other node's ground when there is one. Then nothing moves for ten minutes. A node
+  with more than 80 % of its heap in use gets no ground.
+- The text job runs on every node at once. A node claims a text row before it asks its model
+  (`FOR UPDATE SKIP LOCKED`). A claim that is not finished in 30 minutes waits again. The time spent is added
+  in the database, so one budget holds for all nodes. A cluster node writes after its boot, beside the game,
+  so it does not hold the boot lock for hours. Each node needs the memory for its model then.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
@@ -291,7 +323,8 @@ Each step can ship on its own, and each one also helps a single node.
 - The client reconnects by itself when the socket drops without a reason from the zone. It gets a new token
   from its stored session and enters the world again as the same master.
 - The release bundle has `compose.cluster.yaml` (first host) and `compose.node.yaml` (each further host).
-  Database, Valkey and the node link listen on a private address only.
+  Database, Valkey and the node link listen on a private address only. A further host simulates ground;
+  `NODE_SIMULATES_WORLD=false` makes it a gateway only.
 
 ## Both paths
 
