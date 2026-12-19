@@ -267,9 +267,22 @@ Each step can ship on its own, and each one also helps a single node.
   stops. A node on whose ground the Avatar falls wins the Last Stand itself.
 - A node that boots into an ended world waits until no other node still runs it. Only then the new world is
   born. A node that started again is not waited for: it stands at the boot lock and loads the new world.
-- Not built yet: world events and the other two doom threats still act in the directing node's world only.
-  An event creature that is raised on another node's ground is handed over, and the directing node then
-  takes it for defeated.
+- World events and doom threats are still decided by one node, the directing node. Their creatures live on
+  whichever node owns the ground they stand on. Every node tells the others once a second which event creatures
+  it simulates (the creature census). An event asks the census whether its creature lives and where it is. A
+  creature on a node that is away counts as alive, so an event never pays for it by mistake.
+- The directing node changes another node's world by orders: destroy a creature, send it to a place, raze a
+  town, break a seal. An order goes to the node that simulates the creature or owns the ground. It is sent
+  again until that node answers, for two minutes, and the receiver remembers it, so it happens once.
+- A rift runs on the node that owns its ground: the gate, the waves, the crystals and the pull on the mana.
+  The rift, ward and seal stone registries are told to every node, so the directing node can form or end a
+  rift anywhere. A ward draws mana on one node only.
+- The Destroyer and the Harbinger cross the ground of several nodes. The directing node finds them through the
+  census, also after its own restart, so it never raises a second one. Their fall is told to every node.
+- The director counts the masters of all nodes for the players of a province and for who holds an event's
+  ground. Each node tells where its masters stand every five seconds.
+- Limits: an order is lost when the directing node stops before it was answered. A creature on a node that
+  never comes back stays "alive" for its event until the event's own time is up.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
