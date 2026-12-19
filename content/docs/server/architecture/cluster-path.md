@@ -237,8 +237,15 @@ Each step can ship on its own, and each one also helps a single node.
 - A change of a party or guild sets the membership on each member's master on the node that plays it. A party
   roster asks each member's node for place and vitals. An invitation lives on the node that made it; the
   answer on another node takes it out of there.
-- Not built yet for groups across nodes: the guild beacon positions and guild skills that look for members
-  near a place still read one node's world; so do party EXP share, loot turns and party skills.
+- Groups near a border: a party member played on another node shares a kill's EXP and takes loot turns while
+  its master is a ghost here, so within the ghost band. Its EXP is owed to its node. Party and guild skills
+  reach such mates too; status, heal and mana go to their node as dues. Guild beacons are sent again when a
+  member comes online on any node.
+- Limits for groups: a member further from the border than the ghost band does not count as near. A guild
+  member who plays a bestia on another node than its master has no beacon position.
+- Homes for new masters: flood water is known only to the node that simulates the ground. That node tells
+  the others every thirty seconds whether its homes are dry.
+- A Stronghold's treasure drop is made by the node that simulates its seed.
 - Some registries are read whole into memory by every node at boot. A node that changes one writes the row
   and tells the other nodes over the node link; they take the change into memory on their tick. This covers
   rumours, local honor, townsfolk deaths, heirlooms, relics, treasure maps and dug caches, player auction
