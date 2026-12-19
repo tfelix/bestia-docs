@@ -221,6 +221,16 @@ Each step can ship on its own, and each one also helps a single node.
   answer on another node takes it out of there.
 - Not built yet for groups across nodes: the guild beacon positions and guild skills that look for members
   near a place still read one node's world; so do party EXP share, loot turns and party skills.
+- Some registries are read whole into memory by every node at boot. A node that changes one writes the row
+  and tells the other nodes over the node link; they take the change into memory on their tick. This covers
+  rumours, local honor, townsfolk deaths, heirlooms, relics, treasure maps and dug caches, player auction
+  houses, trade agreements and their open offers, named places, town works, known route blockages and newly
+  written texts.
+- A node that misses such a change is stale until its restart. Nothing repairs it earlier yet.
+- A rumour id is a small conversation topic number, so it is still counted per node. Each node counts on from
+  the ids it hears, but two nodes that post in the same moment can pick the same id.
+- Still one copy per node with no news: settlement economy and treasuries, the world reserve, settlement fate,
+  home offers and the contribution ledger.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
