@@ -198,6 +198,18 @@ Each step can ship on its own, and each one also helps a single node.
 - Not built yet for dens and paths at a border: a den does not hear of a creature that dies on the other
   node; a path search across a border reads the terrain as this node last knew it, without the owner's
   later edits. World events and the enter-home check still see the players of their own node only.
+- A change of a live bag reaches the node that simulates the bag. The database moves first, as on one node.
+  The node that knows the entity as a ghost sends the patch to its owner; a node that does not know it sends
+  the patch to every peer, and only the owner acts. A lost patch is seen at the next login.
+- Two players trade across a border. The node of the player who asks hosts the trade and reads the partner
+  from its ghost. The partner's node says whether the partner is free, ties the account to the trade and sends
+  on what its player does. The trade id carries the hosting node. A trade ends when either player changes its
+  node, and when the partner's ghost is gone. Bestias are not traded across nodes.
+- A street stall pays its seller's live bag by the bag patch. At boot a node sends home only the stock of its
+  own stalls. The auction house pays the other side by post and needs no patch.
+- Not tested yet: a buyer at a stall that stands on another node.
+- Not built yet for trade: player auction houses, trade links and trade offers are lists in the memory of one
+  node. Trade has no cluster-wide claim in the database: the claim lives on the node the player plays on.
 - Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
   share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
   appears later, such as a new player town, joins at the next boot or before the next move.
