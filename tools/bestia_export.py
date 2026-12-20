@@ -955,6 +955,8 @@ SHAPE_BY_KIND = {
 SHAPES = ["SPHERE", "CAPSULE", "BOX", "CYLINDER", "PRISM", "TORUS"]
 SCALE_BY_SIZE = {"SMALL": 0.6, "MEDIUM": 1.0, "BIG": 1.6}
 BOSS_SCALE = 1.5
+# Lifts every size tier by the same step, so a small species stays clearly smaller than a medium one at 1.4.
+SCALE_LIFT = 0.4
 BOSS_GLOW = 0.6
 SPAWN_WEIGHT_BY_TIER = {"critter": 100, "normal": 100, "elite": 30, "boss": 100}
 # Body weight in kilograms by size, doubled for a boss; a row's own `weight` wins.
@@ -1283,7 +1285,7 @@ def write_look(game, species):
     look = species["look"]
     boss = species["tier"] == "boss"
     shape = look.get("shape", SHAPE_BY_KIND[species["kind"]])
-    scale = SCALE_BY_SIZE[species["size"]] * (BOSS_SCALE if boss else 1)
+    scale = SCALE_BY_SIZE[species["size"]] * (BOSS_SCALE if boss else 1) + SCALE_LIFT
     glow = look.get("glow", BOSS_GLOW if boss else 0.0)
     r, g, b = (int(look["colour"][k:k + 2], 16) / 255 for k in (1, 3, 5))
     fields = {
