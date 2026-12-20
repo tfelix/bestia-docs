@@ -1330,7 +1330,7 @@ def export_mobs(game):
             path.write_text(mob_yaml(s, final[ident], learned[ident], active[ident]))
         for warning in final[ident]["warnings"]:
             print(f"  {ident}: {warning}")
-        if s["identifier"] != "doom_master_of_doom" and "look" in s:
+        if s["identifier"] != "deathbringer_of_doom" and "look" in s:
             write_look(game, s)
 
     write_gm_learnset(game, ["ember"] + [row["identifier"] for row in skill_rows()])

@@ -39,7 +39,7 @@ Screenshots need a real window: the headless renderer draws nothing. On Linux th
 | `EntityFxHarness`       | A master and a bestia with a panel to play, scrub and hand-drive every [entity effect](/docs/client/world/entity-effects/) knob, weather switchable |
 | `GrassBench`            | A meadow with the shipping terrain and grass, to measure what the grass costs                    |
 | `LightingCompare`       | Every tree model under the game's light, with groups of light settings swapped out               |
-| `PlaceholderHarness`    | One placeholder bestia per shape next to the Doommaster, to check species without art tell apart |
+| `PlaceholderHarness`    | One placeholder bestia per shape next to the Deathbringer, to see species without art tell apart |
 | `SkyHarness`            | The sky at fixed hours and weathers, from a sky camera and the game camera's angle               |
 | `TerrainTestbed`        | A patch of terrain with every texture slot, meshed in the editor, to tune the terrain shader     |
 | `TreeStageHarness`      | Every tree model at each growth stage: stump, sapling, young, grown                              |

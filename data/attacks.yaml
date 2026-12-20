@@ -2934,10 +2934,10 @@
   cooldown: 20
   lines:
     - "DOOM!"
-    - "I am the Master of Doom. And of more doom."
+    - "I bring death. And more doom."
     - "Your doom is near. Very near. Do not look behind you."
     - "Doom, doom, doom-di-doom..."
-    - "Kneel before the Doommaster of Doom!"
+    - "Kneel before the Deathbringer of Doom!"
   description: |
     Says one of 5 lines at random. No other effect.
 

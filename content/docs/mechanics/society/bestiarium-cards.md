@@ -149,7 +149,7 @@ These species already have a rules card in First Hunt, found by name. Only their
 | 52 | 896 | Duskstalker | Shadow, Lv 55 | 1 shadow | 2/1 | — | Rare |
 | 53 | 933 | Baphor | Shadow, Lv 88 boss | 1 shadow, 2 any | 4/3 | Played: 2 damage to you. | Ultra Rare |
 | 54 | 915 | Fallen Seraph | Shadow, Lv 92 | 2 shadow, 3 any | 4/4 | Flying. | Rare |
-| 55 | 841 | Doom Master of Doom | Shadow, Lv 100 boss | 2 shadow, 5 any | 7/6 | Played: Destroy an enemy Bestia. | Ultra Rare |
+| 55 | 841 | Deathbringer of Doom | Shadow, Lv 100 boss | 2 shadow, 5 any | 7/6 | Played: Destroy an enemy Bestia. | Ultra Rare |
 | 116 | 906 | Brine Serpent | Water, Lv 67 | 1 water, 3 any | 4/4 | Stride (water). | Rare |
 
 ## Booster cards
