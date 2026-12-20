@@ -223,11 +223,14 @@ Each step can ship on its own, and each one also helps a single node.
   does not answer is listed as it was last saved. The status line of a bestia goes to its owner on any node.
 - A node that gives a master a bestia while the master is played elsewhere, for one a trap caught, asks the
   player's node to send the new list (`OWNED_BESTIAS_CHANGED`).
-- Limit: what changes the master itself is not carried over yet while the player drives a bestia on another
-  node. Lost there: quest rewards in items, work EXP, faction points, a learned recipe and a new fact in the
-  live quest log until the next login. A payment in coins at an NPC is taken from the database but not from
-  the master's live bag. Skill and status points cannot be spent. For a moment after the session arrives the
-  copy of the master is not there yet, and for as long as the master's node is down.
+- What the session's node changes on the copy of the master goes to the node that simulates it, with the
+  dues of a ghost (`GHOST_OWED`): a changed component as a whole (faction membership, known recipes, quest
+  log, facts, work EXP ledger), items made for the master, units taken from its bag, and skill and status
+  points to spend. The master's node prices the points and saves the master.
+- Limit: a whole component is taken over as it is, so the last node that wrote it wins. This is safe only
+  because a master whose player drives a bestia does nothing by itself. For a moment after the session
+  arrives the copy of the master is not there yet, and for as long as the master's node is down; what is
+  done for the master then is lost.
 - The client keeps its connection and is not told to wait. The new node gets who plays which master, the
   ticket, and the chunks the client holds. It tells the node with the connection (`CLIENT_MOVED`), which
   sends the client's messages there from then on. What the client sends during the change is kept by the old
