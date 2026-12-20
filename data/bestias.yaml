@@ -4080,3 +4080,180 @@
   eventOnly: true
   handTuned: true
   keepLearnset: true
+- id: 131
+  identifier: lurelight
+  name: Lurelight
+  levelRange:
+  - 17
+  - 21
+  tier: normal
+  role: caster
+  kind: FORMLESS
+  element: SHADOW
+  size: SMALL
+  essence: {group: garment, effect: element_veil, target: SHADOW}
+  habitat:
+  - BOG
+  - SWAMP
+  - TEMPERATE_RAINFOREST
+  comfort: [-2, 30]
+  weather: {likes: [FOG]}
+  ai: aggressive_melee
+  jobs: [GUARD, FOLLOW, REST]
+  description: A tangle of black bristles that hides in the reeds and dangles a warm yellow light on a thin stalk. Travellers
+    who follow the light, hoping for a lanternwisp, find the bristles instead.
+  inspiredBy: Old Bestia art (Irrlicht), anglerfish
+  loot:
+  - item: mana_dust
+    chance: 15
+  - item: glowcap
+    chance: 12
+  - item: shadow_shard
+    chance: 5
+  - item: lurelight_card
+    chance: 0.01
+  look:
+    colour: '#2a2530'
+- id: 132
+  identifier: sand_spiderling
+  name: Sand Spiderling
+  levelRange:
+  - 12
+  - 15
+  tier: normal
+  role: skirmisher
+  kind: INSECT
+  element: EARTH
+  size: SMALL
+  essence: {group: weapon, effect: rider, target: SLOWED}
+  habitat:
+  - DESERT
+  - BADLANDS
+  comfort: [16, 48]
+  weather: {likes: [CLEAR, SANDSTORM], dislikes: [RAIN, HEAVY_RAIN]}
+  ai: aggressive_melee
+  jobs: [GUARD, GATHER, FOLLOW, REST]
+  description: A young spider with a sandy body and long, thin red legs. It digs a pit in loose sand and waits at the bottom,
+    so step around any dip in the dunes.
+  inspiredBy: Old Bestia art (Junge Sandspinne), RO Argos
+  loot:
+  - item: silk_thread
+    chance: 30
+  - item: chitin
+    chance: 15
+  - item: venom_sac
+    chance: 5
+  - item: sand_spiderling_card
+    chance: 0.01
+  look:
+    colour: '#c2a06a'
+- id: 133
+  identifier: bog_cobra
+  name: Bog Cobra
+  levelRange:
+  - 26
+  - 30
+  tier: normal
+  role: brute
+  kind: REPTILE
+  element: POISON
+  size: MEDIUM
+  essence: {group: weapon, effect: bane, target: REPTILE}
+  habitat:
+  - SWAMP
+  - BOG
+  comfort: [4, 34]
+  weather: {likes: [RAIN, FOG]}
+  ai: aggressive_melee
+  jobs: [GUARD, FOLLOW, REST]
+  description: A long brown snake that rears out of the reeds and spreads a purple hood. The pattern on the hood looks like
+    an angry face, and it hunts other snakes, so the bogs it lives in are free of vipers.
+  inspiredBy: Old Bestia art (Sumpfschlange), Arbok
+  loot:
+  - item: reptile_scale
+    chance: 25
+  - item: venom_sac
+    chance: 20
+  - item: sharp_fang
+    chance: 8
+  - item: bog_cobra_card
+    chance: 0.01
+  look:
+    colour: '#6b4f3a'
+- id: 134
+  identifier: biteleaf
+  name: Biteleaf
+  levelRange:
+  - 8
+  - 11
+  tier: normal
+  role: brute
+  kind: PLANT
+  element: EARTH
+  size: SMALL
+  essence: {group: accessory, effect: attribute_pair}
+  habitat:
+  - TEMPERATE_FOREST
+  - GRASSLAND
+  - RIPARIAN
+  comfort: [-3, 28]
+  weather: {likes: [RAIN]}
+  ai: aggressive_melee
+  jobs: [GUARD, GATHER, FOLLOW, REST]
+  description: A sprout on root legs with a crown of four broad leaves and a red bud in the middle. It stands still among
+    the bushes until something walks past, then bites with its leaves.
+  inspiredBy: Old Bestia art (Beißblatt), Bellsprout
+  loot:
+  - item: wild_herb
+    chance: 35
+  - item: sweetroot
+    chance: 10
+  - item: medicinal_herb
+    chance: 8
+  - item: biteleaf_card
+    chance: 0.01
+  learnset:
+    replace:
+    - slot: 2
+      skill: gather_herbs
+  look:
+    colour: '#5fae3c'
+- id: 135
+  identifier: triblob
+  name: Triblob
+  levelRange:
+  - 18
+  - 22
+  tier: elite
+  role: tank
+  kind: FORMLESS
+  element: NORMAL
+  size: MEDIUM
+  essence: {group: armor, effect: hardy}
+  habitat:
+  - GRASSLAND
+  - RIPARIAN
+  - TEMPERATE_FOREST
+  comfort: [-4, 26]
+  ai: passive_wanderer
+  jobs: [GUARD, GATHER, FOLLOW, REST]
+  description: 'Three blobs that rolled into each other and never came apart: a blue, a sandy and a green one. It is rare
+    and much tougher than a single blob, so do not poke it alone.'
+  inspiredBy: Old Bestia art (Tri-Schleim), RO Poring
+  loot:
+  - item: jelly
+    chance: 100
+  - item: apple
+    chance: 50
+  - item: mana_dust
+    chance: 20
+  - item: rough_sapphire
+    chance: 5
+  - item: triblob_card
+    chance: 0.01
+  learnset:
+    replace:
+    - slot: 2
+      skill: drip_jelly
+  look:
+    colour: '#7fa3b0'
