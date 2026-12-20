@@ -237,6 +237,10 @@ Each step can ship on its own, and each one also helps a single node.
 - Before a node loads a selected master from the database, it asks every node for it (`MASTER_HELD`). A
   master that still stands in the world of another node is played there. A master that is being saved and
   removed is answered for only once it is written.
+- A node that takes over a master reads its party and guild again from the database. A change only reaches a
+  master that a session plays, so a master that stood alone for some seconds may have missed one.
+- A bestia is not loaded from its row while a copy of it stands on the node: the copy shows that another node
+  simulates it, and the row is only as new as its last save.
 - A node that plays a bestia with no copy of its master asks every node for it after 10 s; the node that has
   it sends the copy again. When no node has the master after 20 s, the play ends as after a logout and the
   player selects the master again.
