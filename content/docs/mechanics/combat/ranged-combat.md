@@ -14,8 +14,8 @@ A ranged weapon goes in the weapon slot. It names two things:
 - **Its range**, in tiles. The player walks only this close to the target before shooting.
 - **The kind of ammunition it fires**, such as arrows. A bow never shoots anything else, even when the quiver holds it.
 
-Bows and crossbows are two-handed. While one is worn, nothing can be worn in the shield slot, and neither can be put on
-while the shield slot holds something. Take that item off first.
+Bows and crossbows are two-handed. While one is worn, nothing can be worn in the shield slot. Putting one on takes off
+what the shield slot holds, and putting something in the shield slot takes the bow or crossbow off.
 
 # The Quiver
 
