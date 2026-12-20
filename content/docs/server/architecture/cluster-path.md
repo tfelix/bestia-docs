@@ -169,7 +169,18 @@ Each step can ship on its own, and each one also helps a single node.
   wards, death and loot rules decide; the ghost shows the result with its next image. A hit sent to an owner
   that is gone is lost.
 - The attacker is shown to the owner before its hit, wherever it stands, and for as long as the hit is
-  remembered (five minutes). So the target turns on it and its kill counts.
+  remembered (five minutes). So the target turns on it and its kill counts. The master behind an attacking
+  bestia is shown with it, so the owner credits and blames the master.
+- A kill is counted where the bestia died: mana, corruption, den hunts, bounties and event contracts hear it
+  there, once. What counts on the master itself, the quest log, hears it on the master's own node. The kill
+  is carried there like a due.
+- Honor across a border: the witnesses on the node of the deed decide, and what a townsperson or a town
+  thinks is stored there. The change to the master's global honor is a due for the master's node. A player
+  who starts a fight across a border is marked as the aggressor on its own node.
+- A taunt is a status effect, so it reaches a creature on the other node as a due, and the creature turns on
+  who taunted it.
+- Limit: a bestia that fights across a border while its master is played on a third node earns EXP for
+  itself only. Its master gets no kill and no blame.
 - A one-off event about a ghost, such as a hit number, goes to the owner. The owner sends it to everyone who
   watches the entity, also to the players of the node that raised it.
 - What a node does to a ghost is carried to the owner ten times a second: experience, heals, status effects
@@ -246,12 +257,17 @@ Each step can ship on its own, and each one also helps a single node.
 - Homes for new masters: flood water is known only to the node that simulates the ground. That node tells
   the others every thirty seconds whether its homes are dry.
 - A Stronghold's treasure drop is made by the node that simulates its seed.
+- The shade of a vengeance oath is raised by the node that simulates its field.
 - Some registries are read whole into memory by every node at boot. A node that changes one writes the row
   and tells the other nodes over the node link; they take the change into memory on their tick. This covers
   rumours, local honor, townsfolk deaths, heirlooms, relics, treasure maps and dug caches, player auction
   houses, trade agreements and their open offers, named places, town works, known route blockages and newly
   written texts.
-- A node that misses such a change is stale until its restart. Nothing repairs it earlier yet.
+- A node hears each change once and in order, also over a break of the link. The teller numbers its news per
+  node and keeps them until the node confirms them. Twice a second each node confirms what it heard, and
+  sends again what is unconfirmed for longer than 1.5 s.
+- A node that starts later hears nothing of before: it reads the rows at boot. A node that was cut off for
+  more than 50,000 changes is told so when it is back, and stops. Its next start reads the rows.
 - A rumour id is a small conversation topic number, so it is still counted per node. Each node counts on from
   the ids it hears, but two nodes that post in the same moment can pick the same id.
 - A town's ledger and treasury are kept by the node that owns the ground at the town's centre. Only that
@@ -259,6 +275,8 @@ Each step can ship on its own, and each one also helps a single node.
   prices from.
 - Coin or goods that move at a town on another node are shown there at once and sent to the keeper as a
   difference. The keeper books it.
+- When the ground at a town's centre moves to another node, the giving node saves the town's books first.
+  The new keeper goes on from its copy and reads no row.
 - The daily balancing of all treasuries runs on one node, under the directing lease. It sets its own towns
   and sends a difference to every other town. The day it balanced through is told to all nodes, so a node
   that takes over the lease does not balance a day twice.
