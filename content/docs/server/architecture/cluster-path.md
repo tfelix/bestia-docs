@@ -224,13 +224,23 @@ Each step can ship on its own, and each one also helps a single node.
 - A node that gives a master a bestia while the master is played elsewhere, for one a trap caught, asks the
   player's node to send the new list (`OWNED_BESTIAS_CHANGED`).
 - What the session's node changes on the copy of the master goes to the node that simulates it, with the
-  dues of a ghost (`GHOST_OWED`): a changed component as a whole (faction membership, known recipes, quest
-  log, facts, work EXP ledger), items made for the master, units taken from its bag, and skill and status
-  points to spend. The master's node prices the points and saves the master.
-- Limit: a whole component is taken over as it is, so the last node that wrote it wins. This is safe only
-  because a master whose player drives a bestia does nothing by itself. For a moment after the session
-  arrives the copy of the master is not there yet, and for as long as the master's node is down; what is
-  done for the master then is lost.
+  dues of a ghost (`GHOST_OWED`). Anything that adds up goes as the small change itself, so two nodes that
+  change the same component both count: rank points, a learned recipe, a fact, a quest log entry, the work
+  EXP ledger. Also: items made for the master, units taken from its bag, and skill and status points to
+  spend. The master's node prices the points and saves the master. Only what the player decides itself, an
+  oath to an Order, goes as a whole component.
+- A session that leaves without its master carries a copy of the master, so the new node has it from the
+  first moment.
+- A session move has an id. A node that is asked twice sets the session up once. When the old node gets no
+  answer, it takes the session back and cancels the move (`SESSION_CANCEL`), so a node whose answer was lost
+  ends the session.
+- Before a node loads a selected master from the database, it asks every node for it (`MASTER_HELD`). A
+  master that still stands in the world of another node is played there. A master that is being saved and
+  removed is answered for only once it is written.
+- A node that plays a bestia with no copy of its master asks every node for it after 10 s; the node that has
+  it sends the copy again. When no node has the master after 20 s, the play ends as after a logout and the
+  player selects the master again.
+- Limit: while the master's node is down, the first 20 s of what is done for the master are lost.
 - The client keeps its connection and is not told to wait. The new node gets who plays which master, the
   ticket, and the chunks the client holds. It tells the node with the connection (`CLIENT_MOVED`), which
   sends the client's messages there from then on. What the client sends during the change is kept by the old
