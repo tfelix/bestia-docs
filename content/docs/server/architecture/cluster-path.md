@@ -201,18 +201,33 @@ Each step can ship on its own, and each one also helps a single node.
 - No client sees the entity vanish at the border. Who saw it on the old node keeps seeing it until the new
   node shows it. A viewer who does not hold the chunk across the border is told it left sight.
 - A den and a ground fire belong to their node and are not handed over.
-- A master that walks over a border takes its session along. The group is the master, the entity the player
-  drives, and the owned bestias on the same ground. The session follows the master: when the player drives a
-  bestia over the border alone, nothing changes its node. A bestia the player does not drive crosses alone,
-  before or after its master. It is a part of the session only on the node the master is played on. A session
-  that arrives also takes the bestias that waited on that node.
-- The player's bestia list names every bestia the master has out, on any node. The master's node asks the
+- The session of a player is on the node of the entity it drives. That entity takes the session over a
+  border, together with whatever of the player steps over with it. A master or a bestia the player does not
+  drive crosses alone. A bestia is a part of the session only on the node the session is on, and a session
+  that arrives takes the bestias that waited there.
+- A player can drive a bestia that lives on another node than its master. Selecting it sends the session to
+  the node that simulates it (`SESSION_MOVE`); no entity moves. The old node does not know who holds the
+  entity, so it asks every node, and only the holder takes the session. When none does, the session is set
+  up on the old node again and the client is told that the bestia is too far away. Selecting the master
+  takes the session back the same way. An account may ask for another node once a second.
+- The node of the master sends a copy of the master to the node its player plays on, wherever the master
+  stands. What a bestia does is judged by its master's skills, party, guild and bag, and those are read from
+  that copy. A party or guild change for the master is passed on to the node that simulates it. A copy is
+  never written to the database.
+- Logout and leaving reach the master's node (`MASTER_ORDER`): the countdown runs on the master, and a player
+  that disconnects takes the master out of the world there. When the logout is done, that node tells the
+  node of the session (`PLAY_IS_OVER`). A master that no node plays for a minute leaves the world, for the
+  case that this word got lost.
+- The player's bestia list names every bestia the master has out, on any node. The session's node asks the
   other nodes which of them they simulate (`BESTIAS_OF_MASTER`) and waits up to 2 s. A bestia whose node
   does not answer is listed as it was last saved. The status line of a bestia goes to its owner on any node.
 - A node that gives a master a bestia while the master is played elsewhere, for one a trap caught, asks the
-  master's node to send the new list (`OWNED_BESTIAS_CHANGED`).
-- Limit: a player cannot take over a bestia that lives on another node than its master. The client is told
-  that the bestia is too far away. Selecting the master does not spawn such a bestia a second time.
+  player's node to send the new list (`OWNED_BESTIAS_CHANGED`).
+- Limit: what changes the master itself is not carried over yet while the player drives a bestia on another
+  node. Lost there: quest rewards in items, work EXP, faction points, a learned recipe and a new fact in the
+  live quest log until the next login. A payment in coins at an NPC is taken from the database but not from
+  the master's live bag. Skill and status points cannot be spent. For a moment after the session arrives the
+  copy of the master is not there yet, and for as long as the master's node is down.
 - The client keeps its connection and is not told to wait. The new node gets who plays which master, the
   ticket, and the chunks the client holds. It tells the node with the connection (`CLIENT_MOVED`), which
   sends the client's messages there from then on. What the client sends during the change is kept by the old
@@ -222,9 +237,8 @@ Each step can ship on its own, and each one also helps a single node.
   sends their terrain once more.
 - On the old node the session ends before the offer leaves. A trade or a card match there ends as for a
   player who went away. Party and guild members see the master go offline and come online.
-- Not built yet at a border: a bestia the player drives over it alone; taking over and orders for a bestia
-  on another node than its master; a scry view, which closes; party share and party loot for a kill across
-  it. A hit sent to the old node while the entity changes its node is lost. The player's node does not have
+- Not built yet at a border: orders for a bestia on another node than the session; a scry view, which
+  closes; party share and party loot for a kill across it. A hit sent to the old node while the entity changes its node is lost. The player's node does not have
   the owner's terrain edits for its own use, for example for a walk across the border.
 - Each node tells its neighbours where its players stand, for every player within 1 km of the neighbour's
   ground: on a change, and once a second without one. A den, the wildlife, the townsfolk and the detail of an
