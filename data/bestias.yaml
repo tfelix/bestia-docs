@@ -3883,8 +3883,8 @@
   look:
     colour: '#4b5320'
 - id: 2
-  identifier: doom_master_of_doom
-  name: Doommaster of Doom
+  identifier: deathbringer_of_doom
+  name: Deathbringer of Doom
   levelRange:
   - 100
   - 100
@@ -3901,7 +3901,7 @@
   ai: aggressive_melee
   jobs: [GUARD, GATHER, CRAFT, TEND, BUILD, TRANSPORT, COURIER, FOLLOW, REST]
   description: A towering figure in an oversized black cloak that hides its hands and feet. Its head is an orange skull with
-    red glowing eyes and a mouth full of fangs. It is the master of doom, and also of more doom.
+    red glowing eyes and a mouth full of fangs. It brings death, and also more doom.
   inspiredBy: RO Lord of Death, Dusknoir
   loot:
   - item: shadow_shard
@@ -3910,7 +3910,7 @@
     chance: 40
   - item: rough_diamond
     chance: 100
-  - item: doom_master_of_doom_card
+  - item: deathbringer_of_doom_card
     chance: 0.01
   eventOnly: true
   learnset:

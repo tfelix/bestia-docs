@@ -12479,8 +12479,8 @@
     A Bestiarium card that shows the Blob.
 
     A wild Blob drops it, very rarely.
-- id: doom_master_of_doom_card
-  name: Doommaster of Doom Card
+- id: deathbringer_of_doom_card
+  name: Deathbringer of Doom Card
   game_id: 841
   type: Etc
   categories: [material, drop]
@@ -12489,9 +12489,9 @@
   material: Paper
   value: 3
   description: |
-    A Bestiarium card that shows the Doommaster of Doom.
+    A Bestiarium card that shows the Deathbringer of Doom.
 
-    A wild Doommaster of Doom drops it, very rarely.
+    A wild Deathbringer of Doom drops it, very rarely.
 - id: fieldrat_card
   name: Fieldrat Card
   game_id: 842
