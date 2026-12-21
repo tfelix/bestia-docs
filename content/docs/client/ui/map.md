@@ -22,7 +22,8 @@ one, both would show nothing but fog.
 `map_view.gd` draws a window onto the world map out of tiles. It is used twice:
 
 - **The minimap** (`Minimap.tscn`, `minimap.gd`), in the HUD corner under the clock. It shows about a kilometre around
-  the player at four metres per pixel, follows the player and does not pan or zoom.
+  the player at four metres per pixel, follows the player and does not pan or zoom. The lower left corner has the
+  player's [grid reference](#grid-references); its tooltip has the voxel position, in the order `/carve` takes it.
 - **The full map** (`MapOverlay.tscn`, `map_overlay.gd`), over the whole screen, opened with **M**. It dims the game
   behind it without pausing it. It opens centred on the player, then stays where the player pans it; reopening
   centres it again but keeps the zoom.
