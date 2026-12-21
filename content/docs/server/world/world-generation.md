@@ -126,6 +126,8 @@ ground between settlements look lived in.
   first three kilometres, in a tight floodplain. Every river that reaches the sea opens into its own estuary,
   drawn per river: most widen modestly, a few become a broad funnel. A steep run to the sea favours a wide
   mouth; a flat one, where a delta forms instead, favours a small one.
+  A river runs on until it meets the water the player actually sees, and a delta parts either side of
+  its channel instead of burying the river end.
 - **Hills go round the ways.** `knolls` lays clusters of low rounded hills in districts of hill country, after
   every road, field and building exists. A hill keeps clear of anything built. One that reaches a road is slid
   aside, so the road runs between two rises; failing that it is lowered until the road cuts through it as a
