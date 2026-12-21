@@ -1,7 +1,7 @@
 ---
 weight: 230
 title: Entity Effects
-description: The entity uber material, how effects like a teleport's dissolve drive its knobs, how to add a new effect, and the health bars, cast bars and targeting indicators.
+description: The entity uber material and what it draws, the equipment palette, how effects like a teleport's dissolve drive its knobs, how to add a new effect, and the health bars, cast bars and targeting indicators.
 aliases:
   - /docs/client/entity-effects/
 ---
@@ -12,8 +12,9 @@ small node per entity that moves those knobs over time.
 
 # The entity uber material
 
-Every character body (masters, bestias, townsfolk) is drawn with `Game/Entity/Fx/Shader/entity_uber.gdshader`.
-It draws three things in one pass:
+Every character body (masters, bestias, townsfolk) is drawn with `Game/Entity/Fx/Shader/entity_uber.gdshader`,
+and so is everything a character wears or holds, and every item lying on the ground. See
+[Which shader draws what](#which-shader-draws-what). It draws three things in one pass:
 
 - **The base look:** albedo colour and texture, metallic, roughness, and optionally a normal map, emission and an
   alpha cut-out. These are ordinary material parameters, set per material in the inspector.
@@ -36,6 +37,43 @@ so a dissolve needs the body's own material.
 
 Instance uniforms belong to one mesh instance and are not shared through the material. So a hundred masters
 still share one material per hair and skin colour, and each can fade on its own.
+
+## Which shader draws what
+
+An effect on a character must reach everything it carries. A cloaked master whose sword stays visible gives the
+cloak away, and a dissolving bestia must not leave its saddle behind. An item on the ground is the same model as in
+the hand, so it uses the same material.
+
+| What | Shader | State |
+| ---- | ------ | ----- |
+| Masters, bestias, townsfolk | entity uber | decided, built |
+| Their equipment, worn and held | entity uber | decided, built for the parts in `master_parts.glb` |
+| Items lying on the ground | entity uber | decided, built (`Game/Entity/Visual/ItemVisual/Items/`) |
+| Terrain | its own shader | decided, built |
+| Effects (VFX) | their own shaders | most likely |
+| Props, buildings, trees | their own shaders or entity uber | open |
+
+Each visible part is its own `MeshInstance3D` and so its own draw call anyway. A second material on the same
+shader, like the equipment's, adds no draw calls, only a cheap switch between materials.
+
+## The equipment palette
+
+Weapons and armor are coloured from one shared palette texture, as is common for low poly games.
+`Game/Item/Equipment/equipment.tres` is an uber material with that texture in `albedo_texture`. Every equipment
+model uses it as its only material.
+
+- **The texture:** `Game/Item/Equipment/equipment_palette.png`, built by
+  `tools/client/build_equipment_palette.py`. Each column is one colour, such as `iron`, `steel_blue`, `leather` or
+  `gem_red`, as a vertical gradient: dark at the bottom, the base colour in the middle, light at the top.
+- **UVs:** a face sits in the middle of its column. How far up it sits picks the shade, so one column gives a
+  pommel both its dark face and its light rim. A generator in Blender imports the script and asks for
+  `uv("steel_blue", 0.5)`.
+- **Adding a colour:** take the next free column at the end. Never reorder or remove a column, and never change
+  the column count (32): a model stores the column in its UVs.
+- **Variants:** an iron and a steel sword can share one mesh. Only the blade's UVs move to another column.
+
+The masters' own atlas (`Game/Master/Parts/master_parts_master_parts.png`) is not used for equipment.
+`build_master_parts.py` builds it from the KayKit pack's cells, and its columns can change on every run.
 
 ## A new visual
 
