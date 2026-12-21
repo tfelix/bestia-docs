@@ -45,10 +45,24 @@ positions — it predicts movement locally and reconciles against authoritative 
 - A `PathComponentSMSG` gives a queue of tile waypoints (sent as a `DeltaPath` and decoded by
   `DeltaPathConvert`) and a speed; `Entity` walks that queue
   itself every frame instead of waiting for a position update per tile.
-- An authoritative `PositionComponent` (a whole-tile correction) is folded in gradually by
-  nudging speed over a short `_CORRECTION_TIME` window, rather than snapping instantly — this
-  keeps movement visually smooth despite network jitter. Only when the discrepancy exceeds
-  `_SNAP_STEPS` tiles does it snap outright (e.g. after a teleport).
+- The player's own walk starts at the click. Each click carries a number (`MoveEntity.click`), and the path the
+  server answers with names it, so an answer to an older click never pulls the body back.
+- Everybody else is drawn by the server's clock. `StateBatchSMSG.server_time_ms` says when a path was true;
+  `ServerClock` turns that into a steady playback time a little behind the newest message, so messages that
+  arrive late or bunched together change nothing on screen.
+- What still differs after that, such as a route the server changed, is taken out over a moment as an offset
+  that fades. Only a large difference (a teleport) snaps.
+
+## Casts and blows
+
+The cast bar goes up at the key press, for the time the server named for that skill and level last. The server's
+`CastingComponent` then corrects how fast the rest fills. Its removal says how the cast ended (`CastOutcome`):
+the bar flashes when the skill goes off and turns red when it was broken off. A refusal, or no answer, takes the
+bar down again. A skill pressed up to 0.35 s before it is ready is sent the moment it is
+(`SkillRequests.QUEUE_SECONDS`).
+
+A click on a target turns the body and swings at once. When the target walks off, the pilot follows it and
+attacks again on arrival.
 
 ## Long walks
 

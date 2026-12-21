@@ -55,7 +55,8 @@ while the world was locked.
 | --------------------- | ---------- | ----------------------------------------------------------------- | -------------------- |
 | `zone-tick`           | 1          | systems, client sync, tick-lane messages, posted work             | yes, without a lock  |
 | Netty event loops     | 1 per core | decode frames, put them into the inbox, write bytes               | no                   |
-| `zone-io-lane-N`      | 4          | IO-lane messages and connection events                            | only through a lease |
+| `zone-io-lane-N`      | 4          | IO-lane messages                                                  | only through a lease |
+| `zone-slow-io-lane-N` | 4          | logins, other rare slow messages, and connection events           | only through a lease |
 | `zone-db-job-N`       | 4          | database writes, ordered per owner                                | only through a lease |
 | `zone-chunk-worker-N` | 2          | generate, encode and compress terrain; results return on the tick | no                   |
 | `scheduling-N`        | 1          | `@Scheduled` sweeps: periodic persistence, trade request expiry   | only through a lease |
@@ -81,7 +82,8 @@ arrived, and holds at most 256. The kind of handler decides the lane:
   `handle(world, msg)` gets the `World` as a parameter and uses it directly, with no scope. It must not
   touch the database.
 - An **`IoMessageHandler`** runs on one of the IO threads. `handle(msg)` may use the database and reaches
-  the world only through a `WorldView` scope.
+  the world only through a `WorldView` scope. A `SlowIoMessageHandler` is one that is rare and may take seconds,
+  such as a login. It has threads of its own, so it holds up nobody's chat.
 
 ```kotlin
 @Component
@@ -97,8 +99,12 @@ class LootItemHandler(...) : TickMessageHandler<LootItemCMSG> {
 ```
 
 Order holds across lanes: an account's `SelectMaster` (IO) finishes before its next `MoveActiveEntity`
-(tick) starts. Connection and disconnection events go through the same inbox on the IO lane, so a new
-connection's session is never announced before the old one's teardown.
+(tick) starts. Connection and disconnection events go through the same inbox on the slow IO lane, so a new
+connection's session is never announced before the old one's teardown. They are the one thing a full inbox still
+takes, so a flooding client is always logged out.
+
+Database jobs are never dropped for being late. Instead `AccountBacklog` counts the jobs an account's messages left
+behind, and an account with 64 unfinished ones starts no further message until some are done.
 
 A handler that throws a `BestiaException` refused the request: the client gets an
 `OperationError` with `REQUEST_REFUSED`, the refusal is logged, and the connection stays open. A full
