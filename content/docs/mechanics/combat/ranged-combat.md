@@ -29,8 +29,8 @@ itself: it points at the ammunition in the bag.
 - **An empty entry stays.** When an entry runs out, it is kept and drawn dimmed. Buying or crafting more of that
   ammunition fills it again without a click.
 
-In the equipment window the quiver is the row of five slots below the gear. Drop ammunition from the bag into a slot,
-or double click it in the bag while the equipment window is open. Drag an entry to another slot to change the order.
+In the character window (Alt+T) the quiver is the row of five slots below the gear. Drop ammunition from the bag into a slot,
+or double click it in the bag while the character window is open. Drag an entry to another slot to change the order.
 Double click an entry to take it out.
 
 Every master and every player Bestia has a quiver of its own.

@@ -273,7 +273,7 @@ The squared term comes from Ragnarok Online. It lets attack grow faster than the
 
 ### Weapon Attack - WATK
 
-This is derived from a player's equipped weapon and STR or DEX depending on your weapon type. Variance, StatBonus, and OverUpgradeBonus is not shown in the Status Window.
+This is derived from a player's equipped weapon and STR or DEX depending on your weapon type. Variance, StatBonus, and OverUpgradeBonus is not shown in the character window.
 
 ```text
 WATK = (BaseWeaponDamage + Variance + StatBonus + RefinementBonus + OverUpgradeBonus) × SizePenalty
