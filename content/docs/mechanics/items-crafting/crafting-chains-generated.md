@@ -14,58 +14,58 @@ on the [crafting chains](/docs/mechanics/items-crafting/crafting-chains/) page.
 
 ```mermaid
 graph LR
-    iron_ingot["Iron Ingot (Lv. 20)"]
-    iron_ore[/"Iron Ore (Lv. 20)"/]
+    iron_ingot["Iron Ingot,Eisenbarren (Lv. 20)"]
+    iron_ore[/"Iron Ore,Eisenerz (Lv. 20)"/]
     iron_ore -->|2| iron_ingot
-    coal[/"Coal (Lv. 5)"/]
+    coal[/"Coal,Kohle (Lv. 5)"/]
     coal -->|1| iron_ingot
-    gold_bar["Gold Bar (Lv. 50)"]
-    gold_ore[/"Gold Ore (Lv. 50)"/]
+    gold_bar["Gold Bar,Goldbarren (Lv. 50)"]
+    gold_ore[/"Gold Ore,Golderz (Lv. 50)"/]
     gold_ore -->|2| gold_bar
     coal -->|1| gold_bar
-    tin_ingot["Tin Ingot (Lv. 5)"]
-    tin_ore[/"Tin Ore (Lv. 5)"/]
+    tin_ingot["Tin Ingot,Zinnbarren (Lv. 5)"]
+    tin_ore[/"Tin Ore,Zinnerz (Lv. 5)"/]
     tin_ore -->|2| tin_ingot
     coal -->|1| tin_ingot
-    copper_ingot["Copper Ingot (Lv. 10)"]
-    copper_ore[/"Copper Ore (Lv. 10)"/]
+    copper_ingot["Copper Ingot,Kupferbarren (Lv. 10)"]
+    copper_ore[/"Copper Ore,Kupfererz (Lv. 10)"/]
     copper_ore -->|2| copper_ingot
     coal -->|1| copper_ingot
-    bronze_ingot["Bronze Ingot (Lv. 15)"]
+    bronze_ingot["Bronze Ingot,Bronzebarren (Lv. 15)"]
     copper_ingot -->|1| bronze_ingot
     tin_ingot -->|1| bronze_ingot
-    steel_ingot["Steel Ingot (Lv. 32)"]
+    steel_ingot["Steel Ingot,Stahlbarren (Lv. 32)"]
     iron_ingot -->|1| steel_ingot
     coal -->|1| steel_ingot
-    silver_ingot["Silver Ingot (Lv. 38)"]
-    silver_ore[/"Silver Ore (Lv. 35)"/]
+    silver_ingot["Silver Ingot,Silberbarren (Lv. 38)"]
+    silver_ore[/"Silver Ore,Silbererz (Lv. 35)"/]
     silver_ore -->|2| silver_ingot
     coal -->|1| silver_ingot
-    quicksilver["Quicksilver (Lv. 60)"]
-    mercury_ore[/"Mercury Ore (Lv. 60)"/]
+    quicksilver["Quicksilver,Quecksilber (Lv. 60)"]
+    mercury_ore[/"Mercury Ore,Quecksilbererz (Lv. 60)"/]
     mercury_ore -->|2| quicksilver
-    blackiron_ingot["Blackiron Ingot (Lv. 65)"]
+    blackiron_ingot["Blackiron Ingot,Schwarzeisenbarren (Lv. 65)"]
     steel_ingot -->|1| blackiron_ingot
-    shadow_shard[/"Shadow Shard (Lv. 55)"/]
+    shadow_shard[/"Shadow Shard,Schattensplitter (Lv. 55)"/]
     shadow_shard -->|1| blackiron_ingot
-    palladium_ingot["Palladium Ingot (Lv. 70)"]
-    palladium_ore[/"Palladium Ore (Lv. 70)"/]
+    palladium_ingot["Palladium Ingot,Palladiumbarren (Lv. 70)"]
+    palladium_ore[/"Palladium Ore,Palladiumerz (Lv. 70)"/]
     palladium_ore -->|2| palladium_ingot
     coal -->|1| palladium_ingot
-    mithril_ingot["Mithril Ingot (Lv. 85)"]
-    mithril_ore[/"Mithril Ore (Lv. 85)"/]
+    mithril_ingot["Mithril Ingot,Mithrilbarren (Lv. 85)"]
+    mithril_ore[/"Mithril Ore,Mithrilerz (Lv. 85)"/]
     mithril_ore -->|2| mithril_ingot
     coal -->|1| mithril_ingot
-    adamantium_ingot["Adamantium Ingot (Lv. 100)"]
-    adamantium_ore[/"Adamantium Ore (Lv. 100)"/]
+    adamantium_ingot["Adamantium Ingot,Adamantiumbarren (Lv. 100)"]
+    adamantium_ore[/"Adamantium Ore,Adamantiumerz (Lv. 100)"/]
     adamantium_ore -->|2| adamantium_ingot
     coal -->|1| adamantium_ingot
-    brick["Brick (Lv. 5)"]
-    clay[/"Clay (Lv. 1)"/]
+    brick["Brick,Ziegel (Lv. 5)"]
+    clay[/"Clay,Ton (Lv. 1)"/]
     clay -->|2| brick
     coal -->|1| brick
-    charcoal["Charcoal (Lv. 1)"]
-    log[/"Log (Lv. 1)"/]
+    charcoal["Charcoal,Holzkohle (Lv. 1)"]
+    log[/"Log,Baumstamm (Lv. 1)"/]
     log -->|1| charcoal
     charcoal -->|1| iron_ingot
     charcoal -->|1| gold_bar
@@ -77,11 +77,11 @@ graph LR
     charcoal -->|1| mithril_ingot
     charcoal -->|1| adamantium_ingot
     charcoal -->|1| brick
-    smelting_flux["Smelting Flux (Lv. 25)"]
+    smelting_flux["Smelting Flux,Schmelz-Flussmittel (Lv. 25)"]
     smelting_flux -->|1| iron_ingot
     smelting_flux -->|1| silver_ingot
     smelting_flux -->|1| gold_bar
-    arcane_flux["Arcane Flux (Lv. 75)"]
+    arcane_flux["Arcane Flux,Arkanes Flussmittel (Lv. 75)"]
     arcane_flux -->|1| palladium_ingot
     arcane_flux -->|1| mithril_ingot
     arcane_flux -->|1| adamantium_ingot
@@ -89,1364 +89,1364 @@ graph LR
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ADAMANTIUM_INGOT` | 2 x Adamantium Ore (Lv. 100), 1 x Coal (Lv. 5) | 1 x Adamantium Ingot (Lv. 100) | ore refinement 3 | -60% | 24.0 | yes |
-| `ADAMANTIUM_INGOT_CHARCOAL` | 2 x Adamantium Ore (Lv. 100), 1 x Charcoal (Lv. 1) | 1 x Adamantium Ingot (Lv. 100) | ore refinement 3 | -70% | 24.0 | yes |
-| `ADAMANTIUM_INGOT_FLUXED` | 2 x Adamantium Ore (Lv. 100), 1 x Coal (Lv. 5), 1 x Arcane Flux (Lv. 75) | 1 x Adamantium Ingot (Lv. 100) | ore refinement 3 | -35% | 24.0 | yes |
-| `BLACKIRON_INGOT` | 1 x Steel Ingot (Lv. 32), 1 x Shadow Shard (Lv. 55) | 1 x Blackiron Ingot (Lv. 65) | ore refinement 3 | -25% | 18.0 | yes |
-| `BRICK` | 2 x Clay (Lv. 1), 1 x Coal (Lv. 5) | 2 x Brick (Lv. 5) | ore refinement 1 | 60% | 8.0 | yes |
-| `BRICK_CHARCOAL` | 2 x Clay (Lv. 1), 1 x Charcoal (Lv. 1) | 2 x Brick (Lv. 5) | ore refinement 1 | 50% | 8.0 | yes |
-| `BRONZE_INGOT` | 1 x Copper Ingot (Lv. 10), 1 x Tin Ingot (Lv. 5) | 1 x Bronze Ingot (Lv. 15) | ore refinement 1 | 25% | 12.0 | yes |
-| `CHARCOAL` | 1 x Log (Lv. 1) | 3 x Charcoal (Lv. 1) | ore refinement 1 | 100% | 10.0 | yes |
-| `COPPER_INGOT` | 2 x Copper Ore (Lv. 10), 1 x Coal (Lv. 5) | 1 x Copper Ingot (Lv. 10) | ore refinement 1 | 30% | 10.0 | yes |
-| `COPPER_INGOT_CHARCOAL` | 2 x Copper Ore (Lv. 10), 1 x Charcoal (Lv. 1) | 1 x Copper Ingot (Lv. 10) | ore refinement 1 | 20% | 10.0 | yes |
-| `GOLD_BAR` | 2 x Gold Ore (Lv. 50), 1 x Coal (Lv. 5) | 1 x Gold Bar (Lv. 50) | ore refinement 1 | -10% | 14.0 | yes |
-| `GOLD_BAR_CHARCOAL` | 2 x Gold Ore (Lv. 50), 1 x Charcoal (Lv. 1) | 1 x Gold Bar (Lv. 50) | ore refinement 1 | -20% | 14.0 | yes |
-| `GOLD_BAR_FLUXED` | 2 x Gold Ore (Lv. 50), 1 x Coal (Lv. 5), 1 x Smelting Flux (Lv. 25) | 1 x Gold Bar (Lv. 50) | ore refinement 1 | 15% | 14.0 | yes |
-| `IRON_INGOT` | 2 x Iron Ore (Lv. 20), 1 x Coal (Lv. 5) | 1 x Iron Ingot (Lv. 20) | ore refinement 1 | 20% | 10.0 | yes |
-| `IRON_INGOT_CHARCOAL` | 2 x Iron Ore (Lv. 20), 1 x Charcoal (Lv. 1) | 1 x Iron Ingot (Lv. 20) | ore refinement 1 | 10% | 10.0 | yes |
-| `IRON_INGOT_FLUXED` | 2 x Iron Ore (Lv. 20), 1 x Coal (Lv. 5), 1 x Smelting Flux (Lv. 25) | 1 x Iron Ingot (Lv. 20) | ore refinement 1 | 45% | 10.0 | yes |
-| `MITHRIL_INGOT` | 2 x Mithril Ore (Lv. 85), 1 x Coal (Lv. 5) | 1 x Mithril Ingot (Lv. 85) | ore refinement 3 | -45% | 20.0 | yes |
-| `MITHRIL_INGOT_CHARCOAL` | 2 x Mithril Ore (Lv. 85), 1 x Charcoal (Lv. 1) | 1 x Mithril Ingot (Lv. 85) | ore refinement 3 | -55% | 20.0 | yes |
-| `MITHRIL_INGOT_FLUXED` | 2 x Mithril Ore (Lv. 85), 1 x Coal (Lv. 5), 1 x Arcane Flux (Lv. 75) | 1 x Mithril Ingot (Lv. 85) | ore refinement 3 | -20% | 20.0 | yes |
-| `PALLADIUM_INGOT` | 2 x Palladium Ore (Lv. 70), 1 x Coal (Lv. 5) | 1 x Palladium Ingot (Lv. 70) | ore refinement 3 | -30% | 18.0 | yes |
-| `PALLADIUM_INGOT_CHARCOAL` | 2 x Palladium Ore (Lv. 70), 1 x Charcoal (Lv. 1) | 1 x Palladium Ingot (Lv. 70) | ore refinement 3 | -40% | 18.0 | yes |
-| `PALLADIUM_INGOT_FLUXED` | 2 x Palladium Ore (Lv. 70), 1 x Coal (Lv. 5), 1 x Arcane Flux (Lv. 75) | 1 x Palladium Ingot (Lv. 70) | ore refinement 3 | -5% | 18.0 | yes |
-| `QUICKSILVER` | 2 x Mercury Ore (Lv. 60) | 1 x Quicksilver (Lv. 60) | ore refinement 3 | -20% | 16.0 | yes |
-| `SILVER_INGOT` | 2 x Silver Ore (Lv. 35), 1 x Coal (Lv. 5) | 1 x Silver Ingot (Lv. 38) | ore refinement 2 | 5% | 14.0 | yes |
-| `SILVER_INGOT_CHARCOAL` | 2 x Silver Ore (Lv. 35), 1 x Charcoal (Lv. 1) | 1 x Silver Ingot (Lv. 38) | ore refinement 2 | -5% | 14.0 | yes |
-| `SILVER_INGOT_FLUXED` | 2 x Silver Ore (Lv. 35), 1 x Coal (Lv. 5), 1 x Smelting Flux (Lv. 25) | 1 x Silver Ingot (Lv. 38) | ore refinement 2 | 30% | 14.0 | yes |
-| `STEEL_INGOT` | 1 x Iron Ingot (Lv. 20), 1 x Coal (Lv. 5) | 1 x Steel Ingot (Lv. 32) | ore refinement 2 | 8% | 14.0 | yes |
-| `STEEL_INGOT_CHARCOAL` | 1 x Iron Ingot (Lv. 20), 1 x Charcoal (Lv. 1) | 1 x Steel Ingot (Lv. 32) | ore refinement 2 | -2% | 14.0 | yes |
-| `TIN_INGOT` | 2 x Tin Ore (Lv. 5), 1 x Coal (Lv. 5) | 1 x Tin Ingot (Lv. 5) | ore refinement 1 | 30% | 10.0 | yes |
-| `TIN_INGOT_CHARCOAL` | 2 x Tin Ore (Lv. 5), 1 x Charcoal (Lv. 1) | 1 x Tin Ingot (Lv. 5) | ore refinement 1 | 20% | 10.0 | yes |
+| `ADAMANTIUM_INGOT` | 2 x Adamantium Ore,Adamantiumerz (Lv. 100), 1 x Coal,Kohle (Lv. 5) | 1 x Adamantium Ingot,Adamantiumbarren (Lv. 100) | ore refinement 3 | -60% | 24.0 | yes |
+| `ADAMANTIUM_INGOT_CHARCOAL` | 2 x Adamantium Ore,Adamantiumerz (Lv. 100), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Adamantium Ingot,Adamantiumbarren (Lv. 100) | ore refinement 3 | -70% | 24.0 | yes |
+| `ADAMANTIUM_INGOT_FLUXED` | 2 x Adamantium Ore,Adamantiumerz (Lv. 100), 1 x Coal,Kohle (Lv. 5), 1 x Arcane Flux,Arkanes Flussmittel (Lv. 75) | 1 x Adamantium Ingot,Adamantiumbarren (Lv. 100) | ore refinement 3 | -35% | 24.0 | yes |
+| `BLACKIRON_INGOT` | 1 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65) | ore refinement 3 | -25% | 18.0 | yes |
+| `BRICK` | 2 x Clay,Ton (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 2 x Brick,Ziegel (Lv. 5) | ore refinement 1 | 60% | 8.0 | yes |
+| `BRICK_CHARCOAL` | 2 x Clay,Ton (Lv. 1), 1 x Charcoal,Holzkohle (Lv. 1) | 2 x Brick,Ziegel (Lv. 5) | ore refinement 1 | 50% | 8.0 | yes |
+| `BRONZE_INGOT` | 1 x Copper Ingot,Kupferbarren (Lv. 10), 1 x Tin Ingot,Zinnbarren (Lv. 5) | 1 x Bronze Ingot,Bronzebarren (Lv. 15) | ore refinement 1 | 25% | 12.0 | yes |
+| `CHARCOAL` | 1 x Log,Baumstamm (Lv. 1) | 3 x Charcoal,Holzkohle (Lv. 1) | ore refinement 1 | 100% | 10.0 | yes |
+| `COPPER_INGOT` | 2 x Copper Ore,Kupfererz (Lv. 10), 1 x Coal,Kohle (Lv. 5) | 1 x Copper Ingot,Kupferbarren (Lv. 10) | ore refinement 1 | 30% | 10.0 | yes |
+| `COPPER_INGOT_CHARCOAL` | 2 x Copper Ore,Kupfererz (Lv. 10), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Copper Ingot,Kupferbarren (Lv. 10) | ore refinement 1 | 20% | 10.0 | yes |
+| `GOLD_BAR` | 2 x Gold Ore,Golderz (Lv. 50), 1 x Coal,Kohle (Lv. 5) | 1 x Gold Bar,Goldbarren (Lv. 50) | ore refinement 1 | -10% | 14.0 | yes |
+| `GOLD_BAR_CHARCOAL` | 2 x Gold Ore,Golderz (Lv. 50), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Gold Bar,Goldbarren (Lv. 50) | ore refinement 1 | -20% | 14.0 | yes |
+| `GOLD_BAR_FLUXED` | 2 x Gold Ore,Golderz (Lv. 50), 1 x Coal,Kohle (Lv. 5), 1 x Smelting Flux,Schmelz-Flussmittel (Lv. 25) | 1 x Gold Bar,Goldbarren (Lv. 50) | ore refinement 1 | 15% | 14.0 | yes |
+| `IRON_INGOT` | 2 x Iron Ore,Eisenerz (Lv. 20), 1 x Coal,Kohle (Lv. 5) | 1 x Iron Ingot,Eisenbarren (Lv. 20) | ore refinement 1 | 20% | 10.0 | yes |
+| `IRON_INGOT_CHARCOAL` | 2 x Iron Ore,Eisenerz (Lv. 20), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Iron Ingot,Eisenbarren (Lv. 20) | ore refinement 1 | 10% | 10.0 | yes |
+| `IRON_INGOT_FLUXED` | 2 x Iron Ore,Eisenerz (Lv. 20), 1 x Coal,Kohle (Lv. 5), 1 x Smelting Flux,Schmelz-Flussmittel (Lv. 25) | 1 x Iron Ingot,Eisenbarren (Lv. 20) | ore refinement 1 | 45% | 10.0 | yes |
+| `MITHRIL_INGOT` | 2 x Mithril Ore,Mithrilerz (Lv. 85), 1 x Coal,Kohle (Lv. 5) | 1 x Mithril Ingot,Mithrilbarren (Lv. 85) | ore refinement 3 | -45% | 20.0 | yes |
+| `MITHRIL_INGOT_CHARCOAL` | 2 x Mithril Ore,Mithrilerz (Lv. 85), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Mithril Ingot,Mithrilbarren (Lv. 85) | ore refinement 3 | -55% | 20.0 | yes |
+| `MITHRIL_INGOT_FLUXED` | 2 x Mithril Ore,Mithrilerz (Lv. 85), 1 x Coal,Kohle (Lv. 5), 1 x Arcane Flux,Arkanes Flussmittel (Lv. 75) | 1 x Mithril Ingot,Mithrilbarren (Lv. 85) | ore refinement 3 | -20% | 20.0 | yes |
+| `PALLADIUM_INGOT` | 2 x Palladium Ore,Palladiumerz (Lv. 70), 1 x Coal,Kohle (Lv. 5) | 1 x Palladium Ingot,Palladiumbarren (Lv. 70) | ore refinement 3 | -30% | 18.0 | yes |
+| `PALLADIUM_INGOT_CHARCOAL` | 2 x Palladium Ore,Palladiumerz (Lv. 70), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Palladium Ingot,Palladiumbarren (Lv. 70) | ore refinement 3 | -40% | 18.0 | yes |
+| `PALLADIUM_INGOT_FLUXED` | 2 x Palladium Ore,Palladiumerz (Lv. 70), 1 x Coal,Kohle (Lv. 5), 1 x Arcane Flux,Arkanes Flussmittel (Lv. 75) | 1 x Palladium Ingot,Palladiumbarren (Lv. 70) | ore refinement 3 | -5% | 18.0 | yes |
+| `QUICKSILVER` | 2 x Mercury Ore,Quecksilbererz (Lv. 60) | 1 x Quicksilver,Quecksilber (Lv. 60) | ore refinement 3 | -20% | 16.0 | yes |
+| `SILVER_INGOT` | 2 x Silver Ore,Silbererz (Lv. 35), 1 x Coal,Kohle (Lv. 5) | 1 x Silver Ingot,Silberbarren (Lv. 38) | ore refinement 2 | 5% | 14.0 | yes |
+| `SILVER_INGOT_CHARCOAL` | 2 x Silver Ore,Silbererz (Lv. 35), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Silver Ingot,Silberbarren (Lv. 38) | ore refinement 2 | -5% | 14.0 | yes |
+| `SILVER_INGOT_FLUXED` | 2 x Silver Ore,Silbererz (Lv. 35), 1 x Coal,Kohle (Lv. 5), 1 x Smelting Flux,Schmelz-Flussmittel (Lv. 25) | 1 x Silver Ingot,Silberbarren (Lv. 38) | ore refinement 2 | 30% | 14.0 | yes |
+| `STEEL_INGOT` | 1 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Coal,Kohle (Lv. 5) | 1 x Steel Ingot,Stahlbarren (Lv. 32) | ore refinement 2 | 8% | 14.0 | yes |
+| `STEEL_INGOT_CHARCOAL` | 1 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Steel Ingot,Stahlbarren (Lv. 32) | ore refinement 2 | -2% | 14.0 | yes |
+| `TIN_INGOT` | 2 x Tin Ore,Zinnerz (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Tin Ingot,Zinnbarren (Lv. 5) | ore refinement 1 | 30% | 10.0 | yes |
+| `TIN_INGOT_CHARCOAL` | 2 x Tin Ore,Zinnerz (Lv. 5), 1 x Charcoal,Holzkohle (Lv. 1) | 1 x Tin Ingot,Zinnbarren (Lv. 5) | ore refinement 1 | 20% | 10.0 | yes |
 
 ## Forge
 
 ```mermaid
 graph LR
-    weapon_repair_kit["Weapon Repair Kit (Lv. 1)"]
-    iron_ingot["Iron Ingot (Lv. 20)"]
+    weapon_repair_kit["Weapon Repair Kit,Waffenreparatur-Bausatz (Lv. 1)"]
+    iron_ingot["Iron Ingot,Eisenbarren (Lv. 20)"]
     iron_ingot -->|2| weapon_repair_kit
-    coal[/"Coal (Lv. 5)"/]
+    coal[/"Coal,Kohle (Lv. 5)"/]
     coal -->|2| weapon_repair_kit
-    leather["Leather (Lv. 5)"]
+    leather["Leather,Leder (Lv. 5)"]
     leather -->|1| weapon_repair_kit
-    cut_stone["Cut Stone (Lv. 10)"]
+    cut_stone["Cut Stone,Behauener Stein (Lv. 10)"]
     cut_stone -->|1| weapon_repair_kit
-    armor_repair_kit["Armor Repair Kit (Lv. 1)"]
+    armor_repair_kit["Armor Repair Kit,Rüstungsreparatur-Bausatz (Lv. 1)"]
     iron_ingot -->|2| armor_repair_kit
     coal -->|2| armor_repair_kit
     leather -->|1| armor_repair_kit
-    war_banner["War Banner (Lv. 30)"]
-    plank["Plank (Lv. 5)"]
+    war_banner["War Banner,Kriegsbanner (Lv. 30)"]
+    plank["Plank,Brett (Lv. 5)"]
     plank -->|2| war_banner
-    cloth["Cloth (Lv. 5)"]
+    cloth["Cloth,Stoff (Lv. 5)"]
     cloth -->|3| war_banner
-    dye["Dye (Lv. 10)"]
+    dye["Dye,Farbstoff (Lv. 10)"]
     dye -->|1| war_banner
     iron_ingot -->|1| war_banner
-    nails["Nails (Lv. 5)"]
+    nails["Nails,Nägel (Lv. 5)"]
     iron_ingot -->|1| nails
-    cog["Cog (Lv. 40)"]
-    bronze_ingot["Bronze Ingot (Lv. 15)"]
+    cog["Cog,Zahnrad (Lv. 40)"]
+    bronze_ingot["Bronze Ingot,Bronzebarren (Lv. 15)"]
     bronze_ingot -->|1| cog
-    steel_ingot["Steel Ingot (Lv. 32)"]
+    steel_ingot["Steel Ingot,Stahlbarren (Lv. 32)"]
     steel_ingot -->|1| cog
-    clockwork_core["Clockwork Core (Lv. 75)"]
+    clockwork_core["Clockwork Core,Uhrwerkkern (Lv. 75)"]
     cog -->|3| clockwork_core
-    quicksilver["Quicksilver (Lv. 60)"]
+    quicksilver["Quicksilver,Quecksilber (Lv. 60)"]
     quicksilver -->|1| clockwork_core
-    blue_mana_crystal[/"Blue Mana Crystal (Lv. 20)"/]
+    blue_mana_crystal[/"Blue Mana Crystal,Blauer Manakristall (Lv. 20)"/]
     blue_mana_crystal -->|1| clockwork_core
-    throwing_knife["Throwing Knife (Lv. 8)"]
+    throwing_knife["Throwing Knife,Wurfmesser (Lv. 8)"]
     iron_ingot -->|3| throwing_knife
-    feather[/"Feather (Lv. 1)"/]
+    feather[/"Feather,Feder (Lv. 1)"/]
     feather -->|1| throwing_knife
-    lamp_oil["Lamp Oil (Lv. 5)"]
+    lamp_oil["Lamp Oil,Lampenöl (Lv. 5)"]
     lamp_oil -->|1| throwing_knife
-    darts["Darts (Lv. 14)"]
+    darts["Darts,Wurfpfeile (Lv. 14)"]
     bronze_ingot -->|2| darts
     feather -->|2| darts
-    salt[/"Salt (Lv. 1)"/]
+    salt[/"Salt,Salz (Lv. 1)"/]
     salt -->|1| darts
-    throwing_axe["Throwing Axe (Lv. 22)"]
+    throwing_axe["Throwing Axe,Wurfaxt (Lv. 22)"]
     steel_ingot -->|2| throwing_axe
     feather -->|3| throwing_axe
-    star_darts["Star Darts (Lv. 42)"]
+    star_darts["Star Darts,Sternwurfpfeile (Lv. 42)"]
     steel_ingot -->|2| star_darts
     feather -->|1| star_darts
-    cut_diamond["Cut Diamond (Lv. 100)"]
+    cut_diamond["Cut Diamond,Geschliffener Diamant (Lv. 100)"]
     cut_diamond -->|2| star_darts
-    steel_chakram["Steel Chakram (Lv. 58)"]
+    steel_chakram["Steel Chakram,Stahl-Chakram (Lv. 58)"]
     steel_ingot -->|2| steel_chakram
     feather -->|1| steel_chakram
     lamp_oil -->|1| steel_chakram
-    mana_essence[/"Mana Essence (Lv. 5)"/]
+    mana_essence[/"Mana Essence,Manaessenz (Lv. 5)"/]
     mana_essence -->|1| steel_chakram
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AEGIS_OF_THE_UNBROKEN` | 5 x Mithril Ingot (Lv. 85), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Aegis of the Unbroken (Lv. 65) | forge armor 10 | -40% | 11290.8 | discover |
-| `ALCHEMISTS_LANCET` | 2 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 2 x Venom Sac (Lv. 15) | 1 x Alchemist's Lancet (Lv. 31) | forge weapon 4 | 51% | 1555.2 | discover |
-| `ALEMBIC_MACE` | 2 x Iron Ingot (Lv. 20), 2 x Loose Stone (Lv. 1), 1 x Reed Stalk (Lv. 1) | 1 x Alembic Mace (Lv. 48) | forge weapon 5 | 30% | 3000.0 | discover |
-| `ANVILHEART` | 3 x Mithril Ingot (Lv. 85), 2 x Cut Stone (Lv. 10), 2 x Lodestone (Lv. 45) | 1 x Anvilheart (Lv. 79) | forge weapon 10 | -39% | 11059.2 | discover |
-| `ARMING_SWORD` | 3 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1) | 1 x Arming Sword (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
-| `ARMOR_REPAIR_KIT` | 2 x Iron Ingot (Lv. 20), 2 x Coal (Lv. 5), 1 x Leather (Lv. 5) | 1 x Armor Repair Kit (Lv. 1) | equipment repair 2 | 70% | 12.0 | discover |
-| `ARTIFICERS_BRASS_HARNESS` | 5 x Palladium Ingot (Lv. 70), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Cog (Lv. 40) | 1 x Artificer's Brass Harness (Lv. 70) | forge armor 8 | -3% | 6220.8 | discover |
-| `ASSASSINS_DAGGER` | 2 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 2 x Void Essence (Lv. 30) | 1 x Assassin's Dagger (Lv. 37) | forge weapon 5 | 36% | 2539.2 | discover |
-| `BANDED_PLATE` | 4 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Stick (Lv. 1), 1 x Reed Stalk (Lv. 1) | 1 x Banded Plate (Lv. 40) | forge armor 4 | 45% | 1920.0 | discover |
-| `BAND_OF_A_THOUSAND_BARGAINS` | 1 x Mithril Ingot (Lv. 85), 1 x Coal (Lv. 5) | 1 x Band of a Thousand Bargains (Lv. 87) | forge armor 9 | -30% | 9720.0 | discover |
-| `BARDICHE` | 4 x Iron Ingot (Lv. 20), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Coal (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Bardiche (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
-| `BARDS_CHARM_BRACELET` | 1 x Silver Ingot (Lv. 38), 1 x Mana Essence (Lv. 5) | 1 x Bard's Charm Bracelet (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
-| `BASCINET` | 3 x Steel Ingot (Lv. 32), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Bascinet (Lv. 51) | forge armor 6 | 27% | 3244.8 | discover |
-| `BASTION_OF_THE_FIRST_WALL` | 4 x Adamantium Ingot (Lv. 100), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Coal (Lv. 5) | 1 x Bastion of the First Wall (Lv. 85) | forge armor 10 | -37% | 10830.0 | discover |
-| `BASTION_PLATE` | 5 x Blackiron Ingot (Lv. 65), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5) | 1 x Bastion Plate (Lv. 68) | forge armor 8 | -3% | 6220.8 | discover |
-| `BEARDED_AXE` | 2 x Bronze Ingot (Lv. 15), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Clay (Lv. 1), 1 x Coal (Lv. 5) | 1 x Bearded Axe (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
-| `BEARDED_GREATAXE` | 4 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Resin (Lv. 1), 1 x Clay (Lv. 1) | 1 x Bearded Greataxe (Lv. 43) | forge weapon 5 | 39% | 2323.2 | discover |
-| `BEC_DE_CORBIN` | 4 x Palladium Ingot (Lv. 70), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Bec de Corbin (Lv. 58) | forge weapon 7 | 12% | 4612.8 | discover |
-| `BILLHOOK` | 3 x Bronze Ingot (Lv. 15), 6 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Resin (Lv. 1), 1 x Coal (Lv. 5) | 1 x Billhook (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
-| `BLACKIRON_CLEAVER` | 2 x Blackiron Ingot (Lv. 65), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Bone Shard (Lv. 5), 1 x Clay (Lv. 1) | 1 x Blackiron Cleaver (Lv. 72) | forge weapon 8 | -6% | 6571.2 | discover |
-| `BLACKIRON_FULLPLATE` | 5 x Blackiron Ingot (Lv. 65), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Blackiron Fullplate (Lv. 77) | forge armor 8 | -15% | 7680.0 | discover |
-| `BOAR_SPEAR` | 2 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Boar Spear (Lv. 24) | forge weapon 3 | 66% | 811.2 | discover |
-| `BOOTS_OF_THE_SEVEN_LEAGUES` | 2 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 2 x Storm Feather (Lv. 65) | 1 x Boots of the Seven Leagues (Lv. 88) | forge armor 9 | -30% | 9720.0 | discover |
-| `BRASS_CONDUIT_STAFF` | 3 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Yellow Mana Crystal (Lv. 40), 1 x Clockwork Core (Lv. 75) | 1 x Brass Conduit Staff (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
-| `BRASS_GAUNTLET` | 2 x Steel Ingot (Lv. 32), 2 x Leather (Lv. 5), 2 x Clockwork Core (Lv. 75) | 1 x Brass Gauntlet (Lv. 50) | forge weapon 6 | 27% | 3244.8 | discover |
-| `BROADSWORD` | 3 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Broadsword (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
-| `BROAD_AXE` | 2 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Bone Shard (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Broad Axe (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
-| `BRONZE_HEADED_MAUL` | 3 x Bronze Ingot (Lv. 15), 4 x Cut Stone (Lv. 10), 1 x Clay (Lv. 1) | 1 x Bronze-Headed Maul (Lv. 45) | forge weapon 5 | 36% | 2539.2 | discover |
-| `BRONZE_HEATER` | 3 x Bronze Ingot (Lv. 15), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Salt (Lv. 1) | 1 x Bronze Heater (Lv. 26) | forge armor 3 | 66% | 811.2 | discover |
-| `BRONZE_SALLET` | 3 x Bronze Ingot (Lv. 15), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Clay (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Bronze Sallet (Lv. 20) | forge armor 2 | 75% | 480.0 | discover |
-| `BRONZE_STILETTO` | 2 x Bronze Ingot (Lv. 15), 2 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Bronze Stiletto (Lv. 26) | forge weapon 3 | 60% | 1080.0 | discover |
-| `BULWARK_PAVISE` | 4 x Palladium Ingot (Lv. 70), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Salt (Lv. 1), 1 x Coal (Lv. 5) | 1 x Bulwark Pavise (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
-| `CATHEDRAL_TOWER_SHIELD` | 3 x Mithril Ingot (Lv. 85), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 2 x Holy Water (Lv. 5) | 1 x Cathedral Tower Shield (Lv. 76) | forge armor 8 | -12% | 7300.8 | discover |
-| `CAVALRY_LANCE` | 3 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Cavalry Lance (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
-| `CENSER_FLAIL` | 3 x Iron Ingot (Lv. 20), 4 x Loose Stone (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Censer Flail (Lv. 41) | forge weapon 5 | 42% | 2116.8 | discover |
-| `CHAIN_WHIP` | 2 x Steel Ingot (Lv. 32), 2 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5) | 1 x Chain Whip (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
-| `CIRCLET_OF_CLARITY` | 3 x Steel Ingot (Lv. 32), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Circlet of Clarity (Lv. 51) | forge armor 6 | 24% | 3499.2 | discover |
-| `CLAYMORE` | 4 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 2 x Obsidian (Lv. 50) | 1 x Claymore (Lv. 38) | forge weapon 4 | 48% | 1732.8 | discover |
-| `CLOCKWORK_ARBALEST` | 4 x Adamantium Ingot (Lv. 100), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Cog (Lv. 40) | 1 x Clockwork Arbalest (Lv. 80) | forge weapon 10 | -37% | 10830.0 | discover |
-| `CLOCKWORK_CORE` | 3 x Cog (Lv. 40), 1 x Quicksilver (Lv. 60), 1 x Blue Mana Crystal (Lv. 20) | 1 x Clockwork Core (Lv. 75) | forge weapon 5 | 40% | 30.0 | yes |
-| `COG_BRONZE` | 1 x Bronze Ingot (Lv. 15) | 2 x Cog (Lv. 40) | forge weapon 2 | 80% | 8.0 | yes |
-| `COG_STEEL` | 1 x Steel Ingot (Lv. 32) | 2 x Cog (Lv. 40) | forge weapon 2 | 80% | 8.0 | yes |
-| `COMBAT_KNIFE` | 2 x Bronze Ingot (Lv. 15), 1 x Flint (Lv. 1), 1 x Salt (Lv. 1) | 1 x Combat Knife (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
-| `COPPER_BAND` | 2 x Copper Ingot (Lv. 10), 1 x Lamp Oil (Lv. 5) | 1 x Copper Band (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
-| `COURIERS_BOOTS` | 3 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 1 x Reed Stalk (Lv. 1) | 1 x Courier's Boots (Lv. 69) | forge armor 7 | 0% | 5880.0 | discover |
-| `CRESCENT_AXE` | 3 x Blackiron Ingot (Lv. 65), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Bone Shard (Lv. 5) | 1 x Crescent Axe (Lv. 52) | forge weapon 6 | 24% | 3499.2 | discover |
-| `CRESTED_WARHELM` | 2 x Mithril Ingot (Lv. 85), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Feather (Lv. 1) | 1 x Crested Warhelm (Lv. 74) | forge armor 8 | -12% | 7300.8 | discover |
-| `CROWN_OF_THE_ECLIPSE` | 2 x Adamantium Ingot (Lv. 100), 2 x Void Essence (Lv. 30) | 1 x Crown of the Eclipse (Lv. 81) | forge armor 10 | -31% | 9937.2 | discover |
-| `DAGGER` | 3 x Iron Ingot (Lv. 20), 2 x Flint (Lv. 1) | 1 x Dagger (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `DARTS` | 2 x Bronze Ingot (Lv. 15), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 10 x Darts (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
-| `DAWNBRINGER` | 2 x Mithril Ingot (Lv. 85), 4 x Loose Stone (Lv. 1), 2 x Ember Core (Lv. 45) | 1 x Dawnbringer (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
-| `DEEPDELVERS_BOOTS` | 3 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Obsidian (Lv. 50) | 1 x Deepdelver's Boots (Lv. 75) | forge armor 8 | -9% | 6931.2 | discover |
-| `DEEPFORGED_HAUBERK` | 5 x Adamantium Ingot (Lv. 100), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Obsidian (Lv. 50) | 1 x Deepforged Hauberk (Lv. 77) | forge armor 10 | -33% | 10156.8 | discover |
-| `DOUBLE_BITTED_AXE` | 4 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1) | 1 x Double-Bitted Axe (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
-| `DUELISTS_PARRYING_BUCKLER` | 3 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Duelist's Parrying Buckler (Lv. 47) | forge armor 5 | 30% | 3000.0 | discover |
-| `DUSKFORGED_FALCHION` | 2 x Palladium Ingot (Lv. 70), 1 x Flint (Lv. 1), 2 x Ectoplasm (Lv. 25) | 1 x Duskforged Falchion (Lv. 67) | forge weapon 7 | 0% | 5880.0 | discover |
-| `EARRING_OF_THE_DANCING_BLADE` | 1 x Gold Bar (Lv. 50) | 1 x Earring of the Dancing Blade (Lv. 55) | forge armor 6 | 18% | 4036.8 | discover |
-| `EARTHSHAKER_MAUL` | 3 x Blackiron Ingot (Lv. 65), 4 x Cut Stone (Lv. 10) | 1 x Earthshaker Maul (Lv. 61) | forge weapon 7 | 9% | 4915.2 | discover |
-| `EMERALD_RING_OF_GROWTH` | 1 x Palladium Ingot (Lv. 70), 1 x Cut Emerald (Lv. 40) | 1 x Emerald Ring of Growth (Lv. 65) | forge armor 7 | 6% | 5227.2 | discover |
-| `EVERFLAME_LANTERN` | 3 x Blackiron Ingot (Lv. 65), 1 x Lamp Oil (Lv. 5), 1 x Glass (Lv. 8), 1 x Lens (Lv. 30) | 1 x Everflame Lantern (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
-| `EXECUTIONERS_SWORD` | 3 x Steel Ingot (Lv. 32), 2 x Flint (Lv. 1), 2 x Leather (Lv. 5), 1 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 1 x Executioner's Sword (Lv. 42) | forge weapon 5 | 36% | 2539.2 | discover |
-| `FLAMBERGE` | 4 x Iron Ingot (Lv. 20), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 2 x Ember Core (Lv. 45) | 1 x Flamberge (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
-| `FLANGED_MACE` | 3 x Iron Ingot (Lv. 20), 2 x Loose Stone (Lv. 1) | 1 x Flanged Mace (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
-| `FORGEMASTERS_LABRYS` | 4 x Mithril Ingot (Lv. 85), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Ember Core (Lv. 45) | 1 x Forgemaster's Labrys (Lv. 73) | forge weapon 8 | -9% | 6931.2 | discover |
-| `FORGE_HAMMER` | 4 x Steel Ingot (Lv. 32), 2 x Cut Stone (Lv. 10), 2 x Ember Core (Lv. 45) | 1 x Forge Hammer (Lv. 36) | forge weapon 4 | 48% | 1732.8 | discover |
-| `GARNET_RING` | 1 x Gold Bar (Lv. 50), 1 x Cut Garnet (Lv. 30) | 1 x Garnet Ring (Lv. 39) | forge armor 5 | 39% | 2323.2 | discover |
-| `GEARLOCK_SHIELD` | 3 x Blackiron Ingot (Lv. 65), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Cog (Lv. 40), 1 x Salt (Lv. 1) | 1 x Gearlock Shield (Lv. 71) | forge armor 8 | -3% | 6220.8 | discover |
-| `GEARWORK_DIRK` | 2 x Blackiron Ingot (Lv. 65), 1 x Flint (Lv. 1), 2 x Cog (Lv. 40) | 1 x Gearwork Dirk (Lv. 54) | forge weapon 6 | 21% | 3763.2 | discover |
-| `GEARWORK_SIEGE_CROSSBOW` | 4 x Mithril Ingot (Lv. 85), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 2 x Clockwork Core (Lv. 75) | 1 x Gearwork Siege Crossbow (Lv. 72) | forge weapon 8 | -6% | 6571.2 | discover |
-| `GEARWRIGHTS_HELM` | 3 x Blackiron Ingot (Lv. 65), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Cog (Lv. 40) | 1 x Gearwright's Helm (Lv. 68) | forge armor 7 | 0% | 5880.0 | discover |
-| `GIANT_HUNTERS_SLING` | 2 x Dragon Scale (Lv. 75), 2 x Rope (Lv. 3), 2 x Glowcap (Lv. 45) | 1 x Giant-Hunter's Sling (Lv. 62) | forge weapon 7 | 9% | 4915.2 | discover |
-| `GILDED_TONGUE` | 3 x Adamantium Ingot (Lv. 100), 1 x Flint (Lv. 1) | 1 x Gilded Tongue (Lv. 73) | forge weapon 10 | -31% | 9937.2 | discover |
-| `GLADIUS` | 3 x Iron Ingot (Lv. 20), 2 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Gladius (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
-| `GLAIVE` | 3 x Steel Ingot (Lv. 32), 4 x Stick (Lv. 1), 1 x Flint (Lv. 1) | 1 x Glaive (Lv. 36) | forge weapon 4 | 48% | 1732.8 | discover |
-| `GLOWCAP_LANTERN` | 2 x Steel Ingot (Lv. 32), 3 x Lamp Oil (Lv. 5), 1 x Glass (Lv. 8) | 1 x Glowcap Lantern (Lv. 50) | forge armor 5 | 30% | 3000.0 | discover |
-| `GREATAXE` | 4 x Iron Ingot (Lv. 20), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Coal (Lv. 5) | 1 x Greataxe (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
-| `GREAT_HELM` | 2 x Steel Ingot (Lv. 32), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 1 x Great Helm (Lv. 40) | forge armor 4 | 45% | 1920.0 | discover |
-| `GREAT_KNIFE` | 2 x Steel Ingot (Lv. 32), 2 x Flint (Lv. 1), 1 x Bone Shard (Lv. 5) | 1 x Great Knife (Lv. 26) | forge weapon 3 | 66% | 811.2 | discover |
-| `GUISARME` | 3 x Iron Ingot (Lv. 20), 7 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Nails (Lv. 5) | 1 x Guisarme (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
-| `HAND_AXE` | 2 x Bronze Ingot (Lv. 15), 2 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Horn (Lv. 10) | 1 x Hand Axe (Lv. 5) | forge weapon 1 | 90% | 30.0 | discover |
-| `HIDE_OF_THE_NIGHTSTALKER` | 4 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 2 x Shadow Shard (Lv. 55) | 1 x Hide of the Nightstalker (Lv. 62) | forge armor 10 | -34% | 10378.8 | discover |
-| `HOODED_LANTERN` | 2 x Steel Ingot (Lv. 32), 1 x Lamp Oil (Lv. 5), 1 x Glass (Lv. 8), 2 x Lens (Lv. 30) | 1 x Hooded Lantern (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
-| `HOOD_OF_THE_SILENT_HUNT` | 2 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 2 x Ectoplasm (Lv. 25) | 1 x Hood of the Silent Hunt (Lv. 71) | forge armor 8 | -6% | 6571.2 | discover |
-| `HORNED_HELM` | 3 x Palladium Ingot (Lv. 70), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Horned Helm (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
-| `HUNTING_PARTISAN` | 3 x Palladium Ingot (Lv. 70), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 2 x Medicinal Herb (Lv. 20) | 1 x Hunting Partisan (Lv. 67) | forge weapon 7 | 0% | 5880.0 | discover |
-| `IRONBARK_REAVER` | 3 x Palladium Ingot (Lv. 70), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Coal (Lv. 5) | 1 x Ironbark Reaver (Lv. 66) | forge weapon 7 | 3% | 5548.8 | discover |
-| `IRONSHOD_GREAVES` | 2 x Steel Ingot (Lv. 32), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5) | 1 x Ironshod Greaves (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
-| `IRON_CLAW` | 2 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 1 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Iron Claw (Lv. 31) | forge weapon 4 | 54% | 1387.2 | discover |
-| `IRON_CUIRASS` | 4 x Iron Ingot (Lv. 20), 2 x Coal (Lv. 5), 1 x Armor Blueprint (Lv. 15) | 1 x Iron Cuirass (Lv. 25) | forge armor 1 | 35% | 20.0 | yes |
-| `IRON_FACE_GUARD` | 1 x Iron Ingot (Lv. 20), 1 x Coal (Lv. 5) | 1 x Iron Face-Guard (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
-| `IRON_PAVISE` | 3 x Iron Ingot (Lv. 20), 4 x Leather (Lv. 5), 4 x Nails (Lv. 5), 1 x Salt (Lv. 1), 1 x Coal (Lv. 5) | 1 x Iron Pavise (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
-| `IRON_PLATE_COAT` | 5 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Iron Plate Coat (Lv. 20) | forge armor 2 | 75% | 480.0 | discover |
-| `IRON_RING` | 2 x Iron Ingot (Lv. 20), 1 x Lamp Oil (Lv. 5) | 1 x Iron Ring (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
-| `IRON_SHOD_QUARTERSTAFF` | 3 x Iron Ingot (Lv. 20), 4 x Stick (Lv. 1), 2 x Blue Mana Crystal (Lv. 20) | 1 x Iron-Shod Quarterstaff (Lv. 24) | forge weapon 3 | 69% | 691.2 | discover |
-| `IRON_SWORD` | 3 x Iron Ingot (Lv. 20), 2 x Coal (Lv. 5), 1 x Weapon Blueprint (Lv. 15) | 1 x Iron Sword (Lv. 20) | forge weapon 1 | 35% | 20.0 | yes |
-| `KETTLE_HAT` | 2 x Iron Ingot (Lv. 20), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Kettle Hat (Lv. 36) | forge armor 4 | 51% | 1555.2 | discover |
-| `KNIFE` | 2 x Copper Ingot (Lv. 10), 2 x Flint (Lv. 1), 1 x Coal (Lv. 5) | 1 x Knife (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
-| `KNIGHTS_WARCLOAK` | 4 x Mithril Ingot (Lv. 85), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 2 x Ectoplasm (Lv. 25) | 1 x Knight's Warcloak (Lv. 70) | forge armor 8 | -6% | 6571.2 | discover |
-| `KNUCKLEDUSTER` | 2 x Bronze Ingot (Lv. 15), 2 x Leather (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Knuckleduster (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
-| `LAMELLAR_COAT` | 5 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Lamellar Coat (Lv. 46) | forge armor 5 | 36% | 2539.2 | discover |
-| `LANTERN_OF_THE_LOST_SAINT` | 2 x Mithril Ingot (Lv. 85), 2 x Lamp Oil (Lv. 5), 2 x Glass (Lv. 8), 2 x Lens (Lv. 30) | 1 x Lantern of the Lost Saint (Lv. 81) | forge armor 9 | -30% | 9720.0 | discover |
-| `LEY_IRON_SCEPTER` | 3 x Iron Ingot (Lv. 20), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 1 x Red Mana Crystal (Lv. 60) | 1 x Ley-Iron Scepter (Lv. 68) | forge weapon 8 | -3% | 6220.8 | discover |
-| `LODESTAR_PIKE` | 2 x Mithril Ingot (Lv. 85), 4 x Stick (Lv. 1), 2 x Sharp Fang (Lv. 5), 1 x Cut Diamond (Lv. 100) | 1 x Lodestar Pike (Lv. 72) | forge weapon 10 | -33% | 10156.8 | discover |
-| `LUCERNE_HAMMER` | 3 x Steel Ingot (Lv. 32), 6 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Soft Fur (Lv. 3), 1 x Mana Essence (Lv. 5) | 1 x Lucerne Hammer (Lv. 45) | forge weapon 5 | 36% | 2539.2 | discover |
-| `MAIL_CAPE` | 4 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Resin (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Mail Cape (Lv. 50) | forge armor 5 | 30% | 3000.0 | discover |
-| `MASK_OF_THE_HOLLOW_CHOIR` | 1 x Adamantium Ingot (Lv. 100), 2 x Shadow Shard (Lv. 55) | 1 x Mask of the Hollow Choir (Lv. 82) | forge armor 10 | -33% | 10156.8 | discover |
-| `MERCHANTS_SABRE` | 2 x Steel Ingot (Lv. 32), 2 x Flint (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Merchant's Sabre (Lv. 31) | forge weapon 4 | 56% | 1228.8 | discover |
-| `MERCHANTS_SIGNET` | 1 x Copper Ingot (Lv. 10), 1 x Coal (Lv. 5) | 1 x Merchant's Signet (Lv. 29) | forge armor 3 | 60% | 1080.0 | discover |
-| `MINERS_CARBIDE_LAMP` | 2 x Iron Ingot (Lv. 20), 1 x Lamp Oil (Lv. 5), 1 x Glass (Lv. 8), 2 x Obsidian (Lv. 50) | 1 x Miner's Carbide Lamp (Lv. 40) | forge armor 4 | 45% | 1920.0 | discover |
-| `MINERS_LAMP_HELM` | 2 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Lens (Lv. 30) | 1 x Miner's Lamp Helm (Lv. 28) | forge armor 3 | 63% | 940.8 | discover |
-| `MIRRORED_BUCKLER` | 3 x Palladium Ingot (Lv. 70), 1 x Leather (Lv. 5), 2 x Clockwork Core (Lv. 75) | 1 x Mirrored Buckler (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
-| `MONKS_IRON_BANDS` | 2 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 1 x Salt (Lv. 1), 1 x Coal (Lv. 5) | 1 x Monk's Iron Bands (Lv. 56) | forge weapon 6 | 15% | 4320.0 | discover |
-| `MOON_AXE` | 3 x Palladium Ingot (Lv. 70), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Frost Crystal (Lv. 40) | 1 x Moon Axe (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
-| `MORNING_STAR` | 2 x Steel Ingot (Lv. 32), 2 x Loose Stone (Lv. 1), 2 x Star Core (Lv. 80) | 1 x Morning Star (Lv. 27) | forge weapon 3 | 63% | 940.8 | discover |
-| `NAILS` | 1 x Iron Ingot (Lv. 20) | 20 x Nails (Lv. 5) | forge weapon 1 | 100% | 6.0 | yes |
-| `NASAL_HELM` | 3 x Steel Ingot (Lv. 32), 3 x Leather (Lv. 5), 2 x Nails (Lv. 5) | 1 x Nasal Helm (Lv. 24) | forge armor 3 | 69% | 691.2 | discover |
-| `NIGHTGLASS_KRIS` | 2 x Blackiron Ingot (Lv. 65), 1 x Flint (Lv. 1), 2 x Shadow Shard (Lv. 55) | 1 x Nightglass Kris (Lv. 61) | forge weapon 7 | 3% | 5548.8 | discover |
-| `OATHKEEPER` | 4 x Adamantium Ingot (Lv. 100), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 1 x Holy Water (Lv. 5) | 1 x Oathkeeper (Lv. 79) | forge weapon 10 | -39% | 11059.2 | discover |
-| `ONYX_RING` | 1 x Mithril Ingot (Lv. 85), 1 x Cut Onyx (Lv. 65) | 1 x Onyx Ring (Lv. 70) | forge armor 8 | -6% | 6571.2 | discover |
-| `OREBREAKER_MACE` | 2 x Palladium Ingot (Lv. 70), 2 x Loose Stone (Lv. 1), 2 x Obsidian (Lv. 50) | 1 x Orebreaker Mace (Lv. 58) | forge weapon 6 | 15% | 4320.0 | discover |
-| `PICKHEAD_MACE` | 2 x Iron Ingot (Lv. 20), 4 x Loose Stone (Lv. 1), 2 x Obsidian (Lv. 50) | 1 x Pickhead Mace (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
-| `PICK_HAMMER` | 3 x Blackiron Ingot (Lv. 65), 2 x Cut Stone (Lv. 10), 2 x Obsidian (Lv. 50) | 1 x Pick-Hammer (Lv. 51) | forge weapon 6 | 24% | 3499.2 | discover |
-| `PILGRIMS_AMULET` | 1 x Mithril Ingot (Lv. 85), 1 x Holy Water (Lv. 5) | 1 x Pilgrim's Amulet (Lv. 73) | forge armor 8 | -12% | 7300.8 | discover |
-| `PLATED_GREAVES` | 2 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Reed Stalk (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Plated Greaves (Lv. 44) | forge armor 5 | 39% | 2323.2 | discover |
-| `PROSPECTORS_PIKE` | 2 x Palladium Ingot (Lv. 70), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 1 x Salt (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Prospector's Pike (Lv. 56) | forge weapon 6 | 18% | 4036.8 | discover |
-| `QUARRY_BREAKER` | 3 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Obsidian (Lv. 50) | 1 x Quarry Breaker (Lv. 51) | forge weapon 6 | 27% | 3244.8 | discover |
-| `RANGERS_THUMB_RING` | 2 x Silver Ingot (Lv. 38), 1 x Glowcap (Lv. 45) | 1 x Ranger's Thumb Ring (Lv. 21) | forge armor 3 | 66% | 811.2 | discover |
-| `RAPIER` | 3 x Blackiron Ingot (Lv. 65), 1 x Flint (Lv. 1) | 1 x Rapier (Lv. 49) | forge weapon 6 | 21% | 3763.2 | discover |
+| `AEGIS_OF_THE_UNBROKEN` | 5 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Aegis of the Unbroken,Ägis der Ungebrochenen (Lv. 65) | forge armor 10 | -40% | 11290.8 | discover |
+| `ALCHEMISTS_LANCET` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 2 x Venom Sac,Giftbeutel (Lv. 15) | 1 x Alchemist's Lancet,Alchemistenlanzette (Lv. 31) | forge weapon 4 | 51% | 1555.2 | discover |
+| `ALEMBIC_MACE` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Loose Stone,Loser Stein (Lv. 1), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Alembic Mace,Alembik-Streitkolben (Lv. 48) | forge weapon 5 | 30% | 3000.0 | discover |
+| `ANVILHEART` | 3 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Cut Stone,Behauener Stein (Lv. 10), 2 x Lodestone,Magnetstein (Lv. 45) | 1 x Anvilheart,Ambossherz (Lv. 79) | forge weapon 10 | -39% | 11059.2 | discover |
+| `ARMING_SWORD` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1) | 1 x Arming Sword,Ritterschwert (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
+| `ARMOR_REPAIR_KIT` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Coal,Kohle (Lv. 5), 1 x Leather,Leder (Lv. 5) | 1 x Armor Repair Kit,Rüstungsreparatur-Bausatz (Lv. 1) | equipment repair 2 | 70% | 12.0 | discover |
+| `ARTIFICERS_BRASS_HARNESS` | 5 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Cog,Zahnrad (Lv. 40) | 1 x Artificer's Brass Harness,Messingharnisch des Artefaktbauers (Lv. 70) | forge armor 8 | -3% | 6220.8 | discover |
+| `ASSASSINS_DAGGER` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 2 x Void Essence,Leerenessenz (Lv. 30) | 1 x Assassin's Dagger,Assassinendolch (Lv. 37) | forge weapon 5 | 36% | 2539.2 | discover |
+| `BANDED_PLATE` | 4 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Stick,Stock (Lv. 1), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Banded Plate,Bänder-Plattenpanzer (Lv. 40) | forge armor 4 | 45% | 1920.0 | discover |
+| `BAND_OF_A_THOUSAND_BARGAINS` | 1 x Mithril Ingot,Mithrilbarren (Lv. 85), 1 x Coal,Kohle (Lv. 5) | 1 x Band of a Thousand Bargains,Reif der tausend Geschäfte (Lv. 87) | forge armor 9 | -30% | 9720.0 | discover |
+| `BARDICHE` | 4 x Iron Ingot,Eisenbarren (Lv. 20), 3 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Coal,Kohle (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Bardiche,Bardiche (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
+| `BARDS_CHARM_BRACELET` | 1 x Silver Ingot,Silberbarren (Lv. 38), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Bard's Charm Bracelet,Barden-Talismanarmband (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
+| `BASCINET` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Bascinet,Beckenhaube (Lv. 51) | forge armor 6 | 27% | 3244.8 | discover |
+| `BASTION_OF_THE_FIRST_WALL` | 4 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Bastion of the First Wall,Bastion der ersten Mauer (Lv. 85) | forge armor 10 | -37% | 10830.0 | discover |
+| `BASTION_PLATE` | 5 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5) | 1 x Bastion Plate,Bastions-Plattenpanzer (Lv. 68) | forge armor 8 | -3% | 6220.8 | discover |
+| `BEARDED_AXE` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Clay,Ton (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Bearded Axe,Bartaxt (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
+| `BEARDED_GREATAXE` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Resin,Harz (Lv. 1), 1 x Clay,Ton (Lv. 1) | 1 x Bearded Greataxe,Bart-Großaxt (Lv. 43) | forge weapon 5 | 39% | 2323.2 | discover |
+| `BEC_DE_CORBIN` | 4 x Palladium Ingot,Palladiumbarren (Lv. 70), 3 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Cloth,Stoff (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Bec de Corbin,Bec de Corbin (Lv. 58) | forge weapon 7 | 12% | 4612.8 | discover |
+| `BILLHOOK` | 3 x Bronze Ingot,Bronzebarren (Lv. 15), 6 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Resin,Harz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Billhook,Hippe (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `BLACKIRON_CLEAVER` | 2 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Clay,Ton (Lv. 1) | 1 x Blackiron Cleaver,Schwarzeisen-Hackbeil (Lv. 72) | forge weapon 8 | -6% | 6571.2 | discover |
+| `BLACKIRON_FULLPLATE` | 5 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Blackiron Fullplate,Schwarzeisen-Vollplatte (Lv. 77) | forge armor 8 | -15% | 7680.0 | discover |
+| `BOAR_SPEAR` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Boar Spear,Eberspeer (Lv. 24) | forge weapon 3 | 66% | 811.2 | discover |
+| `BOOTS_OF_THE_SEVEN_LEAGUES` | 2 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Leather,Leder (Lv. 5), 2 x Storm Feather,Sturmfeder (Lv. 65) | 1 x Boots of the Seven Leagues,Siebenmeilenstiefel (Lv. 88) | forge armor 9 | -30% | 9720.0 | discover |
+| `BRASS_CONDUIT_STAFF` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Clockwork Core,Uhrwerkkern (Lv. 75) | 1 x Brass Conduit Staff,Messing-Leiterstab (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
+| `BRASS_GAUNTLET` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Leather,Leder (Lv. 5), 2 x Clockwork Core,Uhrwerkkern (Lv. 75) | 1 x Brass Gauntlet,Messing-Panzerhandschuh (Lv. 50) | forge weapon 6 | 27% | 3244.8 | discover |
+| `BROADSWORD` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Broadsword,Breitschwert (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `BROAD_AXE` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Broad Axe,Breitaxt (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
+| `BRONZE_HEADED_MAUL` | 3 x Bronze Ingot,Bronzebarren (Lv. 15), 4 x Cut Stone,Behauener Stein (Lv. 10), 1 x Clay,Ton (Lv. 1) | 1 x Bronze-Headed Maul,Bronzekopf-Schlegel (Lv. 45) | forge weapon 5 | 36% | 2539.2 | discover |
+| `BRONZE_HEATER` | 3 x Bronze Ingot,Bronzebarren (Lv. 15), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Bronze Heater,Bronze-Dreiecksschild (Lv. 26) | forge armor 3 | 66% | 811.2 | discover |
+| `BRONZE_SALLET` | 3 x Bronze Ingot,Bronzebarren (Lv. 15), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Clay,Ton (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Bronze Sallet,Bronze-Schaller (Lv. 20) | forge armor 2 | 75% | 480.0 | discover |
+| `BRONZE_STILETTO` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Flint,Feuerstein (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Bronze Stiletto,Bronzestilett (Lv. 26) | forge weapon 3 | 60% | 1080.0 | discover |
+| `BULWARK_PAVISE` | 4 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Bulwark Pavise,Bollwerkpavese (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
+| `CATHEDRAL_TOWER_SHIELD` | 3 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 2 x Holy Water,Weihwasser (Lv. 5) | 1 x Cathedral Tower Shield,Kathedralen-Turmschild (Lv. 76) | forge armor 8 | -12% | 7300.8 | discover |
+| `CAVALRY_LANCE` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Cavalry Lance,Kavallerielanze (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
+| `CENSER_FLAIL` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 4 x Loose Stone,Loser Stein (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Censer Flail,Weihrauchflegel (Lv. 41) | forge weapon 5 | 42% | 2116.8 | discover |
+| `CHAIN_WHIP` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Rope,Seil (Lv. 3), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Chain Whip,Kettenpeitsche (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
+| `CIRCLET_OF_CLARITY` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Circlet of Clarity,Stirnreif der Klarheit (Lv. 51) | forge armor 6 | 24% | 3499.2 | discover |
+| `CLAYMORE` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Claymore,Claymore (Lv. 38) | forge weapon 4 | 48% | 1732.8 | discover |
+| `CLOCKWORK_ARBALEST` | 4 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Cog,Zahnrad (Lv. 40) | 1 x Clockwork Arbalest,Uhrwerk-Arbaleste (Lv. 80) | forge weapon 10 | -37% | 10830.0 | discover |
+| `CLOCKWORK_CORE` | 3 x Cog,Zahnrad (Lv. 40), 1 x Quicksilver,Quecksilber (Lv. 60), 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20) | 1 x Clockwork Core,Uhrwerkkern (Lv. 75) | forge weapon 5 | 40% | 30.0 | yes |
+| `COG_BRONZE` | 1 x Bronze Ingot,Bronzebarren (Lv. 15) | 2 x Cog,Zahnrad (Lv. 40) | forge weapon 2 | 80% | 8.0 | yes |
+| `COG_STEEL` | 1 x Steel Ingot,Stahlbarren (Lv. 32) | 2 x Cog,Zahnrad (Lv. 40) | forge weapon 2 | 80% | 8.0 | yes |
+| `COMBAT_KNIFE` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 1 x Flint,Feuerstein (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Combat Knife,Kampfmesser (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
+| `COPPER_BAND` | 2 x Copper Ingot,Kupferbarren (Lv. 10), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Copper Band,Kupferreif (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
+| `COURIERS_BOOTS` | 3 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Leather,Leder (Lv. 5), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Courier's Boots,Kurierstiefel (Lv. 69) | forge armor 7 | 0% | 5880.0 | discover |
+| `CRESCENT_AXE` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Crescent Axe,Sichelaxt (Lv. 52) | forge weapon 6 | 24% | 3499.2 | discover |
+| `CRESTED_WARHELM` | 2 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Feather,Feder (Lv. 1) | 1 x Crested Warhelm,Kamm-Kriegshelm (Lv. 74) | forge armor 8 | -12% | 7300.8 | discover |
+| `CROWN_OF_THE_ECLIPSE` | 2 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 2 x Void Essence,Leerenessenz (Lv. 30) | 1 x Crown of the Eclipse,Krone der Finsternis (Lv. 81) | forge armor 10 | -31% | 9937.2 | discover |
+| `DAGGER` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Flint,Feuerstein (Lv. 1) | 1 x Dagger,Dolch (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `DARTS` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Feather,Feder (Lv. 1), 1 x Salt,Salz (Lv. 1) | 10 x Darts,Wurfpfeile (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `DAWNBRINGER` | 2 x Mithril Ingot,Mithrilbarren (Lv. 85), 4 x Loose Stone,Loser Stein (Lv. 1), 2 x Ember Core,Glutkern (Lv. 45) | 1 x Dawnbringer,Bringer der Morgenröte (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
+| `DEEPDELVERS_BOOTS` | 3 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Obsidian,Obsidian (Lv. 50) | 1 x Deepdelver's Boots,Tiefgräberstiefel (Lv. 75) | forge armor 8 | -9% | 6931.2 | discover |
+| `DEEPFORGED_HAUBERK` | 5 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Deepforged Hauberk,Tiefgeschmiedete Halsberge (Lv. 77) | forge armor 10 | -33% | 10156.8 | discover |
+| `DOUBLE_BITTED_AXE` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1) | 1 x Double-Bitted Axe,Doppelaxt (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
+| `DUELISTS_PARRYING_BUCKLER` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Leather,Leder (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Duelist's Parrying Buckler,Duellanten-Parierbuckler (Lv. 47) | forge armor 5 | 30% | 3000.0 | discover |
+| `DUSKFORGED_FALCHION` | 2 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Flint,Feuerstein (Lv. 1), 2 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Duskforged Falchion,Dämmergeschmiedeter Falchion (Lv. 67) | forge weapon 7 | 0% | 5880.0 | discover |
+| `EARRING_OF_THE_DANCING_BLADE` | 1 x Gold Bar,Goldbarren (Lv. 50) | 1 x Earring of the Dancing Blade,Ohrring der tanzenden Klinge (Lv. 55) | forge armor 6 | 18% | 4036.8 | discover |
+| `EARTHSHAKER_MAUL` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 4 x Cut Stone,Behauener Stein (Lv. 10) | 1 x Earthshaker Maul,Erderschütterer-Schlegel (Lv. 61) | forge weapon 7 | 9% | 4915.2 | discover |
+| `EMERALD_RING_OF_GROWTH` | 1 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Cut Emerald,Geschliffener Smaragd (Lv. 40) | 1 x Emerald Ring of Growth,Smaragdring des Wachstums (Lv. 65) | forge armor 7 | 6% | 5227.2 | discover |
+| `EVERFLAME_LANTERN` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Glass,Glas (Lv. 8), 1 x Lens,Linse (Lv. 30) | 1 x Everflame Lantern,Ewigflammen-Laterne (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
+| `EXECUTIONERS_SWORD` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Flint,Feuerstein (Lv. 1), 2 x Leather,Leder (Lv. 5), 1 x Feather,Feder (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Executioner's Sword,Richtschwert (Lv. 42) | forge weapon 5 | 36% | 2539.2 | discover |
+| `FLAMBERGE` | 4 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 2 x Ember Core,Glutkern (Lv. 45) | 1 x Flamberge,Flamberg (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
+| `FLANGED_MACE` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Loose Stone,Loser Stein (Lv. 1) | 1 x Flanged Mace,Schlagblatt-Streitkolben (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
+| `FORGEMASTERS_LABRYS` | 4 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Ember Core,Glutkern (Lv. 45) | 1 x Forgemaster's Labrys,Labrys des Schmiedemeisters (Lv. 73) | forge weapon 8 | -9% | 6931.2 | discover |
+| `FORGE_HAMMER` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Cut Stone,Behauener Stein (Lv. 10), 2 x Ember Core,Glutkern (Lv. 45) | 1 x Forge Hammer,Schmiedehammer (Lv. 36) | forge weapon 4 | 48% | 1732.8 | discover |
+| `GARNET_RING` | 1 x Gold Bar,Goldbarren (Lv. 50), 1 x Cut Garnet,Geschliffener Granat (Lv. 30) | 1 x Garnet Ring,Granatring (Lv. 39) | forge armor 5 | 39% | 2323.2 | discover |
+| `GEARLOCK_SHIELD` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Cog,Zahnrad (Lv. 40), 1 x Salt,Salz (Lv. 1) | 1 x Gearlock Shield,Zahnradschloss-Schild (Lv. 71) | forge armor 8 | -3% | 6220.8 | discover |
+| `GEARWORK_DIRK` | 2 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Flint,Feuerstein (Lv. 1), 2 x Cog,Zahnrad (Lv. 40) | 1 x Gearwork Dirk,Zahnraddolch (Lv. 54) | forge weapon 6 | 21% | 3763.2 | discover |
+| `GEARWORK_SIEGE_CROSSBOW` | 4 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 2 x Clockwork Core,Uhrwerkkern (Lv. 75) | 1 x Gearwork Siege Crossbow,Zahnrad-Belagerungsarmbrust (Lv. 72) | forge weapon 8 | -6% | 6571.2 | discover |
+| `GEARWRIGHTS_HELM` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Cog,Zahnrad (Lv. 40) | 1 x Gearwright's Helm,Zahnradmacherhelm (Lv. 68) | forge armor 7 | 0% | 5880.0 | discover |
+| `GIANT_HUNTERS_SLING` | 2 x Dragon Scale,Drachenschuppe (Lv. 75), 2 x Rope,Seil (Lv. 3), 2 x Glowcap,Leuchtpilz (Lv. 45) | 1 x Giant-Hunter's Sling,Riesenjäger-Schleuder (Lv. 62) | forge weapon 7 | 9% | 4915.2 | discover |
+| `GILDED_TONGUE` | 3 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 1 x Flint,Feuerstein (Lv. 1) | 1 x Gilded Tongue,Vergoldete Zunge (Lv. 73) | forge weapon 10 | -31% | 9937.2 | discover |
+| `GLADIUS` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Flint,Feuerstein (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Gladius,Gladius (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
+| `GLAIVE` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 4 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1) | 1 x Glaive,Glefe (Lv. 36) | forge weapon 4 | 48% | 1732.8 | discover |
+| `GLOWCAP_LANTERN` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 3 x Lamp Oil,Lampenöl (Lv. 5), 1 x Glass,Glas (Lv. 8) | 1 x Glowcap Lantern,Leuchtpilz-Laterne (Lv. 50) | forge armor 5 | 30% | 3000.0 | discover |
+| `GREATAXE` | 4 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Greataxe,Großaxt (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
+| `GREAT_HELM` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Feather,Feder (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Great Helm,Topfhelm (Lv. 40) | forge armor 4 | 45% | 1920.0 | discover |
+| `GREAT_KNIFE` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Flint,Feuerstein (Lv. 1), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Great Knife,Großmesser (Lv. 26) | forge weapon 3 | 66% | 811.2 | discover |
+| `GUISARME` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 7 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Nails,Nägel (Lv. 5) | 1 x Guisarme,Guisarme (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
+| `HAND_AXE` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Horn,Horn (Lv. 10) | 1 x Hand Axe,Handaxt (Lv. 5) | forge weapon 1 | 90% | 30.0 | discover |
+| `HIDE_OF_THE_NIGHTSTALKER` | 4 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Leather,Leder (Lv. 5), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Hide of the Nightstalker,Fell des Nachtpirschers (Lv. 62) | forge armor 10 | -34% | 10378.8 | discover |
+| `HOODED_LANTERN` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Glass,Glas (Lv. 8), 2 x Lens,Linse (Lv. 30) | 1 x Hooded Lantern,Blendlaterne (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
+| `HOOD_OF_THE_SILENT_HUNT` | 2 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Leather,Leder (Lv. 5), 2 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Hood of the Silent Hunt,Kapuze der stillen Jagd (Lv. 71) | forge armor 8 | -6% | 6571.2 | discover |
+| `HORNED_HELM` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Horned Helm,Hörnerhelm (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
+| `HUNTING_PARTISAN` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Hunting Partisan,Jagdpartisane (Lv. 67) | forge weapon 7 | 0% | 5880.0 | discover |
+| `IRONBARK_REAVER` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 3 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Ironbark Reaver,Eisenrinden-Schnitter (Lv. 66) | forge weapon 7 | 3% | 5548.8 | discover |
+| `IRONSHOD_GREAVES` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Ironshod Greaves,Eisenbeschlagene Beinschienen (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
+| `IRON_CLAW` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 1 x Cloth,Stoff (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Iron Claw,Eisenklaue (Lv. 31) | forge weapon 4 | 54% | 1387.2 | discover |
+| `IRON_CUIRASS` | 4 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Coal,Kohle (Lv. 5), 1 x Armor Blueprint,Rüstungsbauplan (Lv. 15) | 1 x Iron Cuirass,Eisenkürass (Lv. 25) | forge armor 1 | 35% | 20.0 | yes |
+| `IRON_FACE_GUARD` | 1 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Coal,Kohle (Lv. 5) | 1 x Iron Face-Guard,Eiserner Gesichtsschutz (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
+| `IRON_PAVISE` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 4 x Leather,Leder (Lv. 5), 4 x Nails,Nägel (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Iron Pavise,Eisenpavese (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
+| `IRON_PLATE_COAT` | 5 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Iron Plate Coat,Eisenplattenrock (Lv. 20) | forge armor 2 | 75% | 480.0 | discover |
+| `IRON_RING` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Iron Ring,Eisenring (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
+| `IRON_SHOD_QUARTERSTAFF` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 4 x Stick,Stock (Lv. 1), 2 x Blue Mana Crystal,Blauer Manakristall (Lv. 20) | 1 x Iron-Shod Quarterstaff,Eisenbeschlagener Kampfstab (Lv. 24) | forge weapon 3 | 69% | 691.2 | discover |
+| `IRON_SWORD` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Coal,Kohle (Lv. 5), 1 x Weapon Blueprint,Waffenbauplan (Lv. 15) | 1 x Iron Sword,Eisenschwert (Lv. 20) | forge weapon 1 | 35% | 20.0 | yes |
+| `KETTLE_HAT` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Kettle Hat,Eisenhut (Lv. 36) | forge armor 4 | 51% | 1555.2 | discover |
+| `KNIFE` | 2 x Copper Ingot,Kupferbarren (Lv. 10), 2 x Flint,Feuerstein (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Knife,Messer (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
+| `KNIGHTS_WARCLOAK` | 4 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 2 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Knight's Warcloak,Ritter-Kriegsumhang (Lv. 70) | forge armor 8 | -6% | 6571.2 | discover |
+| `KNUCKLEDUSTER` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Leather,Leder (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Knuckleduster,Schlagring (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
+| `LAMELLAR_COAT` | 5 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Lamellar Coat,Lamellenpanzer (Lv. 46) | forge armor 5 | 36% | 2539.2 | discover |
+| `LANTERN_OF_THE_LOST_SAINT` | 2 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Lamp Oil,Lampenöl (Lv. 5), 2 x Glass,Glas (Lv. 8), 2 x Lens,Linse (Lv. 30) | 1 x Lantern of the Lost Saint,Laterne des verlorenen Heiligen (Lv. 81) | forge armor 9 | -30% | 9720.0 | discover |
+| `LEY_IRON_SCEPTER` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Stick,Stock (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60) | 1 x Ley-Iron Scepter,Leyeisen-Zepter (Lv. 68) | forge weapon 8 | -3% | 6220.8 | discover |
+| `LODESTAR_PIKE` | 2 x Mithril Ingot,Mithrilbarren (Lv. 85), 4 x Stick,Stock (Lv. 1), 2 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Cut Diamond,Geschliffener Diamant (Lv. 100) | 1 x Lodestar Pike,Leitsternpike (Lv. 72) | forge weapon 10 | -33% | 10156.8 | discover |
+| `LUCERNE_HAMMER` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 6 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Soft Fur,Weiches Fell (Lv. 3), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Lucerne Hammer,Luzerner Hammer (Lv. 45) | forge weapon 5 | 36% | 2539.2 | discover |
+| `MAIL_CAPE` | 4 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Resin,Harz (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Mail Cape,Kettencape (Lv. 50) | forge armor 5 | 30% | 3000.0 | discover |
+| `MASK_OF_THE_HOLLOW_CHOIR` | 1 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Mask of the Hollow Choir,Maske des hohlen Chors (Lv. 82) | forge armor 10 | -33% | 10156.8 | discover |
+| `MERCHANTS_SABRE` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Flint,Feuerstein (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Merchant's Sabre,Händlersäbel (Lv. 31) | forge weapon 4 | 56% | 1228.8 | discover |
+| `MERCHANTS_SIGNET` | 1 x Copper Ingot,Kupferbarren (Lv. 10), 1 x Coal,Kohle (Lv. 5) | 1 x Merchant's Signet,Händlersiegelring (Lv. 29) | forge armor 3 | 60% | 1080.0 | discover |
+| `MINERS_CARBIDE_LAMP` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Glass,Glas (Lv. 8), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Miner's Carbide Lamp,Bergmanns-Karbidlampe (Lv. 40) | forge armor 4 | 45% | 1920.0 | discover |
+| `MINERS_LAMP_HELM` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Lens,Linse (Lv. 30) | 1 x Miner's Lamp Helm,Bergmanns-Lampenhelm (Lv. 28) | forge armor 3 | 63% | 940.8 | discover |
+| `MIRRORED_BUCKLER` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Leather,Leder (Lv. 5), 2 x Clockwork Core,Uhrwerkkern (Lv. 75) | 1 x Mirrored Buckler,Spiegelbuckler (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
+| `MONKS_IRON_BANDS` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Monk's Iron Bands,Eiserne Mönchsbänder (Lv. 56) | forge weapon 6 | 15% | 4320.0 | discover |
+| `MOON_AXE` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Frost Crystal,Frostkristall (Lv. 40) | 1 x Moon Axe,Mondaxt (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
+| `MORNING_STAR` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Loose Stone,Loser Stein (Lv. 1), 2 x Star Core,Sternenkern (Lv. 80) | 1 x Morning Star,Morgenstern (Lv. 27) | forge weapon 3 | 63% | 940.8 | discover |
+| `NAILS` | 1 x Iron Ingot,Eisenbarren (Lv. 20) | 20 x Nails,Nägel (Lv. 5) | forge weapon 1 | 100% | 6.0 | yes |
+| `NASAL_HELM` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 3 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5) | 1 x Nasal Helm,Nasalhelm (Lv. 24) | forge armor 3 | 69% | 691.2 | discover |
+| `NIGHTGLASS_KRIS` | 2 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Flint,Feuerstein (Lv. 1), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Nightglass Kris,Nachtglas-Kris (Lv. 61) | forge weapon 7 | 3% | 5548.8 | discover |
+| `OATHKEEPER` | 4 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 1 x Holy Water,Weihwasser (Lv. 5) | 1 x Oathkeeper,Eidwahrer (Lv. 79) | forge weapon 10 | -39% | 11059.2 | discover |
+| `ONYX_RING` | 1 x Mithril Ingot,Mithrilbarren (Lv. 85), 1 x Cut Onyx,Geschliffener Onyx (Lv. 65) | 1 x Onyx Ring,Onyxring (Lv. 70) | forge armor 8 | -6% | 6571.2 | discover |
+| `OREBREAKER_MACE` | 2 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Loose Stone,Loser Stein (Lv. 1), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Orebreaker Mace,Erzbrecher-Streitkolben (Lv. 58) | forge weapon 6 | 15% | 4320.0 | discover |
+| `PICKHEAD_MACE` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 4 x Loose Stone,Loser Stein (Lv. 1), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Pickhead Mace,Pickel-Streitkolben (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
+| `PICK_HAMMER` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 2 x Cut Stone,Behauener Stein (Lv. 10), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Pick-Hammer,Pickelhammer (Lv. 51) | forge weapon 6 | 24% | 3499.2 | discover |
+| `PILGRIMS_AMULET` | 1 x Mithril Ingot,Mithrilbarren (Lv. 85), 1 x Holy Water,Weihwasser (Lv. 5) | 1 x Pilgrim's Amulet,Pilgeramulett (Lv. 73) | forge armor 8 | -12% | 7300.8 | discover |
+| `PLATED_GREAVES` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Reed Stalk,Schilfhalm (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Plated Greaves,Plattenbeinschienen (Lv. 44) | forge armor 5 | 39% | 2323.2 | discover |
+| `PROSPECTORS_PIKE` | 2 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Prospector's Pike,Prospektorenpike (Lv. 56) | forge weapon 6 | 18% | 4036.8 | discover |
+| `QUARRY_BREAKER` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Obsidian,Obsidian (Lv. 50) | 1 x Quarry Breaker,Steinbruchbrecher (Lv. 51) | forge weapon 6 | 27% | 3244.8 | discover |
+| `RANGERS_THUMB_RING` | 2 x Silver Ingot,Silberbarren (Lv. 38), 1 x Glowcap,Leuchtpilz (Lv. 45) | 1 x Ranger's Thumb Ring,Waldläufer-Daumenring (Lv. 21) | forge armor 3 | 66% | 811.2 | discover |
+| `RAPIER` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Flint,Feuerstein (Lv. 1) | 1 x Rapier,Rapier (Lv. 49) | forge weapon 6 | 21% | 3763.2 | discover |
 | `RECYCLE_AT_FORGE` | nothing | recycle | basic skill 1 | 0% | 1.0 | discover |
-| `REPAIR_EQUIPMENT` | 1 x Iron Ingot (Lv. 20), 1 x Coal (Lv. 5) | repair | equipment repair 1 | 80% | 6.0 | discover |
-| `RING_MAIL` | 5 x Iron Ingot (Lv. 20), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5) | 1 x Ring Mail (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
-| `RING_OF_THE_HOLLOW_KING` | 1 x Mithril Ingot (Lv. 85), 2 x Shadow Shard (Lv. 55) | 1 x Ring of the Hollow King (Lv. 77) | forge armor 10 | -39% | 11059.2 | discover |
-| `RING_OF_WARDING` | 1 x Gold Bar (Lv. 50), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Ring of Warding (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
-| `RUBY_SIGNET` | 1 x Palladium Ingot (Lv. 70), 1 x Cut Ruby (Lv. 60) | 1 x Ruby Signet (Lv. 70) | forge armor 8 | -3% | 6220.8 | discover |
-| `RUNEBLADE` | 4 x Palladium Ingot (Lv. 70), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 2 x Red Mana Crystal (Lv. 60) | 1 x Runeblade (Lv. 60) | forge weapon 7 | 12% | 4612.8 | discover |
-| `RUNED_TOMAHAWK` | 3 x Blackiron Ingot (Lv. 65), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Red Mana Crystal (Lv. 60) | 1 x Runed Tomahawk (Lv. 61) | forge weapon 7 | 9% | 4915.2 | discover |
-| `RUNED_WARD` | 3 x Blackiron Ingot (Lv. 65), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Runed Ward (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
-| `SABATONS_OF_THE_BULWARK` | 3 x Palladium Ingot (Lv. 70), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Feather (Lv. 1), 1 x Cloth (Lv. 5) | 1 x Sabatons of the Bulwark (Lv. 65) | forge armor 7 | 6% | 5227.2 | discover |
-| `SAPPHIRE_PENDANT` | 2 x Gold Bar (Lv. 50), 1 x Cut Sapphire (Lv. 45), 1 x Mana Essence (Lv. 5) | 1 x Sapphire Pendant (Lv. 43) | forge armor 5 | 33% | 2764.8 | discover |
-| `SCALE_VEST` | 5 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5) | 1 x Scale Vest (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
-| `SERPENT_CHAIN_WHIP` | 3 x Blackiron Ingot (Lv. 65), 2 x Rope (Lv. 3), 1 x Venom Sac (Lv. 15) | 1 x Serpent-Chain Whip (Lv. 60) | forge weapon 7 | 6% | 5227.2 | discover |
-| `SHEPHERD_KINGS_SLING` | 3 x Dragon Scale (Lv. 75), 2 x Rope (Lv. 3) | 1 x Shepherd King's Sling (Lv. 76) | forge weapon 9 | -30% | 9720.0 | discover |
-| `SHORT_SPEAR` | 2 x Bronze Ingot (Lv. 15), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Short Spear (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
-| `SHORT_SWORD` | 2 x Copper Ingot (Lv. 10), 2 x Flint (Lv. 1), 1 x Coal (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Short Sword (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
-| `SIGIL_OF_REDEMPTION` | 1 x Mithril Ingot (Lv. 85) | 1 x Sigil of Redemption (Lv. 73) | forge armor 8 | -4% | 6394.8 | discover |
-| `SILVER_DIADEM` | 3 x Silver Ingot (Lv. 38), 1 x Coal (Lv. 5) | 1 x Silver Diadem (Lv. 64) | forge armor 7 | 3% | 5548.8 | discover |
-| `SILVER_HARP` | 3 x Silver Ingot (Lv. 38), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 1 x Salt (Lv. 1) | 1 x Silver Harp (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
-| `SILVER_HOLY_SYMBOL` | 1 x Silver Ingot (Lv. 38), 2 x Holy Water (Lv. 5) | 1 x Silver Holy Symbol (Lv. 35) | forge armor 4 | 48% | 1732.8 | discover |
-| `SKYRENDER_HALBERD` | 4 x Mithril Ingot (Lv. 85), 6 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Storm Feather (Lv. 65), 1 x Mana Essence (Lv. 5) | 1 x Skyrender Halberd (Lv. 75) | forge weapon 10 | -51% | 12979.2 | discover |
-| `SLEDGEHAMMER` | 4 x Steel Ingot (Lv. 32), 4 x Cut Stone (Lv. 10), 1 x Lamp Oil (Lv. 5) | 1 x Sledgehammer (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
-| `SMITHS_HAUBERK` | 5 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Coal (Lv. 5) | 1 x Smith's Hauberk (Lv. 36) | forge armor 4 | 48% | 1732.8 | discover |
-| `SMITHS_HEWING_AXE` | 2 x Iron Ingot (Lv. 20), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Smith's Hewing Axe (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
-| `SPIKED_KNUCKLES` | 2 x Steel Ingot (Lv. 32), 2 x Leather (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Spiked Knuckles (Lv. 26) | forge weapon 3 | 66% | 811.2 | discover |
-| `SPLINT_MAIL` | 5 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Coal (Lv. 5) | 1 x Splint Mail (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
-| `STAR_DARTS` | 2 x Steel Ingot (Lv. 32), 1 x Feather (Lv. 1), 2 x Cut Diamond (Lv. 100) | 10 x Star Darts (Lv. 42) | forge weapon 5 | 42% | 2116.8 | discover |
-| `STEEL_ARBALEST` | 4 x Steel Ingot (Lv. 32), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Steel Arbalest (Lv. 39) | forge weapon 4 | 45% | 1920.0 | discover |
-| `STEEL_BREASTPLATE` | 4 x Steel Ingot (Lv. 32), 4 x Leather (Lv. 5), 4 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Mana Essence (Lv. 5) | 1 x Steel Breastplate (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
-| `STEEL_CHAKRAM` | 2 x Steel Ingot (Lv. 32), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 10 x Steel Chakram (Lv. 58) | forge weapon 6 | 18% | 4036.8 | discover |
-| `STEEL_GREATBLADE` | 3 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 1 x Salt (Lv. 1) | 1 x Steel Greatblade (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
-| `STEEL_HALBERD` | 3 x Steel Ingot (Lv. 32), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Resin (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Steel Halberd (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
-| `STEEL_KITE_SHIELD` | 4 x Steel Ingot (Lv. 32), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Salt (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Steel Kite Shield (Lv. 48) | forge armor 5 | 33% | 2764.8 | discover |
-| `STEEL_LONGSWORD` | 2 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Salt (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Steel Longsword (Lv. 39) | forge weapon 4 | 45% | 1920.0 | discover |
-| `STEEL_ROD` | 3 x Iron Ingot (Lv. 20), 1 x Plank (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Steel Rod (Lv. 60) | forge weapon 4 | 45% | 20.0 | discover |
-| `STEEL_WAR_AXE` | 2 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 2 x Flint (Lv. 1), 1 x Coal (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Steel War Axe (Lv. 42) | forge weapon 5 | 36% | 2539.2 | discover |
-| `SUNDERER` | 3 x Mithril Ingot (Lv. 85), 2 x Flint (Lv. 1), 2 x Leather (Lv. 5), 1 x Ember Core (Lv. 45), 1 x Salt (Lv. 1) | 1 x Sunderer (Lv. 74) | forge weapon 8 | -12% | 7300.8 | discover |
-| `SURVEYORS_BACKSWORD` | 2 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Surveyor's Backsword (Lv. 42) | forge weapon 5 | 33% | 2764.8 | discover |
-| `TEMPLARS_PLATE` | 4 x Palladium Ingot (Lv. 70), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 2 x Sun Herb (Lv. 80) | 1 x Templar's Plate (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
-| `TEMPLARS_WARHAMMER` | 4 x Palladium Ingot (Lv. 70), 4 x Cut Stone (Lv. 10), 2 x Sun Herb (Lv. 80) | 1 x Templar's Warhammer (Lv. 71) | forge weapon 8 | -6% | 6571.2 | discover |
-| `THROWING_AXE` | 2 x Steel Ingot (Lv. 32), 3 x Feather (Lv. 1) | 10 x Throwing Axe (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
-| `THROWING_KNIFE` | 3 x Iron Ingot (Lv. 20), 1 x Feather (Lv. 1), 1 x Lamp Oil (Lv. 5) | 10 x Throwing Knife (Lv. 8) | forge weapon 1 | 90% | 76.8 | discover |
-| `TIGERCLAW_KATAR` | 2 x Iron Ingot (Lv. 20), 2 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Tigerclaw Katar (Lv. 35) | forge weapon 5 | 39% | 2323.2 | discover |
-| `TIGERS_EYE_RING` | 1 x Silver Ingot (Lv. 38), 1 x Cut Tiger's Eye (Lv. 37) | 1 x Tiger's-Eye Ring (Lv. 37) | forge armor 4 | 45% | 1920.0 | discover |
-| `TINKERS_SPARK_ROD` | 2 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 2 x Mana Dust (Lv. 15), 1 x Yellow Mana Crystal (Lv. 40), 1 x Clockwork Core (Lv. 75) | 1 x Tinker's Spark Rod (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
-| `TIN_LANTERN` | 2 x Tin Ingot (Lv. 5), 4 x Lamp Oil (Lv. 5), 2 x Glass (Lv. 8) | 1 x Tin Lantern (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
-| `TIN_WHISTLE` | 4 x Tin Ingot (Lv. 5), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Tin Whistle (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
-| `TONGUE_OF_THE_TEMPEST` | 2 x Dragon Scale (Lv. 75), 2 x Rope (Lv. 3), 2 x Storm Feather (Lv. 65) | 1 x Tongue of the Tempest (Lv. 80) | forge weapon 10 | -33% | 10156.8 | discover |
-| `TRAILWARDEN_LEATHERS` | 5 x Dragon Scale (Lv. 75), 1 x Leather (Lv. 5), 2 x Mana Dust (Lv. 15) | 1 x Trailwarden Leathers (Lv. 63) | forge armor 7 | 6% | 5227.2 | discover |
-| `TREADS_OF_THE_LAST_STAND` | 2 x Mithril Ingot (Lv. 85), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 1 x Salt (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Treads of the Last Stand (Lv. 84) | forge armor 10 | -31% | 9937.2 | discover |
-| `TRIDENT` | 3 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 1 x Cloth (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Trident (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
-| `TWO_HANDED_SWORD` | 3 x Bronze Ingot (Lv. 15), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 1 x Clay (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Two-Handed Sword (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
-| `VEINSPLITTER` | 3 x Adamantium Ingot (Lv. 100), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1) | 1 x Veinsplitter (Lv. 86) | forge weapon 10 | -34% | 10378.8 | discover |
-| `VISORED_BARBUTE` | 2 x Palladium Ingot (Lv. 70), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 2 x Obsidian (Lv. 50) | 1 x Visored Barbute (Lv. 63) | forge armor 7 | 6% | 5227.2 | discover |
-| `VOULGE` | 4 x Blackiron Ingot (Lv. 65), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 1 x Bone Shard (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Voulge (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
-| `WARDENS_HOLY_MACE` | 3 x Palladium Ingot (Lv. 70), 2 x Loose Stone (Lv. 1), 2 x Shimmering Ink (Lv. 35) | 1 x Warden's Holy Mace (Lv. 67) | forge weapon 8 | -3% | 6220.8 | discover |
-| `WARDENS_PARTISAN` | 3 x Mithril Ingot (Lv. 85), 3 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Pure Mana Essence (Lv. 30) | 1 x Warden's Partisan (Lv. 74) | forge weapon 8 | -12% | 7300.8 | discover |
-| `WARDENS_SCALE_VEST` | 4 x Blackiron Ingot (Lv. 65), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Shimmering Ink (Lv. 35) | 1 x Warden's Scale Vest (Lv. 54) | forge armor 6 | 21% | 3763.2 | discover |
-| `WARHELM_OF_THE_IRON_TIDE` | 3 x Adamantium Ingot (Lv. 100), 2 x Leather (Lv. 5), 2 x Nails (Lv. 5), 2 x Coral (Lv. 45) | 1 x Warhelm of the Iron Tide (Lv. 84) | forge armor 10 | -36% | 10603.2 | discover |
-| `WAR_BANNER` | 2 x Plank (Lv. 5), 3 x Cloth (Lv. 5), 1 x Dye (Lv. 10), 1 x Iron Ingot (Lv. 20) | 1 x War Banner (Lv. 30) | forge weapon 3 | 60% | 30.0 | discover |
-| `WAR_MAUL` | 3 x Iron Ingot (Lv. 20), 2 x Cut Stone (Lv. 10), 1 x Stick (Lv. 1) | 1 x War Maul (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
-| `WEAPON_REPAIR_KIT` | 2 x Iron Ingot (Lv. 20), 2 x Coal (Lv. 5), 1 x Leather (Lv. 5), 1 x Cut Stone (Lv. 10) | 1 x Weapon Repair Kit (Lv. 1) | equipment repair 2 | 70% | 12.0 | discover |
-| `WHISPER_OF_THE_VEIL` | 2 x Mithril Ingot (Lv. 85), 1 x Flint (Lv. 1), 2 x Shadow Shard (Lv. 55) | 1 x Whisper of the Veil (Lv. 52) | forge weapon 10 | -36% | 10603.2 | discover |
-| `WINDLASS_ARBALEST` | 4 x Blackiron Ingot (Lv. 65), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Cog (Lv. 40) | 1 x Windlass Arbalest (Lv. 62) | forge weapon 7 | 9% | 4915.2 | discover |
-| `WINGED_SPEAR` | 3 x Steel Ingot (Lv. 32), 4 x Stick (Lv. 1), 2 x Sharp Fang (Lv. 5), 1 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Winged Spear (Lv. 47) | forge weapon 5 | 30% | 3000.0 | discover |
-| `WOODCUTTERS_GREATAXE` | 3 x Steel Ingot (Lv. 32), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Medicinal Herb (Lv. 20) | 1 x Woodcutter's Greataxe (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
-| `WOODSPLITTER` | 4 x Bronze Ingot (Lv. 15), 2 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Medicinal Herb (Lv. 20) | 1 x Woodsplitter (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
-| `WOODWARDS_AXE` | 3 x Steel Ingot (Lv. 32), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Shimmering Ink (Lv. 35) | 1 x Woodward's Axe (Lv. 27) | forge weapon 3 | 63% | 940.8 | discover |
-| `ZWEIHANDER` | 4 x Steel Ingot (Lv. 32), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Zweihander (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
+| `REPAIR_EQUIPMENT` | 1 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Coal,Kohle (Lv. 5) | repair | equipment repair 1 | 80% | 6.0 | discover |
+| `RING_MAIL` | 5 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5) | 1 x Ring Mail,Ringpanzer (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
+| `RING_OF_THE_HOLLOW_KING` | 1 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Ring of the Hollow King,Ring des hohlen Königs (Lv. 77) | forge armor 10 | -39% | 11059.2 | discover |
+| `RING_OF_WARDING` | 1 x Gold Bar,Goldbarren (Lv. 50), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Ring of Warding,Ring des Schutzes (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
+| `RUBY_SIGNET` | 1 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Cut Ruby,Geschliffener Rubin (Lv. 60) | 1 x Ruby Signet,Rubinsiegelring (Lv. 70) | forge armor 8 | -3% | 6220.8 | discover |
+| `RUNEBLADE` | 4 x Palladium Ingot,Palladiumbarren (Lv. 70), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 2 x Red Mana Crystal,Roter Manakristall (Lv. 60) | 1 x Runeblade,Runenklinge (Lv. 60) | forge weapon 7 | 12% | 4612.8 | discover |
+| `RUNED_TOMAHAWK` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Red Mana Crystal,Roter Manakristall (Lv. 60) | 1 x Runed Tomahawk,Runen-Tomahawk (Lv. 61) | forge weapon 7 | 9% | 4915.2 | discover |
+| `RUNED_WARD` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Runed Ward,Runenschild (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
+| `SABATONS_OF_THE_BULWARK` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Feather,Feder (Lv. 1), 1 x Cloth,Stoff (Lv. 5) | 1 x Sabatons of the Bulwark,Panzerschuhe des Bollwerks (Lv. 65) | forge armor 7 | 6% | 5227.2 | discover |
+| `SAPPHIRE_PENDANT` | 2 x Gold Bar,Goldbarren (Lv. 50), 1 x Cut Sapphire,Geschliffener Saphir (Lv. 45), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Sapphire Pendant,Saphiranhänger (Lv. 43) | forge armor 5 | 33% | 2764.8 | discover |
+| `SCALE_VEST` | 5 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5) | 1 x Scale Vest,Schuppenweste (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
+| `SERPENT_CHAIN_WHIP` | 3 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 2 x Rope,Seil (Lv. 3), 1 x Venom Sac,Giftbeutel (Lv. 15) | 1 x Serpent-Chain Whip,Schlangenkettenpeitsche (Lv. 60) | forge weapon 7 | 6% | 5227.2 | discover |
+| `SHEPHERD_KINGS_SLING` | 3 x Dragon Scale,Drachenschuppe (Lv. 75), 2 x Rope,Seil (Lv. 3) | 1 x Shepherd King's Sling,Schleuder des Hirtenkönigs (Lv. 76) | forge weapon 9 | -30% | 9720.0 | discover |
+| `SHORT_SPEAR` | 2 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Feather,Feder (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Short Spear,Kurzspeer (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
+| `SHORT_SWORD` | 2 x Copper Ingot,Kupferbarren (Lv. 10), 2 x Flint,Feuerstein (Lv. 1), 1 x Coal,Kohle (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Short Sword,Kurzschwert (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
+| `SIGIL_OF_REDEMPTION` | 1 x Mithril Ingot,Mithrilbarren (Lv. 85) | 1 x Sigil of Redemption,Siegel der Erlösung (Lv. 73) | forge armor 8 | -4% | 6394.8 | discover |
+| `SILVER_DIADEM` | 3 x Silver Ingot,Silberbarren (Lv. 38), 1 x Coal,Kohle (Lv. 5) | 1 x Silver Diadem,Silberdiadem (Lv. 64) | forge armor 7 | 3% | 5548.8 | discover |
+| `SILVER_HARP` | 3 x Silver Ingot,Silberbarren (Lv. 38), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Silver Harp,Silberharfe (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
+| `SILVER_HOLY_SYMBOL` | 1 x Silver Ingot,Silberbarren (Lv. 38), 2 x Holy Water,Weihwasser (Lv. 5) | 1 x Silver Holy Symbol,Silbernes heiliges Symbol (Lv. 35) | forge armor 4 | 48% | 1732.8 | discover |
+| `SKYRENDER_HALBERD` | 4 x Mithril Ingot,Mithrilbarren (Lv. 85), 6 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Storm Feather,Sturmfeder (Lv. 65), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Skyrender Halberd,Himmelsreißer-Hellebarde (Lv. 75) | forge weapon 10 | -51% | 12979.2 | discover |
+| `SLEDGEHAMMER` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 4 x Cut Stone,Behauener Stein (Lv. 10), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Sledgehammer,Vorschlaghammer (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
+| `SMITHS_HAUBERK` | 5 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Smith's Hauberk,Schmiede-Halsberge (Lv. 36) | forge armor 4 | 48% | 1732.8 | discover |
+| `SMITHS_HEWING_AXE` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Smith's Hewing Axe,Schmiede-Hauaxt (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
+| `SPIKED_KNUCKLES` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Leather,Leder (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Spiked Knuckles,Stachelschlagring (Lv. 26) | forge weapon 3 | 66% | 811.2 | discover |
+| `SPLINT_MAIL` | 5 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Splint Mail,Schienenpanzer (Lv. 30) | forge armor 3 | 60% | 1080.0 | discover |
+| `STAR_DARTS` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Feather,Feder (Lv. 1), 2 x Cut Diamond,Geschliffener Diamant (Lv. 100) | 10 x Star Darts,Sternwurfpfeile (Lv. 42) | forge weapon 5 | 42% | 2116.8 | discover |
+| `STEEL_ARBALEST` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Leather,Leder (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Steel Arbalest,Stahlarbaleste (Lv. 39) | forge weapon 4 | 45% | 1920.0 | discover |
+| `STEEL_BREASTPLATE` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 4 x Leather,Leder (Lv. 5), 4 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Steel Breastplate,Stahlbrustpanzer (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
+| `STEEL_CHAKRAM` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Feather,Feder (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 10 x Steel Chakram,Stahl-Chakram (Lv. 58) | forge weapon 6 | 18% | 4036.8 | discover |
+| `STEEL_GREATBLADE` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Steel Greatblade,Stahl-Großklinge (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
+| `STEEL_HALBERD` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 3 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Resin,Harz (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Steel Halberd,Stahlhellebarde (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
+| `STEEL_KITE_SHIELD` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Steel Kite Shield,Stahl-Drachenschild (Lv. 48) | forge armor 5 | 33% | 2764.8 | discover |
+| `STEEL_LONGSWORD` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 1 x Salt,Salz (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Steel Longsword,Stahllangschwert (Lv. 39) | forge weapon 4 | 45% | 1920.0 | discover |
+| `STEEL_ROD` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Plank,Brett (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Steel Rod,Stahlangel (Lv. 60) | forge weapon 4 | 45% | 20.0 | discover |
+| `STEEL_WAR_AXE` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 2 x Flint,Feuerstein (Lv. 1), 1 x Coal,Kohle (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Steel War Axe,Stahlkriegsaxt (Lv. 42) | forge weapon 5 | 36% | 2539.2 | discover |
+| `SUNDERER` | 3 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Flint,Feuerstein (Lv. 1), 2 x Leather,Leder (Lv. 5), 1 x Ember Core,Glutkern (Lv. 45), 1 x Salt,Salz (Lv. 1) | 1 x Sunderer,Zersplitterer (Lv. 74) | forge weapon 8 | -12% | 7300.8 | discover |
+| `SURVEYORS_BACKSWORD` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Surveyor's Backsword,Vermesser-Rückenschwert (Lv. 42) | forge weapon 5 | 33% | 2764.8 | discover |
+| `TEMPLARS_PLATE` | 4 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 2 x Sun Herb,Sonnenkraut (Lv. 80) | 1 x Templar's Plate,Templer-Plattenpanzer (Lv. 58) | forge armor 6 | 15% | 4320.0 | discover |
+| `TEMPLARS_WARHAMMER` | 4 x Palladium Ingot,Palladiumbarren (Lv. 70), 4 x Cut Stone,Behauener Stein (Lv. 10), 2 x Sun Herb,Sonnenkraut (Lv. 80) | 1 x Templar's Warhammer,Templer-Kriegshammer (Lv. 71) | forge weapon 8 | -6% | 6571.2 | discover |
+| `THROWING_AXE` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 3 x Feather,Feder (Lv. 1) | 10 x Throwing Axe,Wurfaxt (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
+| `THROWING_KNIFE` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Feather,Feder (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 10 x Throwing Knife,Wurfmesser (Lv. 8) | forge weapon 1 | 90% | 76.8 | discover |
+| `TIGERCLAW_KATAR` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Leather,Leder (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Tigerclaw Katar,Tigerklauen-Katar (Lv. 35) | forge weapon 5 | 39% | 2323.2 | discover |
+| `TIGERS_EYE_RING` | 1 x Silver Ingot,Silberbarren (Lv. 38), 1 x Cut Tiger's Eye,Geschliffenes Tigerauge (Lv. 37) | 1 x Tiger's-Eye Ring,Tigeraugenring (Lv. 37) | forge armor 4 | 45% | 1920.0 | discover |
+| `TINKERS_SPARK_ROD` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 2 x Mana Dust,Manastaub (Lv. 15), 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Clockwork Core,Uhrwerkkern (Lv. 75) | 1 x Tinker's Spark Rod,Funkenstab des Tüftlers (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
+| `TIN_LANTERN` | 2 x Tin Ingot,Zinnbarren (Lv. 5), 4 x Lamp Oil,Lampenöl (Lv. 5), 2 x Glass,Glas (Lv. 8) | 1 x Tin Lantern,Zinnlaterne (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
+| `TIN_WHISTLE` | 4 x Tin Ingot,Zinnbarren (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Tin Whistle,Zinnpfeife (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
+| `TONGUE_OF_THE_TEMPEST` | 2 x Dragon Scale,Drachenschuppe (Lv. 75), 2 x Rope,Seil (Lv. 3), 2 x Storm Feather,Sturmfeder (Lv. 65) | 1 x Tongue of the Tempest,Zunge des Unwetters (Lv. 80) | forge weapon 10 | -33% | 10156.8 | discover |
+| `TRAILWARDEN_LEATHERS` | 5 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Leather,Leder (Lv. 5), 2 x Mana Dust,Manastaub (Lv. 15) | 1 x Trailwarden Leathers,Pfadhüter-Lederzeug (Lv. 63) | forge armor 7 | 6% | 5227.2 | discover |
+| `TREADS_OF_THE_LAST_STAND` | 2 x Mithril Ingot,Mithrilbarren (Lv. 85), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Treads of the Last Stand,Sohlen des letzten Gefechts (Lv. 84) | forge armor 10 | -31% | 9937.2 | discover |
+| `TRIDENT` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Cloth,Stoff (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Trident,Dreizack (Lv. 40) | forge weapon 5 | 42% | 2116.8 | discover |
+| `TWO_HANDED_SWORD` | 3 x Bronze Ingot,Bronzebarren (Lv. 15), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 1 x Clay,Ton (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Two-Handed Sword,Zweihandschwert (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `VEINSPLITTER` | 3 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1) | 1 x Veinsplitter,Aderspalter (Lv. 86) | forge weapon 10 | -34% | 10378.8 | discover |
+| `VISORED_BARBUTE` | 2 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 2 x Obsidian,Obsidian (Lv. 50) | 1 x Visored Barbute,Visier-Barbuta (Lv. 63) | forge armor 7 | 6% | 5227.2 | discover |
+| `VOULGE` | 4 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 3 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Voulge,Vouge (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
+| `WARDENS_HOLY_MACE` | 3 x Palladium Ingot,Palladiumbarren (Lv. 70), 2 x Loose Stone,Loser Stein (Lv. 1), 2 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | 1 x Warden's Holy Mace,Heiliger Streitkolben des Hüters (Lv. 67) | forge weapon 8 | -3% | 6220.8 | discover |
+| `WARDENS_PARTISAN` | 3 x Mithril Ingot,Mithrilbarren (Lv. 85), 3 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | 1 x Warden's Partisan,Hüterpartisane (Lv. 74) | forge weapon 8 | -12% | 7300.8 | discover |
+| `WARDENS_SCALE_VEST` | 4 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | 1 x Warden's Scale Vest,Hüter-Schuppenweste (Lv. 54) | forge armor 6 | 21% | 3763.2 | discover |
+| `WARHELM_OF_THE_IRON_TIDE` | 3 x Adamantium Ingot,Adamantiumbarren (Lv. 100), 2 x Leather,Leder (Lv. 5), 2 x Nails,Nägel (Lv. 5), 2 x Coral,Koralle (Lv. 45) | 1 x Warhelm of the Iron Tide,Kriegshelm der Eisernen Flut (Lv. 84) | forge armor 10 | -36% | 10603.2 | discover |
+| `WAR_BANNER` | 2 x Plank,Brett (Lv. 5), 3 x Cloth,Stoff (Lv. 5), 1 x Dye,Farbstoff (Lv. 10), 1 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x War Banner,Kriegsbanner (Lv. 30) | forge weapon 3 | 60% | 30.0 | discover |
+| `WAR_MAUL` | 3 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Cut Stone,Behauener Stein (Lv. 10), 1 x Stick,Stock (Lv. 1) | 1 x War Maul,Kriegsschlegel (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
+| `WEAPON_REPAIR_KIT` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Coal,Kohle (Lv. 5), 1 x Leather,Leder (Lv. 5), 1 x Cut Stone,Behauener Stein (Lv. 10) | 1 x Weapon Repair Kit,Waffenreparatur-Bausatz (Lv. 1) | equipment repair 2 | 70% | 12.0 | discover |
+| `WHISPER_OF_THE_VEIL` | 2 x Mithril Ingot,Mithrilbarren (Lv. 85), 1 x Flint,Feuerstein (Lv. 1), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Whisper of the Veil,Flüstern des Schleiers (Lv. 52) | forge weapon 10 | -36% | 10603.2 | discover |
+| `WINDLASS_ARBALEST` | 4 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Cog,Zahnrad (Lv. 40) | 1 x Windlass Arbalest,Winden-Arbaleste (Lv. 62) | forge weapon 7 | 9% | 4915.2 | discover |
+| `WINGED_SPEAR` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 4 x Stick,Stock (Lv. 1), 2 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 1 x Cloth,Stoff (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Winged Spear,Flügelspeer (Lv. 47) | forge weapon 5 | 30% | 3000.0 | discover |
+| `WOODCUTTERS_GREATAXE` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Woodcutter's Greataxe,Holzfäller-Großaxt (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `WOODSPLITTER` | 4 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Woodsplitter,Holzspalter (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
+| `WOODWARDS_AXE` | 3 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | 1 x Woodward's Axe,Forstwartaxt (Lv. 27) | forge weapon 3 | 63% | 940.8 | discover |
+| `ZWEIHANDER` | 4 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Zweihander,Zweihänder (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
 
 ## Workbench
 
 ```mermaid
 graph LR
-    post_office_kit["Post Office Kit (Lv. 30)"]
-    log[/"Log (Lv. 1)"/]
+    post_office_kit["Post Office Kit,Postamt-Bausatz (Lv. 30)"]
+    log[/"Log,Baumstamm (Lv. 1)"/]
     log -->|40| post_office_kit
-    loose_stone[/"Loose Stone (Lv. 1)"/]
+    loose_stone[/"Loose Stone,Loser Stein (Lv. 1)"/]
     loose_stone -->|30| post_office_kit
-    iron_ingot["Iron Ingot (Lv. 20)"]
+    iron_ingot["Iron Ingot,Eisenbarren (Lv. 20)"]
     iron_ingot -->|10| post_office_kit
-    bestia_center_kit["Storage Center Kit (Lv. 30)"]
+    bestia_center_kit["Storage Center Kit,Lagerzentrum-Bausatz (Lv. 30)"]
     log -->|40| bestia_center_kit
     loose_stone -->|30| bestia_center_kit
     iron_ingot -->|10| bestia_center_kit
-    inn_kit["Inn Kit (Lv. 30)"]
+    inn_kit["Inn Kit,Gasthaus-Bausatz (Lv. 30)"]
     log -->|40| inn_kit
     loose_stone -->|30| inn_kit
     iron_ingot -->|10| inn_kit
-    auction_house_kit["Auction House Kit (Lv. 50)"]
+    auction_house_kit["Auction House Kit,Auktionshaus-Bausatz (Lv. 50)"]
     log -->|80| auction_house_kit
     loose_stone -->|60| auction_house_kit
     iron_ingot -->|20| auction_house_kit
-    breeding_farm_kit["Breeding Farm Kit (Lv. 20)"]
-    plank["Plank (Lv. 5)"]
+    breeding_farm_kit["Breeding Farm Kit,Zuchtfarm-Bausatz (Lv. 20)"]
+    plank["Plank,Brett (Lv. 5)"]
     plank -->|12| breeding_farm_kit
-    reed_stalk[/"Reed Stalk (Lv. 1)"/]
+    reed_stalk[/"Reed Stalk,Schilfhalm (Lv. 1)"/]
     reed_stalk -->|6| breeding_farm_kit
-    soft_fur[/"Soft Fur (Lv. 3)"/]
+    soft_fur[/"Soft Fur,Weiches Fell (Lv. 3)"/]
     soft_fur -->|4| breeding_farm_kit
-    nesting_bundle["Nesting Bundle (Lv. 1)"]
+    nesting_bundle["Nesting Bundle,Nistbündel (Lv. 1)"]
     reed_stalk -->|1| nesting_bundle
     soft_fur -->|1| nesting_bundle
-    feather[/"Feather (Lv. 1)"/]
+    feather[/"Feather,Feder (Lv. 1)"/]
     feather -->|1| nesting_bundle
-    incubator_kit["Incubator Kit (Lv. 30)"]
+    incubator_kit["Incubator Kit,Brutkasten-Bausatz (Lv. 30)"]
     plank -->|6| incubator_kit
-    brick["Brick (Lv. 5)"]
+    brick["Brick,Ziegel (Lv. 5)"]
     brick -->|4| incubator_kit
-    warm_stone[/"Warm Stone (Lv. 18)"/]
+    warm_stone[/"Warm Stone,Wärmestein (Lv. 18)"/]
     warm_stone -->|4| incubator_kit
-    engraving_set["Engraving Set (Lv. 10)"]
+    engraving_set["Engraving Set,Gravurset (Lv. 10)"]
     iron_ingot -->|1| engraving_set
-    clay[/"Clay (Lv. 1)"/]
+    clay[/"Clay,Ton (Lv. 1)"/]
     clay -->|2| engraving_set
-    weapon_blueprint["Weapon Blueprint (Lv. 15)"]
+    weapon_blueprint["Weapon Blueprint,Waffenbauplan (Lv. 15)"]
     clay -->|2| weapon_blueprint
-    mana_dust[/"Mana Dust (Lv. 15)"/]
+    mana_dust[/"Mana Dust,Manastaub (Lv. 15)"/]
     mana_dust -->|1| weapon_blueprint
-    armor_blueprint["Armor Blueprint (Lv. 15)"]
+    armor_blueprint["Armor Blueprint,Rüstungsbauplan (Lv. 15)"]
     clay -->|3| armor_blueprint
     mana_dust -->|1| armor_blueprint
     log -->|1| plank
-    cut_stone["Cut Stone (Lv. 10)"]
-    quarried_stone[/"Quarried Stone (Lv. 5)"/]
+    cut_stone["Cut Stone,Behauener Stein (Lv. 10)"]
+    quarried_stone[/"Quarried Stone,Bruchstein (Lv. 5)"/]
     quarried_stone -->|1| cut_stone
-    parchment["Parchment (Lv. 5)"]
+    parchment["Parchment,Pergament (Lv. 5)"]
     reed_stalk -->|2| parchment
-    lamp_oil["Lamp Oil (Lv. 5)"]
-    flax[/"Flax (Lv. 1)"/]
+    lamp_oil["Lamp Oil,Lampenöl (Lv. 5)"]
+    flax[/"Flax,Flachs (Lv. 1)"/]
     flax -->|2| lamp_oil
-    mana_ink["Shimmering Ink (Lv. 35)"]
-    ink["Ink (Lv. 1)"]
+    mana_ink["Shimmering Ink,Schimmernde Tinte (Lv. 35)"]
+    ink["Ink,Tinte (Lv. 1)"]
     ink -->|1| mana_ink
     mana_dust -->|1| mana_ink
-    mana_paper["Mana Paper (Lv. 60)"]
+    mana_paper["Mana Paper,Manapapier (Lv. 60)"]
     parchment -->|1| mana_paper
-    mana_concentrate["Mana Concentrate (Lv. 20)"]
+    mana_concentrate["Mana Concentrate,Manakonzentrat (Lv. 20)"]
     mana_concentrate -->|1| mana_paper
-    coal[/"Coal (Lv. 5)"/]
+    coal[/"Coal,Kohle (Lv. 5)"/]
     coal -->|1| ink
-    empty_bottle["Empty Bottle (Lv. 1)"]
+    empty_bottle["Empty Bottle,Leere Flasche (Lv. 1)"]
     empty_bottle -->|1| ink
-    dye["Dye (Lv. 10)"]
-    wild_herb[/"Wild Herb (Lv. 1)"/]
+    dye["Dye,Farbstoff (Lv. 10)"]
+    wild_herb[/"Wild Herb,Wildkraut (Lv. 1)"/]
     wild_herb -->|2| dye
     empty_bottle -->|1| dye
-    basic_poison["Basic Poison (Lv. 5)"]
-    deathcap[/"Deathcap (Lv. 15)"/]
+    basic_poison["Basic Poison,Einfaches Gift (Lv. 5)"]
+    deathcap[/"Deathcap,Todeskappe (Lv. 15)"/]
     deathcap -->|1| basic_poison
     empty_bottle -->|1| basic_poison
-    holy_water["Holy Water (Lv. 5)"]
+    holy_water["Holy Water,Weihwasser (Lv. 5)"]
     empty_bottle -->|1| holy_water
-    salt[/"Salt (Lv. 1)"/]
+    salt[/"Salt,Salz (Lv. 1)"/]
     salt -->|1| holy_water
-    blackboard_kit["Blackboard Kit (Lv. 10)"]
+    blackboard_kit["Blackboard Kit,Tafel-Bausatz (Lv. 10)"]
     log -->|4| blackboard_kit
     plank -->|8| blackboard_kit
     coal -->|2| blackboard_kit
-    fish_oil["Fish Oil (Lv. 12)"]
+    fish_oil["Fish Oil,Fischöl (Lv. 12)"]
     fish_oil -->|1| lamp_oil
-    inkhorn_squid[/"Inkhorn Squid (Lv. 60)"/]
+    inkhorn_squid[/"Inkhorn Squid,Tintenhorn-Kalmar (Lv. 60)"/]
     inkhorn_squid -->|1| ink
     empty_bottle -->|3| ink
-    minnow_bait["Minnow Bait (Lv. 5)"]
-    glimmerfin_minnow[/"Glimmerfin Minnow (Lv. 3)"/]
+    minnow_bait["Minnow Bait,Elritzenköder (Lv. 5)"]
+    glimmerfin_minnow[/"Glimmerfin Minnow,Schimmerflossen-Elritze (Lv. 3)"/]
     glimmerfin_minnow -->|2| minnow_bait
-    chum_ball["Chum Ball (Lv. 12)"]
-    mudgill_loach[/"Mudgill Loach (Lv. 6)"/]
+    chum_ball["Chum Ball,Futterball (Lv. 12)"]
+    mudgill_loach[/"Mudgill Loach,Schlammkiemen-Schmerle (Lv. 6)"/]
     mudgill_loach -->|2| chum_ball
-    tidecrawler_prawn[/"Tidecrawler Prawn (Lv. 12)"/]
+    tidecrawler_prawn[/"Tidecrawler Prawn,Gezeitenkriecher-Garnele (Lv. 12)"/]
     tidecrawler_prawn -->|1| chum_ball
     fish_oil -->|1| chum_ball
-    leather["Leather (Lv. 5)"]
-    old_boot[/"Old Boot (Lv. 1)"/]
+    leather["Leather,Leder (Lv. 5)"]
+    old_boot[/"Old Boot,Alter Stiefel (Lv. 1)"/]
     old_boot -->|2| leather
-    charcoal["Charcoal (Lv. 1)"]
-    driftwood[/"Driftwood (Lv. 3)"/]
+    charcoal["Charcoal,Holzkohle (Lv. 1)"]
+    driftwood[/"Driftwood,Treibholz (Lv. 3)"/]
     driftwood -->|1| charcoal
-    rope["Rope (Lv. 3)"]
-    tangled_net[/"Tangled Net (Lv. 6)"/]
+    rope["Rope,Seil (Lv. 3)"]
+    tangled_net[/"Tangled Net,Verheddertes Netz (Lv. 6)"/]
     tangled_net -->|2| rope
-    blank_spell_scroll["Blank Spell Scroll (Lv. 40)"]
+    blank_spell_scroll["Blank Spell Scroll,Leere Zauberrolle (Lv. 40)"]
     parchment -->|1| blank_spell_scroll
     mana_ink -->|1| blank_spell_scroll
-    crystal_grinder["Crystal Grinder (Lv. 1)"]
+    crystal_grinder["Crystal Grinder,Kristallmühle (Lv. 1)"]
     loose_stone -->|2| crystal_grinder
-    bestia_trap["Bestia Trap (Lv. 1)"]
+    bestia_trap["Bestia Trap,Bestia-Falle (Lv. 1)"]
     plank -->|2| bestia_trap
-    mana_crystal[/"Mana Crystal (Lv. 5)"/]
+    mana_crystal[/"Mana Crystal,Manakristall (Lv. 5)"/]
     mana_crystal -->|1| bestia_trap
-    super_trap["Super Trap (Lv. 20)"]
-    blue_trap_core["Blue Trap Core (Lv. 20)"]
+    super_trap["Super Trap,Super-Falle (Lv. 20)"]
+    blue_trap_core["Blue Trap Core,Blauer Fallenkern (Lv. 20)"]
     blue_trap_core -->|1| super_trap
-    bronze_ingot["Bronze Ingot (Lv. 15)"]
+    bronze_ingot["Bronze Ingot,Bronzebarren (Lv. 15)"]
     bronze_ingot -->|2| super_trap
     plank -->|2| super_trap
-    mega_trap["Mega Trap (Lv. 40)"]
-    steel_ingot["Steel Ingot (Lv. 32)"]
+    mega_trap["Mega Trap,Mega-Falle (Lv. 40)"]
+    steel_ingot["Steel Ingot,Stahlbarren (Lv. 32)"]
     steel_ingot -->|2| mega_trap
-    silver_ingot["Silver Ingot (Lv. 38)"]
+    silver_ingot["Silver Ingot,Silberbarren (Lv. 38)"]
     silver_ingot -->|1| mega_trap
-    red_trap_core["Red Trap Core (Lv. 60)"]
+    red_trap_core["Red Trap Core,Roter Fallenkern (Lv. 60)"]
     red_trap_core -->|1| mega_trap
-    master_trap["Master Trap (Lv. 80)"]
-    blackiron_ingot["Blackiron Ingot (Lv. 65)"]
+    master_trap["Master Trap,Meister-Falle (Lv. 80)"]
+    blackiron_ingot["Blackiron Ingot,Schwarzeisenbarren (Lv. 65)"]
     blackiron_ingot -->|2| master_trap
-    mithril_ingot["Mithril Ingot (Lv. 85)"]
+    mithril_ingot["Mithril Ingot,Mithrilbarren (Lv. 85)"]
     mithril_ingot -->|1| master_trap
-    blackstar_trap_core["Blackstar Trap Core (Lv. 80)"]
+    blackstar_trap_core["Blackstar Trap Core,Schwarzstern-Fallenkern (Lv. 80)"]
     blackstar_trap_core -->|1| master_trap
-    card_album["Card Album (Lv. 1)"]
+    card_album["Card Album,Kartenalbum (Lv. 1)"]
     leather -->|2| card_album
     parchment -->|10| card_album
-    bolas["Bolas (Lv. 28)"]
-    fine_leather["Fine Leather (Lv. 35)"]
+    bolas["Bolas,Bolas (Lv. 28)"]
+    fine_leather["Fine Leather,Feines Leder (Lv. 35)"]
     fine_leather -->|2| bolas
     feather -->|2| bolas
     salt -->|1| bolas
-    weighted_javelin["Weighted Javelin (Lv. 34)"]
-    yew_billet[/"Yew Billet (Lv. 20)"/]
+    weighted_javelin["Weighted Javelin,Beschwerter Wurfspeer (Lv. 34)"]
+    yew_billet[/"Yew Billet,Eibenrohling (Lv. 20)"/]
     yew_billet -->|2| weighted_javelin
     feather -->|2| weighted_javelin
-    mana_essence[/"Mana Essence (Lv. 5)"/]
+    mana_essence[/"Mana Essence,Manaessenz (Lv. 5)"/]
     mana_essence -->|1| weighted_javelin
-    caustic_flask["Caustic Flask (Lv. 48)"]
-    glass["Glass (Lv. 8)"]
+    caustic_flask["Caustic Flask,Ätzende Phiole (Lv. 48)"]
+    glass["Glass,Glas (Lv. 8)"]
     glass -->|2| caustic_flask
     feather -->|1| caustic_flask
     deathcap -->|2| caustic_flask
-    fire_flask["Fire Flask (Lv. 66)"]
+    fire_flask["Fire Flask,Feuerphiole (Lv. 66)"]
     glass -->|3| fire_flask
     feather -->|1| fire_flask
-    ember_core[/"Ember Core (Lv. 45)"/]
+    ember_core[/"Ember Core,Glutkern (Lv. 45)"/]
     ember_core -->|1| fire_flask
-    philosophers_orb["Philosopher's Orb (Lv. 86)"]
-    blackstar_crystal["Blackstar Crystal (Lv. 80)"]
+    philosophers_orb["Philosopher's Orb,Kugel der Weisen (Lv. 86)"]
+    blackstar_crystal["Blackstar Crystal,Schwarzsternkristall (Lv. 80)"]
     blackstar_crystal -->|3| philosophers_orb
     feather -->|1| philosophers_orb
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ACOLYTES_CASSOCK` | 4 x Cloth (Lv. 5), 1 x Stick (Lv. 1), 1 x Soft Fur (Lv. 3) | 1 x Acolyte's Cassock (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
-| `ALCHEMISTS_PHYLACTERY` | 1 x Lens (Lv. 30), 1 x Bone Shard (Lv. 5) | 1 x Alchemist's Phylactery (Lv. 30) | forge armor 4 | 56% | 1228.8 | discover |
-| `ANNOTATED_BESTIARY` | 3 x Mana Paper (Lv. 60), 2 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Annotated Bestiary (Lv. 50) | forge weapon 6 | 27% | 3244.8 | discover |
-| `APPRENTICES_WAND` | 3 x Yew Billet (Lv. 20), 3 x Stick (Lv. 1), 2 x Mana Dust (Lv. 15) | 1 x Apprentice's Wand (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
-| `ARBALEST` | 4 x Plank (Lv. 5), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Soft Fur (Lv. 3) | 1 x Arbalest (Lv. 32) | forge weapon 4 | 56% | 1228.8 | discover |
-| `ARMOR_BLUEPRINT` | 3 x Clay (Lv. 1), 1 x Mana Dust (Lv. 15) | 1 x Armor Blueprint (Lv. 15) | carpentry 2 | 55% | 10.0 | discover |
-| `ASH_ROD` | 3 x Plank (Lv. 5), 1 x Cloth (Lv. 5), 1 x Iron Ingot (Lv. 20) | 1 x Ash Rod (Lv. 40) | carpentry 4 | 50% | 14.0 | discover |
-| `ASSASSINS_COWL` | 2 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 2 x Ectoplasm (Lv. 25) | 1 x Assassin's Cowl (Lv. 49) | forge armor 6 | 27% | 3244.8 | discover |
-| `ASSASSINS_VEIL` | 1 x Silk Cloth (Lv. 35), 2 x Ectoplasm (Lv. 25) | 1 x Assassin's Veil (Lv. 43) | forge armor 5 | 36% | 2539.2 | discover |
-| `ATLAS_OF_LEY_LINES` | 4 x Mana Paper (Lv. 60), 4 x Parchment (Lv. 5), 2 x Shimmering Ink (Lv. 35), 1 x Red Mana Crystal (Lv. 60), 1 x Mana Essence (Lv. 5) | 1 x Atlas of Ley Lines (Lv. 56) | forge weapon 7 | 12% | 4612.8 | discover |
-| `AUCTION_HOUSE_KIT` | 80 x Log (Lv. 1), 60 x Loose Stone (Lv. 1), 20 x Iron Ingot (Lv. 20) | 1 x Auction House Kit (Lv. 50) | carpentry 5 | 100% | 90.0 | yes |
-| `BAGPIPES` | 3 x Fine Leather (Lv. 35), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 1 x Salt (Lv. 1), 1 x Coal (Lv. 5) | 1 x Bagpipes (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
-| `BALEARIC_SLING` | 2 x Drake Hide (Lv. 55), 2 x Rope (Lv. 3) | 1 x Balearic Sling (Lv. 43) | forge weapon 5 | 36% | 2539.2 | discover |
-| `BAMBOO_ROD` | 2 x Plank (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Bamboo Rod (Lv. 20) | carpentry 2 | 60% | 10.0 | discover |
-| `BANDANA` | 2 x Cloth (Lv. 5), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Coal (Lv. 5) | 1 x Bandana (Lv. 16) | forge armor 2 | 78% | 388.8 | discover |
-| `BARBED_LASH` | 2 x Drake Hide (Lv. 55), 2 x Rope (Lv. 3), 2 x Venom Sac (Lv. 15) | 1 x Barbed Lash (Lv. 51) | forge weapon 6 | 24% | 3499.2 | discover |
-| `BASIC_POISON` | 1 x Deathcap (Lv. 15), 1 x Empty Bottle (Lv. 1) | 1 x Basic Poison (Lv. 5) | basic skill 1 | 90% | 6.0 | yes |
-| `BESTIA_CENTER_KIT` | 40 x Log (Lv. 1), 30 x Loose Stone (Lv. 1), 10 x Iron Ingot (Lv. 20) | 1 x Storage Center Kit (Lv. 30) | carpentry 3 | 100% | 60.0 | yes |
-| `BESTIA_TRAP` | 2 x Plank (Lv. 5), 1 x Mana Crystal (Lv. 5) | 1 x Bestia Trap (Lv. 1) | trapping 1 | 90% | 10.0 | yes |
-| `BIRCH_WAND` | 2 x Yew Billet (Lv. 20), 2 x Stick (Lv. 1), 2 x Mana Dust (Lv. 15), 1 x Mana Essence (Lv. 5) | 1 x Birch Wand (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `BLACKBOARD_KIT` | 4 x Log (Lv. 1), 8 x Plank (Lv. 5), 2 x Coal (Lv. 5) | 1 x Blackboard Kit (Lv. 10) | carpentry 2 | 100% | 30.0 | yes |
-| `BLANK_SPELL_SCROLL` | 1 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35) | 1 x Blank Spell Scroll (Lv. 40) | spell inscription 1 | 90% | 8.0 | discover |
-| `BOILED_LEATHER_CUIRASS` | 5 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Boiled Leather Cuirass (Lv. 32) | forge armor 4 | 56% | 1228.8 | discover |
-| `BOLAS` | 2 x Fine Leather (Lv. 35), 2 x Feather (Lv. 1), 1 x Salt (Lv. 1) | 10 x Bolas (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
-| `BONE_CHARM` | 2 x Bone Shard (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Bone Charm (Lv. 13) | forge armor 2 | 84% | 235.2 | discover |
-| `BONE_WAND` | 3 x Bone Shard (Lv. 5), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 2 x Blue Mana Crystal (Lv. 20) | 1 x Bone Wand (Lv. 25) | forge weapon 3 | 66% | 811.2 | discover |
-| `BOOK_OF_PSALMS` | 5 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 1 x Blue Mana Crystal (Lv. 20), 1 x Holy Water (Lv. 5) | 1 x Book of Psalms (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
-| `BRAIDED_SLING` | 4 x Leather (Lv. 5), 4 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5) | 1 x Braided Sling (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
-| `BRAIDED_WHIP` | 3 x Hardened Leather (Lv. 22), 2 x Rope (Lv. 3), 1 x Reed Stalk (Lv. 1) | 1 x Braided Whip (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
-| `BRAWLERS_BRACER` | 1 x Fine Leather (Lv. 35) | 1 x Brawler's Bracer (Lv. 23) | forge armor 3 | 69% | 691.2 | discover |
-| `BREEDING_FARM_KIT` | 12 x Plank (Lv. 5), 6 x Reed Stalk (Lv. 1), 4 x Soft Fur (Lv. 3) | 1 x Breeding Farm Kit (Lv. 20) | carpentry 2 | 100% | 12.0 | yes |
-| `BULLWHIP` | 3 x Fine Leather (Lv. 35), 2 x Rope (Lv. 3), 1 x Cloth (Lv. 5) | 1 x Bullwhip (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
-| `CARAVAN_GUARD_CROSSBOW` | 4 x Ironwood (Lv. 45), 3 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Bone Shard (Lv. 5) | 1 x Caravan Guard Crossbow (Lv. 46) | forge weapon 5 | 33% | 2764.8 | discover |
-| `CARD_ALBUM` | 2 x Leather (Lv. 5), 10 x Parchment (Lv. 5) | 1 x Card Album (Lv. 1) | basic skill 1 | 100% | 8.0 | discover |
-| `CAUSTIC_FLASK` | 2 x Glass (Lv. 8), 1 x Feather (Lv. 1), 2 x Deathcap (Lv. 15) | 10 x Caustic Flask (Lv. 48) | forge weapon 5 | 33% | 2764.8 | discover |
-| `CESTUS` | 3 x Hardened Leather (Lv. 22), 2 x Leather (Lv. 5), 1 x Horn (Lv. 10) | 1 x Cestus (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `CHUM_BALL` | 2 x Mudgill Loach (Lv. 6), 1 x Tidecrawler Prawn (Lv. 12), 1 x Fish Oil (Lv. 12) | 5 x Chum Ball (Lv. 12) | fishing 2 | 100% | 4.0 | discover |
-| `CLOTH_FACE_MASK` | 1 x Cloth (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Cloth Face Mask (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
-| `CODEX_OF_UNWRITTEN_PAGES` | 3 x Mana Paper (Lv. 60), 2 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 2 x Blackstar Crystal (Lv. 80) | 1 x Codex of Unwritten Pages (Lv. 74) | forge weapon 10 | -36% | 10603.2 | discover |
-| `COMPOSITE_LONGBOW` | 3 x Yew Billet (Lv. 20), 2 x Rope (Lv. 3), 2 x Feather (Lv. 1), 1 x Soft Fur (Lv. 3), 1 x Reed Stalk (Lv. 1) | 1 x Composite Longbow (Lv. 48) | forge weapon 6 | 27% | 3244.8 | discover |
-| `CORAL_WAND` | 2 x Coral (Lv. 45), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Coral Wand (Lv. 47) | forge weapon 5 | 30% | 3000.0 | discover |
-| `CRACKED_MONOCLE` | 1 x Glass (Lv. 8) | 1 x Cracked Monocle (Lv. 4) | forge armor 1 | 90% | 120.0 | discover |
-| `CRYSTAL_GRINDER` | 2 x Loose Stone (Lv. 1) | 1 x Crystal Grinder (Lv. 1) | basic skill 1 | 100% | 5.0 | yes |
-| `CRYSTAL_TIPPED_WAND` | 3 x Yellow Mana Crystal (Lv. 40), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 2 x Blue Mana Crystal (Lv. 20) | 1 x Crystal-Tipped Wand (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
-| `CUDGEL` | 2 x Plank (Lv. 5), 4 x Loose Stone (Lv. 1) | 1 x Cudgel (Lv. 5) | forge weapon 1 | 90% | 30.0 | discover |
-| `CUT_RUNE_SLOT` | 1 x Engraving Set (Lv. 10), 2 x Mana Dust (Lv. 15) | add slot | item customization 1 | 25% | 12.0 | discover |
-| `CUT_STONE` | 1 x Quarried Stone (Lv. 5) | 1 x Cut Stone (Lv. 10) | basic skill 1 | 100% | 6.0 | yes |
-| `DYE` | 2 x Wild Herb (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Dye (Lv. 10) | basic skill 1 | 100% | 6.0 | yes |
-| `ELMWOOD_WARBOW` | 3 x Yew Billet (Lv. 20), 1 x Rope (Lv. 3), 1 x Feather (Lv. 1), 2 x Medicinal Herb (Lv. 20) | 1 x Elmwood Warbow (Lv. 60) | forge weapon 7 | 12% | 4612.8 | discover |
-| `EMBROIDERED_MAGISTER_ROBE` | 4 x Silk Cloth (Lv. 35), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Embroidered Magister Robe (Lv. 40) | forge armor 5 | 30% | 3000.0 | discover |
-| `ENGRAVING_SET` | 1 x Iron Ingot (Lv. 20), 2 x Clay (Lv. 1) | 1 x Engraving Set (Lv. 10) | carpentry 1 | 60% | 8.0 | yes |
-| `EYE_OF_THE_ORACLE` | 2 x Cut Diamond (Lv. 100) | 1 x Eye of the Oracle (Lv. 78) | forge armor 10 | -33% | 10156.8 | discover |
-| `FEATHERED_TRICORN` | 2 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Clay (Lv. 1), 1 x Salt (Lv. 1) | 1 x Feathered Tricorn (Lv. 31) | forge armor 4 | 56% | 1228.8 | discover |
-| `FELT_HOOD` | 2 x Cloth (Lv. 5), 1 x Coal (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Felt Hood (Lv. 6) | forge armor 1 | 90% | 43.2 | discover |
-| `FELT_SLIPPERS` | 2 x Cloth (Lv. 5), 1 x Bone Shard (Lv. 5) | 1 x Felt Slippers (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
-| `FIDDLE` | 3 x Ironwood (Lv. 45), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 1 x Soft Fur (Lv. 3), 1 x Mana Essence (Lv. 5) | 1 x Fiddle (Lv. 41) | forge weapon 5 | 42% | 2116.8 | discover |
-| `FIELD_HERBARIUM` | 3 x Fine Leather (Lv. 35), 2 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 1 x Blue Mana Crystal (Lv. 20), 1 x Glowcap (Lv. 45) | 1 x Field Herbarium (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
-| `FIGHTERS_FOOT_WRAPS` | 2 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Fighter's Foot Wraps (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
-| `FIRE_FLASK` | 3 x Glass (Lv. 8), 1 x Feather (Lv. 1), 1 x Ember Core (Lv. 45) | 10 x Fire Flask (Lv. 66) | forge weapon 7 | 6% | 5227.2 | discover |
-| `FIRE_HARDENED_SPEAR` | 2 x Plank (Lv. 5), 2 x Stick (Lv. 1), 1 x Sharp Fang (Lv. 5), 2 x Ember Core (Lv. 45) | 1 x Fire-Hardened Spear (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `FISTS_OF_THE_MOUNTAIN_KING` | 2 x Wyrm Bone (Lv. 75), 2 x Leather (Lv. 5), 1 x Cut Stone (Lv. 10) | 1 x Fists of the Mountain King (Lv. 81) | forge weapon 10 | -43% | 11761.2 | discover |
-| `FORESTERS_WEATHERCLOAK` | 3 x Drake Hide (Lv. 55), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Cut Stone (Lv. 10) | 1 x Forester's Weathercloak (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
-| `FORGE_SOLED_BOOTS` | 3 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 2 x Ember Core (Lv. 45) | 1 x Forge-Soled Boots (Lv. 60) | forge armor 7 | 12% | 4612.8 | discover |
-| `FORKED_SLINGSHOT` | 2 x Yew Billet (Lv. 20), 2 x Rope (Lv. 3), 1 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Forked Slingshot (Lv. 38) | forge weapon 4 | 48% | 1732.8 | discover |
-| `FUR_LINED_MANTLE` | 4 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Resin (Lv. 1) | 1 x Fur-Lined Mantle (Lv. 29) | forge armor 3 | 60% | 1080.0 | discover |
-| `GRIMOIRE_OF_ASH` | 4 x Fine Leather (Lv. 35), 2 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 1 x Yellow Mana Crystal (Lv. 40), 1 x Horn (Lv. 10) | 1 x Grimoire of Ash (Lv. 43) | forge weapon 5 | 39% | 2323.2 | discover |
-| `HAND_DRUM` | 3 x Leather (Lv. 5), 2 x Rope (Lv. 3), 2 x Plank (Lv. 5), 1 x Resin (Lv. 1) | 1 x Hand Drum (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
-| `HAND_WRAPS` | 3 x Cloth (Lv. 5), 2 x Leather (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Hand Wraps (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
-| `HEARTWOOD_CLEAVER` | 2 x Heartwood (Lv. 80), 1 x Stick (Lv. 1), 1 x Flint (Lv. 1), 2 x Medicinal Herb (Lv. 20) | 1 x Heartwood Cleaver (Lv. 86) | forge weapon 10 | -34% | 10378.8 | discover |
-| `HEART_OF_THE_BEHEMOTH` | 2 x Star Core (Lv. 80), 1 x Mana Essence (Lv. 5) | 1 x Heart of the Behemoth (Lv. 77) | forge armor 10 | -36% | 10603.2 | discover |
-| `HERALDS_TABARD` | 4 x Silk Cloth (Lv. 35), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Horn (Lv. 10), 1 x Salt (Lv. 1) | 1 x Herald's Tabard (Lv. 41) | forge armor 5 | 42% | 2116.8 | discover |
-| `HERBALISTS_SMOCK` | 4 x Silk Cloth (Lv. 35), 2 x Medicinal Herb (Lv. 20) | 1 x Herbalist's Smock (Lv. 36) | forge armor 4 | 48% | 1732.8 | discover |
-| `HIDE_SLING` | 2 x Leather (Lv. 5), 2 x Rope (Lv. 3), 1 x Salt (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Hide Sling (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
-| `HIDE_TARGE` | 5 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Hide Targe (Lv. 20) | forge armor 2 | 75% | 480.0 | discover |
-| `HIDE_VEST` | 5 x Hardened Leather (Lv. 22), 2 x Leather (Lv. 5), 1 x Cloth (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Hide Vest (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
-| `HOBNAILED_BOOTS` | 3 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Coal (Lv. 5) | 1 x Hobnailed Boots (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
-| `HOLY_WATER` | 1 x Empty Bottle (Lv. 1), 1 x Salt (Lv. 1) | 1 x Holy Water (Lv. 5) | basic skill 1 | 90% | 8.0 | yes |
-| `HORN_BOW` | 3 x Horn (Lv. 10), 2 x Rope (Lv. 3), 3 x Feather (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Horn Bow (Lv. 43) | forge weapon 5 | 39% | 2323.2 | discover |
-| `HUNTERS_GHILLIE` | 4 x Cloth (Lv. 5), 2 x Leather (Lv. 5), 2 x Medicinal Herb (Lv. 20) | 1 x Hunter's Ghillie (Lv. 35) | forge armor 4 | 48% | 1732.8 | discover |
-| `HUNTERS_LEATHERS` | 4 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 2 x Medicinal Herb (Lv. 20) | 1 x Hunter's Leathers (Lv. 22) | forge armor 3 | 69% | 691.2 | discover |
-| `HUNTING_CROSSBOW` | 4 x Yew Billet (Lv. 20), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 2 x Thornvine (Lv. 20) | 1 x Hunting Crossbow (Lv. 16) | forge weapon 2 | 81% | 307.2 | discover |
-| `HURDY_GURDY_OF_HOURS` | 3 x Heartwood (Lv. 80), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 2 x Cog (Lv. 40) | 1 x Hurdy-Gurdy of Hours (Lv. 71) | forge weapon 8 | -3% | 6220.8 | discover |
-| `HYMNAL` | 5 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 2 x Silver Ingot (Lv. 38) | 1 x Hymnal (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
-| `INCUBATOR_KIT` | 6 x Plank (Lv. 5), 4 x Brick (Lv. 5), 4 x Warm Stone (Lv. 18) | 1 x Incubator Kit (Lv. 30) | carpentry 3 | 100% | 15.0 | yes |
-| `INK` | 1 x Coal (Lv. 5), 1 x Empty Bottle (Lv. 1) | 1 x Ink (Lv. 1) | basic skill 1 | 100% | 5.0 | yes |
-| `INN_KIT` | 40 x Log (Lv. 1), 30 x Loose Stone (Lv. 1), 10 x Iron Ingot (Lv. 20) | 1 x Inn Kit (Lv. 30) | carpentry 3 | 100% | 60.0 | yes |
-| `IRONWOOD_BO` | 3 x Ironwood (Lv. 45), 2 x Stick (Lv. 1), 1 x Yellow Mana Crystal (Lv. 40), 1 x Medicinal Herb (Lv. 20) | 1 x Ironwood Bo (Lv. 48) | forge weapon 5 | 30% | 3000.0 | discover |
-| `JADE_EARRING` | 2 x Lodestone (Lv. 45), 1 x Cut Jade (Lv. 33) | 1 x Jade Earring (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
-| `JEWELLERS_LOUPE` | 2 x Lens (Lv. 30), 1 x Lamp Oil (Lv. 5) | 1 x Jeweller's Loupe (Lv. 24) | forge armor 4 | 56% | 1228.8 | discover |
-| `LAMP_OIL` | 2 x Flax (Lv. 1) | 1 x Lamp Oil (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
-| `LAMP_OIL_FROM_FISH_OIL` | 1 x Fish Oil (Lv. 12) | 2 x Lamp Oil (Lv. 5) | basic skill 1 | 100% | 4.0 | discover |
-| `LEADED_SLING` | 3 x Fine Leather (Lv. 35), 2 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5) | 1 x Leaded Sling (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
-| `LEATHER_CAP` | 3 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5) | 1 x Leather Cap (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
-| `LEATHER_EYEPATCH` | 1 x Hardened Leather (Lv. 22), 1 x Bone Shard (Lv. 5) | 1 x Leather Eyepatch (Lv. 11) | forge armor 2 | 84% | 235.2 | discover |
-| `LITURGY_OF_THE_LANTERN` | 3 x Mana Paper (Lv. 60), 2 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35), 1 x Red Mana Crystal (Lv. 60), 1 x Coal (Lv. 5) | 1 x Liturgy of the Lantern (Lv. 70) | forge weapon 8 | -6% | 6571.2 | discover |
-| `LONGBOW` | 3 x Yew Billet (Lv. 20), 1 x Rope (Lv. 3), 1 x Feather (Lv. 1), 1 x Bone Shard (Lv. 5), 1 x Salt (Lv. 1) | 1 x Longbow (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
-| `LYRE_OF_THE_LAST_VERSE` | 3 x Heartwood (Lv. 80), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Lyre of the Last Verse (Lv. 84) | forge weapon 10 | -34% | 10378.8 | discover |
-| `MALLET` | 3 x Plank (Lv. 5), 4 x Cut Stone (Lv. 10), 1 x Lamp Oil (Lv. 5) | 1 x Mallet (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
-| `MANA_INK` | 1 x Ink (Lv. 1), 1 x Mana Dust (Lv. 15) | 1 x Shimmering Ink (Lv. 35) | basic skill 1 | 90% | 6.0 | yes |
-| `MANA_PAPER` | 1 x Parchment (Lv. 5), 1 x Mana Concentrate (Lv. 20) | 1 x Mana Paper (Lv. 60) | basic skill 1 | 70% | 12.0 | yes |
-| `MANTLE_OF_EMBERS` | 4 x Shadowsilk (Lv. 60), 2 x Ember Core (Lv. 45) | 1 x Mantle of Embers (Lv. 53) | forge armor 6 | 21% | 3763.2 | discover |
-| `MANTLE_OF_THE_STARLIT_CHOIR` | 4 x Starweave (Lv. 80), 2 x Cut Diamond (Lv. 100) | 1 x Mantle of the Starlit Choir (Lv. 58) | forge armor 10 | -37% | 10830.0 | discover |
-| `MASQUERADE_HALF_MASK` | 1 x Silk Cloth (Lv. 35), 1 x Salt (Lv. 1) | 1 x Masquerade Half-Mask (Lv. 38) | forge armor 4 | 45% | 1920.0 | discover |
-| `MASTER_TRAP` | 2 x Blackiron Ingot (Lv. 65), 1 x Mithril Ingot (Lv. 85), 1 x Blackstar Trap Core (Lv. 80) | 1 x Master Trap (Lv. 80) | trapping 4 | 60% | 40.0 | discover |
-| `MEGA_TRAP` | 2 x Steel Ingot (Lv. 32), 1 x Silver Ingot (Lv. 38), 1 x Red Trap Core (Lv. 60) | 1 x Mega Trap (Lv. 40) | trapping 3 | 70% | 30.0 | discover |
-| `MINERS_LODESTONE` | 1 x Lodestone (Lv. 45), 2 x Star Core (Lv. 80) | 1 x Miner's Lodestone (Lv. 50) | forge armor 6 | 27% | 3244.8 | discover |
-| `MINNOW_BAIT` | 2 x Glimmerfin Minnow (Lv. 3) | 5 x Minnow Bait (Lv. 5) | fishing 1 | 100% | 3.0 | discover |
-| `MINSTRELS_DOUBLET` | 5 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Feather (Lv. 1), 1 x Cloth (Lv. 5) | 1 x Minstrel's Doublet (Lv. 38) | forge armor 4 | 45% | 1920.0 | discover |
-| `NESTING_BUNDLE` | 1 x Reed Stalk (Lv. 1), 1 x Soft Fur (Lv. 3), 1 x Feather (Lv. 1) | 1 x Nesting Bundle (Lv. 1) | carpentry 1 | 90% | 4.0 | yes |
-| `OBSIDIAN_WAND` | 3 x Obsidian (Lv. 50), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 1 x Yellow Mana Crystal (Lv. 40) | 1 x Obsidian Wand (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
-| `OILSKIN_CAPE` | 4 x Silk Cloth (Lv. 35), 1 x Leather (Lv. 5) | 1 x Oilskin Cape (Lv. 25) | forge armor 3 | 66% | 811.2 | discover |
-| `OPAL_OF_THE_TIDES` | 2 x Blackstar Crystal (Lv. 80), 1 x Cut Opal (Lv. 66) | 1 x Opal of the Tides (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
-| `OWL_EYE_LENSES` | 2 x Lens (Lv. 30), 1 x Leather (Lv. 5) | 1 x Owl-Eye Lenses (Lv. 55) | forge armor 7 | 9% | 4915.2 | discover |
-| `PADDED_GAMBESON` | 4 x Cloth (Lv. 5), 1 x Leather (Lv. 5) | 1 x Padded Gambeson (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
-| `PARCHMENT` | 2 x Reed Stalk (Lv. 1) | 1 x Parchment (Lv. 5) | basic skill 1 | 100% | 4.0 | yes |
-| `PERFORMERS_HALF_CAPE` | 4 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5) | 1 x Performer's Half-Cape (Lv. 46) | forge armor 5 | 33% | 2764.8 | discover |
-| `PHILOSOPHERS_ORB` | 3 x Blackstar Crystal (Lv. 80), 1 x Feather (Lv. 1) | 1 x Philosopher's Orb (Lv. 86) | forge weapon 9 | -24% | 8875.2 | discover |
-| `PILGRIMS_SHAWL` | 3 x Cloth (Lv. 5), 2 x Sun Herb (Lv. 80) | 1 x Pilgrim's Shawl (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
-| `PILGRIMS_SLIPPERS` | 2 x Silk Cloth (Lv. 35), 2 x Silver Ingot (Lv. 38) | 1 x Pilgrim's Slippers (Lv. 35) | forge armor 4 | 51% | 1555.2 | discover |
-| `PILGRIMS_STAFF` | 3 x Yew Billet (Lv. 20), 2 x Stick (Lv. 1), 1 x Blue Mana Crystal (Lv. 20), 1 x Silver Ingot (Lv. 38) | 1 x Pilgrim's Staff (Lv. 31) | forge weapon 4 | 56% | 1228.8 | discover |
-| `PLAGUE_BEAK_MASK` | 1 x Fine Leather (Lv. 35), 2 x Venom Sac (Lv. 15) | 1 x Plague Beak Mask (Lv. 32) | forge armor 4 | 54% | 1387.2 | discover |
-| `PLAIN_ROBE` | 4 x Cloth (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Plain Robe (Lv. 6) | forge armor 1 | 90% | 43.2 | discover |
-| `PLANK` | 1 x Log (Lv. 1) | 2 x Plank (Lv. 5) | basic skill 1 | 100% | 4.0 | yes |
-| `PLUMED_BARDS_CAP` | 2 x Drake Hide (Lv. 55), 1 x Leather (Lv. 5), 1 x Cloth (Lv. 5) | 1 x Plumed Bard's Cap (Lv. 59) | forge armor 7 | 12% | 4612.8 | discover |
-| `POST_OFFICE_KIT` | 40 x Log (Lv. 1), 30 x Loose Stone (Lv. 1), 10 x Iron Ingot (Lv. 20) | 1 x Post Office Kit (Lv. 30) | carpentry 3 | 100% | 60.0 | yes |
-| `PRIESTS_MITRE` | 3 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Silver Ingot (Lv. 38) | 1 x Priest's Mitre (Lv. 44) | forge armor 5 | 33% | 2764.8 | discover |
-| `PRIMER` | 6 x Parchment (Lv. 5), 1 x Shimmering Ink (Lv. 35) | 1 x Primer (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
-| `PRIMER_OF_SPARKS` | 5 x Parchment (Lv. 5), 3 x Shimmering Ink (Lv. 35) | 1 x Primer of Sparks (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
-| `PUGILISTS_WRAP_VEST` | 4 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5), 1 x Coal (Lv. 5) | 1 x Pugilist's Wrap-Vest (Lv. 55) | forge armor 6 | 21% | 3763.2 | discover |
-| `QUARTERSTAFF` | 4 x Yew Billet (Lv. 20), 2 x Stick (Lv. 1) | 1 x Quarterstaff (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `RABBITS_FOOT_CHARM` | 1 x Hardened Leather (Lv. 22), 1 x Reed Stalk (Lv. 1) | 1 x Rabbit's-Foot Charm (Lv. 16) | forge armor 2 | 78% | 388.8 | discover |
-| `RANGERS_HOOD` | 2 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5), 1 x Medicinal Herb (Lv. 20), 1 x Clay (Lv. 1) | 1 x Ranger's Hood (Lv. 36) | forge armor 5 | 42% | 2116.8 | discover |
-| `RANGERS_MOCCASINS` | 2 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5), 2 x Medicinal Herb (Lv. 20) | 1 x Ranger's Moccasins (Lv. 23) | forge armor 3 | 69% | 691.2 | discover |
-| `RECURVE_BOW` | 4 x Ironwood (Lv. 45), 1 x Rope (Lv. 3), 1 x Feather (Lv. 1), 1 x Clay (Lv. 1) | 1 x Recurve Bow (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
+| `ACOLYTES_CASSOCK` | 4 x Cloth,Stoff (Lv. 5), 1 x Stick,Stock (Lv. 1), 1 x Soft Fur,Weiches Fell (Lv. 3) | 1 x Acolyte's Cassock,Akolythen-Soutane (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
+| `ALCHEMISTS_PHYLACTERY` | 1 x Lens,Linse (Lv. 30), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Alchemist's Phylactery,Alchemisten-Phylakterion (Lv. 30) | forge armor 4 | 56% | 1228.8 | discover |
+| `ANNOTATED_BESTIARY` | 3 x Mana Paper,Manapapier (Lv. 60), 2 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Annotated Bestiary,Kommentiertes Bestiarium (Lv. 50) | forge weapon 6 | 27% | 3244.8 | discover |
+| `APPRENTICES_WAND` | 3 x Yew Billet,Eibenrohling (Lv. 20), 3 x Stick,Stock (Lv. 1), 2 x Mana Dust,Manastaub (Lv. 15) | 1 x Apprentice's Wand,Lehrlingszauberstab (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
+| `ARBALEST` | 4 x Plank,Brett (Lv. 5), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Soft Fur,Weiches Fell (Lv. 3) | 1 x Arbalest,Arbaleste (Lv. 32) | forge weapon 4 | 56% | 1228.8 | discover |
+| `ARMOR_BLUEPRINT` | 3 x Clay,Ton (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15) | 1 x Armor Blueprint,Rüstungsbauplan (Lv. 15) | carpentry 2 | 55% | 10.0 | discover |
+| `ASH_ROD` | 3 x Plank,Brett (Lv. 5), 1 x Cloth,Stoff (Lv. 5), 1 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Ash Rod,Eschenangel (Lv. 40) | carpentry 4 | 50% | 14.0 | discover |
+| `ASSASSINS_COWL` | 2 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 2 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Assassin's Cowl,Assassinengugel (Lv. 49) | forge armor 6 | 27% | 3244.8 | discover |
+| `ASSASSINS_VEIL` | 1 x Silk Cloth,Seidenstoff (Lv. 35), 2 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Assassin's Veil,Assassinenschleier (Lv. 43) | forge armor 5 | 36% | 2539.2 | discover |
+| `ATLAS_OF_LEY_LINES` | 4 x Mana Paper,Manapapier (Lv. 60), 4 x Parchment,Pergament (Lv. 5), 2 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Atlas of Ley Lines,Atlas der Leylinien (Lv. 56) | forge weapon 7 | 12% | 4612.8 | discover |
+| `AUCTION_HOUSE_KIT` | 80 x Log,Baumstamm (Lv. 1), 60 x Loose Stone,Loser Stein (Lv. 1), 20 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Auction House Kit,Auktionshaus-Bausatz (Lv. 50) | carpentry 5 | 100% | 90.0 | yes |
+| `BAGPIPES` | 3 x Fine Leather,Feines Leder (Lv. 35), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5), 1 x Salt,Salz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Bagpipes,Dudelsack (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
+| `BALEARIC_SLING` | 2 x Drake Hide,Drachenhaut (Lv. 55), 2 x Rope,Seil (Lv. 3) | 1 x Balearic Sling,Balearische Schleuder (Lv. 43) | forge weapon 5 | 36% | 2539.2 | discover |
+| `BAMBOO_ROD` | 2 x Plank,Brett (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Bamboo Rod,Bambusangel (Lv. 20) | carpentry 2 | 60% | 10.0 | discover |
+| `BANDANA` | 2 x Cloth,Stoff (Lv. 5), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Bandana,Bandana (Lv. 16) | forge armor 2 | 78% | 388.8 | discover |
+| `BARBED_LASH` | 2 x Drake Hide,Drachenhaut (Lv. 55), 2 x Rope,Seil (Lv. 3), 2 x Venom Sac,Giftbeutel (Lv. 15) | 1 x Barbed Lash,Widerhakenknute (Lv. 51) | forge weapon 6 | 24% | 3499.2 | discover |
+| `BASIC_POISON` | 1 x Deathcap,Todeskappe (Lv. 15), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Basic Poison,Einfaches Gift (Lv. 5) | basic skill 1 | 90% | 6.0 | yes |
+| `BESTIA_CENTER_KIT` | 40 x Log,Baumstamm (Lv. 1), 30 x Loose Stone,Loser Stein (Lv. 1), 10 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Storage Center Kit,Lagerzentrum-Bausatz (Lv. 30) | carpentry 3 | 100% | 60.0 | yes |
+| `BESTIA_TRAP` | 2 x Plank,Brett (Lv. 5), 1 x Mana Crystal,Manakristall (Lv. 5) | 1 x Bestia Trap,Bestia-Falle (Lv. 1) | trapping 1 | 90% | 10.0 | yes |
+| `BIRCH_WAND` | 2 x Yew Billet,Eibenrohling (Lv. 20), 2 x Stick,Stock (Lv. 1), 2 x Mana Dust,Manastaub (Lv. 15), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Birch Wand,Birkenzauberstab (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `BLACKBOARD_KIT` | 4 x Log,Baumstamm (Lv. 1), 8 x Plank,Brett (Lv. 5), 2 x Coal,Kohle (Lv. 5) | 1 x Blackboard Kit,Tafel-Bausatz (Lv. 10) | carpentry 2 | 100% | 30.0 | yes |
+| `BLANK_SPELL_SCROLL` | 1 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | 1 x Blank Spell Scroll,Leere Zauberrolle (Lv. 40) | spell inscription 1 | 90% | 8.0 | discover |
+| `BOILED_LEATHER_CUIRASS` | 5 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Boiled Leather Cuirass,Siedlederkürass (Lv. 32) | forge armor 4 | 56% | 1228.8 | discover |
+| `BOLAS` | 2 x Fine Leather,Feines Leder (Lv. 35), 2 x Feather,Feder (Lv. 1), 1 x Salt,Salz (Lv. 1) | 10 x Bolas,Bolas (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `BONE_CHARM` | 2 x Bone Shard,Knochensplitter (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Bone Charm,Knochentalisman (Lv. 13) | forge armor 2 | 84% | 235.2 | discover |
+| `BONE_WAND` | 3 x Bone Shard,Knochensplitter (Lv. 5), 1 x Stick,Stock (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15), 2 x Blue Mana Crystal,Blauer Manakristall (Lv. 20) | 1 x Bone Wand,Knochenzauberstab (Lv. 25) | forge weapon 3 | 66% | 811.2 | discover |
+| `BOOK_OF_PSALMS` | 5 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Holy Water,Weihwasser (Lv. 5) | 1 x Book of Psalms,Psalter (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
+| `BRAIDED_SLING` | 4 x Leather,Leder (Lv. 5), 4 x Rope,Seil (Lv. 3), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Braided Sling,Geflochtene Schleuder (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `BRAIDED_WHIP` | 3 x Hardened Leather,Gehärtetes Leder (Lv. 22), 2 x Rope,Seil (Lv. 3), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Braided Whip,Geflochtene Peitsche (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
+| `BRAWLERS_BRACER` | 1 x Fine Leather,Feines Leder (Lv. 35) | 1 x Brawler's Bracer,Raufbold-Armschiene (Lv. 23) | forge armor 3 | 69% | 691.2 | discover |
+| `BREEDING_FARM_KIT` | 12 x Plank,Brett (Lv. 5), 6 x Reed Stalk,Schilfhalm (Lv. 1), 4 x Soft Fur,Weiches Fell (Lv. 3) | 1 x Breeding Farm Kit,Zuchtfarm-Bausatz (Lv. 20) | carpentry 2 | 100% | 12.0 | yes |
+| `BULLWHIP` | 3 x Fine Leather,Feines Leder (Lv. 35), 2 x Rope,Seil (Lv. 3), 1 x Cloth,Stoff (Lv. 5) | 1 x Bullwhip,Ochsenpeitsche (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `CARAVAN_GUARD_CROSSBOW` | 4 x Ironwood,Eisenholz (Lv. 45), 3 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Caravan Guard Crossbow,Karawanenwächter-Armbrust (Lv. 46) | forge weapon 5 | 33% | 2764.8 | discover |
+| `CARD_ALBUM` | 2 x Leather,Leder (Lv. 5), 10 x Parchment,Pergament (Lv. 5) | 1 x Card Album,Kartenalbum (Lv. 1) | basic skill 1 | 100% | 8.0 | discover |
+| `CAUSTIC_FLASK` | 2 x Glass,Glas (Lv. 8), 1 x Feather,Feder (Lv. 1), 2 x Deathcap,Todeskappe (Lv. 15) | 10 x Caustic Flask,Ätzende Phiole (Lv. 48) | forge weapon 5 | 33% | 2764.8 | discover |
+| `CESTUS` | 3 x Hardened Leather,Gehärtetes Leder (Lv. 22), 2 x Leather,Leder (Lv. 5), 1 x Horn,Horn (Lv. 10) | 1 x Cestus,Caestus (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `CHUM_BALL` | 2 x Mudgill Loach,Schlammkiemen-Schmerle (Lv. 6), 1 x Tidecrawler Prawn,Gezeitenkriecher-Garnele (Lv. 12), 1 x Fish Oil,Fischöl (Lv. 12) | 5 x Chum Ball,Futterball (Lv. 12) | fishing 2 | 100% | 4.0 | discover |
+| `CLOTH_FACE_MASK` | 1 x Cloth,Stoff (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Cloth Face Mask,Stoffgesichtsmaske (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
+| `CODEX_OF_UNWRITTEN_PAGES` | 3 x Mana Paper,Manapapier (Lv. 60), 2 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 2 x Blackstar Crystal,Schwarzsternkristall (Lv. 80) | 1 x Codex of Unwritten Pages,Kodex der ungeschriebenen Seiten (Lv. 74) | forge weapon 10 | -36% | 10603.2 | discover |
+| `COMPOSITE_LONGBOW` | 3 x Yew Billet,Eibenrohling (Lv. 20), 2 x Rope,Seil (Lv. 3), 2 x Feather,Feder (Lv. 1), 1 x Soft Fur,Weiches Fell (Lv. 3), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Composite Longbow,Komposit-Langbogen (Lv. 48) | forge weapon 6 | 27% | 3244.8 | discover |
+| `CORAL_WAND` | 2 x Coral,Koralle (Lv. 45), 1 x Stick,Stock (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Coral Wand,Korallenzauberstab (Lv. 47) | forge weapon 5 | 30% | 3000.0 | discover |
+| `CRACKED_MONOCLE` | 1 x Glass,Glas (Lv. 8) | 1 x Cracked Monocle,Gesprungenes Monokel (Lv. 4) | forge armor 1 | 90% | 120.0 | discover |
+| `CRYSTAL_GRINDER` | 2 x Loose Stone,Loser Stein (Lv. 1) | 1 x Crystal Grinder,Kristallmühle (Lv. 1) | basic skill 1 | 100% | 5.0 | yes |
+| `CRYSTAL_TIPPED_WAND` | 3 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Stick,Stock (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15), 2 x Blue Mana Crystal,Blauer Manakristall (Lv. 20) | 1 x Crystal-Tipped Wand,Kristallspitzen-Zauberstab (Lv. 33) | forge weapon 4 | 54% | 1387.2 | discover |
+| `CUDGEL` | 2 x Plank,Brett (Lv. 5), 4 x Loose Stone,Loser Stein (Lv. 1) | 1 x Cudgel,Knüppel (Lv. 5) | forge weapon 1 | 90% | 30.0 | discover |
+| `CUT_RUNE_SLOT` | 1 x Engraving Set,Gravurset (Lv. 10), 2 x Mana Dust,Manastaub (Lv. 15) | add slot | item customization 1 | 25% | 12.0 | discover |
+| `CUT_STONE` | 1 x Quarried Stone,Bruchstein (Lv. 5) | 1 x Cut Stone,Behauener Stein (Lv. 10) | basic skill 1 | 100% | 6.0 | yes |
+| `DYE` | 2 x Wild Herb,Wildkraut (Lv. 1), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Dye,Farbstoff (Lv. 10) | basic skill 1 | 100% | 6.0 | yes |
+| `ELMWOOD_WARBOW` | 3 x Yew Billet,Eibenrohling (Lv. 20), 1 x Rope,Seil (Lv. 3), 1 x Feather,Feder (Lv. 1), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Elmwood Warbow,Ulmenholz-Kriegsbogen (Lv. 60) | forge weapon 7 | 12% | 4612.8 | discover |
+| `EMBROIDERED_MAGISTER_ROBE` | 4 x Silk Cloth,Seidenstoff (Lv. 35), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Embroidered Magister Robe,Bestickte Magisterrobe (Lv. 40) | forge armor 5 | 30% | 3000.0 | discover |
+| `ENGRAVING_SET` | 1 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Clay,Ton (Lv. 1) | 1 x Engraving Set,Gravurset (Lv. 10) | carpentry 1 | 60% | 8.0 | yes |
+| `EYE_OF_THE_ORACLE` | 2 x Cut Diamond,Geschliffener Diamant (Lv. 100) | 1 x Eye of the Oracle,Auge des Orakels (Lv. 78) | forge armor 10 | -33% | 10156.8 | discover |
+| `FEATHERED_TRICORN` | 2 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Clay,Ton (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Feathered Tricorn,Gefiederter Dreispitz (Lv. 31) | forge armor 4 | 56% | 1228.8 | discover |
+| `FELT_HOOD` | 2 x Cloth,Stoff (Lv. 5), 1 x Coal,Kohle (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Felt Hood,Filzkapuze (Lv. 6) | forge armor 1 | 90% | 43.2 | discover |
+| `FELT_SLIPPERS` | 2 x Cloth,Stoff (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Felt Slippers,Filzpantoffeln (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
+| `FIDDLE` | 3 x Ironwood,Eisenholz (Lv. 45), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5), 1 x Soft Fur,Weiches Fell (Lv. 3), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Fiddle,Fidel (Lv. 41) | forge weapon 5 | 42% | 2116.8 | discover |
+| `FIELD_HERBARIUM` | 3 x Fine Leather,Feines Leder (Lv. 35), 2 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Glowcap,Leuchtpilz (Lv. 45) | 1 x Field Herbarium,Feldherbarium (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `FIGHTERS_FOOT_WRAPS` | 2 x Shadowsilk,Schattenseide (Lv. 60), 1 x Leather,Leder (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Fighter's Foot Wraps,Kämpfer-Fußwickel (Lv. 57) | forge armor 6 | 18% | 4036.8 | discover |
+| `FIRE_FLASK` | 3 x Glass,Glas (Lv. 8), 1 x Feather,Feder (Lv. 1), 1 x Ember Core,Glutkern (Lv. 45) | 10 x Fire Flask,Feuerphiole (Lv. 66) | forge weapon 7 | 6% | 5227.2 | discover |
+| `FIRE_HARDENED_SPEAR` | 2 x Plank,Brett (Lv. 5), 2 x Stick,Stock (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 2 x Ember Core,Glutkern (Lv. 45) | 1 x Fire-Hardened Spear,Feuergehärteter Speer (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `FISTS_OF_THE_MOUNTAIN_KING` | 2 x Wyrm Bone,Lindwurmknochen (Lv. 75), 2 x Leather,Leder (Lv. 5), 1 x Cut Stone,Behauener Stein (Lv. 10) | 1 x Fists of the Mountain King,Fäuste des Bergkönigs (Lv. 81) | forge weapon 10 | -43% | 11761.2 | discover |
+| `FORESTERS_WEATHERCLOAK` | 3 x Drake Hide,Drachenhaut (Lv. 55), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Cut Stone,Behauener Stein (Lv. 10) | 1 x Forester's Weathercloak,Förster-Wetterumhang (Lv. 59) | forge armor 6 | 15% | 4320.0 | discover |
+| `FORGE_SOLED_BOOTS` | 3 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 2 x Ember Core,Glutkern (Lv. 45) | 1 x Forge-Soled Boots,Schmiedesohlen-Stiefel (Lv. 60) | forge armor 7 | 12% | 4612.8 | discover |
+| `FORKED_SLINGSHOT` | 2 x Yew Billet,Eibenrohling (Lv. 20), 2 x Rope,Seil (Lv. 3), 1 x Cloth,Stoff (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Forked Slingshot,Astgabel-Zwille (Lv. 38) | forge weapon 4 | 48% | 1732.8 | discover |
+| `FUR_LINED_MANTLE` | 4 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Resin,Harz (Lv. 1) | 1 x Fur-Lined Mantle,Pelzgefütterter Mantel (Lv. 29) | forge armor 3 | 60% | 1080.0 | discover |
+| `GRIMOIRE_OF_ASH` | 4 x Fine Leather,Feines Leder (Lv. 35), 2 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Horn,Horn (Lv. 10) | 1 x Grimoire of Ash,Grimoire der Asche (Lv. 43) | forge weapon 5 | 39% | 2323.2 | discover |
+| `HAND_DRUM` | 3 x Leather,Leder (Lv. 5), 2 x Rope,Seil (Lv. 3), 2 x Plank,Brett (Lv. 5), 1 x Resin,Harz (Lv. 1) | 1 x Hand Drum,Handtrommel (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
+| `HAND_WRAPS` | 3 x Cloth,Stoff (Lv. 5), 2 x Leather,Leder (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Hand Wraps,Handbandagen (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
+| `HEARTWOOD_CLEAVER` | 2 x Heartwood,Kernholz (Lv. 80), 1 x Stick,Stock (Lv. 1), 1 x Flint,Feuerstein (Lv. 1), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Heartwood Cleaver,Kernholz-Hackbeil (Lv. 86) | forge weapon 10 | -34% | 10378.8 | discover |
+| `HEART_OF_THE_BEHEMOTH` | 2 x Star Core,Sternenkern (Lv. 80), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Heart of the Behemoth,Herz des Behemoth (Lv. 77) | forge armor 10 | -36% | 10603.2 | discover |
+| `HERALDS_TABARD` | 4 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Horn,Horn (Lv. 10), 1 x Salt,Salz (Lv. 1) | 1 x Herald's Tabard,Heroldswappenrock (Lv. 41) | forge armor 5 | 42% | 2116.8 | discover |
+| `HERBALISTS_SMOCK` | 4 x Silk Cloth,Seidenstoff (Lv. 35), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Herbalist's Smock,Kräuterkundigen-Kittel (Lv. 36) | forge armor 4 | 48% | 1732.8 | discover |
+| `HIDE_SLING` | 2 x Leather,Leder (Lv. 5), 2 x Rope,Seil (Lv. 3), 1 x Salt,Salz (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Hide Sling,Fellschleuder (Lv. 22) | forge weapon 3 | 72% | 580.8 | discover |
+| `HIDE_TARGE` | 5 x Leather,Leder (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Hide Targe,Felltartsche (Lv. 20) | forge armor 2 | 75% | 480.0 | discover |
+| `HIDE_VEST` | 5 x Hardened Leather,Gehärtetes Leder (Lv. 22), 2 x Leather,Leder (Lv. 5), 1 x Cloth,Stoff (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Hide Vest,Fellweste (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
+| `HOBNAILED_BOOTS` | 3 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Hobnailed Boots,Genagelte Stiefel (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
+| `HOLY_WATER` | 1 x Empty Bottle,Leere Flasche (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Holy Water,Weihwasser (Lv. 5) | basic skill 1 | 90% | 8.0 | yes |
+| `HORN_BOW` | 3 x Horn,Horn (Lv. 10), 2 x Rope,Seil (Lv. 3), 3 x Feather,Feder (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Horn Bow,Hornbogen (Lv. 43) | forge weapon 5 | 39% | 2323.2 | discover |
+| `HUNTERS_GHILLIE` | 4 x Cloth,Stoff (Lv. 5), 2 x Leather,Leder (Lv. 5), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Hunter's Ghillie,Jäger-Tarnumhang (Lv. 35) | forge armor 4 | 48% | 1732.8 | discover |
+| `HUNTERS_LEATHERS` | 4 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Hunter's Leathers,Jäger-Lederzeug (Lv. 22) | forge armor 3 | 69% | 691.2 | discover |
+| `HUNTING_CROSSBOW` | 4 x Yew Billet,Eibenrohling (Lv. 20), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 2 x Thornvine,Dornranke (Lv. 20) | 1 x Hunting Crossbow,Jagdarmbrust (Lv. 16) | forge weapon 2 | 81% | 307.2 | discover |
+| `HURDY_GURDY_OF_HOURS` | 3 x Heartwood,Kernholz (Lv. 80), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5), 2 x Cog,Zahnrad (Lv. 40) | 1 x Hurdy-Gurdy of Hours,Drehleier der Stunden (Lv. 71) | forge weapon 8 | -3% | 6220.8 | discover |
+| `HYMNAL` | 5 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 2 x Silver Ingot,Silberbarren (Lv. 38) | 1 x Hymnal,Gesangbuch (Lv. 20) | forge weapon 2 | 75% | 480.0 | discover |
+| `INCUBATOR_KIT` | 6 x Plank,Brett (Lv. 5), 4 x Brick,Ziegel (Lv. 5), 4 x Warm Stone,Wärmestein (Lv. 18) | 1 x Incubator Kit,Brutkasten-Bausatz (Lv. 30) | carpentry 3 | 100% | 15.0 | yes |
+| `INK` | 1 x Coal,Kohle (Lv. 5), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Ink,Tinte (Lv. 1) | basic skill 1 | 100% | 5.0 | yes |
+| `INN_KIT` | 40 x Log,Baumstamm (Lv. 1), 30 x Loose Stone,Loser Stein (Lv. 1), 10 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Inn Kit,Gasthaus-Bausatz (Lv. 30) | carpentry 3 | 100% | 60.0 | yes |
+| `IRONWOOD_BO` | 3 x Ironwood,Eisenholz (Lv. 45), 2 x Stick,Stock (Lv. 1), 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Ironwood Bo,Eisenholz-Bo (Lv. 48) | forge weapon 5 | 30% | 3000.0 | discover |
+| `JADE_EARRING` | 2 x Lodestone,Magnetstein (Lv. 45), 1 x Cut Jade,Geschliffene Jade (Lv. 33) | 1 x Jade Earring,Jadeohrring (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
+| `JEWELLERS_LOUPE` | 2 x Lens,Linse (Lv. 30), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Jeweller's Loupe,Juwelierlupe (Lv. 24) | forge armor 4 | 56% | 1228.8 | discover |
+| `LAMP_OIL` | 2 x Flax,Flachs (Lv. 1) | 1 x Lamp Oil,Lampenöl (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
+| `LAMP_OIL_FROM_FISH_OIL` | 1 x Fish Oil,Fischöl (Lv. 12) | 2 x Lamp Oil,Lampenöl (Lv. 5) | basic skill 1 | 100% | 4.0 | discover |
+| `LEADED_SLING` | 3 x Fine Leather,Feines Leder (Lv. 35), 2 x Rope,Seil (Lv. 3), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Leaded Sling,Bleibeschwerte Schleuder (Lv. 30) | forge weapon 3 | 60% | 1080.0 | discover |
+| `LEATHER_CAP` | 3 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Leather,Leder (Lv. 5) | 1 x Leather Cap,Lederkappe (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
+| `LEATHER_EYEPATCH` | 1 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Leather Eyepatch,Lederaugenklappe (Lv. 11) | forge armor 2 | 84% | 235.2 | discover |
+| `LITURGY_OF_THE_LANTERN` | 3 x Mana Paper,Manapapier (Lv. 60), 2 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Coal,Kohle (Lv. 5) | 1 x Liturgy of the Lantern,Liturgie der Laterne (Lv. 70) | forge weapon 8 | -6% | 6571.2 | discover |
+| `LONGBOW` | 3 x Yew Billet,Eibenrohling (Lv. 20), 1 x Rope,Seil (Lv. 3), 1 x Feather,Feder (Lv. 1), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Longbow,Langbogen (Lv. 28) | forge weapon 3 | 63% | 940.8 | discover |
+| `LYRE_OF_THE_LAST_VERSE` | 3 x Heartwood,Kernholz (Lv. 80), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Lyre of the Last Verse,Leier des letzten Verses (Lv. 84) | forge weapon 10 | -34% | 10378.8 | discover |
+| `MALLET` | 3 x Plank,Brett (Lv. 5), 4 x Cut Stone,Behauener Stein (Lv. 10), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Mallet,Holzhammer (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
+| `MANA_INK` | 1 x Ink,Tinte (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15) | 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | basic skill 1 | 90% | 6.0 | yes |
+| `MANA_PAPER` | 1 x Parchment,Pergament (Lv. 5), 1 x Mana Concentrate,Manakonzentrat (Lv. 20) | 1 x Mana Paper,Manapapier (Lv. 60) | basic skill 1 | 70% | 12.0 | yes |
+| `MANTLE_OF_EMBERS` | 4 x Shadowsilk,Schattenseide (Lv. 60), 2 x Ember Core,Glutkern (Lv. 45) | 1 x Mantle of Embers,Mantel der Glut (Lv. 53) | forge armor 6 | 21% | 3763.2 | discover |
+| `MANTLE_OF_THE_STARLIT_CHOIR` | 4 x Starweave,Sternengewebe (Lv. 80), 2 x Cut Diamond,Geschliffener Diamant (Lv. 100) | 1 x Mantle of the Starlit Choir,Mantel des Sternenchors (Lv. 58) | forge armor 10 | -37% | 10830.0 | discover |
+| `MASQUERADE_HALF_MASK` | 1 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Salt,Salz (Lv. 1) | 1 x Masquerade Half-Mask,Maskerade-Halbmaske (Lv. 38) | forge armor 4 | 45% | 1920.0 | discover |
+| `MASTER_TRAP` | 2 x Blackiron Ingot,Schwarzeisenbarren (Lv. 65), 1 x Mithril Ingot,Mithrilbarren (Lv. 85), 1 x Blackstar Trap Core,Schwarzstern-Fallenkern (Lv. 80) | 1 x Master Trap,Meister-Falle (Lv. 80) | trapping 4 | 60% | 40.0 | discover |
+| `MEGA_TRAP` | 2 x Steel Ingot,Stahlbarren (Lv. 32), 1 x Silver Ingot,Silberbarren (Lv. 38), 1 x Red Trap Core,Roter Fallenkern (Lv. 60) | 1 x Mega Trap,Mega-Falle (Lv. 40) | trapping 3 | 70% | 30.0 | discover |
+| `MINERS_LODESTONE` | 1 x Lodestone,Magnetstein (Lv. 45), 2 x Star Core,Sternenkern (Lv. 80) | 1 x Miner's Lodestone,Bergmanns-Magnetstein (Lv. 50) | forge armor 6 | 27% | 3244.8 | discover |
+| `MINNOW_BAIT` | 2 x Glimmerfin Minnow,Schimmerflossen-Elritze (Lv. 3) | 5 x Minnow Bait,Elritzenköder (Lv. 5) | fishing 1 | 100% | 3.0 | discover |
+| `MINSTRELS_DOUBLET` | 5 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Feather,Feder (Lv. 1), 1 x Cloth,Stoff (Lv. 5) | 1 x Minstrel's Doublet,Spielmannswams (Lv. 38) | forge armor 4 | 45% | 1920.0 | discover |
+| `NESTING_BUNDLE` | 1 x Reed Stalk,Schilfhalm (Lv. 1), 1 x Soft Fur,Weiches Fell (Lv. 3), 1 x Feather,Feder (Lv. 1) | 1 x Nesting Bundle,Nistbündel (Lv. 1) | carpentry 1 | 90% | 4.0 | yes |
+| `OBSIDIAN_WAND` | 3 x Obsidian,Obsidian (Lv. 50), 1 x Stick,Stock (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15), 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Obsidian Wand,Obsidianzauberstab (Lv. 57) | forge weapon 6 | 15% | 4320.0 | discover |
+| `OILSKIN_CAPE` | 4 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Leather,Leder (Lv. 5) | 1 x Oilskin Cape,Ölzeug-Cape (Lv. 25) | forge armor 3 | 66% | 811.2 | discover |
+| `OPAL_OF_THE_TIDES` | 2 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Cut Opal,Geschliffener Opal (Lv. 66) | 1 x Opal of the Tides,Opal der Gezeiten (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
+| `OWL_EYE_LENSES` | 2 x Lens,Linse (Lv. 30), 1 x Leather,Leder (Lv. 5) | 1 x Owl-Eye Lenses,Eulenaugen-Linsen (Lv. 55) | forge armor 7 | 9% | 4915.2 | discover |
+| `PADDED_GAMBESON` | 4 x Cloth,Stoff (Lv. 5), 1 x Leather,Leder (Lv. 5) | 1 x Padded Gambeson,Gepolsterter Gambeson (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
+| `PARCHMENT` | 2 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Parchment,Pergament (Lv. 5) | basic skill 1 | 100% | 4.0 | yes |
+| `PERFORMERS_HALF_CAPE` | 4 x Shadowsilk,Schattenseide (Lv. 60), 1 x Leather,Leder (Lv. 5) | 1 x Performer's Half-Cape,Gaukler-Halbcape (Lv. 46) | forge armor 5 | 33% | 2764.8 | discover |
+| `PHILOSOPHERS_ORB` | 3 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Feather,Feder (Lv. 1) | 1 x Philosopher's Orb,Kugel der Weisen (Lv. 86) | forge weapon 9 | -24% | 8875.2 | discover |
+| `PILGRIMS_SHAWL` | 3 x Cloth,Stoff (Lv. 5), 2 x Sun Herb,Sonnenkraut (Lv. 80) | 1 x Pilgrim's Shawl,Pilgerschal (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
+| `PILGRIMS_SLIPPERS` | 2 x Silk Cloth,Seidenstoff (Lv. 35), 2 x Silver Ingot,Silberbarren (Lv. 38) | 1 x Pilgrim's Slippers,Pilgerpantoffeln (Lv. 35) | forge armor 4 | 51% | 1555.2 | discover |
+| `PILGRIMS_STAFF` | 3 x Yew Billet,Eibenrohling (Lv. 20), 2 x Stick,Stock (Lv. 1), 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Silver Ingot,Silberbarren (Lv. 38) | 1 x Pilgrim's Staff,Pilgerstab (Lv. 31) | forge weapon 4 | 56% | 1228.8 | discover |
+| `PLAGUE_BEAK_MASK` | 1 x Fine Leather,Feines Leder (Lv. 35), 2 x Venom Sac,Giftbeutel (Lv. 15) | 1 x Plague Beak Mask,Pestschnabelmaske (Lv. 32) | forge armor 4 | 54% | 1387.2 | discover |
+| `PLAIN_ROBE` | 4 x Cloth,Stoff (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Plain Robe,Schlichte Robe (Lv. 6) | forge armor 1 | 90% | 43.2 | discover |
+| `PLANK` | 1 x Log,Baumstamm (Lv. 1) | 2 x Plank,Brett (Lv. 5) | basic skill 1 | 100% | 4.0 | yes |
+| `PLUMED_BARDS_CAP` | 2 x Drake Hide,Drachenhaut (Lv. 55), 1 x Leather,Leder (Lv. 5), 1 x Cloth,Stoff (Lv. 5) | 1 x Plumed Bard's Cap,Gefiederte Bardenkappe (Lv. 59) | forge armor 7 | 12% | 4612.8 | discover |
+| `POST_OFFICE_KIT` | 40 x Log,Baumstamm (Lv. 1), 30 x Loose Stone,Loser Stein (Lv. 1), 10 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Post Office Kit,Postamt-Bausatz (Lv. 30) | carpentry 3 | 100% | 60.0 | yes |
+| `PRIESTS_MITRE` | 3 x Shadowsilk,Schattenseide (Lv. 60), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Silver Ingot,Silberbarren (Lv. 38) | 1 x Priest's Mitre,Priestermitra (Lv. 44) | forge armor 5 | 33% | 2764.8 | discover |
+| `PRIMER` | 6 x Parchment,Pergament (Lv. 5), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | 1 x Primer,Fibel (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
+| `PRIMER_OF_SPARKS` | 5 x Parchment,Pergament (Lv. 5), 3 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | 1 x Primer of Sparks,Funkenfibel (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `PUGILISTS_WRAP_VEST` | 4 x Shadowsilk,Schattenseide (Lv. 60), 1 x Leather,Leder (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Pugilist's Wrap-Vest,Faustkämpfer-Wickelweste (Lv. 55) | forge armor 6 | 21% | 3763.2 | discover |
+| `QUARTERSTAFF` | 4 x Yew Billet,Eibenrohling (Lv. 20), 2 x Stick,Stock (Lv. 1) | 1 x Quarterstaff,Kampfstab (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `RABBITS_FOOT_CHARM` | 1 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Rabbit's-Foot Charm,Hasenpfoten-Talisman (Lv. 16) | forge armor 2 | 78% | 388.8 | discover |
+| `RANGERS_HOOD` | 2 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Leather,Leder (Lv. 5), 1 x Medicinal Herb,Heilkraut (Lv. 20), 1 x Clay,Ton (Lv. 1) | 1 x Ranger's Hood,Waldläuferkapuze (Lv. 36) | forge armor 5 | 42% | 2116.8 | discover |
+| `RANGERS_MOCCASINS` | 2 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Leather,Leder (Lv. 5), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Ranger's Moccasins,Waldläufer-Mokassins (Lv. 23) | forge armor 3 | 69% | 691.2 | discover |
+| `RECURVE_BOW` | 4 x Ironwood,Eisenholz (Lv. 45), 1 x Rope,Seil (Lv. 3), 1 x Feather,Feder (Lv. 1), 1 x Clay,Ton (Lv. 1) | 1 x Recurve Bow,Reflexbogen (Lv. 35) | forge weapon 4 | 51% | 1555.2 | discover |
 | `RECYCLE_AT_WORKBENCH` | nothing | recycle | basic skill 1 | 0% | 1.0 | discover |
-| `REED_FLUTE` | 4 x Medicinal Herb (Lv. 20), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5) | 1 x Reed Flute (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
-| `REPEATING_CROSSBOW` | 3 x Yew Billet (Lv. 20), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 2 x Clockwork Core (Lv. 75) | 1 x Repeating Crossbow (Lv. 54) | forge weapon 6 | 21% | 3763.2 | discover |
-| `RIBBON_OF_THE_MASQUE` | 3 x Starweave (Lv. 80), 2 x Rope (Lv. 3) | 1 x Ribbon of the Masque (Lv. 70) | forge weapon 8 | -6% | 6571.2 | discover |
-| `RIVETED_BOOTS` | 2 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Feather (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Riveted Boots (Lv. 34) | forge armor 4 | 54% | 1387.2 | discover |
-| `ROBE_OF_THE_ASHEN_CIRCLE` | 4 x Starweave (Lv. 80), 1 x Red Mana Crystal (Lv. 60) | 1 x Robe of the Ashen Circle (Lv. 70) | forge armor 8 | -6% | 6571.2 | discover |
-| `ROPE_LASH` | 4 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5) | 1 x Rope Lash (Lv. 5) | forge weapon 1 | 90% | 30.0 | discover |
-| `ROPE_SANDALS` | 2 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5) | 1 x Rope Sandals (Lv. 6) | forge armor 1 | 90% | 43.2 | discover |
-| `ROUND_SHIELD` | 3 x Yew Billet (Lv. 20), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Round Shield (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
-| `RUNESTONE_AMULET` | 3 x Obsidian (Lv. 50), 1 x Red Mana Crystal (Lv. 60) | 1 x Runestone Amulet (Lv. 64) | forge armor 7 | 9% | 4915.2 | discover |
-| `SAGES_ROOTSTAFF` | 4 x Ironwood (Lv. 45), 2 x Stick (Lv. 1), 2 x Yellow Mana Crystal (Lv. 40) | 1 x Sage's Rootstaff (Lv. 55) | forge weapon 6 | 18% | 4036.8 | discover |
-| `SALVAGE_DRIFTWOOD` | 1 x Driftwood (Lv. 3) | 2 x Charcoal (Lv. 1) | basic skill 1 | 100% | 4.0 | discover |
-| `SALVAGE_OLD_BOOT` | 2 x Old Boot (Lv. 1) | 1 x Leather (Lv. 5) | basic skill 1 | 100% | 4.0 | discover |
-| `SALVAGE_TANGLED_NET` | 2 x Tangled Net (Lv. 6) | 1 x Rope (Lv. 3) | basic skill 1 | 100% | 5.0 | discover |
-| `SCHOLARS_CAP` | 2 x Cloth (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Coal (Lv. 5) | 1 x Scholar's Cap (Lv. 35) | forge armor 4 | 51% | 1555.2 | discover |
-| `SCHOLARS_HABIT` | 5 x Silk Cloth (Lv. 35), 1 x Mana Essence (Lv. 5) | 1 x Scholar's Habit (Lv. 27) | forge armor 3 | 60% | 1080.0 | discover |
-| `SCHOLARS_MANTLET` | 3 x Silk Cloth (Lv. 35), 1 x Salt (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Scholar's Mantlet (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
-| `SHADOWSILK_CAPE` | 3 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5), 2 x Shadow Shard (Lv. 55) | 1 x Shadowsilk Cape (Lv. 63) | forge armor 7 | 6% | 5227.2 | discover |
-| `SHADOWWEAVE_JERKIN` | 4 x Drake Hide (Lv. 55), 1 x Leather (Lv. 5), 2 x Shadow Shard (Lv. 55) | 1 x Shadowweave Jerkin (Lv. 42) | forge armor 5 | 33% | 2764.8 | discover |
-| `SHEPHERDS_SLING` | 2 x Leather (Lv. 5), 2 x Rope (Lv. 3), 1 x Resin (Lv. 1), 1 x Coal (Lv. 5) | 1 x Shepherd's Sling (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
-| `SHORT_BOW` | 3 x Plank (Lv. 5), 2 x Rope (Lv. 3), 2 x Feather (Lv. 1), 1 x Horn (Lv. 10), 1 x Soft Fur (Lv. 3) | 1 x Short Bow (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
-| `SHROUD_OF_THE_QUIET_GRAVE` | 4 x Starweave (Lv. 80), 1 x Ectoplasm (Lv. 25) | 1 x Shroud of the Quiet Grave (Lv. 69) | forge armor 8 | -3% | 6220.8 | discover |
-| `SILENT_STEP_BOOTS` | 2 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 2 x Void Essence (Lv. 30) | 1 x Silent-Step Boots (Lv. 36) | forge armor 4 | 45% | 1920.0 | discover |
-| `SILKEN_SCOURGE` | 3 x Silk Cloth (Lv. 35), 2 x Rope (Lv. 3), 1 x Cloth (Lv. 5) | 1 x Silken Scourge (Lv. 41) | forge weapon 5 | 39% | 2323.2 | discover |
-| `SILKWEAVE_VESTMENT` | 4 x Shadowsilk (Lv. 60), 1 x Lamp Oil (Lv. 5) | 1 x Silkweave Vestment (Lv. 60) | forge armor 7 | 12% | 4612.8 | discover |
-| `SILK_SLING` | 2 x Silk Cloth (Lv. 35), 2 x Rope (Lv. 3), 1 x Lamp Oil (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Silk Sling (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
-| `SMOKED_GOGGLES` | 1 x Lens (Lv. 30) | 1 x Smoked Goggles (Lv. 22) | forge armor 3 | 69% | 691.2 | discover |
-| `SOFT_LEATHER_BOOTS` | 2 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Soft Leather Boots (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
-| `SONGSTRING_BOW` | 3 x Heartwood (Lv. 80), 1 x Rope (Lv. 3), 1 x Feather (Lv. 1), 1 x Reed Stalk (Lv. 1) | 1 x Songstring Bow (Lv. 69) | forge weapon 8 | -3% | 6220.8 | discover |
-| `SPIKED_CLUB` | 2 x Yew Billet (Lv. 20), 2 x Loose Stone (Lv. 1) | 1 x Spiked Club (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
-| `SPYGLASS_MONOCLE` | 2 x Glass (Lv. 8), 1 x Mana Essence (Lv. 5) | 1 x Spyglass Monocle (Lv. 46) | forge armor 6 | 27% | 3244.8 | discover |
-| `SQUID_INK` | 1 x Inkhorn Squid (Lv. 60), 3 x Empty Bottle (Lv. 1) | 3 x Ink (Lv. 1) | basic skill 1 | 100% | 5.0 | discover |
-| `STAFF_OF_MENDING_LIGHT` | 4 x Heartwood (Lv. 80), 2 x Stick (Lv. 1), 1 x Red Mana Crystal (Lv. 60), 1 x Silver Ingot (Lv. 38) | 1 x Staff of Mending Light (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
-| `STAFF_OF_THE_SEVENTH_EMBER` | 3 x Heartwood (Lv. 80), 4 x Stick (Lv. 1), 1 x Blackstar Crystal (Lv. 80), 1 x Ember Core (Lv. 45) | 1 x Staff of the Seventh Ember (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
-| `STARFALL_WAND` | 4 x Star Core (Lv. 80), 1 x Stick (Lv. 1), 1 x Mana Dust (Lv. 15), 1 x Blackstar Crystal (Lv. 80) | 1 x Starfall Wand (Lv. 75) | forge weapon 10 | -48% | 12484.8 | discover |
-| `STARWALKER_SLIPPERS` | 3 x Starweave (Lv. 80), 2 x Star Core (Lv. 80) | 1 x Starwalker Slippers (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
-| `STIRRUP_CROSSBOW` | 4 x Yew Billet (Lv. 20), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 1 x Salt (Lv. 1), 1 x Coal (Lv. 5) | 1 x Stirrup Crossbow (Lv. 24) | forge weapon 3 | 69% | 691.2 | discover |
-| `STONEFIST_GAUNTLET` | 5 x Obsidian (Lv. 50), 2 x Leather (Lv. 5) | 1 x Stonefist Gauntlet (Lv. 69) | forge weapon 8 | -3% | 6220.8 | discover |
-| `STONE_MAUL` | 5 x Cut Stone (Lv. 10), 2 x Lodestone (Lv. 45) | 1 x Stone Maul (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
-| `STORMCORD_SLING` | 3 x Shadowsilk (Lv. 60), 2 x Rope (Lv. 3), 1 x Storm Feather (Lv. 65) | 1 x Stormcord Sling (Lv. 74) | forge weapon 8 | -9% | 6931.2 | discover |
-| `STRAW_HAT` | 2 x Reed Stalk (Lv. 1), 1 x Mana Essence (Lv. 5) | 1 x Straw Hat (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
-| `STRIDERS_BOOTS` | 3 x Drake Hide (Lv. 55), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5) | 1 x Strider's Boots (Lv. 51) | forge armor 6 | 27% | 3244.8 | discover |
-| `STUDDED_BRIGANDINE` | 4 x Hardened Leather (Lv. 22), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Reed Stalk (Lv. 1) | 1 x Studded Brigandine (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
-| `STUDDED_BUCKLER` | 3 x Fine Leather (Lv. 35), 1 x Leather (Lv. 5), 1 x Bone Shard (Lv. 5), 1 x Nails (Lv. 5) | 1 x Studded Buckler (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
-| `SUPER_TRAP` | 1 x Blue Trap Core (Lv. 20), 2 x Bronze Ingot (Lv. 15), 2 x Plank (Lv. 5) | 1 x Super Trap (Lv. 20) | trapping 2 | 80% | 20.0 | discover |
-| `THORNVINE_WHIP` | 3 x Thornvine (Lv. 20), 2 x Rope (Lv. 3), 2 x Medicinal Herb (Lv. 20) | 1 x Thornvine Whip (Lv. 19) | forge weapon 2 | 75% | 480.0 | discover |
-| `TRAVELLERS_CLOAK` | 3 x Cloth (Lv. 5), 1 x Salt (Lv. 1) | 1 x Traveller's Cloak (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
-| `TRAVELLERS_MANDOLIN` | 4 x Plank (Lv. 5), 1 x Rope (Lv. 3), 1 x Coal (Lv. 5), 1 x Lamp Oil (Lv. 5) | 1 x Traveller's Mandolin (Lv. 24) | forge weapon 3 | 66% | 811.2 | discover |
-| `TROUBADOURS_BUCKLED_SHOES` | 3 x Drake Hide (Lv. 55), 1 x Leather (Lv. 5) | 1 x Troubadour's Buckled Shoes (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
-| `TWIG_WAND` | 2 x Plank (Lv. 5), 2 x Stick (Lv. 1), 2 x Mana Dust (Lv. 15), 1 x Coal (Lv. 5) | 1 x Twig Wand (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
-| `VESTMENTS_OF_THE_DAWN` | 4 x Shadowsilk (Lv. 60), 1 x Leather (Lv. 5), 1 x Nails (Lv. 5), 1 x Ember Core (Lv. 45), 1 x Lamp Oil (Lv. 5) | 1 x Vestments of the Dawn (Lv. 58) | forge armor 7 | 12% | 4612.8 | discover |
-| `WALKING_STICK` | 3 x Plank (Lv. 5), 4 x Stick (Lv. 1), 1 x Coal (Lv. 5), 1 x Mana Essence (Lv. 5) | 1 x Walking Stick (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
-| `WARBAND_DRUM` | 4 x Drake Hide (Lv. 55), 1 x Rope (Lv. 3), 1 x Plank (Lv. 5) | 1 x Warband Drum (Lv. 49) | forge weapon 5 | 30% | 3000.0 | discover |
-| `WEAPON_BLUEPRINT` | 2 x Clay (Lv. 1), 1 x Mana Dust (Lv. 15) | 1 x Weapon Blueprint (Lv. 15) | carpentry 2 | 55% | 10.0 | discover |
-| `WEIGHTED_JAVELIN` | 2 x Yew Billet (Lv. 20), 2 x Feather (Lv. 1), 1 x Mana Essence (Lv. 5) | 10 x Weighted Javelin (Lv. 34) | forge weapon 4 | 54% | 1387.2 | discover |
-| `WICKER_BUCKLER` | 4 x Reed Stalk (Lv. 1), 1 x Leather (Lv. 5), 1 x Coal (Lv. 5) | 1 x Wicker Buckler (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
-| `WILLOW_STAFF` | 3 x Yew Billet (Lv. 20), 4 x Stick (Lv. 1), 1 x Coal (Lv. 5) | 1 x Willow Staff (Lv. 16) | forge weapon 2 | 81% | 307.2 | discover |
-| `WINDRUNNERS_LONGBOW` | 3 x Heartwood (Lv. 80), 2 x Rope (Lv. 3), 2 x Feather (Lv. 1), 2 x Storm Feather (Lv. 65) | 1 x Windrunner's Longbow (Lv. 72) | forge weapon 10 | -36% | 10603.2 | discover |
-| `WINGS_OF_THE_WANDERING_WIND` | 3 x Starweave (Lv. 80), 2 x Leather (Lv. 5), 2 x Storm Feather (Lv. 65) | 1 x Wings of the Wandering Wind (Lv. 67) | forge armor 10 | -33% | 10156.8 | discover |
-| `WIZARDS_CONE_HAT` | 2 x Silk Cloth (Lv. 35), 1 x Lamp Oil (Lv. 5) | 1 x Wizard's Cone Hat (Lv. 24) | forge armor 3 | 63% | 940.8 | discover |
-| `WOLF_TOOTH_NECKLACE` | 1 x Drake Hide (Lv. 55), 1 x Lamp Oil (Lv. 5) | 1 x Wolf-Tooth Necklace (Lv. 53) | forge armor 6 | 24% | 3499.2 | discover |
-| `WOODEN_CROSSBOW` | 3 x Yew Billet (Lv. 20), 2 x Nails (Lv. 5), 1 x Rope (Lv. 3), 2 x Medicinal Herb (Lv. 20) | 1 x Wooden Crossbow (Lv. 8) | forge weapon 1 | 90% | 76.8 | discover |
-| `WOODEN_SPEAR` | 2 x Plank (Lv. 5), 4 x Stick (Lv. 1), 2 x Sharp Fang (Lv. 5), 2 x Medicinal Herb (Lv. 20) | 1 x Wooden Spear (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
-| `WOOL_MANTLE` | 4 x Cloth (Lv. 5), 2 x Leather (Lv. 5), 1 x Horn (Lv. 10), 1 x Stick (Lv. 1) | 1 x Wool Mantle (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
-| `WOVEN_ROBE` | 4 x Cloth (Lv. 5), 1 x Clay (Lv. 1), 1 x Lamp Oil (Lv. 5) | 1 x Woven Robe (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
-| `WYRMBONE_GREATSWORD` | 4 x Wyrm Bone (Lv. 75), 1 x Flint (Lv. 1), 1 x Leather (Lv. 5) | 1 x Wyrmbone Greatsword (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
-| `YEW_SHORTBOW` | 4 x Yew Billet (Lv. 20), 1 x Rope (Lv. 3), 1 x Feather (Lv. 1) | 1 x Yew Shortbow (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
+| `REED_FLUTE` | 4 x Medicinal Herb,Heilkraut (Lv. 20), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5) | 1 x Reed Flute,Schilfflöte (Lv. 10) | forge weapon 1 | 90% | 120.0 | discover |
+| `REPEATING_CROSSBOW` | 3 x Yew Billet,Eibenrohling (Lv. 20), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 2 x Clockwork Core,Uhrwerkkern (Lv. 75) | 1 x Repeating Crossbow,Repetierarmbrust (Lv. 54) | forge weapon 6 | 21% | 3763.2 | discover |
+| `RIBBON_OF_THE_MASQUE` | 3 x Starweave,Sternengewebe (Lv. 80), 2 x Rope,Seil (Lv. 3) | 1 x Ribbon of the Masque,Band der Maskerade (Lv. 70) | forge weapon 8 | -6% | 6571.2 | discover |
+| `RIVETED_BOOTS` | 2 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Feather,Feder (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Riveted Boots,Nietenstiefel (Lv. 34) | forge armor 4 | 54% | 1387.2 | discover |
+| `ROBE_OF_THE_ASHEN_CIRCLE` | 4 x Starweave,Sternengewebe (Lv. 80), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60) | 1 x Robe of the Ashen Circle,Robe des Aschenkreises (Lv. 70) | forge armor 8 | -6% | 6571.2 | discover |
+| `ROPE_LASH` | 4 x Rope,Seil (Lv. 3), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Rope Lash,Seilknute (Lv. 5) | forge weapon 1 | 90% | 30.0 | discover |
+| `ROPE_SANDALS` | 2 x Rope,Seil (Lv. 3), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Rope Sandals,Seilsandalen (Lv. 6) | forge armor 1 | 90% | 43.2 | discover |
+| `ROUND_SHIELD` | 3 x Yew Billet,Eibenrohling (Lv. 20), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Cloth,Stoff (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Round Shield,Rundschild (Lv. 18) | forge armor 2 | 78% | 388.8 | discover |
+| `RUNESTONE_AMULET` | 3 x Obsidian,Obsidian (Lv. 50), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60) | 1 x Runestone Amulet,Runenstein-Amulett (Lv. 64) | forge armor 7 | 9% | 4915.2 | discover |
+| `SAGES_ROOTSTAFF` | 4 x Ironwood,Eisenholz (Lv. 45), 2 x Stick,Stock (Lv. 1), 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Sage's Rootstaff,Wurzelstab des Weisen (Lv. 55) | forge weapon 6 | 18% | 4036.8 | discover |
+| `SALVAGE_DRIFTWOOD` | 1 x Driftwood,Treibholz (Lv. 3) | 2 x Charcoal,Holzkohle (Lv. 1) | basic skill 1 | 100% | 4.0 | discover |
+| `SALVAGE_OLD_BOOT` | 2 x Old Boot,Alter Stiefel (Lv. 1) | 1 x Leather,Leder (Lv. 5) | basic skill 1 | 100% | 4.0 | discover |
+| `SALVAGE_TANGLED_NET` | 2 x Tangled Net,Verheddertes Netz (Lv. 6) | 1 x Rope,Seil (Lv. 3) | basic skill 1 | 100% | 5.0 | discover |
+| `SCHOLARS_CAP` | 2 x Cloth,Stoff (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Scholar's Cap,Gelehrtenkappe (Lv. 35) | forge armor 4 | 51% | 1555.2 | discover |
+| `SCHOLARS_HABIT` | 5 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Scholar's Habit,Gelehrtenkutte (Lv. 27) | forge armor 3 | 60% | 1080.0 | discover |
+| `SCHOLARS_MANTLET` | 3 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Salt,Salz (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Scholar's Mantlet,Gelehrtenmäntelchen (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
+| `SHADOWSILK_CAPE` | 3 x Shadowsilk,Schattenseide (Lv. 60), 1 x Leather,Leder (Lv. 5), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Shadowsilk Cape,Schattenseiden-Cape (Lv. 63) | forge armor 7 | 6% | 5227.2 | discover |
+| `SHADOWWEAVE_JERKIN` | 4 x Drake Hide,Drachenhaut (Lv. 55), 1 x Leather,Leder (Lv. 5), 2 x Shadow Shard,Schattensplitter (Lv. 55) | 1 x Shadowweave Jerkin,Schattengewirk-Wams (Lv. 42) | forge armor 5 | 33% | 2764.8 | discover |
+| `SHEPHERDS_SLING` | 2 x Leather,Leder (Lv. 5), 2 x Rope,Seil (Lv. 3), 1 x Resin,Harz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Shepherd's Sling,Hirtenschleuder (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
+| `SHORT_BOW` | 3 x Plank,Brett (Lv. 5), 2 x Rope,Seil (Lv. 3), 2 x Feather,Feder (Lv. 1), 1 x Horn,Horn (Lv. 10), 1 x Soft Fur,Weiches Fell (Lv. 3) | 1 x Short Bow,Kurzbogen (Lv. 6) | forge weapon 1 | 90% | 43.2 | discover |
+| `SHROUD_OF_THE_QUIET_GRAVE` | 4 x Starweave,Sternengewebe (Lv. 80), 1 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Shroud of the Quiet Grave,Leichentuch des stillen Grabes (Lv. 69) | forge armor 8 | -3% | 6220.8 | discover |
+| `SILENT_STEP_BOOTS` | 2 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 2 x Void Essence,Leerenessenz (Lv. 30) | 1 x Silent-Step Boots,Leisetreter-Stiefel (Lv. 36) | forge armor 4 | 45% | 1920.0 | discover |
+| `SILKEN_SCOURGE` | 3 x Silk Cloth,Seidenstoff (Lv. 35), 2 x Rope,Seil (Lv. 3), 1 x Cloth,Stoff (Lv. 5) | 1 x Silken Scourge,Seidene Geißel (Lv. 41) | forge weapon 5 | 39% | 2323.2 | discover |
+| `SILKWEAVE_VESTMENT` | 4 x Shadowsilk,Schattenseide (Lv. 60), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Silkweave Vestment,Seidengewirktes Gewand (Lv. 60) | forge armor 7 | 12% | 4612.8 | discover |
+| `SILK_SLING` | 2 x Silk Cloth,Seidenstoff (Lv. 35), 2 x Rope,Seil (Lv. 3), 1 x Lamp Oil,Lampenöl (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Silk Sling,Seidenschleuder (Lv. 53) | forge weapon 6 | 24% | 3499.2 | discover |
+| `SMOKED_GOGGLES` | 1 x Lens,Linse (Lv. 30) | 1 x Smoked Goggles,Rauchglasbrille (Lv. 22) | forge armor 3 | 69% | 691.2 | discover |
+| `SOFT_LEATHER_BOOTS` | 2 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Leather,Leder (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Soft Leather Boots,Weiche Lederstiefel (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
+| `SONGSTRING_BOW` | 3 x Heartwood,Kernholz (Lv. 80), 1 x Rope,Seil (Lv. 3), 1 x Feather,Feder (Lv. 1), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Songstring Bow,Sangessehnen-Bogen (Lv. 69) | forge weapon 8 | -3% | 6220.8 | discover |
+| `SPIKED_CLUB` | 2 x Yew Billet,Eibenrohling (Lv. 20), 2 x Loose Stone,Loser Stein (Lv. 1) | 1 x Spiked Club,Stachelkeule (Lv. 18) | forge weapon 2 | 78% | 388.8 | discover |
+| `SPYGLASS_MONOCLE` | 2 x Glass,Glas (Lv. 8), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Spyglass Monocle,Fernrohr-Monokel (Lv. 46) | forge armor 6 | 27% | 3244.8 | discover |
+| `SQUID_INK` | 1 x Inkhorn Squid,Tintenhorn-Kalmar (Lv. 60), 3 x Empty Bottle,Leere Flasche (Lv. 1) | 3 x Ink,Tinte (Lv. 1) | basic skill 1 | 100% | 5.0 | discover |
+| `STAFF_OF_MENDING_LIGHT` | 4 x Heartwood,Kernholz (Lv. 80), 2 x Stick,Stock (Lv. 1), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Silver Ingot,Silberbarren (Lv. 38) | 1 x Staff of Mending Light,Stab des heilenden Lichts (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
+| `STAFF_OF_THE_SEVENTH_EMBER` | 3 x Heartwood,Kernholz (Lv. 80), 4 x Stick,Stock (Lv. 1), 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Ember Core,Glutkern (Lv. 45) | 1 x Staff of the Seventh Ember,Stab der siebten Glut (Lv. 82) | forge weapon 10 | -37% | 10830.0 | discover |
+| `STARFALL_WAND` | 4 x Star Core,Sternenkern (Lv. 80), 1 x Stick,Stock (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15), 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80) | 1 x Starfall Wand,Sternenfall-Zauberstab (Lv. 75) | forge weapon 10 | -48% | 12484.8 | discover |
+| `STARWALKER_SLIPPERS` | 3 x Starweave,Sternengewebe (Lv. 80), 2 x Star Core,Sternenkern (Lv. 80) | 1 x Starwalker Slippers,Sternwandler-Pantoffeln (Lv. 66) | forge armor 7 | 3% | 5548.8 | discover |
+| `STIRRUP_CROSSBOW` | 4 x Yew Billet,Eibenrohling (Lv. 20), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Salt,Salz (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Stirrup Crossbow,Steigbügelarmbrust (Lv. 24) | forge weapon 3 | 69% | 691.2 | discover |
+| `STONEFIST_GAUNTLET` | 5 x Obsidian,Obsidian (Lv. 50), 2 x Leather,Leder (Lv. 5) | 1 x Stonefist Gauntlet,Steinfaust-Panzerhandschuh (Lv. 69) | forge weapon 8 | -3% | 6220.8 | discover |
+| `STONE_MAUL` | 5 x Cut Stone,Behauener Stein (Lv. 10), 2 x Lodestone,Magnetstein (Lv. 45) | 1 x Stone Maul,Steinschlegel (Lv. 14) | forge weapon 2 | 84% | 235.2 | discover |
+| `STORMCORD_SLING` | 3 x Shadowsilk,Schattenseide (Lv. 60), 2 x Rope,Seil (Lv. 3), 1 x Storm Feather,Sturmfeder (Lv. 65) | 1 x Stormcord Sling,Sturmschnur-Schleuder (Lv. 74) | forge weapon 8 | -9% | 6931.2 | discover |
+| `STRAW_HAT` | 2 x Reed Stalk,Schilfhalm (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Straw Hat,Strohhut (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
+| `STRIDERS_BOOTS` | 3 x Drake Hide,Drachenhaut (Lv. 55), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5) | 1 x Strider's Boots,Schreiterstiefel (Lv. 51) | forge armor 6 | 27% | 3244.8 | discover |
+| `STUDDED_BRIGANDINE` | 4 x Hardened Leather,Gehärtetes Leder (Lv. 22), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Reed Stalk,Schilfhalm (Lv. 1) | 1 x Studded Brigandine,Beschlagene Brigantine (Lv. 22) | forge armor 3 | 72% | 580.8 | discover |
+| `STUDDED_BUCKLER` | 3 x Fine Leather,Feines Leder (Lv. 35), 1 x Leather,Leder (Lv. 5), 1 x Bone Shard,Knochensplitter (Lv. 5), 1 x Nails,Nägel (Lv. 5) | 1 x Studded Buckler,Beschlagener Buckler (Lv. 33) | forge armor 4 | 54% | 1387.2 | discover |
+| `SUPER_TRAP` | 1 x Blue Trap Core,Blauer Fallenkern (Lv. 20), 2 x Bronze Ingot,Bronzebarren (Lv. 15), 2 x Plank,Brett (Lv. 5) | 1 x Super Trap,Super-Falle (Lv. 20) | trapping 2 | 80% | 20.0 | discover |
+| `THORNVINE_WHIP` | 3 x Thornvine,Dornranke (Lv. 20), 2 x Rope,Seil (Lv. 3), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Thornvine Whip,Dornrankenpeitsche (Lv. 19) | forge weapon 2 | 75% | 480.0 | discover |
+| `TRAVELLERS_CLOAK` | 3 x Cloth,Stoff (Lv. 5), 1 x Salt,Salz (Lv. 1) | 1 x Traveller's Cloak,Reiseumhang (Lv. 10) | forge armor 1 | 90% | 120.0 | discover |
+| `TRAVELLERS_MANDOLIN` | 4 x Plank,Brett (Lv. 5), 1 x Rope,Seil (Lv. 3), 1 x Coal,Kohle (Lv. 5), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Traveller's Mandolin,Reisemandoline (Lv. 24) | forge weapon 3 | 66% | 811.2 | discover |
+| `TROUBADOURS_BUCKLED_SHOES` | 3 x Drake Hide,Drachenhaut (Lv. 55), 1 x Leather,Leder (Lv. 5) | 1 x Troubadour's Buckled Shoes,Troubadour-Schnallenschuhe (Lv. 49) | forge armor 5 | 30% | 3000.0 | discover |
+| `TWIG_WAND` | 2 x Plank,Brett (Lv. 5), 2 x Stick,Stock (Lv. 1), 2 x Mana Dust,Manastaub (Lv. 15), 1 x Coal,Kohle (Lv. 5) | 1 x Twig Wand,Zweigzauberstab (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
+| `VESTMENTS_OF_THE_DAWN` | 4 x Shadowsilk,Schattenseide (Lv. 60), 1 x Leather,Leder (Lv. 5), 1 x Nails,Nägel (Lv. 5), 1 x Ember Core,Glutkern (Lv. 45), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Vestments of the Dawn,Gewänder der Morgenröte (Lv. 58) | forge armor 7 | 12% | 4612.8 | discover |
+| `WALKING_STICK` | 3 x Plank,Brett (Lv. 5), 4 x Stick,Stock (Lv. 1), 1 x Coal,Kohle (Lv. 5), 1 x Mana Essence,Manaessenz (Lv. 5) | 1 x Walking Stick,Wanderstock (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
+| `WARBAND_DRUM` | 4 x Drake Hide,Drachenhaut (Lv. 55), 1 x Rope,Seil (Lv. 3), 1 x Plank,Brett (Lv. 5) | 1 x Warband Drum,Kriegerschar-Trommel (Lv. 49) | forge weapon 5 | 30% | 3000.0 | discover |
+| `WEAPON_BLUEPRINT` | 2 x Clay,Ton (Lv. 1), 1 x Mana Dust,Manastaub (Lv. 15) | 1 x Weapon Blueprint,Waffenbauplan (Lv. 15) | carpentry 2 | 55% | 10.0 | discover |
+| `WEIGHTED_JAVELIN` | 2 x Yew Billet,Eibenrohling (Lv. 20), 2 x Feather,Feder (Lv. 1), 1 x Mana Essence,Manaessenz (Lv. 5) | 10 x Weighted Javelin,Beschwerter Wurfspeer (Lv. 34) | forge weapon 4 | 54% | 1387.2 | discover |
+| `WICKER_BUCKLER` | 4 x Reed Stalk,Schilfhalm (Lv. 1), 1 x Leather,Leder (Lv. 5), 1 x Coal,Kohle (Lv. 5) | 1 x Wicker Buckler,Flechtbuckler (Lv. 8) | forge armor 1 | 90% | 76.8 | discover |
+| `WILLOW_STAFF` | 3 x Yew Billet,Eibenrohling (Lv. 20), 4 x Stick,Stock (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Willow Staff,Weidenstab (Lv. 16) | forge weapon 2 | 81% | 307.2 | discover |
+| `WINDRUNNERS_LONGBOW` | 3 x Heartwood,Kernholz (Lv. 80), 2 x Rope,Seil (Lv. 3), 2 x Feather,Feder (Lv. 1), 2 x Storm Feather,Sturmfeder (Lv. 65) | 1 x Windrunner's Longbow,Windläufer-Langbogen (Lv. 72) | forge weapon 10 | -36% | 10603.2 | discover |
+| `WINGS_OF_THE_WANDERING_WIND` | 3 x Starweave,Sternengewebe (Lv. 80), 2 x Leather,Leder (Lv. 5), 2 x Storm Feather,Sturmfeder (Lv. 65) | 1 x Wings of the Wandering Wind,Schwingen des wandernden Windes (Lv. 67) | forge armor 10 | -33% | 10156.8 | discover |
+| `WIZARDS_CONE_HAT` | 2 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Wizard's Cone Hat,Zauberer-Spitzhut (Lv. 24) | forge armor 3 | 63% | 940.8 | discover |
+| `WOLF_TOOTH_NECKLACE` | 1 x Drake Hide,Drachenhaut (Lv. 55), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Wolf-Tooth Necklace,Wolfszahnkette (Lv. 53) | forge armor 6 | 24% | 3499.2 | discover |
+| `WOODEN_CROSSBOW` | 3 x Yew Billet,Eibenrohling (Lv. 20), 2 x Nails,Nägel (Lv. 5), 1 x Rope,Seil (Lv. 3), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Wooden Crossbow,Holzarmbrust (Lv. 8) | forge weapon 1 | 90% | 76.8 | discover |
+| `WOODEN_SPEAR` | 2 x Plank,Brett (Lv. 5), 4 x Stick,Stock (Lv. 1), 2 x Sharp Fang,Scharfer Fangzahn (Lv. 5), 2 x Medicinal Herb,Heilkraut (Lv. 20) | 1 x Wooden Spear,Holzspeer (Lv. 4) | forge weapon 1 | 90% | 19.2 | discover |
+| `WOOL_MANTLE` | 4 x Cloth,Stoff (Lv. 5), 2 x Leather,Leder (Lv. 5), 1 x Horn,Horn (Lv. 10), 1 x Stick,Stock (Lv. 1) | 1 x Wool Mantle,Wollmantel (Lv. 16) | forge armor 2 | 81% | 307.2 | discover |
+| `WOVEN_ROBE` | 4 x Cloth,Stoff (Lv. 5), 1 x Clay,Ton (Lv. 1), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Woven Robe,Gewebte Robe (Lv. 14) | forge armor 2 | 84% | 235.2 | discover |
+| `WYRMBONE_GREATSWORD` | 4 x Wyrm Bone,Lindwurmknochen (Lv. 75), 1 x Flint,Feuerstein (Lv. 1), 1 x Leather,Leder (Lv. 5) | 1 x Wyrmbone Greatsword,Lindwurmknochen-Großschwert (Lv. 68) | forge weapon 7 | 0% | 5880.0 | discover |
+| `YEW_SHORTBOW` | 4 x Yew Billet,Eibenrohling (Lv. 20), 1 x Rope,Seil (Lv. 3), 1 x Feather,Feder (Lv. 1) | 1 x Yew Shortbow,Eiben-Kurzbogen (Lv. 12) | forge weapon 2 | 87% | 172.8 | discover |
 
 ## Tanning Rack
 
 ```mermaid
 graph LR
-    leather["Leather (Lv. 5)"]
-    raw_hide[/"Raw Hide (Lv. 1)"/]
+    leather["Leather,Leder (Lv. 5)"]
+    raw_hide[/"Raw Hide,Rohhaut (Lv. 1)"/]
     raw_hide -->|1| leather
-    hardened_leather["Hardened Leather (Lv. 22)"]
+    hardened_leather["Hardened Leather,Gehärtetes Leder (Lv. 22)"]
     leather -->|1| hardened_leather
-    resin[/"Resin (Lv. 1)"/]
+    resin[/"Resin,Harz (Lv. 1)"/]
     resin -->|1| hardened_leather
-    fine_leather["Fine Leather (Lv. 35)"]
+    fine_leather["Fine Leather,Feines Leder (Lv. 35)"]
     raw_hide -->|1| fine_leather
-    salt[/"Salt (Lv. 1)"/]
+    salt[/"Salt,Salz (Lv. 1)"/]
     salt -->|1| fine_leather
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `FINE_LEATHER` | 1 x Raw Hide (Lv. 1), 1 x Salt (Lv. 1) | 1 x Fine Leather (Lv. 35) | basic skill 1 | 90% | 10.0 | yes |
-| `HARDENED_LEATHER` | 1 x Leather (Lv. 5), 1 x Resin (Lv. 1) | 1 x Hardened Leather (Lv. 22) | basic skill 1 | 90% | 8.0 | yes |
-| `LEATHER` | 1 x Raw Hide (Lv. 1) | 1 x Leather (Lv. 5) | basic skill 1 | 100% | 6.0 | yes |
+| `FINE_LEATHER` | 1 x Raw Hide,Rohhaut (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Fine Leather,Feines Leder (Lv. 35) | basic skill 1 | 90% | 10.0 | yes |
+| `HARDENED_LEATHER` | 1 x Leather,Leder (Lv. 5), 1 x Resin,Harz (Lv. 1) | 1 x Hardened Leather,Gehärtetes Leder (Lv. 22) | basic skill 1 | 90% | 8.0 | yes |
+| `LEATHER` | 1 x Raw Hide,Rohhaut (Lv. 1) | 1 x Leather,Leder (Lv. 5) | basic skill 1 | 100% | 6.0 | yes |
 
 ## Loom
 
 ```mermaid
 graph LR
-    cloth["Cloth (Lv. 5)"]
-    wool[/"Wool (Lv. 1)"/]
+    cloth["Cloth,Stoff (Lv. 5)"]
+    wool[/"Wool,Wolle (Lv. 1)"/]
     wool -->|2| cloth
-    flax[/"Flax (Lv. 1)"/]
+    flax[/"Flax,Flachs (Lv. 1)"/]
     flax -->|2| cloth
-    rope["Rope (Lv. 3)"]
+    rope["Rope,Seil (Lv. 3)"]
     flax -->|2| rope
-    silk_cloth["Silk Cloth (Lv. 35)"]
-    silk_thread[/"Silk Thread (Lv. 8)"/]
+    silk_cloth["Silk Cloth,Seidenstoff (Lv. 35)"]
+    silk_thread[/"Silk Thread,Seidenfaden (Lv. 8)"/]
     silk_thread -->|2| silk_cloth
-    shadowsilk["Shadowsilk (Lv. 60)"]
+    shadowsilk["Shadowsilk,Schattenseide (Lv. 60)"]
     silk_cloth -->|1| shadowsilk
-    void_essence[/"Void Essence (Lv. 30)"/]
+    void_essence[/"Void Essence,Leerenessenz (Lv. 30)"/]
     void_essence -->|1| shadowsilk
-    ectoplasm[/"Ectoplasm (Lv. 25)"/]
+    ectoplasm[/"Ectoplasm,Ektoplasma (Lv. 25)"/]
     ectoplasm -->|1| shadowsilk
-    starweave["Starweave (Lv. 80)"]
+    starweave["Starweave,Sternengewebe (Lv. 80)"]
     silk_cloth -->|1| starweave
-    mana_concentrate["Mana Concentrate (Lv. 20)"]
+    mana_concentrate["Mana Concentrate,Manakonzentrat (Lv. 20)"]
     mana_concentrate -->|1| starweave
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CLOTH_FROM_FLAX` | 2 x Flax (Lv. 1) | 1 x Cloth (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
-| `CLOTH_FROM_WOOL` | 2 x Wool (Lv. 1) | 1 x Cloth (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
-| `ROPE` | 2 x Flax (Lv. 1) | 1 x Rope (Lv. 3) | basic skill 1 | 100% | 4.0 | yes |
-| `SHADOWSILK` | 1 x Silk Cloth (Lv. 35), 1 x Void Essence (Lv. 30) | 1 x Shadowsilk (Lv. 60) | basic skill 1 | 80% | 12.0 | yes |
-| `SHADOWSILK_FROM_ECTOPLASM` | 1 x Silk Cloth (Lv. 35), 1 x Ectoplasm (Lv. 25) | 1 x Shadowsilk (Lv. 60) | basic skill 1 | 80% | 12.0 | yes |
-| `SILK_CLOTH` | 2 x Silk Thread (Lv. 8) | 1 x Silk Cloth (Lv. 35) | basic skill 1 | 90% | 8.0 | yes |
-| `STARWEAVE` | 1 x Silk Cloth (Lv. 35), 1 x Mana Concentrate (Lv. 20) | 1 x Starweave (Lv. 80) | basic skill 1 | 70% | 16.0 | yes |
+| `CLOTH_FROM_FLAX` | 2 x Flax,Flachs (Lv. 1) | 1 x Cloth,Stoff (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
+| `CLOTH_FROM_WOOL` | 2 x Wool,Wolle (Lv. 1) | 1 x Cloth,Stoff (Lv. 5) | basic skill 1 | 100% | 5.0 | yes |
+| `ROPE` | 2 x Flax,Flachs (Lv. 1) | 1 x Rope,Seil (Lv. 3) | basic skill 1 | 100% | 4.0 | yes |
+| `SHADOWSILK` | 1 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Void Essence,Leerenessenz (Lv. 30) | 1 x Shadowsilk,Schattenseide (Lv. 60) | basic skill 1 | 80% | 12.0 | yes |
+| `SHADOWSILK_FROM_ECTOPLASM` | 1 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Ectoplasm,Ektoplasma (Lv. 25) | 1 x Shadowsilk,Schattenseide (Lv. 60) | basic skill 1 | 80% | 12.0 | yes |
+| `SILK_CLOTH` | 2 x Silk Thread,Seidenfaden (Lv. 8) | 1 x Silk Cloth,Seidenstoff (Lv. 35) | basic skill 1 | 90% | 8.0 | yes |
+| `STARWEAVE` | 1 x Silk Cloth,Seidenstoff (Lv. 35), 1 x Mana Concentrate,Manakonzentrat (Lv. 20) | 1 x Starweave,Sternengewebe (Lv. 80) | basic skill 1 | 70% | 16.0 | yes |
 
 ## Glass Furnace
 
 ```mermaid
 graph LR
-    glass["Glass (Lv. 8)"]
-    sand[/"Sand (Lv. 1)"/]
+    glass["Glass,Glas (Lv. 8)"]
+    sand[/"Sand,Sand (Lv. 1)"/]
     sand -->|2| glass
-    coal[/"Coal (Lv. 5)"/]
+    coal[/"Coal,Kohle (Lv. 5)"/]
     coal -->|1| glass
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GLASS` | 2 x Sand (Lv. 1), 1 x Coal (Lv. 5) | 1 x Glass (Lv. 8) | basic skill 1 | 100% | 8.0 | yes |
+| `GLASS` | 2 x Sand,Sand (Lv. 1), 1 x Coal,Kohle (Lv. 5) | 1 x Glass,Glas (Lv. 8) | basic skill 1 | 100% | 8.0 | yes |
 
 ## Glassblowing Bench
 
 ```mermaid
 graph LR
-    empty_bottle["Empty Bottle (Lv. 1)"]
-    glass["Glass (Lv. 8)"]
+    empty_bottle["Empty Bottle,Leere Flasche (Lv. 1)"]
+    glass["Glass,Glas (Lv. 8)"]
     glass -->|1| empty_bottle
-    lens["Lens (Lv. 30)"]
+    lens["Lens,Linse (Lv. 30)"]
     glass -->|2| lens
-    sand[/"Sand (Lv. 1)"/]
+    sand[/"Sand,Sand (Lv. 1)"/]
     sand -->|1| lens
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `EMPTY_BOTTLE` | 1 x Glass (Lv. 8) | 2 x Empty Bottle (Lv. 1) | basic skill 1 | 100% | 5.0 | yes |
-| `LENS` | 2 x Glass (Lv. 8), 1 x Sand (Lv. 1) | 1 x Lens (Lv. 30) | basic skill 1 | 90% | 10.0 | yes |
+| `EMPTY_BOTTLE` | 1 x Glass,Glas (Lv. 8) | 2 x Empty Bottle,Leere Flasche (Lv. 1) | basic skill 1 | 100% | 5.0 | yes |
+| `LENS` | 2 x Glass,Glas (Lv. 8), 1 x Sand,Sand (Lv. 1) | 1 x Lens,Linse (Lv. 30) | basic skill 1 | 90% | 10.0 | yes |
 
 ## Alchemy Laboratory
 
 ```mermaid
 graph LR
-    small_health_potion["Small Health Potion (Lv. 3)"]
-    medicinal_herb[/"Medicinal Herb (Lv. 20)"/]
+    small_health_potion["Small Health Potion,Kleiner Heiltrank (Lv. 3)"]
+    medicinal_herb[/"Medicinal Herb,Heilkraut (Lv. 20)"/]
     medicinal_herb -->|2| small_health_potion
-    empty_bottle["Empty Bottle (Lv. 1)"]
+    empty_bottle["Empty Bottle,Leere Flasche (Lv. 1)"]
     empty_bottle -->|1| small_health_potion
-    small_mana_potion["Small Mana Potion (Lv. 3)"]
-    mana_herb[/"Mana Herb (Lv. 40)"/]
+    small_mana_potion["Small Mana Potion,Kleiner Manatrank (Lv. 3)"]
+    mana_herb[/"Mana Herb,Manakraut (Lv. 40)"/]
     mana_herb -->|2| small_mana_potion
     empty_bottle -->|1| small_mana_potion
-    health_potion["Health Potion (Lv. 30)"]
+    health_potion["Health Potion,Heiltrank (Lv. 30)"]
     medicinal_herb -->|4| health_potion
-    apple[/"Apple (Lv. 1)"/]
+    apple[/"Apple,Apfel (Lv. 1)"/]
     apple -->|2| health_potion
     empty_bottle -->|1| health_potion
-    mana_potion["Mana Potion (Lv. 30)"]
+    mana_potion["Mana Potion,Manatrank (Lv. 30)"]
     mana_herb -->|4| mana_potion
-    grape[/"Grape (Lv. 1)"/]
+    grape[/"Grape,Traube (Lv. 1)"/]
     grape -->|2| mana_potion
     empty_bottle -->|1| mana_potion
-    alchemical_salt["Alchemical Salt (Lv. 10)"]
-    salt[/"Salt (Lv. 1)"/]
+    alchemical_salt["Alchemical Salt,Alchemistisches Salz (Lv. 10)"]
+    salt[/"Salt,Salz (Lv. 1)"/]
     salt -->|2| alchemical_salt
-    charcoal["Charcoal (Lv. 1)"]
+    charcoal["Charcoal,Holzkohle (Lv. 1)"]
     charcoal -->|1| alchemical_salt
-    medicine["Medicine (Lv. 10)"]
+    medicine["Medicine,Medizin (Lv. 10)"]
     medicinal_herb -->|2| medicine
-    honeycomb[/"Honeycomb (Lv. 8)"/]
+    honeycomb[/"Honeycomb,Honigwabe (Lv. 8)"/]
     honeycomb -->|1| medicine
     empty_bottle -->|1| medicine
-    antidote["Antidote (Lv. 12)"]
+    antidote["Antidote,Gegengift (Lv. 12)"]
     medicinal_herb -->|1| antidote
-    venom_sac[/"Venom Sac (Lv. 15)"/]
+    venom_sac[/"Venom Sac,Giftbeutel (Lv. 15)"/]
     venom_sac -->|1| antidote
     empty_bottle -->|1| antidote
-    herbal_extract["Herbal Extract (Lv. 15)"]
+    herbal_extract["Herbal Extract,Kräuterextrakt (Lv. 15)"]
     medicinal_herb -->|3| herbal_extract
     alchemical_salt -->|1| herbal_extract
     empty_bottle -->|1| herbal_extract
-    vigor_draught["Vigor Draught (Lv. 20)"]
-    thornvine[/"Thornvine (Lv. 20)"/]
+    vigor_draught["Vigor Draught,Vitalitätstrunk (Lv. 20)"]
+    thornvine[/"Thornvine,Dornranke (Lv. 20)"/]
     thornvine -->|2| vigor_draught
     apple -->|2| vigor_draught
     empty_bottle -->|1| vigor_draught
-    warming_draught["Warming Draught (Lv. 22)"]
-    warm_stone[/"Warm Stone (Lv. 18)"/]
+    warming_draught["Warming Draught,Wärmetrunk (Lv. 22)"]
+    warm_stone[/"Warm Stone,Wärmestein (Lv. 18)"/]
     warm_stone -->|1| warming_draught
     herbal_extract -->|1| warming_draught
     empty_bottle -->|1| warming_draught
-    catalyst["Catalyst (Lv. 25)"]
+    catalyst["Catalyst,Katalysator (Lv. 25)"]
     alchemical_salt -->|2| catalyst
-    mana_dust[/"Mana Dust (Lv. 15)"/]
+    mana_dust[/"Mana Dust,Manastaub (Lv. 15)"/]
     mana_dust -->|2| catalyst
-    spore_dust[/"Spore Dust (Lv. 10)"/]
+    spore_dust[/"Spore Dust,Sporenstaub (Lv. 10)"/]
     spore_dust -->|1| catalyst
-    smelting_flux["Smelting Flux (Lv. 25)"]
+    smelting_flux["Smelting Flux,Schmelz-Flussmittel (Lv. 25)"]
     alchemical_salt -->|2| smelting_flux
-    bone_shard[/"Bone Shard (Lv. 5)"/]
+    bone_shard[/"Bone Shard,Knochensplitter (Lv. 5)"/]
     bone_shard -->|2| smelting_flux
-    burn_salve["Burn Salve (Lv. 25)"]
+    burn_salve["Burn Salve,Brandsalbe (Lv. 25)"]
     herbal_extract -->|1| burn_salve
-    resin[/"Resin (Lv. 1)"/]
+    resin[/"Resin,Harz (Lv. 1)"/]
     resin -->|2| burn_salve
-    fish_oil["Fish Oil (Lv. 12)"]
+    fish_oil["Fish Oil,Fischöl (Lv. 12)"]
     fish_oil -->|1| burn_salve
-    blasting_charge["Blasting Charge (Lv. 30)"]
+    blasting_charge["Blasting Charge,Sprengladung (Lv. 30)"]
     charcoal -->|2| blasting_charge
     alchemical_salt -->|2| blasting_charge
-    lamp_oil["Lamp Oil (Lv. 5)"]
+    lamp_oil["Lamp Oil,Lampenöl (Lv. 5)"]
     lamp_oil -->|1| blasting_charge
-    mana_tincture["Mana Tincture (Lv. 35)"]
+    mana_tincture["Mana Tincture,Manatinktur (Lv. 35)"]
     mana_herb -->|2| mana_tincture
-    mana_essence[/"Mana Essence (Lv. 5)"/]
+    mana_essence[/"Mana Essence,Manaessenz (Lv. 5)"/]
     mana_essence -->|1| mana_tincture
     empty_bottle -->|1| mana_tincture
-    swiftness_potion["Swiftness Potion (Lv. 35)"]
-    feather[/"Feather (Lv. 1)"/]
+    swiftness_potion["Swiftness Potion,Schnelligkeitstrank (Lv. 35)"]
+    feather[/"Feather,Feder (Lv. 1)"/]
     feather -->|3| swiftness_potion
     mana_tincture -->|1| swiftness_potion
     empty_bottle -->|1| swiftness_potion
-    regeneration_draught["Regeneration Draught (Lv. 40)"]
+    regeneration_draught["Regeneration Draught,Regenerationstrunk (Lv. 40)"]
     herbal_extract -->|2| regeneration_draught
-    jelly[/"Jelly (Lv. 1)"/]
+    jelly[/"Jelly,Gelee (Lv. 1)"/]
     jelly -->|1| regeneration_draught
     fish_oil -->|1| regeneration_draught
     empty_bottle -->|1| regeneration_draught
-    clarity_draught["Clarity Draught (Lv. 40)"]
+    clarity_draught["Clarity Draught,Klarheitstrunk (Lv. 40)"]
     mana_herb -->|1| clarity_draught
-    holy_water["Holy Water (Lv. 5)"]
+    holy_water["Holy Water,Weihwasser (Lv. 5)"]
     holy_water -->|1| clarity_draught
     spore_dust -->|1| clarity_draught
     empty_bottle -->|1| clarity_draught
-    crystal_vial["Crystal Vial (Lv. 45)"]
-    glass["Glass (Lv. 8)"]
+    crystal_vial["Crystal Vial,Kristallfläschchen (Lv. 45)"]
+    glass["Glass,Glas (Lv. 8)"]
     glass -->|3| crystal_vial
-    aetherite_shard[/"Aetherite Shard (Lv. 10)"/]
+    aetherite_shard[/"Aetherite Shard,Ätheritsplitter (Lv. 10)"/]
     aetherite_shard -->|1| crystal_vial
-    elixir_of_might["Elixir of Might (Lv. 45)"]
-    horn[/"Horn (Lv. 10)"/]
+    elixir_of_might["Elixir of Might,Elixier der Macht (Lv. 45)"]
+    horn[/"Horn,Horn (Lv. 10)"/]
     horn -->|2| elixir_of_might
     herbal_extract -->|1| elixir_of_might
     crystal_vial -->|1| elixir_of_might
-    elixir_of_fortitude["Elixir of Fortitude (Lv. 46)"]
-    reptile_scale[/"Reptile Scale (Lv. 15)"/]
+    elixir_of_fortitude["Elixir of Fortitude,Elixier der Standhaftigkeit (Lv. 46)"]
+    reptile_scale[/"Reptile Scale,Reptilienschuppe (Lv. 15)"/]
     reptile_scale -->|2| elixir_of_fortitude
     herbal_extract -->|1| elixir_of_fortitude
     crystal_vial -->|1| elixir_of_fortitude
-    elixir_of_grace["Elixir of Grace (Lv. 47)"]
+    elixir_of_grace["Elixir of Grace,Elixier der Anmut (Lv. 47)"]
     feather -->|3| elixir_of_grace
-    glowcap[/"Glowcap (Lv. 45)"/]
+    glowcap[/"Glowcap,Leuchtpilz (Lv. 45)"/]
     glowcap -->|1| elixir_of_grace
     crystal_vial -->|1| elixir_of_grace
-    elixir_of_precision["Elixir of Precision (Lv. 48)"]
-    lens["Lens (Lv. 30)"]
+    elixir_of_precision["Elixir of Precision,Elixier der Präzision (Lv. 48)"]
+    lens["Lens,Linse (Lv. 30)"]
     lens -->|1| elixir_of_precision
     thornvine -->|2| elixir_of_precision
     crystal_vial -->|1| elixir_of_precision
-    elixir_of_insight["Elixir of Insight (Lv. 50)"]
-    mana_ink["Shimmering Ink (Lv. 35)"]
+    elixir_of_insight["Elixir of Insight,Elixier der Einsicht (Lv. 50)"]
+    mana_ink["Shimmering Ink,Schimmernde Tinte (Lv. 35)"]
     mana_ink -->|1| elixir_of_insight
     mana_tincture -->|1| elixir_of_insight
     crystal_vial -->|1| elixir_of_insight
-    greater_health_potion["Greater Health Potion (Lv. 50)"]
+    greater_health_potion["Greater Health Potion,Großer Heiltrank (Lv. 50)"]
     herbal_extract -->|3| greater_health_potion
     glowcap -->|1| greater_health_potion
     crystal_vial -->|1| greater_health_potion
-    greater_mana_potion["Greater Mana Potion (Lv. 50)"]
+    greater_mana_potion["Greater Mana Potion,Großer Manatrank (Lv. 50)"]
     mana_tincture -->|2| greater_mana_potion
     mana_herb -->|2| greater_mana_potion
     crystal_vial -->|1| greater_mana_potion
-    elixir_of_resolve["Elixir of Resolve (Lv. 52)"]
-    cut_amethyst["Cut Amethyst (Lv. 20)"]
+    elixir_of_resolve["Elixir of Resolve,Elixier der Entschlossenheit (Lv. 52)"]
+    cut_amethyst["Cut Amethyst,Geschliffener Amethyst (Lv. 20)"]
     cut_amethyst -->|1| elixir_of_resolve
     holy_water -->|1| elixir_of_resolve
     crystal_vial -->|1| elixir_of_resolve
-    thawing_tonic["Thawing Tonic (Lv. 55)"]
-    ember_core[/"Ember Core (Lv. 45)"/]
+    thawing_tonic["Thawing Tonic,Auftau-Tonikum (Lv. 55)"]
+    ember_core[/"Ember Core,Glutkern (Lv. 45)"/]
     ember_core -->|1| thawing_tonic
-    emberfin_koi[/"Emberfin Koi (Lv. 52)"/]
+    emberfin_koi[/"Emberfin Koi,Glutflossen-Koi (Lv. 52)"/]
     emberfin_koi -->|1| thawing_tonic
     herbal_extract -->|1| thawing_tonic
     crystal_vial -->|1| thawing_tonic
-    alkahest["Alkahest (Lv. 60)"]
-    quicksilver["Quicksilver (Lv. 60)"]
+    alkahest["Alkahest,Alkahest (Lv. 60)"]
+    quicksilver["Quicksilver,Quecksilber (Lv. 60)"]
     quicksilver -->|1| alkahest
     alchemical_salt -->|2| alkahest
     catalyst -->|1| alkahest
     crystal_vial -->|1| alkahest
-    endurance_tonic["Endurance Tonic (Lv. 60)"]
+    endurance_tonic["Endurance Tonic,Ausdauertonikum (Lv. 60)"]
     thornvine -->|3| endurance_tonic
-    frost_herb[/"Frost Herb (Lv. 60)"/]
+    frost_herb[/"Frost Herb,Frostkraut (Lv. 60)"/]
     frost_herb -->|1| endurance_tonic
     herbal_extract -->|1| endurance_tonic
     crystal_vial -->|1| endurance_tonic
-    cooling_draught["Cooling Draught (Lv. 60)"]
+    cooling_draught["Cooling Draught,Kühltrunk (Lv. 60)"]
     frost_herb -->|1| cooling_draught
-    frostjaw_char[/"Frostjaw Char (Lv. 36)"/]
+    frostjaw_char[/"Frostjaw Char,Frostkiefer-Saibling (Lv. 36)"/]
     frostjaw_char -->|1| cooling_draught
     alchemical_salt -->|1| cooling_draught
     crystal_vial -->|1| cooling_draught
-    rejuvenation_potion["Rejuvenation Potion (Lv. 65)"]
+    rejuvenation_potion["Rejuvenation Potion,Verjüngungstrank (Lv. 65)"]
     herbal_extract -->|2| rejuvenation_potion
     mana_tincture -->|2| rejuvenation_potion
-    coral[/"Coral (Lv. 45)"/]
+    coral[/"Coral,Koralle (Lv. 45)"/]
     coral -->|1| rejuvenation_potion
     crystal_vial -->|1| rejuvenation_potion
-    stone_softener["Stone Softener (Lv. 65)"]
+    stone_softener["Stone Softener,Steinerweicher (Lv. 65)"]
     quicksilver -->|1| stone_softener
     holy_water -->|2| stone_softener
     crystal_vial -->|1| stone_softener
-    barrier_potion["Barrier Potion (Lv. 70)"]
-    earth_crystal[/"Earth Crystal (Lv. 40)"/]
+    barrier_potion["Barrier Potion,Barrierentrank (Lv. 70)"]
+    earth_crystal[/"Earth Crystal,Erdkristall (Lv. 40)"/]
     earth_crystal -->|1| barrier_potion
-    golden_carapace[/"Golden Carapace (Lv. 65)"/]
+    golden_carapace[/"Golden Carapace,Goldener Panzer (Lv. 65)"/]
     golden_carapace -->|1| barrier_potion
     alkahest -->|1| barrier_potion
     crystal_vial -->|1| barrier_potion
-    superior_health_potion["Superior Health Potion (Lv. 75)"]
+    superior_health_potion["Superior Health Potion,Überlegener Heiltrank (Lv. 75)"]
     herbal_extract -->|4| superior_health_potion
     frost_herb -->|2| superior_health_potion
     crystal_vial -->|1| superior_health_potion
-    superior_mana_potion["Superior Mana Potion (Lv. 75)"]
+    superior_mana_potion["Superior Mana Potion,Überlegener Manatrank (Lv. 75)"]
     mana_tincture -->|3| superior_mana_potion
-    red_mana_crystal["Red Mana Crystal (Lv. 60)"]
+    red_mana_crystal["Red Mana Crystal,Roter Manakristall (Lv. 60)"]
     red_mana_crystal -->|1| superior_mana_potion
     crystal_vial -->|1| superior_mana_potion
-    greater_elixir_of_precision["Greater Elixir of Precision (Lv. 88)"]
-    storm_feather[/"Storm Feather (Lv. 65)"/]
+    greater_elixir_of_precision["Greater Elixir of Precision,Großes Elixier der Präzision (Lv. 88)"]
+    storm_feather[/"Storm Feather,Sturmfeder (Lv. 65)"/]
     storm_feather -->|2| greater_elixir_of_precision
-    cut_opal["Cut Opal (Lv. 66)"]
+    cut_opal["Cut Opal,Geschliffener Opal (Lv. 66)"]
     cut_opal -->|1| greater_elixir_of_precision
     alkahest -->|1| greater_elixir_of_precision
     crystal_vial -->|1| greater_elixir_of_precision
-    greater_elixir_of_might["Greater Elixir of Might (Lv. 90)"]
-    wyrm_bone[/"Wyrm Bone (Lv. 75)"/]
+    greater_elixir_of_might["Greater Elixir of Might,Großes Elixier der Macht (Lv. 90)"]
+    wyrm_bone[/"Wyrm Bone,Lindwurmknochen (Lv. 75)"/]
     wyrm_bone -->|1| greater_elixir_of_might
-    dragon_scale[/"Dragon Scale (Lv. 75)"/]
+    dragon_scale[/"Dragon Scale,Drachenschuppe (Lv. 75)"/]
     dragon_scale -->|1| greater_elixir_of_might
     alkahest -->|1| greater_elixir_of_might
     crystal_vial -->|1| greater_elixir_of_might
-    panacea["Panacea (Lv. 90)"]
-    sun_herb[/"Sun Herb (Lv. 80)"/]
+    panacea["Panacea,Allheilmittel (Lv. 90)"]
+    sun_herb[/"Sun Herb,Sonnenkraut (Lv. 80)"/]
     sun_herb -->|1| panacea
     alkahest -->|1| panacea
     holy_water -->|1| panacea
-    voidgill_angler[/"Voidgill Angler (Lv. 92)"/]
+    voidgill_angler[/"Voidgill Angler,Leerekiemen-Anglerfisch (Lv. 92)"/]
     voidgill_angler -->|1| panacea
-    sea_pearl[/"Sea Pearl (Lv. 30)"/]
+    sea_pearl[/"Sea Pearl,Meeresperle (Lv. 30)"/]
     sea_pearl -->|1| panacea
     crystal_vial -->|1| panacea
-    greater_elixir_of_grace["Greater Elixir of Grace (Lv. 92)"]
-    moonscale[/"Moonscale (Lv. 82)"/]
+    greater_elixir_of_grace["Greater Elixir of Grace,Großes Elixier der Anmut (Lv. 92)"]
+    moonscale[/"Moonscale,Mondschuppe (Lv. 82)"/]
     moonscale -->|1| greater_elixir_of_grace
-    tempest_ray[/"Tempest Ray (Lv. 74)"/]
+    tempest_ray[/"Tempest Ray,Unwetterrochen (Lv. 74)"/]
     tempest_ray -->|1| greater_elixir_of_grace
-    shadow_shard[/"Shadow Shard (Lv. 55)"/]
+    shadow_shard[/"Shadow Shard,Schattensplitter (Lv. 55)"/]
     shadow_shard -->|1| greater_elixir_of_grace
     alkahest -->|1| greater_elixir_of_grace
     crystal_vial -->|1| greater_elixir_of_grace
-    quintessence["Quintessence (Lv. 95)"]
-    blackstar_crystal["Blackstar Crystal (Lv. 80)"]
+    quintessence["Quintessence,Quintessenz (Lv. 95)"]
+    blackstar_crystal["Blackstar Crystal,Schwarzsternkristall (Lv. 80)"]
     blackstar_crystal -->|1| quintessence
-    star_core[/"Star Core (Lv. 80)"/]
+    star_core[/"Star Core,Sternenkern (Lv. 80)"/]
     star_core -->|1| quintessence
     alkahest -->|1| quintessence
     crystal_vial -->|1| quintessence
-    supreme_health_potion["Supreme Health Potion (Lv. 95)"]
+    supreme_health_potion["Supreme Health Potion,Höchster Heiltrank (Lv. 95)"]
     herbal_extract -->|4| supreme_health_potion
     sun_herb -->|2| supreme_health_potion
     quintessence -->|1| supreme_health_potion
     crystal_vial -->|1| supreme_health_potion
-    supreme_mana_potion["Supreme Mana Potion (Lv. 95)"]
+    supreme_mana_potion["Supreme Mana Potion,Höchster Manatrank (Lv. 95)"]
     mana_tincture -->|3| supreme_mana_potion
     star_core -->|1| supreme_mana_potion
     quintessence -->|1| supreme_mana_potion
     crystal_vial -->|1| supreme_mana_potion
-    greater_elixir_of_insight["Greater Elixir of Insight (Lv. 95)"]
+    greater_elixir_of_insight["Greater Elixir of Insight,Großes Elixier der Einsicht (Lv. 95)"]
     star_core -->|1| greater_elixir_of_insight
     quintessence -->|1| greater_elixir_of_insight
     crystal_vial -->|1| greater_elixir_of_insight
-    greater_elixir_of_fortitude["Greater Elixir of Fortitude (Lv. 98)"]
-    deepmaw[/"Deepmaw (Lv. 98)"/]
+    greater_elixir_of_fortitude["Greater Elixir of Fortitude,Großes Elixier der Standhaftigkeit (Lv. 98)"]
+    deepmaw[/"Deepmaw,Tiefenschlund (Lv. 98)"/]
     deepmaw -->|1| greater_elixir_of_fortitude
     golden_carapace -->|2| greater_elixir_of_fortitude
     alkahest -->|1| greater_elixir_of_fortitude
     crystal_vial -->|1| greater_elixir_of_fortitude
-    greater_elixir_of_resolve["Greater Elixir of Resolve (Lv. 100)"]
-    ghost_herb[/"Ghost Herb (Lv. 100)"/]
+    greater_elixir_of_resolve["Greater Elixir of Resolve,Großes Elixier der Entschlossenheit (Lv. 100)"]
+    ghost_herb[/"Ghost Herb,Geisterkraut (Lv. 100)"/]
     ghost_herb -->|2| greater_elixir_of_resolve
     holy_water -->|2| greater_elixir_of_resolve
     quintessence -->|1| greater_elixir_of_resolve
     crystal_vial -->|1| greater_elixir_of_resolve
-    slim_supreme_health_potion["Slim Supreme Health Potion (Lv. 100)"]
+    slim_supreme_health_potion["Slim Supreme Health Potion,Schlanker Höchster Heiltrank (Lv. 100)"]
     supreme_health_potion -->|2| slim_supreme_health_potion
     alkahest -->|1| slim_supreme_health_potion
-    slim_supreme_mana_potion["Slim Supreme Mana Potion (Lv. 100)"]
+    slim_supreme_mana_potion["Slim Supreme Mana Potion,Schlanker Höchster Manatrank (Lv. 100)"]
     supreme_mana_potion -->|2| slim_supreme_mana_potion
     alkahest -->|1| slim_supreme_mana_potion
-    elixir_of_life["Elixir of Life (Lv. 105)"]
+    elixir_of_life["Elixir of Life,Lebenselixier (Lv. 105)"]
     ghost_herb -->|2| elixir_of_life
     sun_herb -->|2| elixir_of_life
     quintessence -->|1| elixir_of_life
-    abyssal_lanternfish[/"Abyssal Lanternfish (Lv. 115)"/]
+    abyssal_lanternfish[/"Abyssal Lanternfish,Abgrund-Laternenfisch (Lv. 115)"/]
     abyssal_lanternfish -->|1| elixir_of_life
     crystal_vial -->|1| elixir_of_life
-    philosophers_draught["Philosopher's Draught (Lv. 115)"]
-    philosophers_stone["Philosopher's Stone (Lv. 110)"]
+    philosophers_draught["Philosopher's Draught,Trank der Weisen (Lv. 115)"]
+    philosophers_stone["Philosopher's Stone,Stein der Weisen (Lv. 110)"]
     philosophers_stone -->|1| philosophers_draught
     quintessence -->|1| philosophers_draught
     abyssal_lanternfish -->|1| philosophers_draught
     crystal_vial -->|1| philosophers_draught
-    raw_fish[/"Raw Fish (Lv. 1)"/]
+    raw_fish[/"Raw Fish,Roher Fisch (Lv. 1)"/]
     raw_fish -->|3| fish_oil
     empty_bottle -->|1| fish_oil
-    mudgill_loach[/"Mudgill Loach (Lv. 6)"/]
+    mudgill_loach[/"Mudgill Loach,Schlammkiemen-Schmerle (Lv. 6)"/]
     mudgill_loach -->|2| fish_oil
-    stormscale_herring[/"Stormscale Herring (Lv. 28)"/]
+    stormscale_herring[/"Stormscale Herring,Sturmschuppen-Hering (Lv. 28)"/]
     stormscale_herring -->|2| fish_oil
     empty_bottle -->|2| fish_oil
-    puffer_toxin["Puffer Toxin (Lv. 20)"]
-    thornback_puffer[/"Thornback Puffer (Lv. 20)"/]
+    puffer_toxin["Puffer Toxin,Kugelfischgift (Lv. 20)"]
+    thornback_puffer[/"Thornback Puffer,Dornrücken-Kugelfisch (Lv. 20)"/]
     thornback_puffer -->|1| puffer_toxin
     alchemical_salt -->|1| puffer_toxin
     empty_bottle -->|1| puffer_toxin
-    basic_poison["Basic Poison (Lv. 5)"]
+    basic_poison["Basic Poison,Einfaches Gift (Lv. 5)"]
     puffer_toxin -->|1| basic_poison
     empty_bottle -->|2| basic_poison
-    glowgrub_lure["Glowgrub Lure (Lv. 55)"]
+    glowgrub_lure["Glowgrub Lure,Glühmaden-Köder (Lv. 55)"]
     glowcap -->|1| glowgrub_lure
     fish_oil -->|1| glowgrub_lure
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ALCHEMICAL_SALT` | 2 x Salt (Lv. 1), 1 x Charcoal (Lv. 1) | 2 x Alchemical Salt (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
-| `ALKAHEST` | 1 x Quicksilver (Lv. 60), 2 x Alchemical Salt (Lv. 10), 1 x Catalyst (Lv. 25), 1 x Crystal Vial (Lv. 45) | 1 x Alkahest (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
-| `ANTIDOTE` | 1 x Medicinal Herb (Lv. 20), 1 x Venom Sac (Lv. 15), 1 x Empty Bottle (Lv. 1) | 1 x Antidote (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
-| `BARRIER_POTION` | 1 x Earth Crystal (Lv. 40), 1 x Golden Carapace (Lv. 65), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Barrier Potion (Lv. 70) | alchemy 7 | 0% | 25.0 | discover |
-| `BASIC_POISON_FROM_PUFFER_TOXIN` | 1 x Puffer Toxin (Lv. 20), 2 x Empty Bottle (Lv. 1) | 3 x Basic Poison (Lv. 5) | alchemy 1 | 97% | 5.5 | discover |
-| `BLASTING_CHARGE` | 2 x Charcoal (Lv. 1), 2 x Alchemical Salt (Lv. 10), 1 x Lamp Oil (Lv. 5) | 1 x Blasting Charge (Lv. 30) | alchemy 3 | 60% | 13.0 | discover |
-| `BURN_SALVE` | 1 x Herbal Extract (Lv. 15), 2 x Resin (Lv. 1), 1 x Fish Oil (Lv. 12) | 1 x Burn Salve (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
-| `CATALYST` | 2 x Alchemical Salt (Lv. 10), 2 x Mana Dust (Lv. 15), 1 x Spore Dust (Lv. 10) | 1 x Catalyst (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
-| `CLARITY_DRAUGHT` | 1 x Mana Herb (Lv. 40), 1 x Holy Water (Lv. 5), 1 x Spore Dust (Lv. 10), 1 x Empty Bottle (Lv. 1) | 1 x Clarity Draught (Lv. 40) | alchemy 4 | 45% | 16.0 | discover |
-| `COOLING_DRAUGHT` | 1 x Frost Herb (Lv. 60), 1 x Frostjaw Char (Lv. 36), 1 x Alchemical Salt (Lv. 10), 1 x Crystal Vial (Lv. 45) | 1 x Cooling Draught (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
-| `CRYSTAL_VIAL` | 3 x Glass (Lv. 8), 1 x Aetherite Shard (Lv. 10) | 2 x Crystal Vial (Lv. 45) | alchemy 5 | 37% | 17.5 | discover |
-| `ELIXIR_OF_FORTITUDE` | 2 x Reptile Scale (Lv. 15), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Fortitude (Lv. 46) | alchemy 5 | 36% | 17.8 | discover |
-| `ELIXIR_OF_GRACE` | 3 x Feather (Lv. 1), 1 x Glowcap (Lv. 45), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Grace (Lv. 47) | alchemy 5 | 34% | 18.1 | discover |
-| `ELIXIR_OF_INSIGHT` | 1 x Shimmering Ink (Lv. 35), 1 x Mana Tincture (Lv. 35), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Insight (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
-| `ELIXIR_OF_LIFE` | 2 x Ghost Herb (Lv. 100), 2 x Sun Herb (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Abyssal Lanternfish (Lv. 115), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Life (Lv. 105) | alchemy 10 | -52% | 35.5 | discover |
-| `ELIXIR_OF_MIGHT` | 2 x Horn (Lv. 10), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Might (Lv. 45) | alchemy 5 | 37% | 17.5 | discover |
-| `ELIXIR_OF_PRECISION` | 1 x Lens (Lv. 30), 2 x Thornvine (Lv. 20), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Precision (Lv. 48) | alchemy 5 | 33% | 18.4 | discover |
-| `ELIXIR_OF_RESOLVE` | 1 x Cut Amethyst (Lv. 20), 1 x Holy Water (Lv. 5), 1 x Crystal Vial (Lv. 45) | 1 x Elixir of Resolve (Lv. 52) | alchemy 6 | 27% | 19.6 | discover |
-| `ENDURANCE_TONIC` | 3 x Thornvine (Lv. 20), 1 x Frost Herb (Lv. 60), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Endurance Tonic (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
-| `FISH_OIL` | 3 x Raw Fish (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Fish Oil (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
-| `FISH_OIL_FROM_HERRING` | 2 x Stormscale Herring (Lv. 28), 2 x Empty Bottle (Lv. 1) | 2 x Fish Oil (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
-| `FISH_OIL_FROM_LOACH` | 2 x Mudgill Loach (Lv. 6), 1 x Empty Bottle (Lv. 1) | 1 x Fish Oil (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
-| `GLOWGRUB_LURE` | 1 x Glowcap (Lv. 45), 1 x Fish Oil (Lv. 12) | 3 x Glowgrub Lure (Lv. 55) | fishing 3 | 90% | 6.0 | discover |
-| `GREATER_ELIXIR_OF_FORTITUDE` | 1 x Deepmaw (Lv. 98), 2 x Golden Carapace (Lv. 65), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Fortitude (Lv. 98) | alchemy 10 | -42% | 33.4 | discover |
-| `GREATER_ELIXIR_OF_GRACE` | 1 x Moonscale (Lv. 82), 1 x Tempest Ray (Lv. 74), 1 x Shadow Shard (Lv. 55), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Grace (Lv. 92) | alchemy 10 | -33% | 31.6 | discover |
-| `GREATER_ELIXIR_OF_INSIGHT` | 1 x Star Core (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Insight (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
-| `GREATER_ELIXIR_OF_MIGHT` | 1 x Wyrm Bone (Lv. 75), 1 x Dragon Scale (Lv. 75), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Might (Lv. 90) | alchemy 9 | -30% | 31.0 | discover |
-| `GREATER_ELIXIR_OF_PRECISION` | 2 x Storm Feather (Lv. 65), 1 x Cut Opal (Lv. 66), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Precision (Lv. 88) | alchemy 9 | -27% | 30.4 | discover |
-| `GREATER_ELIXIR_OF_RESOLVE` | 2 x Ghost Herb (Lv. 100), 2 x Holy Water (Lv. 5), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Greater Elixir of Resolve (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
-| `GREATER_HEALTH_POTION` | 3 x Herbal Extract (Lv. 15), 1 x Glowcap (Lv. 45), 1 x Crystal Vial (Lv. 45) | 1 x Greater Health Potion (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
-| `GREATER_MANA_POTION` | 2 x Mana Tincture (Lv. 35), 2 x Mana Herb (Lv. 40), 1 x Crystal Vial (Lv. 45) | 1 x Greater Mana Potion (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
-| `HEALTH_POTION` | 4 x Medicinal Herb (Lv. 20), 2 x Apple (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Health Potion (Lv. 30) | alchemy 3 | 70% | 15.0 | discover |
-| `HERBAL_EXTRACT` | 3 x Medicinal Herb (Lv. 20), 1 x Alchemical Salt (Lv. 10), 1 x Empty Bottle (Lv. 1) | 1 x Herbal Extract (Lv. 15) | alchemy 2 | 82% | 8.5 | discover |
-| `MANA_POTION` | 4 x Mana Herb (Lv. 40), 2 x Grape (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Mana Potion (Lv. 30) | alchemy 3 | 70% | 15.0 | discover |
-| `MANA_TINCTURE` | 2 x Mana Herb (Lv. 40), 1 x Mana Essence (Lv. 5), 1 x Empty Bottle (Lv. 1) | 1 x Mana Tincture (Lv. 35) | alchemy 4 | 52% | 14.5 | discover |
-| `MEDICINE` | 2 x Medicinal Herb (Lv. 20), 1 x Honeycomb (Lv. 8), 1 x Empty Bottle (Lv. 1) | 1 x Medicine (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
-| `PANACEA` | 1 x Sun Herb (Lv. 80), 1 x Alkahest (Lv. 60), 1 x Holy Water (Lv. 5), 1 x Voidgill Angler (Lv. 92), 1 x Sea Pearl (Lv. 30), 1 x Crystal Vial (Lv. 45) | 1 x Panacea (Lv. 90) | alchemy 9 | -30% | 31.0 | discover |
-| `PHILOSOPHERS_DRAUGHT` | 1 x Philosopher's Stone (Lv. 110), 1 x Quintessence (Lv. 95), 1 x Abyssal Lanternfish (Lv. 115), 1 x Crystal Vial (Lv. 45) | 1 x Philosopher's Draught (Lv. 115) | alchemy 10 | -67% | 38.5 | discover |
-| `PUFFER_TOXIN` | 1 x Thornback Puffer (Lv. 20), 1 x Alchemical Salt (Lv. 10), 1 x Empty Bottle (Lv. 1) | 1 x Puffer Toxin (Lv. 20) | alchemy 2 | 75% | 10.0 | discover |
-| `QUINTESSENCE` | 1 x Blackstar Crystal (Lv. 80), 1 x Star Core (Lv. 80), 1 x Alkahest (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Quintessence (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
-| `REGENERATION_DRAUGHT` | 2 x Herbal Extract (Lv. 15), 1 x Jelly (Lv. 1), 1 x Fish Oil (Lv. 12), 1 x Empty Bottle (Lv. 1) | 1 x Regeneration Draught (Lv. 40) | alchemy 4 | 45% | 16.0 | discover |
-| `REJUVENATION_POTION` | 2 x Herbal Extract (Lv. 15), 2 x Mana Tincture (Lv. 35), 1 x Coral (Lv. 45), 1 x Crystal Vial (Lv. 45) | 1 x Rejuvenation Potion (Lv. 65) | alchemy 7 | 7% | 23.5 | discover |
-| `SLIM_SUPREME_HEALTH_POTION` | 2 x Supreme Health Potion (Lv. 95), 1 x Alkahest (Lv. 60) | 2 x Slim Supreme Health Potion (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
-| `SLIM_SUPREME_MANA_POTION` | 2 x Supreme Mana Potion (Lv. 95), 1 x Alkahest (Lv. 60) | 2 x Slim Supreme Mana Potion (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
-| `SMALL_HEALTH_POTION` | 2 x Medicinal Herb (Lv. 20), 1 x Empty Bottle (Lv. 1) | 1 x Small Health Potion (Lv. 3) | alchemy 1 | 90% | 8.0 | discover |
-| `SMALL_MANA_POTION` | 2 x Mana Herb (Lv. 40), 1 x Empty Bottle (Lv. 1) | 1 x Small Mana Potion (Lv. 3) | alchemy 1 | 90% | 8.0 | discover |
-| `SMELTING_FLUX` | 2 x Alchemical Salt (Lv. 10), 2 x Bone Shard (Lv. 5) | 3 x Smelting Flux (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
-| `STONE_SOFTENER` | 1 x Quicksilver (Lv. 60), 2 x Holy Water (Lv. 5), 1 x Crystal Vial (Lv. 45) | 1 x Stone Softener (Lv. 65) | alchemy 7 | 7% | 23.5 | discover |
-| `SUPERIOR_HEALTH_POTION` | 4 x Herbal Extract (Lv. 15), 2 x Frost Herb (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Superior Health Potion (Lv. 75) | alchemy 8 | -7% | 26.5 | discover |
-| `SUPERIOR_MANA_POTION` | 3 x Mana Tincture (Lv. 35), 1 x Red Mana Crystal (Lv. 60), 1 x Crystal Vial (Lv. 45) | 1 x Superior Mana Potion (Lv. 75) | alchemy 8 | -7% | 26.5 | discover |
-| `SUPREME_HEALTH_POTION` | 4 x Herbal Extract (Lv. 15), 2 x Sun Herb (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Supreme Health Potion (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
-| `SUPREME_MANA_POTION` | 3 x Mana Tincture (Lv. 35), 1 x Star Core (Lv. 80), 1 x Quintessence (Lv. 95), 1 x Crystal Vial (Lv. 45) | 1 x Supreme Mana Potion (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
-| `SWIFTNESS_POTION` | 3 x Feather (Lv. 1), 1 x Mana Tincture (Lv. 35), 1 x Empty Bottle (Lv. 1) | 1 x Swiftness Potion (Lv. 35) | alchemy 4 | 52% | 14.5 | discover |
-| `THAWING_TONIC` | 1 x Ember Core (Lv. 45), 1 x Emberfin Koi (Lv. 52), 1 x Herbal Extract (Lv. 15), 1 x Crystal Vial (Lv. 45) | 1 x Thawing Tonic (Lv. 55) | alchemy 6 | 22% | 20.5 | discover |
-| `VIGOR_DRAUGHT` | 2 x Thornvine (Lv. 20), 2 x Apple (Lv. 1), 1 x Empty Bottle (Lv. 1) | 1 x Vigor Draught (Lv. 20) | alchemy 2 | 75% | 10.0 | discover |
-| `WARMING_DRAUGHT` | 1 x Warm Stone (Lv. 18), 1 x Herbal Extract (Lv. 15), 1 x Empty Bottle (Lv. 1) | 1 x Warming Draught (Lv. 22) | alchemy 3 | 72% | 10.6 | discover |
+| `ALCHEMICAL_SALT` | 2 x Salt,Salz (Lv. 1), 1 x Charcoal,Holzkohle (Lv. 1) | 2 x Alchemical Salt,Alchemistisches Salz (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
+| `ALKAHEST` | 1 x Quicksilver,Quecksilber (Lv. 60), 2 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 1 x Catalyst,Katalysator (Lv. 25), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Alkahest,Alkahest (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
+| `ANTIDOTE` | 1 x Medicinal Herb,Heilkraut (Lv. 20), 1 x Venom Sac,Giftbeutel (Lv. 15), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Antidote,Gegengift (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `BARRIER_POTION` | 1 x Earth Crystal,Erdkristall (Lv. 40), 1 x Golden Carapace,Goldener Panzer (Lv. 65), 1 x Alkahest,Alkahest (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Barrier Potion,Barrierentrank (Lv. 70) | alchemy 7 | 0% | 25.0 | discover |
+| `BASIC_POISON_FROM_PUFFER_TOXIN` | 1 x Puffer Toxin,Kugelfischgift (Lv. 20), 2 x Empty Bottle,Leere Flasche (Lv. 1) | 3 x Basic Poison,Einfaches Gift (Lv. 5) | alchemy 1 | 97% | 5.5 | discover |
+| `BLASTING_CHARGE` | 2 x Charcoal,Holzkohle (Lv. 1), 2 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 1 x Lamp Oil,Lampenöl (Lv. 5) | 1 x Blasting Charge,Sprengladung (Lv. 30) | alchemy 3 | 60% | 13.0 | discover |
+| `BURN_SALVE` | 1 x Herbal Extract,Kräuterextrakt (Lv. 15), 2 x Resin,Harz (Lv. 1), 1 x Fish Oil,Fischöl (Lv. 12) | 1 x Burn Salve,Brandsalbe (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
+| `CATALYST` | 2 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 2 x Mana Dust,Manastaub (Lv. 15), 1 x Spore Dust,Sporenstaub (Lv. 10) | 1 x Catalyst,Katalysator (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
+| `CLARITY_DRAUGHT` | 1 x Mana Herb,Manakraut (Lv. 40), 1 x Holy Water,Weihwasser (Lv. 5), 1 x Spore Dust,Sporenstaub (Lv. 10), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Clarity Draught,Klarheitstrunk (Lv. 40) | alchemy 4 | 45% | 16.0 | discover |
+| `COOLING_DRAUGHT` | 1 x Frost Herb,Frostkraut (Lv. 60), 1 x Frostjaw Char,Frostkiefer-Saibling (Lv. 36), 1 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Cooling Draught,Kühltrunk (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
+| `CRYSTAL_VIAL` | 3 x Glass,Glas (Lv. 8), 1 x Aetherite Shard,Ätheritsplitter (Lv. 10) | 2 x Crystal Vial,Kristallfläschchen (Lv. 45) | alchemy 5 | 37% | 17.5 | discover |
+| `ELIXIR_OF_FORTITUDE` | 2 x Reptile Scale,Reptilienschuppe (Lv. 15), 1 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Fortitude,Elixier der Standhaftigkeit (Lv. 46) | alchemy 5 | 36% | 17.8 | discover |
+| `ELIXIR_OF_GRACE` | 3 x Feather,Feder (Lv. 1), 1 x Glowcap,Leuchtpilz (Lv. 45), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Grace,Elixier der Anmut (Lv. 47) | alchemy 5 | 34% | 18.1 | discover |
+| `ELIXIR_OF_INSIGHT` | 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35), 1 x Mana Tincture,Manatinktur (Lv. 35), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Insight,Elixier der Einsicht (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
+| `ELIXIR_OF_LIFE` | 2 x Ghost Herb,Geisterkraut (Lv. 100), 2 x Sun Herb,Sonnenkraut (Lv. 80), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Abyssal Lanternfish,Abgrund-Laternenfisch (Lv. 115), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Life,Lebenselixier (Lv. 105) | alchemy 10 | -52% | 35.5 | discover |
+| `ELIXIR_OF_MIGHT` | 2 x Horn,Horn (Lv. 10), 1 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Might,Elixier der Macht (Lv. 45) | alchemy 5 | 37% | 17.5 | discover |
+| `ELIXIR_OF_PRECISION` | 1 x Lens,Linse (Lv. 30), 2 x Thornvine,Dornranke (Lv. 20), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Precision,Elixier der Präzision (Lv. 48) | alchemy 5 | 33% | 18.4 | discover |
+| `ELIXIR_OF_RESOLVE` | 1 x Cut Amethyst,Geschliffener Amethyst (Lv. 20), 1 x Holy Water,Weihwasser (Lv. 5), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Elixir of Resolve,Elixier der Entschlossenheit (Lv. 52) | alchemy 6 | 27% | 19.6 | discover |
+| `ENDURANCE_TONIC` | 3 x Thornvine,Dornranke (Lv. 20), 1 x Frost Herb,Frostkraut (Lv. 60), 1 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Endurance Tonic,Ausdauertonikum (Lv. 60) | alchemy 6 | 15% | 22.0 | discover |
+| `FISH_OIL` | 3 x Raw Fish,Roher Fisch (Lv. 1), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Fish Oil,Fischöl (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `FISH_OIL_FROM_HERRING` | 2 x Stormscale Herring,Sturmschuppen-Hering (Lv. 28), 2 x Empty Bottle,Leere Flasche (Lv. 1) | 2 x Fish Oil,Fischöl (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `FISH_OIL_FROM_LOACH` | 2 x Mudgill Loach,Schlammkiemen-Schmerle (Lv. 6), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Fish Oil,Fischöl (Lv. 12) | alchemy 2 | 87% | 7.6 | discover |
+| `GLOWGRUB_LURE` | 1 x Glowcap,Leuchtpilz (Lv. 45), 1 x Fish Oil,Fischöl (Lv. 12) | 3 x Glowgrub Lure,Glühmaden-Köder (Lv. 55) | fishing 3 | 90% | 6.0 | discover |
+| `GREATER_ELIXIR_OF_FORTITUDE` | 1 x Deepmaw,Tiefenschlund (Lv. 98), 2 x Golden Carapace,Goldener Panzer (Lv. 65), 1 x Alkahest,Alkahest (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Elixir of Fortitude,Großes Elixier der Standhaftigkeit (Lv. 98) | alchemy 10 | -42% | 33.4 | discover |
+| `GREATER_ELIXIR_OF_GRACE` | 1 x Moonscale,Mondschuppe (Lv. 82), 1 x Tempest Ray,Unwetterrochen (Lv. 74), 1 x Shadow Shard,Schattensplitter (Lv. 55), 1 x Alkahest,Alkahest (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Elixir of Grace,Großes Elixier der Anmut (Lv. 92) | alchemy 10 | -33% | 31.6 | discover |
+| `GREATER_ELIXIR_OF_INSIGHT` | 1 x Star Core,Sternenkern (Lv. 80), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Elixir of Insight,Großes Elixier der Einsicht (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `GREATER_ELIXIR_OF_MIGHT` | 1 x Wyrm Bone,Lindwurmknochen (Lv. 75), 1 x Dragon Scale,Drachenschuppe (Lv. 75), 1 x Alkahest,Alkahest (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Elixir of Might,Großes Elixier der Macht (Lv. 90) | alchemy 9 | -30% | 31.0 | discover |
+| `GREATER_ELIXIR_OF_PRECISION` | 2 x Storm Feather,Sturmfeder (Lv. 65), 1 x Cut Opal,Geschliffener Opal (Lv. 66), 1 x Alkahest,Alkahest (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Elixir of Precision,Großes Elixier der Präzision (Lv. 88) | alchemy 9 | -27% | 30.4 | discover |
+| `GREATER_ELIXIR_OF_RESOLVE` | 2 x Ghost Herb,Geisterkraut (Lv. 100), 2 x Holy Water,Weihwasser (Lv. 5), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Elixir of Resolve,Großes Elixier der Entschlossenheit (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
+| `GREATER_HEALTH_POTION` | 3 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Glowcap,Leuchtpilz (Lv. 45), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Health Potion,Großer Heiltrank (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
+| `GREATER_MANA_POTION` | 2 x Mana Tincture,Manatinktur (Lv. 35), 2 x Mana Herb,Manakraut (Lv. 40), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Greater Mana Potion,Großer Manatrank (Lv. 50) | alchemy 5 | 30% | 19.0 | discover |
+| `HEALTH_POTION` | 4 x Medicinal Herb,Heilkraut (Lv. 20), 2 x Apple,Apfel (Lv. 1), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Health Potion,Heiltrank (Lv. 30) | alchemy 3 | 70% | 15.0 | discover |
+| `HERBAL_EXTRACT` | 3 x Medicinal Herb,Heilkraut (Lv. 20), 1 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Herbal Extract,Kräuterextrakt (Lv. 15) | alchemy 2 | 82% | 8.5 | discover |
+| `MANA_POTION` | 4 x Mana Herb,Manakraut (Lv. 40), 2 x Grape,Traube (Lv. 1), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Mana Potion,Manatrank (Lv. 30) | alchemy 3 | 70% | 15.0 | discover |
+| `MANA_TINCTURE` | 2 x Mana Herb,Manakraut (Lv. 40), 1 x Mana Essence,Manaessenz (Lv. 5), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Mana Tincture,Manatinktur (Lv. 35) | alchemy 4 | 52% | 14.5 | discover |
+| `MEDICINE` | 2 x Medicinal Herb,Heilkraut (Lv. 20), 1 x Honeycomb,Honigwabe (Lv. 8), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Medicine,Medizin (Lv. 10) | alchemy 1 | 90% | 7.0 | discover |
+| `PANACEA` | 1 x Sun Herb,Sonnenkraut (Lv. 80), 1 x Alkahest,Alkahest (Lv. 60), 1 x Holy Water,Weihwasser (Lv. 5), 1 x Voidgill Angler,Leerekiemen-Anglerfisch (Lv. 92), 1 x Sea Pearl,Meeresperle (Lv. 30), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Panacea,Allheilmittel (Lv. 90) | alchemy 9 | -30% | 31.0 | discover |
+| `PHILOSOPHERS_DRAUGHT` | 1 x Philosopher's Stone,Stein der Weisen (Lv. 110), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Abyssal Lanternfish,Abgrund-Laternenfisch (Lv. 115), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Philosopher's Draught,Trank der Weisen (Lv. 115) | alchemy 10 | -67% | 38.5 | discover |
+| `PUFFER_TOXIN` | 1 x Thornback Puffer,Dornrücken-Kugelfisch (Lv. 20), 1 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Puffer Toxin,Kugelfischgift (Lv. 20) | alchemy 2 | 75% | 10.0 | discover |
+| `QUINTESSENCE` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Star Core,Sternenkern (Lv. 80), 1 x Alkahest,Alkahest (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Quintessence,Quintessenz (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `REGENERATION_DRAUGHT` | 2 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Jelly,Gelee (Lv. 1), 1 x Fish Oil,Fischöl (Lv. 12), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Regeneration Draught,Regenerationstrunk (Lv. 40) | alchemy 4 | 45% | 16.0 | discover |
+| `REJUVENATION_POTION` | 2 x Herbal Extract,Kräuterextrakt (Lv. 15), 2 x Mana Tincture,Manatinktur (Lv. 35), 1 x Coral,Koralle (Lv. 45), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Rejuvenation Potion,Verjüngungstrank (Lv. 65) | alchemy 7 | 7% | 23.5 | discover |
+| `SLIM_SUPREME_HEALTH_POTION` | 2 x Supreme Health Potion,Höchster Heiltrank (Lv. 95), 1 x Alkahest,Alkahest (Lv. 60) | 2 x Slim Supreme Health Potion,Schlanker Höchster Heiltrank (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
+| `SLIM_SUPREME_MANA_POTION` | 2 x Supreme Mana Potion,Höchster Manatrank (Lv. 95), 1 x Alkahest,Alkahest (Lv. 60) | 2 x Slim Supreme Mana Potion,Schlanker Höchster Manatrank (Lv. 100) | alchemy 10 | -45% | 34.0 | discover |
+| `SMALL_HEALTH_POTION` | 2 x Medicinal Herb,Heilkraut (Lv. 20), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Small Health Potion,Kleiner Heiltrank (Lv. 3) | alchemy 1 | 90% | 8.0 | discover |
+| `SMALL_MANA_POTION` | 2 x Mana Herb,Manakraut (Lv. 40), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Small Mana Potion,Kleiner Manatrank (Lv. 3) | alchemy 1 | 90% | 8.0 | discover |
+| `SMELTING_FLUX` | 2 x Alchemical Salt,Alchemistisches Salz (Lv. 10), 2 x Bone Shard,Knochensplitter (Lv. 5) | 3 x Smelting Flux,Schmelz-Flussmittel (Lv. 25) | alchemy 3 | 67% | 11.5 | discover |
+| `STONE_SOFTENER` | 1 x Quicksilver,Quecksilber (Lv. 60), 2 x Holy Water,Weihwasser (Lv. 5), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Stone Softener,Steinerweicher (Lv. 65) | alchemy 7 | 7% | 23.5 | discover |
+| `SUPERIOR_HEALTH_POTION` | 4 x Herbal Extract,Kräuterextrakt (Lv. 15), 2 x Frost Herb,Frostkraut (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Superior Health Potion,Überlegener Heiltrank (Lv. 75) | alchemy 8 | -7% | 26.5 | discover |
+| `SUPERIOR_MANA_POTION` | 3 x Mana Tincture,Manatinktur (Lv. 35), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Superior Mana Potion,Überlegener Manatrank (Lv. 75) | alchemy 8 | -7% | 26.5 | discover |
+| `SUPREME_HEALTH_POTION` | 4 x Herbal Extract,Kräuterextrakt (Lv. 15), 2 x Sun Herb,Sonnenkraut (Lv. 80), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Supreme Health Potion,Höchster Heiltrank (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `SUPREME_MANA_POTION` | 3 x Mana Tincture,Manatinktur (Lv. 35), 1 x Star Core,Sternenkern (Lv. 80), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Supreme Mana Potion,Höchster Manatrank (Lv. 95) | alchemy 10 | -37% | 32.5 | discover |
+| `SWIFTNESS_POTION` | 3 x Feather,Feder (Lv. 1), 1 x Mana Tincture,Manatinktur (Lv. 35), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Swiftness Potion,Schnelligkeitstrank (Lv. 35) | alchemy 4 | 52% | 14.5 | discover |
+| `THAWING_TONIC` | 1 x Ember Core,Glutkern (Lv. 45), 1 x Emberfin Koi,Glutflossen-Koi (Lv. 52), 1 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Crystal Vial,Kristallfläschchen (Lv. 45) | 1 x Thawing Tonic,Auftau-Tonikum (Lv. 55) | alchemy 6 | 22% | 20.5 | discover |
+| `VIGOR_DRAUGHT` | 2 x Thornvine,Dornranke (Lv. 20), 2 x Apple,Apfel (Lv. 1), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Vigor Draught,Vitalitätstrunk (Lv. 20) | alchemy 2 | 75% | 10.0 | discover |
+| `WARMING_DRAUGHT` | 1 x Warm Stone,Wärmestein (Lv. 18), 1 x Herbal Extract,Kräuterextrakt (Lv. 15), 1 x Empty Bottle,Leere Flasche (Lv. 1) | 1 x Warming Draught,Wärmetrunk (Lv. 22) | alchemy 3 | 72% | 10.6 | discover |
 
 ## Campfire
 
 ```mermaid
 graph LR
-    hearty_stew["Hearty Stew (Lv. 1)"]
-    apple[/"Apple (Lv. 1)"/]
+    hearty_stew["Hearty Stew,Deftiger Eintopf (Lv. 1)"]
+    apple[/"Apple,Apfel (Lv. 1)"/]
     apple -->|2| hearty_stew
-    jelly[/"Jelly (Lv. 1)"/]
+    jelly[/"Jelly,Gelee (Lv. 1)"/]
     jelly -->|1| hearty_stew
-    grilled_skewer["Grilled Skewer (Lv. 2)"]
-    raw_meat[/"Raw Meat (Lv. 1)"/]
+    grilled_skewer["Grilled Skewer,Grillspieß (Lv. 2)"]
+    raw_meat[/"Raw Meat,Rohes Fleisch (Lv. 1)"/]
     raw_meat -->|2| grilled_skewer
-    wild_onion[/"Wild Onion (Lv. 1)"/]
+    wild_onion[/"Wild Onion,Wildzwiebel (Lv. 1)"/]
     wild_onion -->|1| grilled_skewer
-    jelly_dumplings["Jelly Dumplings (Lv. 2)"]
+    jelly_dumplings["Jelly Dumplings,Geleeklößchen (Lv. 2)"]
     jelly -->|2| jelly_dumplings
-    grain[/"Grain (Lv. 1)"/]
+    grain[/"Grain,Getreide (Lv. 1)"/]
     grain -->|1| jelly_dumplings
-    garlic_fish["Garlic Fish (Lv. 3)"]
-    raw_fish[/"Raw Fish (Lv. 1)"/]
+    garlic_fish["Garlic Fish,Knoblauchfisch (Lv. 3)"]
+    raw_fish[/"Raw Fish,Roher Fisch (Lv. 1)"/]
     raw_fish -->|1| garlic_fish
-    wild_garlic[/"Wild Garlic (Lv. 1)"/]
+    wild_garlic[/"Wild Garlic,Bärlauch (Lv. 1)"/]
     wild_garlic -->|1| garlic_fish
-    grain_porridge["Rat-Grain Porridge (Lv. 3)"]
+    grain_porridge["Rat-Grain Porridge,Rattenkornbrei (Lv. 3)"]
     grain -->|3| grain_porridge
     apple -->|1| grain_porridge
-    fried_egg_and_herbs["Fried Egg & Herbs (Lv. 4)"]
-    speckled_egg[/"Speckled Egg (Lv. 2)"/]
+    fried_egg_and_herbs["Fried Egg & Herbs,Spiegelei mit Kräutern (Lv. 4)"]
+    speckled_egg[/"Speckled Egg,Gesprenkeltes Ei (Lv. 2)"/]
     speckled_egg -->|1| fried_egg_and_herbs
-    wild_herb[/"Wild Herb (Lv. 1)"/]
+    wild_herb[/"Wild Herb,Wildkraut (Lv. 1)"/]
     wild_herb -->|1| fried_egg_and_herbs
-    crab_claw_broth["Crab-Claw Broth (Lv. 5)"]
-    crab_claw[/"Crab Claw (Lv. 4)"/]
+    crab_claw_broth["Crab-Claw Broth,Krabbenscherenbrühe (Lv. 5)"]
+    crab_claw[/"Crab Claw,Krabbenschere (Lv. 4)"/]
     crab_claw -->|1| crab_claw_broth
-    tidecrawler_prawn[/"Tidecrawler Prawn (Lv. 12)"/]
+    tidecrawler_prawn[/"Tidecrawler Prawn,Gezeitenkriecher-Garnele (Lv. 12)"/]
     tidecrawler_prawn -->|1| crab_claw_broth
-    sea_kelp[/"Sea Kelp (Lv. 6)"/]
+    sea_kelp[/"Sea Kelp,Seetang (Lv. 6)"/]
     sea_kelp -->|1| crab_claw_broth
-    mushroom_pan["Mushroom Pan (Lv. 5)"]
-    field_mushroom[/"Field Mushroom (Lv. 3)"/]
+    mushroom_pan["Mushroom Pan,Pilzpfanne (Lv. 5)"]
+    field_mushroom[/"Field Mushroom,Feldchampignon (Lv. 3)"/]
     field_mushroom -->|2| mushroom_pan
     raw_meat -->|1| mushroom_pan
-    sweetroot_mash["Sweetroot Mash (Lv. 7)"]
-    sweetroot[/"Sweetroot (Lv. 5)"/]
+    sweetroot_mash["Sweetroot Mash,Süßwurzelbrei (Lv. 7)"]
+    sweetroot[/"Sweetroot,Süßwurzel (Lv. 5)"/]
     sweetroot -->|2| sweetroot_mash
     jelly -->|1| sweetroot_mash
-    berry_tart["Berry Tart (Lv. 8)"]
-    bramble_berries[/"Bramble Berries (Lv. 1)"/]
+    berry_tart["Berry Tart,Beerentarte (Lv. 8)"]
+    bramble_berries[/"Bramble Berries,Brombeeren (Lv. 1)"/]
     bramble_berries -->|2| berry_tart
     grain -->|1| berry_tart
-    nectar_drop[/"Nectar Drop (Lv. 6)"/]
+    nectar_drop[/"Nectar Drop,Nektartropfen (Lv. 6)"/]
     nectar_drop -->|1| berry_tart
-    garlic_snails["Garlic Snails (Lv. 9)"]
-    snail_meat[/"Snail Meat (Lv. 7)"/]
+    garlic_snails["Garlic Snails,Knoblauchschnecken (Lv. 9)"]
+    snail_meat[/"Snail Meat,Schneckenfleisch (Lv. 7)"/]
     snail_meat -->|2| garlic_snails
     wild_garlic -->|1| garlic_snails
-    smoked_perch["Smoked Perch (Lv. 10)"]
-    perch[/"Perch (Lv. 8)"/]
+    smoked_perch["Smoked Perch,Geräucherter Barsch (Lv. 10)"]
+    perch[/"Perch,Barsch (Lv. 8)"/]
     perch -->|1| smoked_perch
-    salt[/"Salt (Lv. 1)"/]
+    salt[/"Salt,Salz (Lv. 1)"/]
     salt -->|1| smoked_perch
-    puffcap_risotto["Puffcap Risotto (Lv. 14)"]
-    puffcap_cap[/"Puffcap Cap (Lv. 10)"/]
+    puffcap_risotto["Puffcap Risotto,Puffkappen-Risotto (Lv. 14)"]
+    puffcap_cap[/"Puffcap Cap,Puffkappenhut (Lv. 10)"/]
     puffcap_cap -->|1| puffcap_risotto
-    marsh_rice[/"Marsh Rice (Lv. 9)"/]
+    marsh_rice[/"Marsh Rice,Sumpfreis (Lv. 9)"/]
     marsh_rice -->|1| puffcap_risotto
     wild_herb -->|1| puffcap_risotto
-    cranberry_boar_roast["Cranberry Boar Roast (Lv. 16)"]
+    cranberry_boar_roast["Cranberry Boar Roast,Eberbraten mit Preiselbeeren (Lv. 16)"]
     raw_meat -->|2| cranberry_boar_roast
-    bog_cranberry[/"Bog Cranberry (Lv. 8)"/]
+    bog_cranberry[/"Bog Cranberry,Moorpreiselbeere (Lv. 8)"/]
     bog_cranberry -->|2| cranberry_boar_roast
-    crispy_scorpion["Crispy Scorpion (Lv. 18)"]
-    scorpion_tail[/"Scorpion Tail (Lv. 12)"/]
+    crispy_scorpion["Crispy Scorpion,Knuspriger Skorpion (Lv. 18)"]
+    scorpion_tail[/"Scorpion Tail,Skorpionschwanz (Lv. 12)"/]
     scorpion_tail -->|2| crispy_scorpion
     wild_onion -->|1| crispy_scorpion
-    bream_rice_bowl["Bream Rice Bowl (Lv. 20)"]
-    bream[/"Bream (Lv. 15)"/]
+    bream_rice_bowl["Bream Rice Bowl,Brassen-Reisschale (Lv. 20)"]
+    bream[/"Bream,Brasse (Lv. 15)"/]
     bream -->|1| bream_rice_bowl
     marsh_rice -->|1| bream_rice_bowl
     sea_kelp -->|1| bream_rice_bowl
-    venison_pie["Venison Pie (Lv. 22)"]
-    venison[/"Venison (Lv. 20)"/]
+    venison_pie["Venison Pie,Wildpastete (Lv. 22)"]
+    venison[/"Venison,Wildbret (Lv. 20)"/]
     venison -->|2| venison_pie
     grain -->|2| venison_pie
     field_mushroom -->|1| venison_pie
-    frost_mint_tea_cake["Frost-Mint Tea Cake (Lv. 24)"]
-    frost_mint[/"Frost Mint (Lv. 22)"/]
+    frost_mint_tea_cake["Frost-Mint Tea Cake,Frostminz-Teekuchen (Lv. 24)"]
+    frost_mint[/"Frost Mint,Frostminze (Lv. 22)"/]
     frost_mint -->|1| frost_mint_tea_cake
     grain -->|1| frost_mint_tea_cake
     nectar_drop -->|1| frost_mint_tea_cake
-    peppered_pike["Peppered Pike (Lv. 26)"]
-    pike[/"Pike (Lv. 24)"/]
+    peppered_pike["Peppered Pike,Pfefferhecht (Lv. 26)"]
+    pike[/"Pike,Hecht (Lv. 24)"/]
     pike -->|1| peppered_pike
-    peppercorn[/"Peppercorn (Lv. 25)"/]
+    peppercorn[/"Peppercorn,Pfefferkorn (Lv. 25)"/]
     peppercorn -->|1| peppered_pike
-    yak_butter_bread["Yak Butter Bread (Lv. 28)"]
-    yak_butter[/"Yak Butter (Lv. 25)"/]
+    yak_butter_bread["Yak Butter Bread,Yakbutterbrot (Lv. 28)"]
+    yak_butter[/"Yak Butter,Yakbutter (Lv. 25)"/]
     yak_butter -->|1| yak_butter_bread
     grain -->|2| yak_butter_bread
     salt -->|1| yak_butter_bread
-    veil_jelly_aspic["Veil-Jelly Aspic (Lv. 30)"]
-    veil_jelly[/"Veil Jelly (Lv. 26)"/]
+    veil_jelly_aspic["Veil-Jelly Aspic,Schleiergelee-Aspik (Lv. 30)"]
+    veil_jelly[/"Veil Jelly,Schleiergelee (Lv. 26)"/]
     veil_jelly -->|1| veil_jelly_aspic
-    frostjaw_char[/"Frostjaw Char (Lv. 36)"/]
+    frostjaw_char[/"Frostjaw Char,Frostkiefer-Saibling (Lv. 36)"/]
     frostjaw_char -->|1| veil_jelly_aspic
     frost_mint -->|1| veil_jelly_aspic
-    mutton_hotpot["Mutton Hotpot (Lv. 32)"]
-    mountain_mutton[/"Mountain Mutton (Lv. 29)"/]
+    mutton_hotpot["Mutton Hotpot,Hammeleintopf (Lv. 32)"]
+    mountain_mutton[/"Mountain Mutton,Berghammelfleisch (Lv. 29)"/]
     mountain_mutton -->|2| mutton_hotpot
     wild_garlic -->|1| mutton_hotpot
     sweetroot -->|1| mutton_hotpot
-    date_stuffed_eel["Date-Stuffed Eel (Lv. 34)"]
-    eel[/"Eel (Lv. 32)"/]
+    date_stuffed_eel["Date-Stuffed Eel,Aal mit Dattelfüllung (Lv. 34)"]
+    eel[/"Eel,Aal (Lv. 32)"/]
     eel -->|1| date_stuffed_eel
-    desert_date[/"Desert Date (Lv. 30)"/]
+    desert_date[/"Desert Date,Wüstendattel (Lv. 30)"/]
     desert_date -->|2| date_stuffed_eel
-    cinnamon_honeycakes["Cinnamon Honeycakes (Lv. 36)"]
-    honeycomb[/"Honeycomb (Lv. 8)"/]
+    cinnamon_honeycakes["Cinnamon Honeycakes,Zimt-Honigkuchen (Lv. 36)"]
+    honeycomb[/"Honeycomb,Honigwabe (Lv. 8)"/]
     honeycomb -->|1| cinnamon_honeycakes
-    cinnamon_bark[/"Cinnamon Bark (Lv. 34)"/]
+    cinnamon_bark[/"Cinnamon Bark,Zimtrinde (Lv. 34)"/]
     cinnamon_bark -->|1| cinnamon_honeycakes
     grain -->|1| cinnamon_honeycakes
-    blubber_stew["Blubber Stew (Lv. 38)"]
-    seal_blubber[/"Seal Blubber (Lv. 34)"/]
+    blubber_stew["Blubber Stew,Speckeintopf (Lv. 38)"]
+    seal_blubber[/"Seal Blubber,Robbenspeck (Lv. 34)"/]
     seal_blubber -->|1| blubber_stew
     sea_kelp -->|1| blubber_stew
-    stormscale_herring[/"Stormscale Herring (Lv. 28)"/]
+    stormscale_herring[/"Stormscale Herring,Sturmschuppen-Hering (Lv. 28)"/]
     stormscale_herring -->|1| blubber_stew
-    lava_jelly_flambe["Lava-Jelly Flambé (Lv. 40)"]
-    magma_jelly[/"Magma Jelly (Lv. 39)"/]
+    lava_jelly_flambe["Lava-Jelly Flambé,Lavagelee-Flambé (Lv. 40)"]
+    magma_jelly[/"Magma Jelly,Magmagelee (Lv. 39)"/]
     magma_jelly -->|1| lava_jelly_flambe
-    emberfin_koi[/"Emberfin Koi (Lv. 52)"/]
+    emberfin_koi[/"Emberfin Koi,Glutflossen-Koi (Lv. 52)"/]
     emberfin_koi -->|1| lava_jelly_flambe
-    ember_chili[/"Ember Chili (Lv. 42)"/]
+    ember_chili[/"Ember Chili,Glutchili (Lv. 42)"/]
     ember_chili -->|1| lava_jelly_flambe
-    royal_jelly_custard["Royal Jelly Custard (Lv. 42)"]
-    royal_jelly[/"Royal Jelly (Lv. 42)"/]
+    royal_jelly_custard["Royal Jelly Custard,Gelée-Royale-Creme (Lv. 42)"]
+    royal_jelly[/"Royal Jelly,Gelée Royale (Lv. 42)"/]
     royal_jelly -->|1| royal_jelly_custard
     speckled_egg -->|1| royal_jelly_custard
     nectar_drop -->|1| royal_jelly_custard
-    smoked_salmon_plate["Smoked Salmon Plate (Lv. 44)"]
-    salmon[/"Salmon (Lv. 42)"/]
+    smoked_salmon_plate["Smoked Salmon Plate,Räucherlachsplatte (Lv. 44)"]
+    salmon[/"Salmon,Lachs (Lv. 42)"/]
     salmon -->|1| smoked_salmon_plate
     frost_mint -->|1| smoked_salmon_plate
-    croc_tail_gumbo["Croc-Tail Gumbo (Lv. 46)"]
-    croc_tail[/"Croc Tail (Lv. 37)"/]
+    croc_tail_gumbo["Croc-Tail Gumbo,Krokodilschwanz-Gumbo (Lv. 46)"]
+    croc_tail[/"Croc Tail,Krokodilschwanz (Lv. 37)"/]
     croc_tail -->|1| croc_tail_gumbo
-    mirelurk_catfish[/"Mirelurk Catfish (Lv. 46)"/]
+    mirelurk_catfish[/"Mirelurk Catfish,Morastlauerer-Wels (Lv. 46)"/]
     mirelurk_catfish -->|1| croc_tail_gumbo
     peppercorn -->|1| croc_tail_gumbo
-    sunmane_steak["Sunmane Steak (Lv. 48)"]
-    sunmane_flank[/"Sunmane Flank (Lv. 44)"/]
+    sunmane_steak["Sunmane Steak,Sonnenmähnensteak (Lv. 48)"]
+    sunmane_flank[/"Sunmane Flank,Sonnenmähnenflanke (Lv. 44)"/]
     sunmane_flank -->|1| sunmane_steak
     ember_chili -->|1| sunmane_steak
     salt -->|1| sunmane_steak
-    cloudberry_parfait["Cloudberry Parfait (Lv. 50)"]
-    cloudberry[/"Cloudberry (Lv. 46)"/]
+    cloudberry_parfait["Cloudberry Parfait,Moltebeerparfait (Lv. 50)"]
+    cloudberry[/"Cloudberry,Moltebeere (Lv. 46)"/]
     cloudberry -->|2| cloudberry_parfait
     yak_butter -->|1| cloudberry_parfait
-    truffle_venison["Truffle Venison (Lv. 54)"]
+    truffle_venison["Truffle Venison,Trüffelwildbret (Lv. 54)"]
     venison -->|1| truffle_venison
-    black_truffle[/"Black Truffle (Lv. 52)"/]
+    black_truffle[/"Black Truffle,Schwarze Trüffel (Lv. 52)"/]
     black_truffle -->|1| truffle_venison
     wild_herb -->|1| truffle_venison
-    queens_honey_glaze["Queen's Honey Glaze (Lv. 56)"]
-    queen_honey[/"Queen's Honey (Lv. 54)"/]
+    queens_honey_glaze["Queen's Honey Glaze,Königinnenhonig-Glasur (Lv. 56)"]
+    queen_honey[/"Queen's Honey,Königinnenhonig (Lv. 54)"/]
     queen_honey -->|1| queens_honey_glaze
-    sturgeon[/"Sturgeon (Lv. 55)"/]
+    sturgeon[/"Sturgeon,Stör (Lv. 55)"/]
     sturgeon -->|1| queens_honey_glaze
-    thunder_egg_souffle["Thunder-Egg Soufflé (Lv. 60)"]
-    thunder_egg[/"Thunder Egg (Lv. 55)"/]
+    thunder_egg_souffle["Thunder-Egg Soufflé,Donnerei-Soufflé (Lv. 60)"]
+    thunder_egg[/"Thunder Egg,Donnerei (Lv. 55)"/]
     thunder_egg -->|1| thunder_egg_souffle
-    vanilla_pod[/"Vanilla Pod (Lv. 58)"/]
+    vanilla_pod[/"Vanilla Pod,Vanilleschote (Lv. 58)"/]
     vanilla_pod -->|1| thunder_egg_souffle
     yak_butter -->|1| thunder_egg_souffle
-    drake_steak_diane["Drake Steak Diane (Lv. 64)"]
-    drake_steak[/"Drake Steak (Lv. 62)"/]
+    drake_steak_diane["Drake Steak Diane,Drachensteak Diane (Lv. 64)"]
+    drake_steak[/"Drake Steak,Drachensteak (Lv. 62)"/]
     drake_steak -->|1| drake_steak_diane
-    saffron_thread[/"Saffron Thread (Lv. 66)"/]
+    saffron_thread[/"Saffron Thread,Safranfaden (Lv. 66)"/]
     saffron_thread -->|1| drake_steak_diane
-    frost_marrow[/"Frost Marrow (Lv. 60)"/]
+    frost_marrow[/"Frost Marrow,Frostmark (Lv. 60)"/]
     frost_marrow -->|1| drake_steak_diane
-    serpent_sushi["Serpent Sushi (Lv. 70)"]
-    serpent_fillet[/"Serpent Fillet (Lv. 70)"/]
+    serpent_sushi["Serpent Sushi,Schlangensushi (Lv. 70)"]
+    serpent_fillet[/"Serpent Fillet,Schlangenfilet (Lv. 70)"/]
     serpent_fillet -->|1| serpent_sushi
     marsh_rice -->|1| serpent_sushi
-    moonscale[/"Moonscale (Lv. 82)"/]
+    moonscale[/"Moonscale,Mondschuppe (Lv. 82)"/]
     moonscale -->|1| serpent_sushi
-    hydra_heart_ragout["Hydra Heart Ragout (Lv. 76)"]
-    hydra_heart[/"Hydra Heart (Lv. 75)"/]
+    hydra_heart_ragout["Hydra Heart Ragout,Hydraherz-Ragout (Lv. 76)"]
+    hydra_heart[/"Hydra Heart,Hydraherz (Lv. 75)"/]
     hydra_heart -->|1| hydra_heart_ragout
     black_truffle -->|1| hydra_heart_ragout
     ember_chili -->|1| hydra_heart_ragout
-    wyvern_wellington["Wyvern Wellington (Lv. 82)"]
-    wyvern_tenderloin[/"Wyvern Tenderloin (Lv. 78)"/]
+    wyvern_wellington["Wyvern Wellington,Wyvern Wellington (Lv. 82)"]
+    wyvern_tenderloin[/"Wyvern Tenderloin,Wyvernlende (Lv. 78)"/]
     wyvern_tenderloin -->|1| wyvern_wellington
-    ember_gland[/"Ember Gland (Lv. 79)"/]
+    ember_gland[/"Ember Gland,Glutdrüse (Lv. 79)"/]
     ember_gland -->|1| wyvern_wellington
     saffron_thread -->|1| wyvern_wellington
-    lotus_leviathan_broth["Lotus Leviathan Broth (Lv. 100)"]
-    deepmaw[/"Deepmaw (Lv. 98)"/]
+    lotus_leviathan_broth["Lotus Leviathan Broth,Lotus-Leviathan-Brühe (Lv. 100)"]
+    deepmaw[/"Deepmaw,Tiefenschlund (Lv. 98)"/]
     deepmaw -->|1| lotus_leviathan_broth
-    starlight_lotus[/"Starlight Lotus (Lv. 80)"/]
+    starlight_lotus[/"Starlight Lotus,Sternenlichtlotus (Lv. 80)"/]
     starlight_lotus -->|1| lotus_leviathan_broth
-    leviathan_steak[/"Leviathan Steak (Lv. 112)"/]
+    leviathan_steak[/"Leviathan Steak,Leviathansteak (Lv. 112)"/]
     leviathan_steak -->|1| lotus_leviathan_broth
-    phoenix_feast["Phoenix Feast (Lv. 115)"]
-    phoenix_egg[/"Phoenix Egg (Lv. 105)"/]
+    phoenix_feast["Phoenix Feast,Phönixfestmahl (Lv. 115)"]
+    phoenix_egg[/"Phoenix Egg,Phönixei (Lv. 105)"/]
     phoenix_egg -->|1| phoenix_feast
-    ambrosia_bloom[/"Ambrosia Bloom (Lv. 100)"/]
+    ambrosia_bloom[/"Ambrosia Bloom,Ambrosiablüte (Lv. 100)"/]
     ambrosia_bloom -->|1| phoenix_feast
-    behemoth_rib[/"Behemoth Rib (Lv. 120)"/]
+    behemoth_rib[/"Behemoth Rib,Behemothrippe (Lv. 120)"/]
     behemoth_rib -->|1| phoenix_feast
-    glimmerfin_fritters["Glimmerfin Fritters (Lv. 5)"]
-    glimmerfin_minnow[/"Glimmerfin Minnow (Lv. 3)"/]
+    glimmerfin_fritters["Glimmerfin Fritters,Schimmerflossen-Krapfen (Lv. 5)"]
+    glimmerfin_minnow[/"Glimmerfin Minnow,Schimmerflossen-Elritze (Lv. 3)"/]
     glimmerfin_minnow -->|3| glimmerfin_fritters
     wild_onion -->|1| glimmerfin_fritters
-    inkhorn_calamari["Inkhorn Calamari (Lv. 60)"]
-    inkhorn_squid[/"Inkhorn Squid (Lv. 60)"/]
+    inkhorn_calamari["Inkhorn Calamari,Tintenhorn-Calamari (Lv. 60)"]
+    inkhorn_squid[/"Inkhorn Squid,Tintenhorn-Kalmar (Lv. 60)"/]
     inkhorn_squid -->|1| inkhorn_calamari
     marsh_rice -->|1| inkhorn_calamari
     speckled_egg -->|1| inkhorn_calamari
-    swordfish_steak["Swordfish Steak (Lv. 68)"]
-    swordfish[/"Swordfish (Lv. 68)"/]
+    swordfish_steak["Swordfish Steak,Schwertfischsteak (Lv. 68)"]
+    swordfish[/"Swordfish,Schwertfisch (Lv. 68)"/]
     swordfish -->|1| swordfish_steak
     peppercorn -->|1| swordfish_steak
     sweetroot -->|1| swordfish_steak
-    stormgrilled_ray_wing["Stormgrilled Ray Wing (Lv. 74)"]
-    tempest_ray[/"Tempest Ray (Lv. 74)"/]
+    stormgrilled_ray_wing["Stormgrilled Ray Wing,Sturmgegrillter Rochenflügel (Lv. 74)"]
+    tempest_ray[/"Tempest Ray,Unwetterrochen (Lv. 74)"/]
     tempest_ray -->|1| stormgrilled_ray_wing
     wild_herb -->|1| stormgrilled_ray_wing
-    mushroom_omelette["Mushroom Omelette (Lv. 6)"]
-    multipurpose_egg[/"Multipurpose Egg (Lv. 3)"/]
+    mushroom_omelette["Mushroom Omelette,Pilzomelett (Lv. 6)"]
+    multipurpose_egg[/"Multipurpose Egg,Mehrzweck-Ei (Lv. 3)"/]
     multipurpose_egg -->|2| mushroom_omelette
     field_mushroom -->|1| mushroom_omelette
     wild_onion -->|1| mushroom_omelette
-    egg_fried_rice["Egg-Fried Rice (Lv. 12)"]
+    egg_fried_rice["Egg-Fried Rice,Gebratener Eierreis (Lv. 12)"]
     multipurpose_egg -->|1| egg_fried_rice
     marsh_rice -->|2| egg_fried_rice
     wild_onion -->|1| egg_fried_rice
-    butter_egg_quiche["Butter Egg Quiche (Lv. 30)"]
+    butter_egg_quiche["Butter Egg Quiche,Butter-Ei-Quiche (Lv. 30)"]
     multipurpose_egg -->|3| butter_egg_quiche
     yak_butter -->|1| butter_egg_quiche
     grain -->|1| butter_egg_quiche
@@ -1454,502 +1454,502 @@ graph LR
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `BERRY_TART` | 2 x Bramble Berries (Lv. 1), 1 x Grain (Lv. 1), 1 x Nectar Drop (Lv. 6) | 1 x Berry Tart (Lv. 8) | cooking 1 | 84% | 5.2 | discover |
-| `BLUBBER_STEW` | 1 x Seal Blubber (Lv. 34), 1 x Sea Kelp (Lv. 6), 1 x Stormscale Herring (Lv. 28) | 1 x Blubber Stew (Lv. 38) | cooking 1 | 60% | 9.7 | discover |
-| `BREAM_RICE_BOWL` | 1 x Bream (Lv. 15), 1 x Marsh Rice (Lv. 9), 1 x Sea Kelp (Lv. 6) | 1 x Bream Rice Bowl (Lv. 20) | cooking 1 | 74% | 7.0 | discover |
-| `BUTTER_EGG_QUICHE` | 3 x Multipurpose Egg (Lv. 3), 1 x Yak Butter (Lv. 25), 1 x Grain (Lv. 1) | 1 x Butter Egg Quiche (Lv. 30) | cooking 1 | 66% | 8.5 | discover |
-| `CINNAMON_HONEYCAKES` | 1 x Honeycomb (Lv. 8), 1 x Cinnamon Bark (Lv. 34), 1 x Grain (Lv. 1) | 1 x Cinnamon Honeycakes (Lv. 36) | cooking 1 | 61% | 9.4 | discover |
-| `CLOUDBERRY_PARFAIT` | 2 x Cloudberry (Lv. 46), 1 x Yak Butter (Lv. 25) | 1 x Cloudberry Parfait (Lv. 50) | cooking 1 | 50% | 11.5 | discover |
-| `CRAB_CLAW_BROTH` | 1 x Crab Claw (Lv. 4), 1 x Tidecrawler Prawn (Lv. 12), 1 x Sea Kelp (Lv. 6) | 1 x Crab-Claw Broth (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
-| `CRANBERRY_BOAR_ROAST` | 2 x Raw Meat (Lv. 1), 2 x Bog Cranberry (Lv. 8) | 1 x Cranberry Boar Roast (Lv. 16) | cooking 1 | 77% | 6.4 | discover |
-| `CRISPY_SCORPION` | 2 x Scorpion Tail (Lv. 12), 1 x Wild Onion (Lv. 1) | 1 x Crispy Scorpion (Lv. 18) | cooking 1 | 76% | 6.7 | discover |
-| `CROC_TAIL_GUMBO` | 1 x Croc Tail (Lv. 37), 1 x Mirelurk Catfish (Lv. 46), 1 x Peppercorn (Lv. 25) | 1 x Croc-Tail Gumbo (Lv. 46) | cooking 1 | 53% | 10.9 | discover |
-| `DATE_STUFFED_EEL` | 1 x Eel (Lv. 32), 2 x Desert Date (Lv. 30) | 1 x Date-Stuffed Eel (Lv. 34) | cooking 1 | 63% | 9.1 | discover |
-| `DRAKE_STEAK_DIANE` | 1 x Drake Steak (Lv. 62), 1 x Saffron Thread (Lv. 66), 1 x Frost Marrow (Lv. 60) | 1 x Drake Steak Diane (Lv. 64) | cooking 1 | 39% | 13.6 | discover |
-| `EGG_FRIED_RICE` | 1 x Multipurpose Egg (Lv. 3), 2 x Marsh Rice (Lv. 9), 1 x Wild Onion (Lv. 1) | 1 x Egg-Fried Rice (Lv. 12) | cooking 1 | 80% | 5.8 | discover |
-| `FRIED_EGG_AND_HERBS` | 1 x Speckled Egg (Lv. 2), 1 x Wild Herb (Lv. 1) | 1 x Fried Egg & Herbs (Lv. 4) | cooking 1 | 87% | 4.6 | discover |
-| `FROST_MINT_TEA_CAKE` | 1 x Frost Mint (Lv. 22), 1 x Grain (Lv. 1), 1 x Nectar Drop (Lv. 6) | 1 x Frost-Mint Tea Cake (Lv. 24) | cooking 1 | 71% | 7.6 | discover |
-| `GARLIC_FISH` | 1 x Raw Fish (Lv. 1), 1 x Wild Garlic (Lv. 1) | 1 x Garlic Fish (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
-| `GARLIC_SNAILS` | 2 x Snail Meat (Lv. 7), 1 x Wild Garlic (Lv. 1) | 1 x Garlic Snails (Lv. 9) | cooking 1 | 83% | 5.3 | discover |
-| `GLIMMERFIN_FRITTERS` | 3 x Glimmerfin Minnow (Lv. 3), 1 x Wild Onion (Lv. 1) | 1 x Glimmerfin Fritters (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
-| `GRAIN_PORRIDGE` | 3 x Grain (Lv. 1), 1 x Apple (Lv. 1) | 1 x Rat-Grain Porridge (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
-| `GRILLED_SKEWER` | 2 x Raw Meat (Lv. 1), 1 x Wild Onion (Lv. 1) | 1 x Grilled Skewer (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
-| `HEARTY_STEW` | 2 x Apple (Lv. 1), 1 x Jelly (Lv. 1) | 1 x Hearty Stew (Lv. 1) | cooking 1 | 50% | 6.0 | yes |
-| `HYDRA_HEART_RAGOUT` | 1 x Hydra Heart (Lv. 75), 1 x Black Truffle (Lv. 52), 1 x Ember Chili (Lv. 42) | 1 x Hydra Heart Ragout (Lv. 76) | cooking 1 | 28% | 15.4 | discover |
-| `INKHORN_CALAMARI` | 1 x Inkhorn Squid (Lv. 60), 1 x Marsh Rice (Lv. 9), 1 x Speckled Egg (Lv. 2) | 1 x Inkhorn Calamari (Lv. 60) | cooking 1 | 42% | 13.0 | discover |
-| `JELLY_DUMPLINGS` | 2 x Jelly (Lv. 1), 1 x Grain (Lv. 1) | 1 x Jelly Dumplings (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
-| `LAVA_JELLY_FLAMBE` | 1 x Magma Jelly (Lv. 39), 1 x Emberfin Koi (Lv. 52), 1 x Ember Chili (Lv. 42) | 1 x Lava-Jelly Flambé (Lv. 40) | cooking 1 | 57% | 10.0 | discover |
-| `LOTUS_LEVIATHAN_BROTH` | 1 x Deepmaw (Lv. 98), 1 x Starlight Lotus (Lv. 80), 1 x Leviathan Steak (Lv. 112) | 1 x Lotus Leviathan Broth (Lv. 100) | cooking 1 | 10% | 19.0 | discover |
-| `MUSHROOM_OMELETTE` | 2 x Multipurpose Egg (Lv. 3), 1 x Field Mushroom (Lv. 3), 1 x Wild Onion (Lv. 1) | 1 x Mushroom Omelette (Lv. 6) | cooking 1 | 85% | 4.9 | discover |
-| `MUSHROOM_PAN` | 2 x Field Mushroom (Lv. 3), 1 x Raw Meat (Lv. 1) | 1 x Mushroom Pan (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
-| `MUTTON_HOTPOT` | 2 x Mountain Mutton (Lv. 29), 1 x Wild Garlic (Lv. 1), 1 x Sweetroot (Lv. 5) | 1 x Mutton Hotpot (Lv. 32) | cooking 1 | 64% | 8.8 | discover |
-| `PEPPERED_PIKE` | 1 x Pike (Lv. 24), 1 x Peppercorn (Lv. 25) | 1 x Peppered Pike (Lv. 26) | cooking 1 | 69% | 7.9 | discover |
-| `PHOENIX_FEAST` | 1 x Phoenix Egg (Lv. 105), 1 x Ambrosia Bloom (Lv. 100), 1 x Behemoth Rib (Lv. 120) | 1 x Phoenix Feast (Lv. 115) | cooking 1 | -2% | 21.2 | discover |
-| `PUFFCAP_RISOTTO` | 1 x Puffcap Cap (Lv. 10), 1 x Marsh Rice (Lv. 9), 1 x Wild Herb (Lv. 1) | 1 x Puffcap Risotto (Lv. 14) | cooking 1 | 79% | 6.1 | discover |
-| `QUEENS_HONEY_GLAZE` | 1 x Queen's Honey (Lv. 54), 1 x Sturgeon (Lv. 55) | 1 x Queen's Honey Glaze (Lv. 56) | cooking 1 | 45% | 12.4 | discover |
-| `ROYAL_JELLY_CUSTARD` | 1 x Royal Jelly (Lv. 42), 1 x Speckled Egg (Lv. 2), 1 x Nectar Drop (Lv. 6) | 1 x Royal Jelly Custard (Lv. 42) | cooking 1 | 56% | 10.3 | discover |
-| `SERPENT_SUSHI` | 1 x Serpent Fillet (Lv. 70), 1 x Marsh Rice (Lv. 9), 1 x Moonscale (Lv. 82) | 1 x Serpent Sushi (Lv. 70) | cooking 1 | 34% | 14.5 | discover |
-| `SMOKED_PERCH` | 1 x Perch (Lv. 8), 1 x Salt (Lv. 1) | 1 x Smoked Perch (Lv. 10) | cooking 1 | 82% | 5.5 | discover |
-| `SMOKED_SALMON_PLATE` | 1 x Salmon (Lv. 42), 1 x Frost Mint (Lv. 22) | 1 x Smoked Salmon Plate (Lv. 44) | cooking 1 | 55% | 10.6 | discover |
-| `STORMGRILLED_RAY_WING` | 1 x Tempest Ray (Lv. 74), 1 x Wild Herb (Lv. 1) | 1 x Stormgrilled Ray Wing (Lv. 74) | cooking 1 | 30% | 15.1 | discover |
-| `SUNMANE_STEAK` | 1 x Sunmane Flank (Lv. 44), 1 x Ember Chili (Lv. 42), 1 x Salt (Lv. 1) | 1 x Sunmane Steak (Lv. 48) | cooking 1 | 52% | 11.2 | discover |
-| `SWEETROOT_MASH` | 2 x Sweetroot (Lv. 5), 1 x Jelly (Lv. 1) | 1 x Sweetroot Mash (Lv. 7) | cooking 1 | 84% | 5.0 | discover |
-| `SWORDFISH_STEAK` | 1 x Swordfish (Lv. 68), 1 x Peppercorn (Lv. 25), 1 x Sweetroot (Lv. 5) | 1 x Swordfish Steak (Lv. 68) | cooking 1 | 35% | 14.2 | discover |
-| `THUNDER_EGG_SOUFFLE` | 1 x Thunder Egg (Lv. 55), 1 x Vanilla Pod (Lv. 58), 1 x Yak Butter (Lv. 25) | 1 x Thunder-Egg Soufflé (Lv. 60) | cooking 1 | 42% | 13.0 | discover |
-| `TRUFFLE_VENISON` | 1 x Venison (Lv. 20), 1 x Black Truffle (Lv. 52), 1 x Wild Herb (Lv. 1) | 1 x Truffle Venison (Lv. 54) | cooking 1 | 47% | 12.1 | discover |
-| `VEIL_JELLY_ASPIC` | 1 x Veil Jelly (Lv. 26), 1 x Frostjaw Char (Lv. 36), 1 x Frost Mint (Lv. 22) | 1 x Veil-Jelly Aspic (Lv. 30) | cooking 1 | 66% | 8.5 | discover |
-| `VENISON_PIE` | 2 x Venison (Lv. 20), 2 x Grain (Lv. 1), 1 x Field Mushroom (Lv. 3) | 1 x Venison Pie (Lv. 22) | cooking 1 | 72% | 7.3 | discover |
-| `WYVERN_WELLINGTON` | 1 x Wyvern Tenderloin (Lv. 78), 1 x Ember Gland (Lv. 79), 1 x Saffron Thread (Lv. 66) | 1 x Wyvern Wellington (Lv. 82) | cooking 1 | 24% | 16.3 | discover |
-| `YAK_BUTTER_BREAD` | 1 x Yak Butter (Lv. 25), 2 x Grain (Lv. 1), 1 x Salt (Lv. 1) | 1 x Yak Butter Bread (Lv. 28) | cooking 1 | 68% | 8.2 | discover |
+| `BERRY_TART` | 2 x Bramble Berries,Brombeeren (Lv. 1), 1 x Grain,Getreide (Lv. 1), 1 x Nectar Drop,Nektartropfen (Lv. 6) | 1 x Berry Tart,Beerentarte (Lv. 8) | cooking 1 | 84% | 5.2 | discover |
+| `BLUBBER_STEW` | 1 x Seal Blubber,Robbenspeck (Lv. 34), 1 x Sea Kelp,Seetang (Lv. 6), 1 x Stormscale Herring,Sturmschuppen-Hering (Lv. 28) | 1 x Blubber Stew,Speckeintopf (Lv. 38) | cooking 1 | 60% | 9.7 | discover |
+| `BREAM_RICE_BOWL` | 1 x Bream,Brasse (Lv. 15), 1 x Marsh Rice,Sumpfreis (Lv. 9), 1 x Sea Kelp,Seetang (Lv. 6) | 1 x Bream Rice Bowl,Brassen-Reisschale (Lv. 20) | cooking 1 | 74% | 7.0 | discover |
+| `BUTTER_EGG_QUICHE` | 3 x Multipurpose Egg,Mehrzweck-Ei (Lv. 3), 1 x Yak Butter,Yakbutter (Lv. 25), 1 x Grain,Getreide (Lv. 1) | 1 x Butter Egg Quiche,Butter-Ei-Quiche (Lv. 30) | cooking 1 | 66% | 8.5 | discover |
+| `CINNAMON_HONEYCAKES` | 1 x Honeycomb,Honigwabe (Lv. 8), 1 x Cinnamon Bark,Zimtrinde (Lv. 34), 1 x Grain,Getreide (Lv. 1) | 1 x Cinnamon Honeycakes,Zimt-Honigkuchen (Lv. 36) | cooking 1 | 61% | 9.4 | discover |
+| `CLOUDBERRY_PARFAIT` | 2 x Cloudberry,Moltebeere (Lv. 46), 1 x Yak Butter,Yakbutter (Lv. 25) | 1 x Cloudberry Parfait,Moltebeerparfait (Lv. 50) | cooking 1 | 50% | 11.5 | discover |
+| `CRAB_CLAW_BROTH` | 1 x Crab Claw,Krabbenschere (Lv. 4), 1 x Tidecrawler Prawn,Gezeitenkriecher-Garnele (Lv. 12), 1 x Sea Kelp,Seetang (Lv. 6) | 1 x Crab-Claw Broth,Krabbenscherenbrühe (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
+| `CRANBERRY_BOAR_ROAST` | 2 x Raw Meat,Rohes Fleisch (Lv. 1), 2 x Bog Cranberry,Moorpreiselbeere (Lv. 8) | 1 x Cranberry Boar Roast,Eberbraten mit Preiselbeeren (Lv. 16) | cooking 1 | 77% | 6.4 | discover |
+| `CRISPY_SCORPION` | 2 x Scorpion Tail,Skorpionschwanz (Lv. 12), 1 x Wild Onion,Wildzwiebel (Lv. 1) | 1 x Crispy Scorpion,Knuspriger Skorpion (Lv. 18) | cooking 1 | 76% | 6.7 | discover |
+| `CROC_TAIL_GUMBO` | 1 x Croc Tail,Krokodilschwanz (Lv. 37), 1 x Mirelurk Catfish,Morastlauerer-Wels (Lv. 46), 1 x Peppercorn,Pfefferkorn (Lv. 25) | 1 x Croc-Tail Gumbo,Krokodilschwanz-Gumbo (Lv. 46) | cooking 1 | 53% | 10.9 | discover |
+| `DATE_STUFFED_EEL` | 1 x Eel,Aal (Lv. 32), 2 x Desert Date,Wüstendattel (Lv. 30) | 1 x Date-Stuffed Eel,Aal mit Dattelfüllung (Lv. 34) | cooking 1 | 63% | 9.1 | discover |
+| `DRAKE_STEAK_DIANE` | 1 x Drake Steak,Drachensteak (Lv. 62), 1 x Saffron Thread,Safranfaden (Lv. 66), 1 x Frost Marrow,Frostmark (Lv. 60) | 1 x Drake Steak Diane,Drachensteak Diane (Lv. 64) | cooking 1 | 39% | 13.6 | discover |
+| `EGG_FRIED_RICE` | 1 x Multipurpose Egg,Mehrzweck-Ei (Lv. 3), 2 x Marsh Rice,Sumpfreis (Lv. 9), 1 x Wild Onion,Wildzwiebel (Lv. 1) | 1 x Egg-Fried Rice,Gebratener Eierreis (Lv. 12) | cooking 1 | 80% | 5.8 | discover |
+| `FRIED_EGG_AND_HERBS` | 1 x Speckled Egg,Gesprenkeltes Ei (Lv. 2), 1 x Wild Herb,Wildkraut (Lv. 1) | 1 x Fried Egg & Herbs,Spiegelei mit Kräutern (Lv. 4) | cooking 1 | 87% | 4.6 | discover |
+| `FROST_MINT_TEA_CAKE` | 1 x Frost Mint,Frostminze (Lv. 22), 1 x Grain,Getreide (Lv. 1), 1 x Nectar Drop,Nektartropfen (Lv. 6) | 1 x Frost-Mint Tea Cake,Frostminz-Teekuchen (Lv. 24) | cooking 1 | 71% | 7.6 | discover |
+| `GARLIC_FISH` | 1 x Raw Fish,Roher Fisch (Lv. 1), 1 x Wild Garlic,Bärlauch (Lv. 1) | 1 x Garlic Fish,Knoblauchfisch (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
+| `GARLIC_SNAILS` | 2 x Snail Meat,Schneckenfleisch (Lv. 7), 1 x Wild Garlic,Bärlauch (Lv. 1) | 1 x Garlic Snails,Knoblauchschnecken (Lv. 9) | cooking 1 | 83% | 5.3 | discover |
+| `GLIMMERFIN_FRITTERS` | 3 x Glimmerfin Minnow,Schimmerflossen-Elritze (Lv. 3), 1 x Wild Onion,Wildzwiebel (Lv. 1) | 1 x Glimmerfin Fritters,Schimmerflossen-Krapfen (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
+| `GRAIN_PORRIDGE` | 3 x Grain,Getreide (Lv. 1), 1 x Apple,Apfel (Lv. 1) | 1 x Rat-Grain Porridge,Rattenkornbrei (Lv. 3) | cooking 1 | 88% | 4.5 | discover |
+| `GRILLED_SKEWER` | 2 x Raw Meat,Rohes Fleisch (Lv. 1), 1 x Wild Onion,Wildzwiebel (Lv. 1) | 1 x Grilled Skewer,Grillspieß (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
+| `HEARTY_STEW` | 2 x Apple,Apfel (Lv. 1), 1 x Jelly,Gelee (Lv. 1) | 1 x Hearty Stew,Deftiger Eintopf (Lv. 1) | cooking 1 | 50% | 6.0 | yes |
+| `HYDRA_HEART_RAGOUT` | 1 x Hydra Heart,Hydraherz (Lv. 75), 1 x Black Truffle,Schwarze Trüffel (Lv. 52), 1 x Ember Chili,Glutchili (Lv. 42) | 1 x Hydra Heart Ragout,Hydraherz-Ragout (Lv. 76) | cooking 1 | 28% | 15.4 | discover |
+| `INKHORN_CALAMARI` | 1 x Inkhorn Squid,Tintenhorn-Kalmar (Lv. 60), 1 x Marsh Rice,Sumpfreis (Lv. 9), 1 x Speckled Egg,Gesprenkeltes Ei (Lv. 2) | 1 x Inkhorn Calamari,Tintenhorn-Calamari (Lv. 60) | cooking 1 | 42% | 13.0 | discover |
+| `JELLY_DUMPLINGS` | 2 x Jelly,Gelee (Lv. 1), 1 x Grain,Getreide (Lv. 1) | 1 x Jelly Dumplings,Geleeklößchen (Lv. 2) | cooking 1 | 88% | 4.3 | discover |
+| `LAVA_JELLY_FLAMBE` | 1 x Magma Jelly,Magmagelee (Lv. 39), 1 x Emberfin Koi,Glutflossen-Koi (Lv. 52), 1 x Ember Chili,Glutchili (Lv. 42) | 1 x Lava-Jelly Flambé,Lavagelee-Flambé (Lv. 40) | cooking 1 | 57% | 10.0 | discover |
+| `LOTUS_LEVIATHAN_BROTH` | 1 x Deepmaw,Tiefenschlund (Lv. 98), 1 x Starlight Lotus,Sternenlichtlotus (Lv. 80), 1 x Leviathan Steak,Leviathansteak (Lv. 112) | 1 x Lotus Leviathan Broth,Lotus-Leviathan-Brühe (Lv. 100) | cooking 1 | 10% | 19.0 | discover |
+| `MUSHROOM_OMELETTE` | 2 x Multipurpose Egg,Mehrzweck-Ei (Lv. 3), 1 x Field Mushroom,Feldchampignon (Lv. 3), 1 x Wild Onion,Wildzwiebel (Lv. 1) | 1 x Mushroom Omelette,Pilzomelett (Lv. 6) | cooking 1 | 85% | 4.9 | discover |
+| `MUSHROOM_PAN` | 2 x Field Mushroom,Feldchampignon (Lv. 3), 1 x Raw Meat,Rohes Fleisch (Lv. 1) | 1 x Mushroom Pan,Pilzpfanne (Lv. 5) | cooking 1 | 86% | 4.8 | discover |
+| `MUTTON_HOTPOT` | 2 x Mountain Mutton,Berghammelfleisch (Lv. 29), 1 x Wild Garlic,Bärlauch (Lv. 1), 1 x Sweetroot,Süßwurzel (Lv. 5) | 1 x Mutton Hotpot,Hammeleintopf (Lv. 32) | cooking 1 | 64% | 8.8 | discover |
+| `PEPPERED_PIKE` | 1 x Pike,Hecht (Lv. 24), 1 x Peppercorn,Pfefferkorn (Lv. 25) | 1 x Peppered Pike,Pfefferhecht (Lv. 26) | cooking 1 | 69% | 7.9 | discover |
+| `PHOENIX_FEAST` | 1 x Phoenix Egg,Phönixei (Lv. 105), 1 x Ambrosia Bloom,Ambrosiablüte (Lv. 100), 1 x Behemoth Rib,Behemothrippe (Lv. 120) | 1 x Phoenix Feast,Phönixfestmahl (Lv. 115) | cooking 1 | -2% | 21.2 | discover |
+| `PUFFCAP_RISOTTO` | 1 x Puffcap Cap,Puffkappenhut (Lv. 10), 1 x Marsh Rice,Sumpfreis (Lv. 9), 1 x Wild Herb,Wildkraut (Lv. 1) | 1 x Puffcap Risotto,Puffkappen-Risotto (Lv. 14) | cooking 1 | 79% | 6.1 | discover |
+| `QUEENS_HONEY_GLAZE` | 1 x Queen's Honey,Königinnenhonig (Lv. 54), 1 x Sturgeon,Stör (Lv. 55) | 1 x Queen's Honey Glaze,Königinnenhonig-Glasur (Lv. 56) | cooking 1 | 45% | 12.4 | discover |
+| `ROYAL_JELLY_CUSTARD` | 1 x Royal Jelly,Gelée Royale (Lv. 42), 1 x Speckled Egg,Gesprenkeltes Ei (Lv. 2), 1 x Nectar Drop,Nektartropfen (Lv. 6) | 1 x Royal Jelly Custard,Gelée-Royale-Creme (Lv. 42) | cooking 1 | 56% | 10.3 | discover |
+| `SERPENT_SUSHI` | 1 x Serpent Fillet,Schlangenfilet (Lv. 70), 1 x Marsh Rice,Sumpfreis (Lv. 9), 1 x Moonscale,Mondschuppe (Lv. 82) | 1 x Serpent Sushi,Schlangensushi (Lv. 70) | cooking 1 | 34% | 14.5 | discover |
+| `SMOKED_PERCH` | 1 x Perch,Barsch (Lv. 8), 1 x Salt,Salz (Lv. 1) | 1 x Smoked Perch,Geräucherter Barsch (Lv. 10) | cooking 1 | 82% | 5.5 | discover |
+| `SMOKED_SALMON_PLATE` | 1 x Salmon,Lachs (Lv. 42), 1 x Frost Mint,Frostminze (Lv. 22) | 1 x Smoked Salmon Plate,Räucherlachsplatte (Lv. 44) | cooking 1 | 55% | 10.6 | discover |
+| `STORMGRILLED_RAY_WING` | 1 x Tempest Ray,Unwetterrochen (Lv. 74), 1 x Wild Herb,Wildkraut (Lv. 1) | 1 x Stormgrilled Ray Wing,Sturmgegrillter Rochenflügel (Lv. 74) | cooking 1 | 30% | 15.1 | discover |
+| `SUNMANE_STEAK` | 1 x Sunmane Flank,Sonnenmähnenflanke (Lv. 44), 1 x Ember Chili,Glutchili (Lv. 42), 1 x Salt,Salz (Lv. 1) | 1 x Sunmane Steak,Sonnenmähnensteak (Lv. 48) | cooking 1 | 52% | 11.2 | discover |
+| `SWEETROOT_MASH` | 2 x Sweetroot,Süßwurzel (Lv. 5), 1 x Jelly,Gelee (Lv. 1) | 1 x Sweetroot Mash,Süßwurzelbrei (Lv. 7) | cooking 1 | 84% | 5.0 | discover |
+| `SWORDFISH_STEAK` | 1 x Swordfish,Schwertfisch (Lv. 68), 1 x Peppercorn,Pfefferkorn (Lv. 25), 1 x Sweetroot,Süßwurzel (Lv. 5) | 1 x Swordfish Steak,Schwertfischsteak (Lv. 68) | cooking 1 | 35% | 14.2 | discover |
+| `THUNDER_EGG_SOUFFLE` | 1 x Thunder Egg,Donnerei (Lv. 55), 1 x Vanilla Pod,Vanilleschote (Lv. 58), 1 x Yak Butter,Yakbutter (Lv. 25) | 1 x Thunder-Egg Soufflé,Donnerei-Soufflé (Lv. 60) | cooking 1 | 42% | 13.0 | discover |
+| `TRUFFLE_VENISON` | 1 x Venison,Wildbret (Lv. 20), 1 x Black Truffle,Schwarze Trüffel (Lv. 52), 1 x Wild Herb,Wildkraut (Lv. 1) | 1 x Truffle Venison,Trüffelwildbret (Lv. 54) | cooking 1 | 47% | 12.1 | discover |
+| `VEIL_JELLY_ASPIC` | 1 x Veil Jelly,Schleiergelee (Lv. 26), 1 x Frostjaw Char,Frostkiefer-Saibling (Lv. 36), 1 x Frost Mint,Frostminze (Lv. 22) | 1 x Veil-Jelly Aspic,Schleiergelee-Aspik (Lv. 30) | cooking 1 | 66% | 8.5 | discover |
+| `VENISON_PIE` | 2 x Venison,Wildbret (Lv. 20), 2 x Grain,Getreide (Lv. 1), 1 x Field Mushroom,Feldchampignon (Lv. 3) | 1 x Venison Pie,Wildpastete (Lv. 22) | cooking 1 | 72% | 7.3 | discover |
+| `WYVERN_WELLINGTON` | 1 x Wyvern Tenderloin,Wyvernlende (Lv. 78), 1 x Ember Gland,Glutdrüse (Lv. 79), 1 x Saffron Thread,Safranfaden (Lv. 66) | 1 x Wyvern Wellington,Wyvern Wellington (Lv. 82) | cooking 1 | 24% | 16.3 | discover |
+| `YAK_BUTTER_BREAD` | 1 x Yak Butter,Yakbutter (Lv. 25), 2 x Grain,Getreide (Lv. 1), 1 x Salt,Salz (Lv. 1) | 1 x Yak Butter Bread,Yakbutterbrot (Lv. 28) | cooking 1 | 68% | 8.2 | discover |
 
 ## Carving Table
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ETCH_AMETHYST` | 1 x Cut Amethyst (Lv. 20) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
-| `ETCH_DIAMOND` | 1 x Cut Diamond (Lv. 100), 1 x Blackstar Crystal (Lv. 80) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
-| `ETCH_EMERALD` | 1 x Cut Emerald (Lv. 40) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
-| `ETCH_PYRELITH` | 1 x Cut Pyrelith (Lv. 80), 1 x Red Mana Crystal (Lv. 60) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
-| `ETCH_RUBY` | 1 x Cut Ruby (Lv. 60) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
+| `ETCH_AMETHYST` | 1 x Cut Amethyst,Geschliffener Amethyst (Lv. 20) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
+| `ETCH_DIAMOND` | 1 x Cut Diamond,Geschliffener Diamant (Lv. 100), 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
+| `ETCH_EMERALD` | 1 x Cut Emerald,Geschliffener Smaragd (Lv. 40) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
+| `ETCH_PYRELITH` | 1 x Cut Pyrelith,Geschliffener Pyrelith (Lv. 80), 1 x Red Mana Crystal,Roter Manakristall (Lv. 60) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
+| `ETCH_RUBY` | 1 x Cut Ruby,Geschliffener Rubin (Lv. 60) | etch essence | runic etching 1 | 50% | 1.2 · L² | discover |
 
 ## Enchantment Altar
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `BIND_BOUNTIFUL_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_BOUNTIFUL_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_BOUNTIFUL_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_BOUNTIFUL_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_BOUNTIFUL_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Resin (Lv. 1) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_EARTH_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_EARTH_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_EARTH_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_EARTH_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_EARTH_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Earth Crystal (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_EVERLASTING_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_EVERLASTING_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_EVERLASTING_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_EVERLASTING_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_EVERLASTING_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Steel Ingot (Lv. 32) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_FIRE_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_FIRE_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_FIRE_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_FIRE_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_FIRE_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Ember Core (Lv. 45) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_LIGHT_TREAD_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_LIGHT_TREAD_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_LIGHT_TREAD_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_LIGHT_TREAD_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_LIGHT_TREAD_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Feather (Lv. 1) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_LUMINANCE_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_LUMINANCE_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_LUMINANCE_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_LUMINANCE_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_LUMINANCE_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Glowcap (Lv. 45) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_MANATHIRST_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_MANATHIRST_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_MANATHIRST_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_MANATHIRST_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_MANATHIRST_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Mana Herb (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_MANA_THRIFT_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_MANA_THRIFT_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_MANA_THRIFT_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_MANA_THRIFT_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_MANA_THRIFT_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Pure Mana Essence (Lv. 30) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_PACKMULES_MANTLE_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_PACKMULES_MANTLE_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_PACKMULES_MANTLE_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_PACKMULES_MANTLE_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_PACKMULES_MANTLE_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Fine Leather (Lv. 35) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_PACK_BOND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_PACK_BOND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_PACK_BOND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_PACK_BOND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_PACK_BOND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Sharp Fang (Lv. 5) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_PRIMORDIAL_AEGIS_RIFTBORN` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Riftborn Altar Focus (Lv. 120), 1 x Star Core (Lv. 80) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
-| `BIND_REJUVENATION_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_REJUVENATION_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_REJUVENATION_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_REJUVENATION_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_REJUVENATION_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Herbal Extract (Lv. 15) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_RIFTSTEP_RIFTBORN` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Riftborn Altar Focus (Lv. 120), 1 x Tempest Ray (Lv. 74) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
-| `BIND_RIFT_SIPHON_RIFTBORN` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Riftborn Altar Focus (Lv. 120), 1 x Shadow Shard (Lv. 55) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
-| `BIND_SPELLSURGE_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_SPELLSURGE_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_SPELLSURGE_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_SPELLSURGE_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_SPELLSURGE_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Shimmering Ink (Lv. 35) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_SPELL_PARRY_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_SPELL_PARRY_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_SPELL_PARRY_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_SPELL_PARRY_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_SPELL_PARRY_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Silver Ingot (Lv. 38) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_THORNWARD_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_THORNWARD_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_THORNWARD_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_THORNWARD_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_THORNWARD_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Thornvine (Lv. 20) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_WATER_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_WATER_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_WATER_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_WATER_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_WATER_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Frost Crystal (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
-| `BIND_WIND_BRAND_BLACKSTAR` | 1 x Blackstar Crystal (Lv. 80), 1 x Blackstar Altar Focus (Lv. 80), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
-| `BIND_WIND_BRAND_BLUE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Blue Altar Focus (Lv. 20), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
-| `BIND_WIND_BRAND_ETERNITY` | 1 x Crystal of Eternity (Lv. 100), 1 x Eternity Altar Focus (Lv. 100), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
-| `BIND_WIND_BRAND_RED` | 1 x Red Mana Crystal (Lv. 60), 1 x Red Altar Focus (Lv. 60), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
-| `BIND_WIND_BRAND_YELLOW` | 1 x Yellow Mana Crystal (Lv. 40), 1 x Yellow Altar Focus (Lv. 40), 1 x Storm Feather (Lv. 65) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Resin,Harz (Lv. 1) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Resin,Harz (Lv. 1) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Resin,Harz (Lv. 1) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Resin,Harz (Lv. 1) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_BOUNTIFUL_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Resin,Harz (Lv. 1) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Earth Crystal,Erdkristall (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Earth Crystal,Erdkristall (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Earth Crystal,Erdkristall (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Earth Crystal,Erdkristall (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_EARTH_BRAND_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Earth Crystal,Erdkristall (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Steel Ingot,Stahlbarren (Lv. 32) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Steel Ingot,Stahlbarren (Lv. 32) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Steel Ingot,Stahlbarren (Lv. 32) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Steel Ingot,Stahlbarren (Lv. 32) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_EVERLASTING_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Steel Ingot,Stahlbarren (Lv. 32) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Ember Core,Glutkern (Lv. 45) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Ember Core,Glutkern (Lv. 45) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Ember Core,Glutkern (Lv. 45) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Ember Core,Glutkern (Lv. 45) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_FIRE_BRAND_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Ember Core,Glutkern (Lv. 45) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Feather,Feder (Lv. 1) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Feather,Feder (Lv. 1) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Feather,Feder (Lv. 1) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Feather,Feder (Lv. 1) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_LIGHT_TREAD_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Feather,Feder (Lv. 1) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Glowcap,Leuchtpilz (Lv. 45) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Glowcap,Leuchtpilz (Lv. 45) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Glowcap,Leuchtpilz (Lv. 45) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Glowcap,Leuchtpilz (Lv. 45) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_LUMINANCE_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Glowcap,Leuchtpilz (Lv. 45) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Mana Herb,Manakraut (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Mana Herb,Manakraut (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Mana Herb,Manakraut (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Mana Herb,Manakraut (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_MANATHIRST_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Mana Herb,Manakraut (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_MANA_THRIFT_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Fine Leather,Feines Leder (Lv. 35) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Fine Leather,Feines Leder (Lv. 35) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Fine Leather,Feines Leder (Lv. 35) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Fine Leather,Feines Leder (Lv. 35) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_PACKMULES_MANTLE_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Fine Leather,Feines Leder (Lv. 35) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_PACK_BOND_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_PRIMORDIAL_AEGIS_RIFTBORN` | 1 x Primordial Riftborn Crystal,Urzeitlicher Rissgeborener Kristall (Lv. 120), 1 x Riftborn Altar Focus,Rissgeborener Altarfokus (Lv. 120), 1 x Star Core,Sternenkern (Lv. 80) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Herbal Extract,Kräuterextrakt (Lv. 15) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Herbal Extract,Kräuterextrakt (Lv. 15) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Herbal Extract,Kräuterextrakt (Lv. 15) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Herbal Extract,Kräuterextrakt (Lv. 15) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_REJUVENATION_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Herbal Extract,Kräuterextrakt (Lv. 15) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_RIFTSTEP_RIFTBORN` | 1 x Primordial Riftborn Crystal,Urzeitlicher Rissgeborener Kristall (Lv. 120), 1 x Riftborn Altar Focus,Rissgeborener Altarfokus (Lv. 120), 1 x Tempest Ray,Unwetterrochen (Lv. 74) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
+| `BIND_RIFT_SIPHON_RIFTBORN` | 1 x Primordial Riftborn Crystal,Urzeitlicher Rissgeborener Kristall (Lv. 120), 1 x Riftborn Altar Focus,Rissgeborener Altarfokus (Lv. 120), 1 x Shadow Shard,Schattensplitter (Lv. 55) | bind enchantment | magic artisan 10 | 15% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_SPELLSURGE_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Shimmering Ink,Schimmernde Tinte (Lv. 35) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Silver Ingot,Silberbarren (Lv. 38) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Silver Ingot,Silberbarren (Lv. 38) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Silver Ingot,Silberbarren (Lv. 38) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Silver Ingot,Silberbarren (Lv. 38) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_SPELL_PARRY_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Silver Ingot,Silberbarren (Lv. 38) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_THORNWARD_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Thornvine,Dornranke (Lv. 20) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_THORNWARD_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Thornvine,Dornranke (Lv. 20) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_THORNWARD_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Thornvine,Dornranke (Lv. 20) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_THORNWARD_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Thornvine,Dornranke (Lv. 20) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_THORNWARD_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Thornvine,Dornranke (Lv. 20) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Frost Crystal,Frostkristall (Lv. 40) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Frost Crystal,Frostkristall (Lv. 40) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Frost Crystal,Frostkristall (Lv. 40) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Frost Crystal,Frostkristall (Lv. 40) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_WATER_BRAND_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Frost Crystal,Frostkristall (Lv. 40) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_BLACKSTAR` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80), 1 x Storm Feather,Sturmfeder (Lv. 65) | bind enchantment | magic artisan 7 | 30% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_BLUE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20), 1 x Storm Feather,Sturmfeder (Lv. 65) | bind enchantment | magic artisan 1 | 60% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_ETERNITY` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100), 1 x Storm Feather,Sturmfeder (Lv. 65) | bind enchantment | magic artisan 9 | 20% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_RED` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Red Altar Focus,Roter Altarfokus (Lv. 60), 1 x Storm Feather,Sturmfeder (Lv. 65) | bind enchantment | magic artisan 5 | 40% | 0.6 · L² | discover |
+| `BIND_WIND_BRAND_YELLOW` | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40), 1 x Storm Feather,Sturmfeder (Lv. 65) | bind enchantment | magic artisan 3 | 50% | 0.6 · L² | discover |
 
 ## Gem Cut Station
 
 ```mermaid
 graph LR
-    cut_amethyst["Cut Amethyst (Lv. 20)"]
-    rough_amethyst[/"Rough Amethyst (Lv. 20)"/]
+    cut_amethyst["Cut Amethyst,Geschliffener Amethyst (Lv. 20)"]
+    rough_amethyst[/"Rough Amethyst,Roher Amethyst (Lv. 20)"/]
     rough_amethyst -->|1| cut_amethyst
-    cut_emerald["Cut Emerald (Lv. 40)"]
-    rough_emerald[/"Rough Emerald (Lv. 40)"/]
+    cut_emerald["Cut Emerald,Geschliffener Smaragd (Lv. 40)"]
+    rough_emerald[/"Rough Emerald,Roher Smaragd (Lv. 40)"/]
     rough_emerald -->|1| cut_emerald
-    cut_ruby["Cut Ruby (Lv. 60)"]
-    rough_ruby[/"Rough Ruby (Lv. 60)"/]
+    cut_ruby["Cut Ruby,Geschliffener Rubin (Lv. 60)"]
+    rough_ruby[/"Rough Ruby,Roher Rubin (Lv. 60)"/]
     rough_ruby -->|1| cut_ruby
-    cut_pyrelith["Cut Pyrelith (Lv. 80)"]
-    rough_pyrelith[/"Rough Pyrelith (Lv. 80)"/]
+    cut_pyrelith["Cut Pyrelith,Geschliffener Pyrelith (Lv. 80)"]
+    rough_pyrelith[/"Rough Pyrelith,Roher Pyrelith (Lv. 80)"/]
     rough_pyrelith -->|1| cut_pyrelith
-    cut_diamond["Cut Diamond (Lv. 100)"]
-    rough_diamond[/"Rough Diamond (Lv. 100)"/]
+    cut_diamond["Cut Diamond,Geschliffener Diamant (Lv. 100)"]
+    rough_diamond[/"Rough Diamond,Roher Diamant (Lv. 100)"/]
     rough_diamond -->|1| cut_diamond
-    cut_garnet["Cut Garnet (Lv. 30)"]
-    rough_garnet[/"Rough Garnet (Lv. 30)"/]
+    cut_garnet["Cut Garnet,Geschliffener Granat (Lv. 30)"]
+    rough_garnet[/"Rough Garnet,Roher Granat (Lv. 30)"/]
     rough_garnet -->|1| cut_garnet
-    cut_sapphire["Cut Sapphire (Lv. 45)"]
-    rough_sapphire[/"Rough Sapphire (Lv. 45)"/]
+    cut_sapphire["Cut Sapphire,Geschliffener Saphir (Lv. 45)"]
+    rough_sapphire[/"Rough Sapphire,Roher Saphir (Lv. 45)"/]
     rough_sapphire -->|1| cut_sapphire
-    cut_onyx["Cut Onyx (Lv. 65)"]
-    rough_onyx[/"Rough Onyx (Lv. 65)"/]
+    cut_onyx["Cut Onyx,Geschliffener Onyx (Lv. 65)"]
+    rough_onyx[/"Rough Onyx,Roher Onyx (Lv. 65)"/]
     rough_onyx -->|1| cut_onyx
-    cut_jade["Cut Jade (Lv. 33)"]
-    rough_jade[/"Rough Jade (Lv. 33)"/]
+    cut_jade["Cut Jade,Geschliffene Jade (Lv. 33)"]
+    rough_jade[/"Rough Jade,Rohe Jade (Lv. 33)"/]
     rough_jade -->|1| cut_jade
-    cut_tigers_eye["Cut Tiger's Eye (Lv. 37)"]
-    rough_tigers_eye[/"Rough Tiger's Eye (Lv. 37)"/]
+    cut_tigers_eye["Cut Tiger's Eye,Geschliffenes Tigerauge (Lv. 37)"]
+    rough_tigers_eye[/"Rough Tiger's Eye,Rohes Tigerauge (Lv. 37)"/]
     rough_tigers_eye -->|1| cut_tigers_eye
-    cut_opal["Cut Opal (Lv. 66)"]
-    rough_opal[/"Rough Opal (Lv. 66)"/]
+    cut_opal["Cut Opal,Geschliffener Opal (Lv. 66)"]
+    rough_opal[/"Rough Opal,Roher Opal (Lv. 66)"/]
     rough_opal -->|1| cut_opal
-    blue_trap_core["Blue Trap Core (Lv. 20)"]
-    blue_mana_crystal[/"Blue Mana Crystal (Lv. 20)"/]
+    blue_trap_core["Blue Trap Core,Blauer Fallenkern (Lv. 20)"]
+    blue_mana_crystal[/"Blue Mana Crystal,Blauer Manakristall (Lv. 20)"/]
     blue_mana_crystal -->|1| blue_trap_core
-    copper_ingot["Copper Ingot (Lv. 10)"]
+    copper_ingot["Copper Ingot,Kupferbarren (Lv. 10)"]
     copper_ingot -->|1| blue_trap_core
-    red_trap_core["Red Trap Core (Lv. 60)"]
-    red_mana_crystal["Red Mana Crystal (Lv. 60)"]
+    red_trap_core["Red Trap Core,Roter Fallenkern (Lv. 60)"]
+    red_mana_crystal["Red Mana Crystal,Roter Manakristall (Lv. 60)"]
     red_mana_crystal -->|1| red_trap_core
     copper_ingot -->|2| red_trap_core
-    blackstar_trap_core["Blackstar Trap Core (Lv. 80)"]
-    blackstar_crystal["Blackstar Crystal (Lv. 80)"]
+    blackstar_trap_core["Blackstar Trap Core,Schwarzstern-Fallenkern (Lv. 80)"]
+    blackstar_crystal["Blackstar Crystal,Schwarzsternkristall (Lv. 80)"]
     blackstar_crystal -->|1| blackstar_trap_core
     copper_ingot -->|3| blackstar_trap_core
-    blue_altar_focus["Blue Altar Focus (Lv. 20)"]
+    blue_altar_focus["Blue Altar Focus,Blauer Altarfokus (Lv. 20)"]
     blue_mana_crystal -->|2| blue_altar_focus
-    glass["Glass (Lv. 8)"]
+    glass["Glass,Glas (Lv. 8)"]
     glass -->|1| blue_altar_focus
-    yellow_altar_focus["Yellow Altar Focus (Lv. 40)"]
-    yellow_mana_crystal["Yellow Mana Crystal (Lv. 40)"]
+    yellow_altar_focus["Yellow Altar Focus,Gelber Altarfokus (Lv. 40)"]
+    yellow_mana_crystal["Yellow Mana Crystal,Gelber Manakristall (Lv. 40)"]
     yellow_mana_crystal -->|2| yellow_altar_focus
-    silver_ingot["Silver Ingot (Lv. 38)"]
+    silver_ingot["Silver Ingot,Silberbarren (Lv. 38)"]
     silver_ingot -->|1| yellow_altar_focus
-    red_altar_focus["Red Altar Focus (Lv. 60)"]
+    red_altar_focus["Red Altar Focus,Roter Altarfokus (Lv. 60)"]
     red_mana_crystal -->|2| red_altar_focus
-    gold_bar["Gold Bar (Lv. 50)"]
+    gold_bar["Gold Bar,Goldbarren (Lv. 50)"]
     gold_bar -->|1| red_altar_focus
-    blackstar_altar_focus["Blackstar Altar Focus (Lv. 80)"]
+    blackstar_altar_focus["Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80)"]
     blackstar_crystal -->|2| blackstar_altar_focus
-    mithril_ingot["Mithril Ingot (Lv. 85)"]
+    mithril_ingot["Mithril Ingot,Mithrilbarren (Lv. 85)"]
     mithril_ingot -->|1| blackstar_altar_focus
-    eternity_altar_focus["Eternity Altar Focus (Lv. 100)"]
-    crystal_of_eternity[/"Crystal of Eternity (Lv. 100)"/]
+    eternity_altar_focus["Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100)"]
+    crystal_of_eternity[/"Crystal of Eternity,Kristall der Ewigkeit (Lv. 100)"/]
     crystal_of_eternity -->|1| eternity_altar_focus
     mithril_ingot -->|1| eternity_altar_focus
-    riftborn_altar_focus["Riftborn Altar Focus (Lv. 120)"]
-    primordial_riftborn_crystal[/"Primordial Riftborn Crystal (Lv. 120)"/]
+    riftborn_altar_focus["Riftborn Altar Focus,Rissgeborener Altarfokus (Lv. 120)"]
+    primordial_riftborn_crystal[/"Primordial Riftborn Crystal,Urzeitlicher Rissgeborener Kristall (Lv. 120)"/]
     primordial_riftborn_crystal -->|1| riftborn_altar_focus
     crystal_of_eternity -->|1| riftborn_altar_focus
-    teleport_rune["Teleport Rune (Lv. 30)"]
-    cut_stone["Cut Stone (Lv. 10)"]
+    teleport_rune["Teleport Rune,Teleportrune (Lv. 30)"]
+    cut_stone["Cut Stone,Behauener Stein (Lv. 10)"]
     cut_stone -->|1| teleport_rune
     blue_mana_crystal -->|1| teleport_rune
-    portal_rune["Portal Rune (Lv. 50)"]
+    portal_rune["Portal Rune,Portalrune (Lv. 50)"]
     cut_stone -->|2| portal_rune
     yellow_mana_crystal -->|1| portal_rune
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `BLACKSTAR_ALTAR_FOCUS` | 2 x Blackstar Crystal (Lv. 80), 1 x Mithril Ingot (Lv. 85) | 1 x Blackstar Altar Focus (Lv. 80) | manaflow expert 4 | 50% | 40.0 | discover |
-| `BLACKSTAR_TRAP_CORE` | 1 x Blackstar Crystal (Lv. 80), 3 x Copper Ingot (Lv. 10) | 1 x Blackstar Trap Core (Lv. 80) | manaflow expert 4 | 50% | 40.0 | discover |
-| `BLUE_ALTAR_FOCUS` | 2 x Blue Mana Crystal (Lv. 20), 1 x Glass (Lv. 8) | 1 x Blue Altar Focus (Lv. 20) | manaflow expert 1 | 80% | 20.0 | discover |
-| `BLUE_TRAP_CORE` | 1 x Blue Mana Crystal (Lv. 20), 1 x Copper Ingot (Lv. 10) | 1 x Blue Trap Core (Lv. 20) | manaflow expert 1 | 85% | 15.0 | discover |
-| `CUT_AMETHYST` | 1 x Rough Amethyst (Lv. 20) | 1 x Cut Amethyst (Lv. 20) | gem cutting 1 | 90% | 10.0 | yes |
-| `CUT_DIAMOND` | 1 x Rough Diamond (Lv. 100) | 1 x Cut Diamond (Lv. 100) | gem cutting 5 | 40% | 50.0 | yes |
-| `CUT_EMERALD` | 1 x Rough Emerald (Lv. 40) | 1 x Cut Emerald (Lv. 40) | gem cutting 2 | 75% | 20.0 | yes |
-| `CUT_GARNET` | 1 x Rough Garnet (Lv. 30) | 1 x Cut Garnet (Lv. 30) | gem cutting 1 | 90% | 15.0 | yes |
-| `CUT_JADE` | 1 x Rough Jade (Lv. 33) | 1 x Cut Jade (Lv. 33) | gem cutting 2 | 75% | 20.0 | yes |
-| `CUT_ONYX` | 1 x Rough Onyx (Lv. 65) | 1 x Cut Onyx (Lv. 65) | gem cutting 3 | 60% | 35.0 | yes |
-| `CUT_OPAL` | 1 x Rough Opal (Lv. 66) | 1 x Cut Opal (Lv. 66) | gem cutting 3 | 60% | 35.0 | yes |
-| `CUT_PYRELITH` | 1 x Rough Pyrelith (Lv. 80) | 1 x Cut Pyrelith (Lv. 80) | gem cutting 4 | 50% | 40.0 | yes |
-| `CUT_RUBY` | 1 x Rough Ruby (Lv. 60) | 1 x Cut Ruby (Lv. 60) | gem cutting 3 | 60% | 30.0 | yes |
-| `CUT_SAPPHIRE` | 1 x Rough Sapphire (Lv. 45) | 1 x Cut Sapphire (Lv. 45) | gem cutting 2 | 75% | 25.0 | yes |
-| `CUT_TIGERS_EYE` | 1 x Rough Tiger's Eye (Lv. 37) | 1 x Cut Tiger's Eye (Lv. 37) | gem cutting 2 | 70% | 22.0 | yes |
-| `ETERNITY_ALTAR_FOCUS` | 1 x Crystal of Eternity (Lv. 100), 1 x Mithril Ingot (Lv. 85) | 1 x Eternity Altar Focus (Lv. 100) | manaflow expert 5 | 40% | 50.0 | discover |
-| `PORTAL_RUNE` | 2 x Cut Stone (Lv. 10), 1 x Yellow Mana Crystal (Lv. 40) | 1 x Portal Rune (Lv. 50) | manaflow expert 2 | 70% | 20.0 | discover |
-| `RED_ALTAR_FOCUS` | 2 x Red Mana Crystal (Lv. 60), 1 x Gold Bar (Lv. 50) | 1 x Red Altar Focus (Lv. 60) | manaflow expert 3 | 60% | 30.0 | discover |
-| `RED_TRAP_CORE` | 1 x Red Mana Crystal (Lv. 60), 2 x Copper Ingot (Lv. 10) | 1 x Red Trap Core (Lv. 60) | manaflow expert 3 | 65% | 30.0 | discover |
-| `RIFTBORN_ALTAR_FOCUS` | 1 x Primordial Riftborn Crystal (Lv. 120), 1 x Crystal of Eternity (Lv. 100) | 1 x Riftborn Altar Focus (Lv. 120) | manaflow expert 5 | 30% | 60.0 | discover |
-| `TELEPORT_RUNE` | 1 x Cut Stone (Lv. 10), 1 x Blue Mana Crystal (Lv. 20) | 2 x Teleport Rune (Lv. 30) | manaflow expert 1 | 85% | 10.0 | discover |
-| `YELLOW_ALTAR_FOCUS` | 2 x Yellow Mana Crystal (Lv. 40), 1 x Silver Ingot (Lv. 38) | 1 x Yellow Altar Focus (Lv. 40) | manaflow expert 2 | 70% | 25.0 | discover |
+| `BLACKSTAR_ALTAR_FOCUS` | 2 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 1 x Mithril Ingot,Mithrilbarren (Lv. 85) | 1 x Blackstar Altar Focus,Schwarzstern-Altarfokus (Lv. 80) | manaflow expert 4 | 50% | 40.0 | discover |
+| `BLACKSTAR_TRAP_CORE` | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80), 3 x Copper Ingot,Kupferbarren (Lv. 10) | 1 x Blackstar Trap Core,Schwarzstern-Fallenkern (Lv. 80) | manaflow expert 4 | 50% | 40.0 | discover |
+| `BLUE_ALTAR_FOCUS` | 2 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Glass,Glas (Lv. 8) | 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20) | manaflow expert 1 | 80% | 20.0 | discover |
+| `BLUE_TRAP_CORE` | 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Copper Ingot,Kupferbarren (Lv. 10) | 1 x Blue Trap Core,Blauer Fallenkern (Lv. 20) | manaflow expert 1 | 85% | 15.0 | discover |
+| `CUT_AMETHYST` | 1 x Rough Amethyst,Roher Amethyst (Lv. 20) | 1 x Cut Amethyst,Geschliffener Amethyst (Lv. 20) | gem cutting 1 | 90% | 10.0 | yes |
+| `CUT_DIAMOND` | 1 x Rough Diamond,Roher Diamant (Lv. 100) | 1 x Cut Diamond,Geschliffener Diamant (Lv. 100) | gem cutting 5 | 40% | 50.0 | yes |
+| `CUT_EMERALD` | 1 x Rough Emerald,Roher Smaragd (Lv. 40) | 1 x Cut Emerald,Geschliffener Smaragd (Lv. 40) | gem cutting 2 | 75% | 20.0 | yes |
+| `CUT_GARNET` | 1 x Rough Garnet,Roher Granat (Lv. 30) | 1 x Cut Garnet,Geschliffener Granat (Lv. 30) | gem cutting 1 | 90% | 15.0 | yes |
+| `CUT_JADE` | 1 x Rough Jade,Rohe Jade (Lv. 33) | 1 x Cut Jade,Geschliffene Jade (Lv. 33) | gem cutting 2 | 75% | 20.0 | yes |
+| `CUT_ONYX` | 1 x Rough Onyx,Roher Onyx (Lv. 65) | 1 x Cut Onyx,Geschliffener Onyx (Lv. 65) | gem cutting 3 | 60% | 35.0 | yes |
+| `CUT_OPAL` | 1 x Rough Opal,Roher Opal (Lv. 66) | 1 x Cut Opal,Geschliffener Opal (Lv. 66) | gem cutting 3 | 60% | 35.0 | yes |
+| `CUT_PYRELITH` | 1 x Rough Pyrelith,Roher Pyrelith (Lv. 80) | 1 x Cut Pyrelith,Geschliffener Pyrelith (Lv. 80) | gem cutting 4 | 50% | 40.0 | yes |
+| `CUT_RUBY` | 1 x Rough Ruby,Roher Rubin (Lv. 60) | 1 x Cut Ruby,Geschliffener Rubin (Lv. 60) | gem cutting 3 | 60% | 30.0 | yes |
+| `CUT_SAPPHIRE` | 1 x Rough Sapphire,Roher Saphir (Lv. 45) | 1 x Cut Sapphire,Geschliffener Saphir (Lv. 45) | gem cutting 2 | 75% | 25.0 | yes |
+| `CUT_TIGERS_EYE` | 1 x Rough Tiger's Eye,Rohes Tigerauge (Lv. 37) | 1 x Cut Tiger's Eye,Geschliffenes Tigerauge (Lv. 37) | gem cutting 2 | 70% | 22.0 | yes |
+| `ETERNITY_ALTAR_FOCUS` | 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100), 1 x Mithril Ingot,Mithrilbarren (Lv. 85) | 1 x Eternity Altar Focus,Ewigkeits-Altarfokus (Lv. 100) | manaflow expert 5 | 40% | 50.0 | discover |
+| `PORTAL_RUNE` | 2 x Cut Stone,Behauener Stein (Lv. 10), 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | 1 x Portal Rune,Portalrune (Lv. 50) | manaflow expert 2 | 70% | 20.0 | discover |
+| `RED_ALTAR_FOCUS` | 2 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Gold Bar,Goldbarren (Lv. 50) | 1 x Red Altar Focus,Roter Altarfokus (Lv. 60) | manaflow expert 3 | 60% | 30.0 | discover |
+| `RED_TRAP_CORE` | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60), 2 x Copper Ingot,Kupferbarren (Lv. 10) | 1 x Red Trap Core,Roter Fallenkern (Lv. 60) | manaflow expert 3 | 65% | 30.0 | discover |
+| `RIFTBORN_ALTAR_FOCUS` | 1 x Primordial Riftborn Crystal,Urzeitlicher Rissgeborener Kristall (Lv. 120), 1 x Crystal of Eternity,Kristall der Ewigkeit (Lv. 100) | 1 x Riftborn Altar Focus,Rissgeborener Altarfokus (Lv. 120) | manaflow expert 5 | 30% | 60.0 | discover |
+| `TELEPORT_RUNE` | 1 x Cut Stone,Behauener Stein (Lv. 10), 1 x Blue Mana Crystal,Blauer Manakristall (Lv. 20) | 2 x Teleport Rune,Teleportrune (Lv. 30) | manaflow expert 1 | 85% | 10.0 | discover |
+| `YELLOW_ALTAR_FOCUS` | 2 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 1 x Silver Ingot,Silberbarren (Lv. 38) | 1 x Yellow Altar Focus,Gelber Altarfokus (Lv. 40) | manaflow expert 2 | 70% | 25.0 | discover |
 
 ## Mint
 
 ```mermaid
 graph LR
-    gold_coin["Gold Coin (Lv. 1)"]
-    gold_bar["Gold Bar (Lv. 50)"]
+    gold_coin["Gold Coin,Goldmünze (Lv. 1)"]
+    gold_bar["Gold Bar,Goldbarren (Lv. 50)"]
     gold_bar -->|1| gold_coin
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GOLD_COIN` | 1 x Gold Bar (Lv. 50) | 10000 x Gold Coin (Lv. 1) | minting 1 | 100% | 20.0 | yes |
+| `GOLD_COIN` | 1 x Gold Bar,Goldbarren (Lv. 50) | 10000 x Gold Coin,Goldmünze (Lv. 1) | minting 1 | 100% | 20.0 | yes |
 
 ## Transmutation Workbench
 
 ```mermaid
 graph LR
-    pure_mana_essence["Pure Mana Essence (Lv. 30)"]
-    mana_essence[/"Mana Essence (Lv. 5)"/]
+    pure_mana_essence["Pure Mana Essence,Reine Manaessenz (Lv. 30)"]
+    mana_essence[/"Mana Essence,Manaessenz (Lv. 5)"/]
     mana_essence -->|3| pure_mana_essence
-    mana_concentrate["Mana Concentrate (Lv. 20)"]
+    mana_concentrate["Mana Concentrate,Manakonzentrat (Lv. 20)"]
     pure_mana_essence -->|2| mana_concentrate
-    mana_crystal[/"Mana Crystal (Lv. 5)"/]
+    mana_crystal[/"Mana Crystal,Manakristall (Lv. 5)"/]
     mana_crystal -->|1| mana_concentrate
-    yellow_mana_crystal["Yellow Mana Crystal (Lv. 40)"]
-    blue_mana_crystal[/"Blue Mana Crystal (Lv. 20)"/]
+    yellow_mana_crystal["Yellow Mana Crystal,Gelber Manakristall (Lv. 40)"]
+    blue_mana_crystal[/"Blue Mana Crystal,Blauer Manakristall (Lv. 20)"/]
     blue_mana_crystal -->|3| yellow_mana_crystal
     mana_concentrate -->|1| yellow_mana_crystal
-    red_mana_crystal["Red Mana Crystal (Lv. 60)"]
+    red_mana_crystal["Red Mana Crystal,Roter Manakristall (Lv. 60)"]
     yellow_mana_crystal -->|3| red_mana_crystal
     mana_concentrate -->|2| red_mana_crystal
-    quicksilver["Quicksilver (Lv. 60)"]
-    silver_ingot["Silver Ingot (Lv. 38)"]
+    quicksilver["Quicksilver,Quecksilber (Lv. 60)"]
+    silver_ingot["Silver Ingot,Silberbarren (Lv. 38)"]
     silver_ingot -->|1| quicksilver
     mana_concentrate -->|1| quicksilver
-    arcane_flux["Arcane Flux (Lv. 75)"]
-    smelting_flux["Smelting Flux (Lv. 25)"]
+    arcane_flux["Arcane Flux,Arkanes Flussmittel (Lv. 75)"]
+    smelting_flux["Smelting Flux,Schmelz-Flussmittel (Lv. 25)"]
     smelting_flux -->|2| arcane_flux
     pure_mana_essence -->|1| arcane_flux
     quicksilver -->|1| arcane_flux
-    philosophers_stone["Philosopher's Stone (Lv. 110)"]
+    philosophers_stone["Philosopher's Stone,Stein der Weisen (Lv. 110)"]
     red_mana_crystal -->|2| philosophers_stone
-    quintessence["Quintessence (Lv. 95)"]
+    quintessence["Quintessence,Quintessenz (Lv. 95)"]
     quintessence -->|1| philosophers_stone
-    cut_diamond["Cut Diamond (Lv. 100)"]
+    cut_diamond["Cut Diamond,Geschliffener Diamant (Lv. 100)"]
     cut_diamond -->|1| philosophers_stone
-    blackstar_crystal["Blackstar Crystal (Lv. 80)"]
+    blackstar_crystal["Blackstar Crystal,Schwarzsternkristall (Lv. 80)"]
     red_mana_crystal -->|3| blackstar_crystal
     mana_concentrate -->|3| blackstar_crystal
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ARCANE_FLUX` | 2 x Smelting Flux (Lv. 25), 1 x Pure Mana Essence (Lv. 30), 1 x Quicksilver (Lv. 60) | 2 x Arcane Flux (Lv. 75) | transmutation 8 | -7% | 26.5 | discover |
-| `BLACKSTAR_CRYSTAL` | 3 x Red Mana Crystal (Lv. 60), 3 x Mana Concentrate (Lv. 20) | 1 x Blackstar Crystal (Lv. 80) | transmutation 9 | 40% | 35.0 | discover |
-| `MANA_CONCENTRATE` | 2 x Pure Mana Essence (Lv. 30), 1 x Mana Crystal (Lv. 5) | 1 x Mana Concentrate (Lv. 20) | transmutation 3 | 70% | 20.0 | discover |
-| `PHILOSOPHERS_STONE` | 2 x Red Mana Crystal (Lv. 60), 1 x Quintessence (Lv. 95), 1 x Cut Diamond (Lv. 100) | 1 x Philosopher's Stone (Lv. 110) | transmutation 10 | -60% | 37.0 | discover |
-| `PURE_MANA_ESSENCE` | 3 x Mana Essence (Lv. 5) | 1 x Pure Mana Essence (Lv. 30) | transmutation 1 | 80% | 15.0 | discover |
-| `QUICKSILVER_TRANSMUTED` | 1 x Silver Ingot (Lv. 38), 1 x Mana Concentrate (Lv. 20) | 1 x Quicksilver (Lv. 60) | transmutation 6 | 15% | 22.0 | discover |
-| `RED_MANA_CRYSTAL` | 3 x Yellow Mana Crystal (Lv. 40), 2 x Mana Concentrate (Lv. 20) | 1 x Red Mana Crystal (Lv. 60) | transmutation 7 | 50% | 30.0 | discover |
-| `YELLOW_MANA_CRYSTAL` | 3 x Blue Mana Crystal (Lv. 20), 1 x Mana Concentrate (Lv. 20) | 1 x Yellow Mana Crystal (Lv. 40) | transmutation 5 | 60% | 25.0 | discover |
+| `ARCANE_FLUX` | 2 x Smelting Flux,Schmelz-Flussmittel (Lv. 25), 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30), 1 x Quicksilver,Quecksilber (Lv. 60) | 2 x Arcane Flux,Arkanes Flussmittel (Lv. 75) | transmutation 8 | -7% | 26.5 | discover |
+| `BLACKSTAR_CRYSTAL` | 3 x Red Mana Crystal,Roter Manakristall (Lv. 60), 3 x Mana Concentrate,Manakonzentrat (Lv. 20) | 1 x Blackstar Crystal,Schwarzsternkristall (Lv. 80) | transmutation 9 | 40% | 35.0 | discover |
+| `MANA_CONCENTRATE` | 2 x Pure Mana Essence,Reine Manaessenz (Lv. 30), 1 x Mana Crystal,Manakristall (Lv. 5) | 1 x Mana Concentrate,Manakonzentrat (Lv. 20) | transmutation 3 | 70% | 20.0 | discover |
+| `PHILOSOPHERS_STONE` | 2 x Red Mana Crystal,Roter Manakristall (Lv. 60), 1 x Quintessence,Quintessenz (Lv. 95), 1 x Cut Diamond,Geschliffener Diamant (Lv. 100) | 1 x Philosopher's Stone,Stein der Weisen (Lv. 110) | transmutation 10 | -60% | 37.0 | discover |
+| `PURE_MANA_ESSENCE` | 3 x Mana Essence,Manaessenz (Lv. 5) | 1 x Pure Mana Essence,Reine Manaessenz (Lv. 30) | transmutation 1 | 80% | 15.0 | discover |
+| `QUICKSILVER_TRANSMUTED` | 1 x Silver Ingot,Silberbarren (Lv. 38), 1 x Mana Concentrate,Manakonzentrat (Lv. 20) | 1 x Quicksilver,Quecksilber (Lv. 60) | transmutation 6 | 15% | 22.0 | discover |
+| `RED_MANA_CRYSTAL` | 3 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40), 2 x Mana Concentrate,Manakonzentrat (Lv. 20) | 1 x Red Mana Crystal,Roter Manakristall (Lv. 60) | transmutation 7 | 50% | 30.0 | discover |
+| `YELLOW_MANA_CRYSTAL` | 3 x Blue Mana Crystal,Blauer Manakristall (Lv. 20), 1 x Mana Concentrate,Manakonzentrat (Lv. 20) | 1 x Yellow Mana Crystal,Gelber Manakristall (Lv. 40) | transmutation 5 | 60% | 25.0 | discover |
 
 ## By hand
 
 ```mermaid
 graph LR
-    workbench_kit["Workbench Kit (Lv. 1)"]
-    log[/"Log (Lv. 1)"/]
+    workbench_kit["Workbench Kit,Werkbank-Bausatz (Lv. 1)"]
+    log[/"Log,Baumstamm (Lv. 1)"/]
     log -->|4| workbench_kit
-    stick[/"Stick (Lv. 1)"/]
+    stick[/"Stick,Stock (Lv. 1)"/]
     stick -->|4| workbench_kit
-    observation_outpost_kit["Observation Outpost Kit (Lv. 10)"]
+    observation_outpost_kit["Observation Outpost Kit,Beobachtungsposten-Bausatz (Lv. 10)"]
     log -->|20| observation_outpost_kit
-    loose_stone[/"Loose Stone (Lv. 1)"/]
+    loose_stone[/"Loose Stone,Loser Stein (Lv. 1)"/]
     loose_stone -->|10| observation_outpost_kit
-    iron_ingot["Iron Ingot (Lv. 20)"]
+    iron_ingot["Iron Ingot,Eisenbarren (Lv. 20)"]
     iron_ingot -->|2| observation_outpost_kit
-    furnace_kit["Furnace Kit (Lv. 1)"]
+    furnace_kit["Furnace Kit,Schmelzofen-Bausatz (Lv. 1)"]
     loose_stone -->|12| furnace_kit
     log -->|2| furnace_kit
-    forge_kit["Forge Kit (Lv. 1)"]
+    forge_kit["Forge Kit,Schmiede-Bausatz (Lv. 1)"]
     loose_stone -->|10| forge_kit
     iron_ingot -->|2| forge_kit
     log -->|2| forge_kit
-    campfire_kit["Campfire Kit (Lv. 1)"]
+    campfire_kit["Campfire Kit,Lagerfeuer-Bausatz (Lv. 1)"]
     stick -->|4| campfire_kit
     loose_stone -->|3| campfire_kit
-    resin[/"Resin (Lv. 1)"/]
+    resin[/"Resin,Harz (Lv. 1)"/]
     resin -->|1| campfire_kit
-    chest_kit["Chest Kit (Lv. 1)"]
+    chest_kit["Chest Kit,Truhen-Bausatz (Lv. 1)"]
     log -->|3| chest_kit
     iron_ingot -->|1| chest_kit
-    mining_shaft_kit["Mining Shaft Kit (Lv. 1)"]
+    mining_shaft_kit["Mining Shaft Kit,Minenschacht-Bausatz (Lv. 1)"]
     log -->|8| mining_shaft_kit
     iron_ingot -->|2| mining_shaft_kit
-    arrow["Arrow (Lv. 1)"]
-    reed_stalk[/"Reed Stalk (Lv. 1)"/]
+    arrow["Arrow,Pfeil (Lv. 1)"]
+    reed_stalk[/"Reed Stalk,Schilfhalm (Lv. 1)"/]
     reed_stalk -->|2| arrow
-    feather[/"Feather (Lv. 1)"/]
+    feather[/"Feather,Feder (Lv. 1)"/]
     feather -->|1| arrow
-    tanning_rack_kit["Tanning Rack Kit (Lv. 1)"]
-    plank["Plank (Lv. 5)"]
+    tanning_rack_kit["Tanning Rack Kit,Gerbgestell-Bausatz (Lv. 1)"]
+    plank["Plank,Brett (Lv. 5)"]
     plank -->|6| tanning_rack_kit
-    rope["Rope (Lv. 3)"]
+    rope["Rope,Seil (Lv. 3)"]
     rope -->|4| tanning_rack_kit
-    salt[/"Salt (Lv. 1)"/]
+    salt[/"Salt,Salz (Lv. 1)"/]
     salt -->|2| tanning_rack_kit
-    loom_kit["Loom Kit (Lv. 1)"]
+    loom_kit["Loom Kit,Webstuhl-Bausatz (Lv. 1)"]
     plank -->|8| loom_kit
     rope -->|4| loom_kit
-    nails["Nails (Lv. 5)"]
+    nails["Nails,Nägel (Lv. 5)"]
     nails -->|10| loom_kit
-    glass_furnace_kit["Glass Furnace Kit (Lv. 1)"]
-    brick["Brick (Lv. 5)"]
+    glass_furnace_kit["Glass Furnace Kit,Glasofen-Bausatz (Lv. 1)"]
+    brick["Brick,Ziegel (Lv. 5)"]
     brick -->|12| glass_furnace_kit
     iron_ingot -->|2| glass_furnace_kit
-    clay[/"Clay (Lv. 1)"/]
+    clay[/"Clay,Ton (Lv. 1)"/]
     clay -->|4| glass_furnace_kit
-    glassblowing_bench_kit["Glassblowing Bench Kit (Lv. 1)"]
+    glassblowing_bench_kit["Glassblowing Bench Kit,Glasbläserbank-Bausatz (Lv. 1)"]
     plank -->|6| glassblowing_bench_kit
     iron_ingot -->|2| glassblowing_bench_kit
     brick -->|2| glassblowing_bench_kit
-    alchemy_laboratory_kit["Alchemy Laboratory Kit (Lv. 1)"]
+    alchemy_laboratory_kit["Alchemy Laboratory Kit,Alchemielabor-Bausatz (Lv. 1)"]
     plank -->|6| alchemy_laboratory_kit
-    glass["Glass (Lv. 8)"]
+    glass["Glass,Glas (Lv. 8)"]
     glass -->|4| alchemy_laboratory_kit
-    empty_bottle["Empty Bottle (Lv. 1)"]
+    empty_bottle["Empty Bottle,Leere Flasche (Lv. 1)"]
     empty_bottle -->|4| alchemy_laboratory_kit
     iron_ingot -->|1| alchemy_laboratory_kit
-    gem_cut_station_kit["Gem Cut Station Kit (Lv. 1)"]
+    gem_cut_station_kit["Gem Cut Station Kit,Edelsteinschleiferei-Bausatz (Lv. 1)"]
     plank -->|8| gem_cut_station_kit
     iron_ingot -->|2| gem_cut_station_kit
-    sand[/"Sand (Lv. 1)"/]
+    sand[/"Sand,Sand (Lv. 1)"/]
     sand -->|4| gem_cut_station_kit
-    transmutation_workbench_kit["Transmutation Workbench Kit (Lv. 1)"]
-    cut_stone["Cut Stone (Lv. 10)"]
+    transmutation_workbench_kit["Transmutation Workbench Kit,Transmutationswerkbank-Bausatz (Lv. 1)"]
+    cut_stone["Cut Stone,Behauener Stein (Lv. 10)"]
     cut_stone -->|8| transmutation_workbench_kit
-    copper_ingot["Copper Ingot (Lv. 10)"]
+    copper_ingot["Copper Ingot,Kupferbarren (Lv. 10)"]
     copper_ingot -->|4| transmutation_workbench_kit
-    mana_crystal[/"Mana Crystal (Lv. 5)"/]
+    mana_crystal[/"Mana Crystal,Manakristall (Lv. 5)"/]
     mana_crystal -->|2| transmutation_workbench_kit
-    steel_arrow["Steel Arrow (Lv. 30)"]
+    steel_arrow["Steel Arrow,Stahlpfeil (Lv. 30)"]
     arrow -->|20| steel_arrow
-    steel_ingot["Steel Ingot (Lv. 32)"]
+    steel_ingot["Steel Ingot,Stahlbarren (Lv. 32)"]
     steel_ingot -->|1| steel_arrow
-    sharp_arrow["Sharp Arrow (Lv. 10)"]
+    sharp_arrow["Sharp Arrow,Scharfer Pfeil (Lv. 10)"]
     arrow -->|20| sharp_arrow
-    sharp_fang[/"Sharp Fang (Lv. 5)"/]
+    sharp_fang[/"Sharp Fang,Scharfer Fangzahn (Lv. 5)"/]
     sharp_fang -->|1| sharp_arrow
-    fire_arrow["Fire Arrow (Lv. 45)"]
+    fire_arrow["Fire Arrow,Feuerpfeil (Lv. 45)"]
     arrow -->|20| fire_arrow
-    ember_core[/"Ember Core (Lv. 45)"/]
+    ember_core[/"Ember Core,Glutkern (Lv. 45)"/]
     ember_core -->|1| fire_arrow
-    crystal_arrow["Crystal Arrow (Lv. 40)"]
+    crystal_arrow["Crystal Arrow,Kristallpfeil (Lv. 40)"]
     arrow -->|20| crystal_arrow
-    frost_crystal[/"Frost Crystal (Lv. 40)"/]
+    frost_crystal[/"Frost Crystal,Frostkristall (Lv. 40)"/]
     frost_crystal -->|1| crystal_arrow
-    wind_arrow["Wind Arrow (Lv. 65)"]
+    wind_arrow["Wind Arrow,Windpfeil (Lv. 65)"]
     arrow -->|20| wind_arrow
-    storm_feather[/"Storm Feather (Lv. 65)"/]
+    storm_feather[/"Storm Feather,Sturmfeder (Lv. 65)"/]
     storm_feather -->|1| wind_arrow
-    stone_arrow["Stone Arrow (Lv. 40)"]
+    stone_arrow["Stone Arrow,Steinpfeil (Lv. 40)"]
     arrow -->|20| stone_arrow
-    earth_crystal[/"Earth Crystal (Lv. 40)"/]
+    earth_crystal[/"Earth Crystal,Erdkristall (Lv. 40)"/]
     earth_crystal -->|1| stone_arrow
-    silver_arrow["Silver Arrow (Lv. 38)"]
+    silver_arrow["Silver Arrow,Silberpfeil (Lv. 38)"]
     arrow -->|20| silver_arrow
-    silver_ingot["Silver Ingot (Lv. 38)"]
+    silver_ingot["Silver Ingot,Silberbarren (Lv. 38)"]
     silver_ingot -->|1| silver_arrow
-    shadow_arrow["Shadow Arrow (Lv. 55)"]
+    shadow_arrow["Shadow Arrow,Schattenpfeil (Lv. 55)"]
     arrow -->|20| shadow_arrow
-    shadow_shard[/"Shadow Shard (Lv. 55)"/]
+    shadow_shard[/"Shadow Shard,Schattensplitter (Lv. 55)"/]
     shadow_shard -->|1| shadow_arrow
-    poison_arrow["Poison Arrow (Lv. 15)"]
+    poison_arrow["Poison Arrow,Giftpfeil (Lv. 15)"]
     arrow -->|20| poison_arrow
-    venom_sac[/"Venom Sac (Lv. 15)"/]
+    venom_sac[/"Venom Sac,Giftbeutel (Lv. 15)"/]
     venom_sac -->|1| poison_arrow
-    stun_arrow["Stun Arrow (Lv. 45)"]
+    stun_arrow["Stun Arrow,Betäubungspfeil (Lv. 45)"]
     arrow -->|20| stun_arrow
-    lodestone[/"Lodestone (Lv. 45)"/]
+    lodestone[/"Lodestone,Magnetstein (Lv. 45)"/]
     lodestone -->|1| stun_arrow
-    carving_table_kit["Carving Table Kit (Lv. 1)"]
+    carving_table_kit["Carving Table Kit,Schnitztisch-Bausatz (Lv. 1)"]
     plank -->|8| carving_table_kit
     iron_ingot -->|2| carving_table_kit
     glass -->|1| carving_table_kit
-    mint_kit["Mint Kit (Lv. 1)"]
+    mint_kit["Mint Kit,Münzstätten-Bausatz (Lv. 1)"]
     cut_stone -->|6| mint_kit
     plank -->|4| mint_kit
     iron_ingot -->|2| mint_kit
-    bronze_ingot["Bronze Ingot (Lv. 15)"]
+    bronze_ingot["Bronze Ingot,Bronzebarren (Lv. 15)"]
     bronze_ingot -->|2| mint_kit
-    mana_harvester_kit["Mana Harvester Kit (Lv. 1)"]
+    mana_harvester_kit["Mana Harvester Kit,Manaernter-Bausatz (Lv. 1)"]
     copper_ingot -->|4| mana_harvester_kit
     glass -->|2| mana_harvester_kit
     mana_crystal -->|2| mana_harvester_kit
-    enchantment_altar_kit["Enchantment Altar Kit (Lv. 1)"]
+    enchantment_altar_kit["Enchantment Altar Kit,Verzauberungsaltar-Bausatz (Lv. 1)"]
     cut_stone -->|4| enchantment_altar_kit
     silver_ingot -->|2| enchantment_altar_kit
-    blue_altar_focus["Blue Altar Focus (Lv. 20)"]
+    blue_altar_focus["Blue Altar Focus,Blauer Altarfokus (Lv. 20)"]
     blue_altar_focus -->|1| enchantment_altar_kit
 ```
 
 | Recipe | Needs | Makes | Skill | Success | Seconds | Known from the start |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ALCHEMY_LABORATORY_KIT` | 6 x Plank (Lv. 5), 4 x Glass (Lv. 8), 4 x Empty Bottle (Lv. 1), 1 x Iron Ingot (Lv. 20) | 1 x Alchemy Laboratory Kit (Lv. 1) | carpentry 2 | 100% | 20.0 | yes |
-| `ARROW` | 2 x Reed Stalk (Lv. 1), 1 x Feather (Lv. 1) | 20 x Arrow (Lv. 1) | arrow crafting 1 | 100% | 5.0 | yes |
-| `CAMPFIRE_KIT` | 4 x Stick (Lv. 1), 3 x Loose Stone (Lv. 1), 1 x Resin (Lv. 1) | 1 x Campfire Kit (Lv. 1) | cooking 1 | 100% | 5.0 | yes |
-| `CARVING_TABLE_KIT` | 8 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 1 x Glass (Lv. 8) | 1 x Carving Table Kit (Lv. 1) | runic etching 1 | 100% | 20.0 | yes |
-| `CHEST_KIT` | 3 x Log (Lv. 1), 1 x Iron Ingot (Lv. 20) | 1 x Chest Kit (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
-| `CRYSTAL_ARROW` | 20 x Arrow (Lv. 1), 1 x Frost Crystal (Lv. 40) | 20 x Crystal Arrow (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
-| `ENCHANTMENT_ALTAR_KIT` | 4 x Cut Stone (Lv. 10), 2 x Silver Ingot (Lv. 38), 1 x Blue Altar Focus (Lv. 20) | 1 x Enchantment Altar Kit (Lv. 1) | magic artisan 1 | 100% | 20.0 | yes |
-| `FIRE_ARROW` | 20 x Arrow (Lv. 1), 1 x Ember Core (Lv. 45) | 20 x Fire Arrow (Lv. 45) | arrow crafting 3 | 100% | 6.0 | yes |
-| `FORGE_KIT` | 10 x Loose Stone (Lv. 1), 2 x Iron Ingot (Lv. 20), 2 x Log (Lv. 1) | 1 x Forge Kit (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
-| `FURNACE_KIT` | 12 x Loose Stone (Lv. 1), 2 x Log (Lv. 1) | 1 x Furnace Kit (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
-| `GEM_CUT_STATION_KIT` | 8 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 4 x Sand (Lv. 1) | 1 x Gem Cut Station Kit (Lv. 1) | gem cutting 1 | 100% | 20.0 | yes |
-| `GLASSBLOWING_BENCH_KIT` | 6 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 2 x Brick (Lv. 5) | 1 x Glassblowing Bench Kit (Lv. 1) | carpentry 2 | 100% | 15.0 | yes |
-| `GLASS_FURNACE_KIT` | 12 x Brick (Lv. 5), 2 x Iron Ingot (Lv. 20), 4 x Clay (Lv. 1) | 1 x Glass Furnace Kit (Lv. 1) | carpentry 2 | 100% | 20.0 | yes |
-| `LOOM_KIT` | 8 x Plank (Lv. 5), 4 x Rope (Lv. 3), 10 x Nails (Lv. 5) | 1 x Loom Kit (Lv. 1) | carpentry 2 | 100% | 15.0 | yes |
-| `MANA_HARVESTER_KIT` | 4 x Copper Ingot (Lv. 10), 2 x Glass (Lv. 8), 2 x Mana Crystal (Lv. 5) | 1 x Mana Harvester Kit (Lv. 1) | mana harvester 1 | 100% | 20.0 | yes |
-| `MINING_SHAFT_KIT` | 8 x Log (Lv. 1), 2 x Iron Ingot (Lv. 20) | 1 x Mining Shaft Kit (Lv. 1) | carpentry 1 | 100% | 20.0 | yes |
-| `MINT_KIT` | 6 x Cut Stone (Lv. 10), 4 x Plank (Lv. 5), 2 x Iron Ingot (Lv. 20), 2 x Bronze Ingot (Lv. 15) | 1 x Mint Kit (Lv. 1) | minting 1 | 100% | 20.0 | yes |
-| `OBSERVATION_OUTPOST_KIT` | 20 x Log (Lv. 1), 10 x Loose Stone (Lv. 1), 2 x Iron Ingot (Lv. 20) | 1 x Observation Outpost Kit (Lv. 10) | carpentry 1 | 100% | 20.0 | yes |
-| `PICKAXE` | 2 x Iron Ingot (Lv. 20), 1 x Log (Lv. 1) | 1 x Pickaxe (Lv. 10) | mining 1 | 100% | 10.0 | yes |
-| `POISON_ARROW` | 20 x Arrow (Lv. 1), 1 x Venom Sac (Lv. 15) | 20 x Poison Arrow (Lv. 15) | arrow crafting 4 | 100% | 6.0 | yes |
+| `ALCHEMY_LABORATORY_KIT` | 6 x Plank,Brett (Lv. 5), 4 x Glass,Glas (Lv. 8), 4 x Empty Bottle,Leere Flasche (Lv. 1), 1 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Alchemy Laboratory Kit,Alchemielabor-Bausatz (Lv. 1) | carpentry 2 | 100% | 20.0 | yes |
+| `ARROW` | 2 x Reed Stalk,Schilfhalm (Lv. 1), 1 x Feather,Feder (Lv. 1) | 20 x Arrow,Pfeil (Lv. 1) | arrow crafting 1 | 100% | 5.0 | yes |
+| `CAMPFIRE_KIT` | 4 x Stick,Stock (Lv. 1), 3 x Loose Stone,Loser Stein (Lv. 1), 1 x Resin,Harz (Lv. 1) | 1 x Campfire Kit,Lagerfeuer-Bausatz (Lv. 1) | cooking 1 | 100% | 5.0 | yes |
+| `CARVING_TABLE_KIT` | 8 x Plank,Brett (Lv. 5), 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Glass,Glas (Lv. 8) | 1 x Carving Table Kit,Schnitztisch-Bausatz (Lv. 1) | runic etching 1 | 100% | 20.0 | yes |
+| `CHEST_KIT` | 3 x Log,Baumstamm (Lv. 1), 1 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Chest Kit,Truhen-Bausatz (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
+| `CRYSTAL_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Frost Crystal,Frostkristall (Lv. 40) | 20 x Crystal Arrow,Kristallpfeil (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
+| `ENCHANTMENT_ALTAR_KIT` | 4 x Cut Stone,Behauener Stein (Lv. 10), 2 x Silver Ingot,Silberbarren (Lv. 38), 1 x Blue Altar Focus,Blauer Altarfokus (Lv. 20) | 1 x Enchantment Altar Kit,Verzauberungsaltar-Bausatz (Lv. 1) | magic artisan 1 | 100% | 20.0 | yes |
+| `FIRE_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Ember Core,Glutkern (Lv. 45) | 20 x Fire Arrow,Feuerpfeil (Lv. 45) | arrow crafting 3 | 100% | 6.0 | yes |
+| `FORGE_KIT` | 10 x Loose Stone,Loser Stein (Lv. 1), 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Log,Baumstamm (Lv. 1) | 1 x Forge Kit,Schmiede-Bausatz (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
+| `FURNACE_KIT` | 12 x Loose Stone,Loser Stein (Lv. 1), 2 x Log,Baumstamm (Lv. 1) | 1 x Furnace Kit,Schmelzofen-Bausatz (Lv. 1) | carpentry 1 | 100% | 10.0 | yes |
+| `GEM_CUT_STATION_KIT` | 8 x Plank,Brett (Lv. 5), 2 x Iron Ingot,Eisenbarren (Lv. 20), 4 x Sand,Sand (Lv. 1) | 1 x Gem Cut Station Kit,Edelsteinschleiferei-Bausatz (Lv. 1) | gem cutting 1 | 100% | 20.0 | yes |
+| `GLASSBLOWING_BENCH_KIT` | 6 x Plank,Brett (Lv. 5), 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Brick,Ziegel (Lv. 5) | 1 x Glassblowing Bench Kit,Glasbläserbank-Bausatz (Lv. 1) | carpentry 2 | 100% | 15.0 | yes |
+| `GLASS_FURNACE_KIT` | 12 x Brick,Ziegel (Lv. 5), 2 x Iron Ingot,Eisenbarren (Lv. 20), 4 x Clay,Ton (Lv. 1) | 1 x Glass Furnace Kit,Glasofen-Bausatz (Lv. 1) | carpentry 2 | 100% | 20.0 | yes |
+| `LOOM_KIT` | 8 x Plank,Brett (Lv. 5), 4 x Rope,Seil (Lv. 3), 10 x Nails,Nägel (Lv. 5) | 1 x Loom Kit,Webstuhl-Bausatz (Lv. 1) | carpentry 2 | 100% | 15.0 | yes |
+| `MANA_HARVESTER_KIT` | 4 x Copper Ingot,Kupferbarren (Lv. 10), 2 x Glass,Glas (Lv. 8), 2 x Mana Crystal,Manakristall (Lv. 5) | 1 x Mana Harvester Kit,Manaernter-Bausatz (Lv. 1) | mana harvester 1 | 100% | 20.0 | yes |
+| `MINING_SHAFT_KIT` | 8 x Log,Baumstamm (Lv. 1), 2 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Mining Shaft Kit,Minenschacht-Bausatz (Lv. 1) | carpentry 1 | 100% | 20.0 | yes |
+| `MINT_KIT` | 6 x Cut Stone,Behauener Stein (Lv. 10), 4 x Plank,Brett (Lv. 5), 2 x Iron Ingot,Eisenbarren (Lv. 20), 2 x Bronze Ingot,Bronzebarren (Lv. 15) | 1 x Mint Kit,Münzstätten-Bausatz (Lv. 1) | minting 1 | 100% | 20.0 | yes |
+| `OBSERVATION_OUTPOST_KIT` | 20 x Log,Baumstamm (Lv. 1), 10 x Loose Stone,Loser Stein (Lv. 1), 2 x Iron Ingot,Eisenbarren (Lv. 20) | 1 x Observation Outpost Kit,Beobachtungsposten-Bausatz (Lv. 10) | carpentry 1 | 100% | 20.0 | yes |
+| `PICKAXE` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Log,Baumstamm (Lv. 1) | 1 x Pickaxe,Spitzhacke (Lv. 10) | mining 1 | 100% | 10.0 | yes |
+| `POISON_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Venom Sac,Giftbeutel (Lv. 15) | 20 x Poison Arrow,Giftpfeil (Lv. 15) | arrow crafting 4 | 100% | 6.0 | yes |
 | `RECYCLE_BY_HAND` | nothing | recycle | basic skill 1 | 0% | 1.0 | discover |
-| `SHADOW_ARROW` | 20 x Arrow (Lv. 1), 1 x Shadow Shard (Lv. 55) | 20 x Shadow Arrow (Lv. 55) | arrow crafting 4 | 100% | 6.0 | yes |
-| `SHARP_ARROW` | 20 x Arrow (Lv. 1), 1 x Sharp Fang (Lv. 5) | 20 x Sharp Arrow (Lv. 10) | arrow crafting 2 | 100% | 6.0 | yes |
-| `SHOVEL` | 2 x Stick (Lv. 1), 1 x Log (Lv. 1) | 1 x Shovel (Lv. 1) | basic skill 1 | 80% | 8.0 | yes |
-| `SILVER_ARROW` | 20 x Arrow (Lv. 1), 1 x Silver Ingot (Lv. 38) | 20 x Silver Arrow (Lv. 38) | arrow crafting 4 | 100% | 6.0 | yes |
-| `STEEL_ARROW` | 20 x Arrow (Lv. 1), 1 x Steel Ingot (Lv. 32) | 20 x Steel Arrow (Lv. 30) | arrow crafting 2 | 100% | 6.0 | yes |
-| `STONE_ARROW` | 20 x Arrow (Lv. 1), 1 x Earth Crystal (Lv. 40) | 20 x Stone Arrow (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
-| `STONE_HATCHET` | 2 x Loose Stone (Lv. 1), 1 x Stick (Lv. 1) | 1 x Stone Hatchet (Lv. 1) | basic skill 1 | 80% | 5.0 | yes |
-| `STONE_KNIFE` | 1 x Flint (Lv. 1), 1 x Stick (Lv. 1) | 1 x Stone Knife (Lv. 1) | basic skill 1 | 80% | 4.0 | yes |
-| `STUN_ARROW` | 20 x Arrow (Lv. 1), 1 x Lodestone (Lv. 45) | 20 x Stun Arrow (Lv. 45) | arrow crafting 5 | 100% | 6.0 | yes |
-| `TANNING_RACK_KIT` | 6 x Plank (Lv. 5), 4 x Rope (Lv. 3), 2 x Salt (Lv. 1) | 1 x Tanning Rack Kit (Lv. 1) | carpentry 2 | 100% | 12.0 | yes |
-| `TORCH` | 1 x Stick (Lv. 1), 1 x Resin (Lv. 1) | 1 x Torch (Lv. 1) | basic skill 1 | 90% | 3.0 | yes |
-| `TRANSMUTATION_WORKBENCH_KIT` | 8 x Cut Stone (Lv. 10), 4 x Copper Ingot (Lv. 10), 2 x Mana Crystal (Lv. 5) | 1 x Transmutation Workbench Kit (Lv. 1) | carpentry 3 | 100% | 20.0 | yes |
-| `UPGRADE_EQUIPMENT` | 2 x Iron Ingot (Lv. 20), 1 x Mana Dust (Lv. 15) | upgrade | upgrade equipment 1 | 30% | 8.0 | discover |
-| `WILLOW_ROD` | 2 x Stick (Lv. 1), 1 x Resin (Lv. 1) | 1 x Willow Rod (Lv. 1) | basic skill 1 | 80% | 4.0 | yes |
-| `WIND_ARROW` | 20 x Arrow (Lv. 1), 1 x Storm Feather (Lv. 65) | 20 x Wind Arrow (Lv. 65) | arrow crafting 3 | 100% | 6.0 | yes |
-| `WORKBENCH_KIT` | 4 x Log (Lv. 1), 4 x Stick (Lv. 1) | 1 x Workbench Kit (Lv. 1) | basic skill 1 | 100% | 10.0 | yes |
+| `SHADOW_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Shadow Shard,Schattensplitter (Lv. 55) | 20 x Shadow Arrow,Schattenpfeil (Lv. 55) | arrow crafting 4 | 100% | 6.0 | yes |
+| `SHARP_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Sharp Fang,Scharfer Fangzahn (Lv. 5) | 20 x Sharp Arrow,Scharfer Pfeil (Lv. 10) | arrow crafting 2 | 100% | 6.0 | yes |
+| `SHOVEL` | 2 x Stick,Stock (Lv. 1), 1 x Log,Baumstamm (Lv. 1) | 1 x Shovel,Schaufel (Lv. 1) | basic skill 1 | 80% | 8.0 | yes |
+| `SILVER_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Silver Ingot,Silberbarren (Lv. 38) | 20 x Silver Arrow,Silberpfeil (Lv. 38) | arrow crafting 4 | 100% | 6.0 | yes |
+| `STEEL_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Steel Ingot,Stahlbarren (Lv. 32) | 20 x Steel Arrow,Stahlpfeil (Lv. 30) | arrow crafting 2 | 100% | 6.0 | yes |
+| `STONE_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Earth Crystal,Erdkristall (Lv. 40) | 20 x Stone Arrow,Steinpfeil (Lv. 40) | arrow crafting 3 | 100% | 6.0 | yes |
+| `STONE_HATCHET` | 2 x Loose Stone,Loser Stein (Lv. 1), 1 x Stick,Stock (Lv. 1) | 1 x Stone Hatchet,Steinbeil (Lv. 1) | basic skill 1 | 80% | 5.0 | yes |
+| `STONE_KNIFE` | 1 x Flint,Feuerstein (Lv. 1), 1 x Stick,Stock (Lv. 1) | 1 x Stone Knife,Steinmesser (Lv. 1) | basic skill 1 | 80% | 4.0 | yes |
+| `STUN_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Lodestone,Magnetstein (Lv. 45) | 20 x Stun Arrow,Betäubungspfeil (Lv. 45) | arrow crafting 5 | 100% | 6.0 | yes |
+| `TANNING_RACK_KIT` | 6 x Plank,Brett (Lv. 5), 4 x Rope,Seil (Lv. 3), 2 x Salt,Salz (Lv. 1) | 1 x Tanning Rack Kit,Gerbgestell-Bausatz (Lv. 1) | carpentry 2 | 100% | 12.0 | yes |
+| `TORCH` | 1 x Stick,Stock (Lv. 1), 1 x Resin,Harz (Lv. 1) | 1 x Torch,Fackel (Lv. 1) | basic skill 1 | 90% | 3.0 | yes |
+| `TRANSMUTATION_WORKBENCH_KIT` | 8 x Cut Stone,Behauener Stein (Lv. 10), 4 x Copper Ingot,Kupferbarren (Lv. 10), 2 x Mana Crystal,Manakristall (Lv. 5) | 1 x Transmutation Workbench Kit,Transmutationswerkbank-Bausatz (Lv. 1) | carpentry 3 | 100% | 20.0 | yes |
+| `UPGRADE_EQUIPMENT` | 2 x Iron Ingot,Eisenbarren (Lv. 20), 1 x Mana Dust,Manastaub (Lv. 15) | upgrade | upgrade equipment 1 | 30% | 8.0 | discover |
+| `WILLOW_ROD` | 2 x Stick,Stock (Lv. 1), 1 x Resin,Harz (Lv. 1) | 1 x Willow Rod,Weidenangel (Lv. 1) | basic skill 1 | 80% | 4.0 | yes |
+| `WIND_ARROW` | 20 x Arrow,Pfeil (Lv. 1), 1 x Storm Feather,Sturmfeder (Lv. 65) | 20 x Wind Arrow,Windpfeil (Lv. 65) | arrow crafting 3 | 100% | 6.0 | yes |
+| `WORKBENCH_KIT` | 4 x Log,Baumstamm (Lv. 1), 4 x Stick,Stock (Lv. 1) | 1 x Workbench Kit,Werkbank-Bausatz (Lv. 1) | basic skill 1 | 100% | 10.0 | yes |
 
 ## Raw materials
 
@@ -1958,159 +1958,159 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 
 | Material | Level | Carries craft-axes | In the world |
 | --- | --- | --- | --- |
-| Abyssal Lanternfish | 115 | yes | fishing |
-| Adamantium Ore | 100 | no | mining |
-| Aetherite Shard | 10 | yes | mobs, props |
-| Ambrosia Bloom | 100 | yes | no |
-| Apple | 1 | yes | mobs |
-| Behemoth Rib | 120 | yes | mobs |
-| Black Truffle | 52 | yes | no |
-| Blue Mana Crystal | 20 | yes | mobs |
-| Bog Cranberry | 8 | yes | no |
-| Bone Shard | 5 | yes | mobs, props |
-| Bramble Berries | 1 | yes | mobs, props |
-| Bream | 15 | yes | fishing |
-| Cinnamon Bark | 34 | yes | no |
-| Clay | 1 | yes | mobs |
-| Cloudberry | 46 | yes | no |
-| Coal | 5 | yes | mobs |
-| Copper Ore | 10 | no | mining |
-| Coral | 45 | yes | fishing |
-| Crab Claw | 4 | yes | mobs |
-| Croc Tail | 37 | yes | mobs |
-| Crystal of Eternity | 100 | yes | no |
-| Deathcap | 15 | yes | mobs |
-| Deepmaw | 98 | yes | fishing |
-| Desert Date | 30 | yes | no |
-| Dragon Scale | 75 | yes | mobs |
-| Drake Hide | 55 | yes | mobs |
-| Drake Steak | 62 | yes | mobs |
-| Driftwood | 3 | yes | fishing |
-| Earth Crystal | 40 | yes | mobs |
-| Ectoplasm | 25 | yes | mobs |
-| Eel | 32 | yes | fishing |
-| Ember Chili | 42 | yes | no |
-| Ember Core | 45 | yes | mobs |
-| Ember Gland | 79 | yes | mobs |
-| Emberfin Koi | 52 | yes | fishing |
-| Feather | 1 | yes | mobs |
-| Field Mushroom | 3 | yes | no |
-| Flax | 1 | no | mobs |
-| Flint | 1 | yes | props |
-| Frost Crystal | 40 | yes | mobs |
-| Frost Herb | 60 | yes | props |
-| Frost Marrow | 60 | yes | mobs |
-| Frost Mint | 22 | yes | no |
-| Frostjaw Char | 36 | yes | fishing |
-| Ghost Herb | 100 | yes | props |
-| Glimmerfin Minnow | 3 | yes | fishing |
-| Glowcap | 45 | yes | mobs |
-| Gold Ore | 50 | no | mobs, mining |
-| Golden Carapace | 65 | yes | mobs |
-| Grain | 1 | yes | mobs |
-| Grape | 1 | yes | mobs |
-| Heartwood | 80 | yes | mobs |
-| Honeycomb | 8 | yes | mobs |
-| Horn | 10 | yes | mobs |
-| Hydra Heart | 75 | yes | mobs |
-| Inkhorn Squid | 60 | yes | fishing |
-| Iron Ore | 20 | no | mobs, mining |
-| Ironwood | 45 | yes | mobs |
-| Jelly | 1 | yes | mobs |
-| Leviathan Steak | 112 | yes | mobs |
-| Lodestone | 45 | yes | mining |
-| Log | 1 | no | mobs, props |
-| Loose Stone | 1 | yes | props |
-| Magma Jelly | 39 | yes | mobs |
-| Mana Crystal | 5 | yes | mobs, props |
-| Mana Dust | 15 | yes | mobs |
-| Mana Essence | 5 | yes | mobs |
-| Mana Herb | 40 | yes | props |
-| Marsh Rice | 9 | yes | no |
-| Medicinal Herb | 20 | yes | props |
-| Mercury Ore | 60 | no | mining |
-| Mirelurk Catfish | 46 | yes | fishing |
-| Mithril Ore | 85 | no | mining |
-| Moonscale | 82 | yes | fishing |
-| Mountain Mutton | 29 | yes | mobs |
-| Mudgill Loach | 6 | yes | fishing |
-| Multipurpose Egg | 3 | yes | mobs |
-| Nectar Drop | 6 | yes | mobs |
-| Obsidian | 50 | yes | mining |
-| Old Boot | 1 | yes | fishing |
-| Palladium Ore | 70 | no | mining |
-| Peppercorn | 25 | yes | no |
-| Perch | 8 | yes | fishing |
-| Phoenix Egg | 105 | yes | mobs |
-| Pike | 24 | yes | fishing |
-| Primordial Riftborn Crystal | 120 | yes | no |
-| Puffcap Cap | 10 | yes | mobs |
-| Quarried Stone | 5 | yes | mobs, props |
-| Queen's Honey | 54 | yes | mobs |
-| Raw Fish | 1 | yes | mobs, fishing |
-| Raw Hide | 1 | no | mobs |
-| Raw Meat | 1 | yes | mobs |
-| Reed Stalk | 1 | yes | mobs, props |
-| Reptile Scale | 15 | yes | mobs |
-| Resin | 1 | yes | props |
-| Rough Amethyst | 20 | no | props, mining |
-| Rough Diamond | 100 | no | mobs, mining |
-| Rough Emerald | 40 | no | fishing, mining |
-| Rough Garnet | 30 | no | mining |
-| Rough Jade | 33 | no | mining |
-| Rough Onyx | 65 | no | mining |
-| Rough Opal | 66 | no | mining |
-| Rough Pyrelith | 80 | no | mining |
-| Rough Ruby | 60 | no | fishing, mining |
-| Rough Sapphire | 45 | no | mining |
-| Rough Tiger's Eye | 37 | no | mining |
-| Royal Jelly | 42 | yes | mobs |
-| Saffron Thread | 66 | yes | no |
-| Salmon | 42 | yes | fishing |
-| Salt | 1 | yes | mobs |
-| Sand | 1 | no | props, mining |
-| Scorpion Tail | 12 | yes | mobs |
-| Sea Kelp | 6 | yes | no |
-| Sea Pearl | 30 | yes | mobs, fishing |
-| Seal Blubber | 34 | yes | mobs |
-| Serpent Fillet | 70 | yes | mobs |
-| Shadow Shard | 55 | yes | mobs |
-| Sharp Fang | 5 | yes | mobs |
-| Silk Thread | 8 | no | mobs |
-| Silver Ore | 35 | no | mining |
-| Snail Meat | 7 | yes | mobs |
-| Soft Fur | 3 | yes | mobs |
-| Speckled Egg | 2 | yes | mobs |
-| Spore Dust | 10 | yes | mobs |
-| Star Core | 80 | yes | mobs |
-| Starlight Lotus | 80 | yes | no |
-| Stick | 1 | yes | props |
-| Storm Feather | 65 | yes | mobs |
-| Stormscale Herring | 28 | yes | fishing |
-| Sturgeon | 55 | yes | fishing |
-| Sun Herb | 80 | yes | props |
-| Sunmane Flank | 44 | yes | mobs |
-| Sweetroot | 5 | yes | no |
-| Swordfish | 68 | yes | fishing |
-| Tangled Net | 6 | yes | fishing |
-| Tempest Ray | 74 | yes | fishing |
-| Thornback Puffer | 20 | yes | fishing |
-| Thornvine | 20 | yes | mobs |
-| Thunder Egg | 55 | yes | mobs |
-| Tidecrawler Prawn | 12 | yes | fishing |
-| Tin Ore | 5 | no | mining |
-| Vanilla Pod | 58 | yes | no |
-| Veil Jelly | 26 | yes | mobs |
-| Venison | 20 | yes | mobs |
-| Venom Sac | 15 | yes | mobs |
-| Void Essence | 30 | yes | mobs |
-| Voidgill Angler | 92 | yes | fishing |
-| Warm Stone | 18 | yes | mobs |
-| Wild Garlic | 1 | yes | no |
-| Wild Herb | 1 | yes | mobs, props |
-| Wild Onion | 1 | yes | no |
-| Wool | 1 | no | mobs |
-| Wyrm Bone | 75 | yes | mobs |
-| Wyvern Tenderloin | 78 | yes | mobs |
-| Yak Butter | 25 | yes | mobs |
-| Yew Billet | 20 | yes | mobs |
+| Abyssal Lanternfish,Abgrund-Laternenfisch | 115 | yes | fishing |
+| Adamantium Ore,Adamantiumerz | 100 | no | mining |
+| Aetherite Shard,Ätheritsplitter | 10 | yes | mobs, props |
+| Ambrosia Bloom,Ambrosiablüte | 100 | yes | no |
+| Apple,Apfel | 1 | yes | mobs |
+| Behemoth Rib,Behemothrippe | 120 | yes | mobs |
+| Black Truffle,Schwarze Trüffel | 52 | yes | no |
+| Blue Mana Crystal,Blauer Manakristall | 20 | yes | mobs |
+| Bog Cranberry,Moorpreiselbeere | 8 | yes | no |
+| Bone Shard,Knochensplitter | 5 | yes | mobs, props |
+| Bramble Berries,Brombeeren | 1 | yes | mobs, props |
+| Bream,Brasse | 15 | yes | fishing |
+| Cinnamon Bark,Zimtrinde | 34 | yes | no |
+| Clay,Ton | 1 | yes | mobs |
+| Cloudberry,Moltebeere | 46 | yes | no |
+| Coal,Kohle | 5 | yes | mobs |
+| Copper Ore,Kupfererz | 10 | no | mining |
+| Coral,Koralle | 45 | yes | fishing |
+| Crab Claw,Krabbenschere | 4 | yes | mobs |
+| Croc Tail,Krokodilschwanz | 37 | yes | mobs |
+| Crystal of Eternity,Kristall der Ewigkeit | 100 | yes | no |
+| Deathcap,Todeskappe | 15 | yes | mobs |
+| Deepmaw,Tiefenschlund | 98 | yes | fishing |
+| Desert Date,Wüstendattel | 30 | yes | no |
+| Dragon Scale,Drachenschuppe | 75 | yes | mobs |
+| Drake Hide,Drachenhaut | 55 | yes | mobs |
+| Drake Steak,Drachensteak | 62 | yes | mobs |
+| Driftwood,Treibholz | 3 | yes | fishing |
+| Earth Crystal,Erdkristall | 40 | yes | mobs |
+| Ectoplasm,Ektoplasma | 25 | yes | mobs |
+| Eel,Aal | 32 | yes | fishing |
+| Ember Chili,Glutchili | 42 | yes | no |
+| Ember Core,Glutkern | 45 | yes | mobs |
+| Ember Gland,Glutdrüse | 79 | yes | mobs |
+| Emberfin Koi,Glutflossen-Koi | 52 | yes | fishing |
+| Feather,Feder | 1 | yes | mobs |
+| Field Mushroom,Feldchampignon | 3 | yes | no |
+| Flax,Flachs | 1 | no | mobs |
+| Flint,Feuerstein | 1 | yes | props |
+| Frost Crystal,Frostkristall | 40 | yes | mobs |
+| Frost Herb,Frostkraut | 60 | yes | props |
+| Frost Marrow,Frostmark | 60 | yes | mobs |
+| Frost Mint,Frostminze | 22 | yes | no |
+| Frostjaw Char,Frostkiefer-Saibling | 36 | yes | fishing |
+| Ghost Herb,Geisterkraut | 100 | yes | props |
+| Glimmerfin Minnow,Schimmerflossen-Elritze | 3 | yes | fishing |
+| Glowcap,Leuchtpilz | 45 | yes | mobs |
+| Gold Ore,Golderz | 50 | no | mobs, mining |
+| Golden Carapace,Goldener Panzer | 65 | yes | mobs |
+| Grain,Getreide | 1 | yes | mobs |
+| Grape,Traube | 1 | yes | mobs |
+| Heartwood,Kernholz | 80 | yes | mobs |
+| Honeycomb,Honigwabe | 8 | yes | mobs |
+| Horn,Horn | 10 | yes | mobs |
+| Hydra Heart,Hydraherz | 75 | yes | mobs |
+| Inkhorn Squid,Tintenhorn-Kalmar | 60 | yes | fishing |
+| Iron Ore,Eisenerz | 20 | no | mobs, mining |
+| Ironwood,Eisenholz | 45 | yes | mobs |
+| Jelly,Gelee | 1 | yes | mobs |
+| Leviathan Steak,Leviathansteak | 112 | yes | mobs |
+| Lodestone,Magnetstein | 45 | yes | mining |
+| Log,Baumstamm | 1 | no | mobs, props |
+| Loose Stone,Loser Stein | 1 | yes | props |
+| Magma Jelly,Magmagelee | 39 | yes | mobs |
+| Mana Crystal,Manakristall | 5 | yes | mobs, props |
+| Mana Dust,Manastaub | 15 | yes | mobs |
+| Mana Essence,Manaessenz | 5 | yes | mobs |
+| Mana Herb,Manakraut | 40 | yes | props |
+| Marsh Rice,Sumpfreis | 9 | yes | no |
+| Medicinal Herb,Heilkraut | 20 | yes | props |
+| Mercury Ore,Quecksilbererz | 60 | no | mining |
+| Mirelurk Catfish,Morastlauerer-Wels | 46 | yes | fishing |
+| Mithril Ore,Mithrilerz | 85 | no | mining |
+| Moonscale,Mondschuppe | 82 | yes | fishing |
+| Mountain Mutton,Berghammelfleisch | 29 | yes | mobs |
+| Mudgill Loach,Schlammkiemen-Schmerle | 6 | yes | fishing |
+| Multipurpose Egg,Mehrzweck-Ei | 3 | yes | mobs |
+| Nectar Drop,Nektartropfen | 6 | yes | mobs |
+| Obsidian,Obsidian | 50 | yes | mining |
+| Old Boot,Alter Stiefel | 1 | yes | fishing |
+| Palladium Ore,Palladiumerz | 70 | no | mining |
+| Peppercorn,Pfefferkorn | 25 | yes | no |
+| Perch,Barsch | 8 | yes | fishing |
+| Phoenix Egg,Phönixei | 105 | yes | mobs |
+| Pike,Hecht | 24 | yes | fishing |
+| Primordial Riftborn Crystal,Urzeitlicher Rissgeborener Kristall | 120 | yes | no |
+| Puffcap Cap,Puffkappenhut | 10 | yes | mobs |
+| Quarried Stone,Bruchstein | 5 | yes | mobs, props |
+| Queen's Honey,Königinnenhonig | 54 | yes | mobs |
+| Raw Fish,Roher Fisch | 1 | yes | mobs, fishing |
+| Raw Hide,Rohhaut | 1 | no | mobs |
+| Raw Meat,Rohes Fleisch | 1 | yes | mobs |
+| Reed Stalk,Schilfhalm | 1 | yes | mobs, props |
+| Reptile Scale,Reptilienschuppe | 15 | yes | mobs |
+| Resin,Harz | 1 | yes | props |
+| Rough Amethyst,Roher Amethyst | 20 | no | props, mining |
+| Rough Diamond,Roher Diamant | 100 | no | mobs, mining |
+| Rough Emerald,Roher Smaragd | 40 | no | fishing, mining |
+| Rough Garnet,Roher Granat | 30 | no | mining |
+| Rough Jade,Rohe Jade | 33 | no | mining |
+| Rough Onyx,Roher Onyx | 65 | no | mining |
+| Rough Opal,Roher Opal | 66 | no | mining |
+| Rough Pyrelith,Roher Pyrelith | 80 | no | mining |
+| Rough Ruby,Roher Rubin | 60 | no | fishing, mining |
+| Rough Sapphire,Roher Saphir | 45 | no | mining |
+| Rough Tiger's Eye,Rohes Tigerauge | 37 | no | mining |
+| Royal Jelly,Gelée Royale | 42 | yes | mobs |
+| Saffron Thread,Safranfaden | 66 | yes | no |
+| Salmon,Lachs | 42 | yes | fishing |
+| Salt,Salz | 1 | yes | mobs |
+| Sand,Sand | 1 | no | props, mining |
+| Scorpion Tail,Skorpionschwanz | 12 | yes | mobs |
+| Sea Kelp,Seetang | 6 | yes | no |
+| Sea Pearl,Meeresperle | 30 | yes | mobs, fishing |
+| Seal Blubber,Robbenspeck | 34 | yes | mobs |
+| Serpent Fillet,Schlangenfilet | 70 | yes | mobs |
+| Shadow Shard,Schattensplitter | 55 | yes | mobs |
+| Sharp Fang,Scharfer Fangzahn | 5 | yes | mobs |
+| Silk Thread,Seidenfaden | 8 | no | mobs |
+| Silver Ore,Silbererz | 35 | no | mining |
+| Snail Meat,Schneckenfleisch | 7 | yes | mobs |
+| Soft Fur,Weiches Fell | 3 | yes | mobs |
+| Speckled Egg,Gesprenkeltes Ei | 2 | yes | mobs |
+| Spore Dust,Sporenstaub | 10 | yes | mobs |
+| Star Core,Sternenkern | 80 | yes | mobs |
+| Starlight Lotus,Sternenlichtlotus | 80 | yes | no |
+| Stick,Stock | 1 | yes | props |
+| Storm Feather,Sturmfeder | 65 | yes | mobs |
+| Stormscale Herring,Sturmschuppen-Hering | 28 | yes | fishing |
+| Sturgeon,Stör | 55 | yes | fishing |
+| Sun Herb,Sonnenkraut | 80 | yes | props |
+| Sunmane Flank,Sonnenmähnenflanke | 44 | yes | mobs |
+| Sweetroot,Süßwurzel | 5 | yes | no |
+| Swordfish,Schwertfisch | 68 | yes | fishing |
+| Tangled Net,Verheddertes Netz | 6 | yes | fishing |
+| Tempest Ray,Unwetterrochen | 74 | yes | fishing |
+| Thornback Puffer,Dornrücken-Kugelfisch | 20 | yes | fishing |
+| Thornvine,Dornranke | 20 | yes | mobs |
+| Thunder Egg,Donnerei | 55 | yes | mobs |
+| Tidecrawler Prawn,Gezeitenkriecher-Garnele | 12 | yes | fishing |
+| Tin Ore,Zinnerz | 5 | no | mining |
+| Vanilla Pod,Vanilleschote | 58 | yes | no |
+| Veil Jelly,Schleiergelee | 26 | yes | mobs |
+| Venison,Wildbret | 20 | yes | mobs |
+| Venom Sac,Giftbeutel | 15 | yes | mobs |
+| Void Essence,Leerenessenz | 30 | yes | mobs |
+| Voidgill Angler,Leerekiemen-Anglerfisch | 92 | yes | fishing |
+| Warm Stone,Wärmestein | 18 | yes | mobs |
+| Wild Garlic,Bärlauch | 1 | yes | no |
+| Wild Herb,Wildkraut | 1 | yes | mobs, props |
+| Wild Onion,Wildzwiebel | 1 | yes | no |
+| Wool,Wolle | 1 | no | mobs |
+| Wyrm Bone,Lindwurmknochen | 75 | yes | mobs |
+| Wyvern Tenderloin,Wyvernlende | 78 | yes | mobs |
+| Yak Butter,Yakbutter | 25 | yes | mobs |
+| Yew Billet,Eibenrohling | 20 | yes | mobs |
