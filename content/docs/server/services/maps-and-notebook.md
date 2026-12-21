@@ -48,8 +48,9 @@ The test for "everything charted" looks at the area the fog fade reaches, not th
 that stops on a tile edge still fades inside it.
 
 The renderer (`cartography/render/`) draws a parchment map: terrain, coastlines, water, roads, place names, glyphs for
-forests and hills. Baked tiles are kept under `cartography.cache-dir`, keyed by world shape, pipeline and style
-version, so the directory can be deleted at any time and costs only render time.
+forests and hills. Its coast and lakes come from the same ground and water rule the chunks are built with, so the
+map shows water where a player finds it. Baked tiles are kept under `cartography.cache-dir`, keyed by world shape,
+pipeline and style version, so the directory can be deleted at any time and costs only render time.
 
 ## What a map may show
 
