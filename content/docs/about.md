@@ -19,7 +19,12 @@ Bestia is developed in the European Union and built to collect as little about i
 
 - An account is a self-chosen name and a passkey. There is no email address, no password and no real name on file.
   The server keeps only the passkey's public key.
-- There is no tracking, no analytics and no advertising, and no third-party service sees a player.
+- There is no tracking of the person who plays, no analytics and no advertising, and no third-party service sees a
+  player.
+- What a master does **in the game** is written down, such as an item it got or a Bestia it beat. It is kept under the
+  master's id, not under anything that says who plays it. The detailed log is deleted after 90 days and helps when an
+  account was hacked. Records and firsts stay, and are told under the master's self-chosen name when a world ends. See
+  [Game Log and Recap](/docs/server/services/game-log/#in-the-game-not-in-the-real-world).
 - Bots are stopped by a [self-hosted proof of work](/docs/server/services/authentication/#bot-check): the player's
   device solves a small puzzle. There are no picture puzzles and no third-party captcha.
 - IP addresses are used only to fend off abuse. They are held in memory for a short time and not stored with an
