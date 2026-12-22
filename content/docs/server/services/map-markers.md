@@ -30,8 +30,8 @@ flowchart LR
   P[Producers in the zone] -->|replaceLayer| M[MapMarkers]
   M -->|MapMarkersChanged event| S[api-server MarkerStore]
   M -->|revision| G[Game client]
-  S -->|marker tile| G
-  S -->|LiveEvent + marker tile| A[Web client]
+  S -->|map layers| G
+  S -->|LiveEvent + map layers| A[Web client]
 ```
 
 - **The zone** keeps every marker in `MapMarkers`. A producer replaces its whole layer; a real change raises the
@@ -42,13 +42,14 @@ flowchart LR
 - **The game client** hears the revision through `MapMarkersChangedSMSG`, once after entering the world and after
   every change. The **app** hears it as a `MapMarkersChanged` live event. Neither message carries the markers: only
   the revision, so a private marker never reaches anybody else's socket.
-- Both clients then ask for the **marker tiles** in view again: `GET /v1/web-client/masters/{id}/map/m/{level}/{x}/{y}?rev=N`.
-  The tiles are the map's own (level `L` is `2^L` metres per pixel). `rev` is the revision the client heard of; a
-  server copy behind it catches up before it answers. The ETag names the revision and the master's charts, so an
-  unchanged tile costs a 304.
+- Both clients then ask for the **layers** of the tiles in view again:
+  `GET /v1/web-client/masters/{id}/map/layers/{level}?tiles=x.y,x.y,...&rev=N`. One answer holds the places, services
+  and markers of up to 64 tiles. The tiles are the map's own (level `L` is `2^L` metres per pixel). `rev` is the
+  revision the client heard of; a server copy behind it catches up before it answers. The whole answer has one ETag, so
+  a view in which nothing changed costs one 304.
 
-In the normal case a marker tile needs no bus round trip: the api-server answers from its copy of the markers and its
-copy of the master's charts.
+The markers in that answer need no bus round trip of their own: the api-server takes them from its copy and fogs them
+with its copy of the master's charts. The places and services come from the zone.
 
 # Fog
 

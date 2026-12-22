@@ -2306,42 +2306,15 @@
         }
       }
     },
-    "/v1/web-client/masters/{masterId}/map/s/{level}/{x}/{y}": {
+    "/v1/web-client/masters/{masterId}/map/regions": {
       "get": {
         "tags": [
           "map-controller"
         ],
-        "operationId": "services",
+        "operationId": "regions",
         "parameters": [
           {
             "name": "masterId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "level",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "x",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "y",
             "in": "path",
             "required": true,
             "schema": {
@@ -2364,7 +2337,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/Services"
+                  "$ref": "#/components/schemas/MapRegions"
                 }
               }
             }
@@ -2393,73 +2366,6 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/PlaceDetail"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/web-client/masters/{masterId}/map/p/{level}/{x}/{y}.json": {
-      "get": {
-        "tags": [
-          "map-controller"
-        ],
-        "operationId": "places",
-        "parameters": [
-          {
-            "name": "masterId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "level",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          },
-          {
-            "name": "x",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "y",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "If-None-Match",
-            "in": "header",
-            "required": false,
-            "schema": {
               "type": "string"
             }
           }
@@ -2470,10 +2376,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Place"
-                  }
+                  "$ref": "#/components/schemas/PlaceDetail"
                 }
               }
             }
@@ -2512,12 +2415,12 @@
         }
       }
     },
-    "/v1/web-client/masters/{masterId}/map/m/{level}/{x}/{y}": {
+    "/v1/web-client/masters/{masterId}/map/layers/{level}": {
       "get": {
         "tags": [
           "map-controller"
         ],
-        "operationId": "markers",
+        "operationId": "layers",
         "parameters": [
           {
             "name": "masterId",
@@ -2538,21 +2441,11 @@
             }
           },
           {
-            "name": "x",
-            "in": "path",
+            "name": "tiles",
+            "in": "query",
             "required": true,
             "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "y",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string"
             }
           },
           {
@@ -2579,10 +2472,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Marker"
-                  }
+                  "$ref": "#/components/schemas/MapLayers"
                 }
               }
             }
@@ -4854,8 +4744,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer",
-            "format": "int64"
+            "type": "string"
           },
           "kind": {
             "type": "string"
@@ -4884,20 +4773,6 @@
           }
         }
       },
-      "Services": {
-        "required": [
-          "services"
-        ],
-        "type": "object",
-        "properties": {
-          "services": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Service"
-            }
-          }
-        }
-      },
       "Place": {
         "required": [
           "id",
@@ -4908,8 +4783,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer",
-            "format": "int64"
+            "type": "string"
           },
           "kind": {
             "type": "string"
@@ -4956,6 +4830,7 @@
       },
       "MapMeta": {
         "required": [
+          "levels",
           "maxLevel",
           "metresPerVoxel",
           "minLevel",
@@ -4980,6 +4855,13 @@
           "maxLevel": {
             "type": "integer",
             "format": "int32"
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
           },
           "worldWidthMetres": {
             "type": "number",
@@ -6088,6 +5970,115 @@
         "properties": {
           "endpoint": {
             "type": "string"
+          }
+        }
+      },
+      "MapRegions": {
+        "required": [
+          "regions"
+        ],
+        "type": "object",
+        "properties": {
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapRegion"
+            }
+          }
+        }
+      },
+      "MapRegion": {
+        "required": [
+          "id",
+          "name",
+          "spanMetres",
+          "water",
+          "x",
+          "y"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "type": "number",
+            "format": "double"
+          },
+          "water": {
+            "type": "boolean"
+          },
+          "spanMetres": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "MapLayers": {
+        "required": [
+          "tiles"
+        ],
+        "type": "object",
+        "properties": {
+          "tiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TileLayers"
+            }
+          }
+        }
+      },
+      "TileLayers": {
+        "required": [
+          "charted",
+          "markers",
+          "places",
+          "services",
+          "shared",
+          "x",
+          "y"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "y": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "charted": {
+            "type": "boolean"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Place"
+            }
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Service"
+            }
+          },
+          "markers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Marker"
+            }
           }
         }
       }

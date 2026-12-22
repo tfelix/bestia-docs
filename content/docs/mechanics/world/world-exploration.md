@@ -107,8 +107,15 @@ without a cast, because your master may not be in the world.
 ## What a Map Shows
 
 On charted ground a map shows the terrain, water, roads, settlements, ruins and landmarks, each labelled with its
-name. Close in, at the scale of a town's streets, it also marks the **services**: the places where a player can
-actually get something done.
+name. Zoomed out, the name of each region you have charted some of is lettered across it, on land and at sea.
+
+Every kind of landmark has its own symbol. Where two would cover each other only the more important one is drawn; the
+other appears once you zoom in. The legend switches them on and off in four groups: **buildings** (forts, monasteries,
+lighthouses, roadside inns, mines, monuments), **shrines and curiosities**, **ruins and graves**, and **natural
+dangers**.
+
+Close in, at the scale of a town's streets, a map also marks the **services**: the places where a player can actually
+get something done.
 
 | Service    | What it marks                                                              |
 | ---------- | -------------------------------------------------------------------------- |
@@ -126,6 +133,8 @@ A few rules decide what appears:
   place you can walk into and use. More trades will show up as more townsfolk take them on.
 - **The world as it is now.** A map is not a snapshot of the day it was charted. If a building is knocked down or a
   ward stone is broken, it disappears from every map that covers it.
+- **One symbol for a crowd.** Services of one kind that stand too close together share a symbol with their number on
+  it. Selecting it lists them.
 - **Opening hours.** Selecting a service shows its name, its settlement and its keeper's hours, and a service that is
   closed is drawn dimmed. Selecting it a second time sets off towards it. A shop is open while its keeper is at work,
   and a keeper may arrive or leave up to half an hour off the hours shown.
@@ -142,8 +151,8 @@ What a click or a tap opens. It names what is there - a town, a shop, an inn, on
 Bestias or open ground - with its grid reference and how far it is from the Bestia you are sending, and offers
 **Go here**, **Add to route** and, on open ground, **Mark here**.
 
-A town's card also lists every shop, market, inn, temple, guard post and ward stone it has that you have
-charted, each with its own **Go** - even at a zoom where none of them are drawn.
+A town's card also lists the kinds of service it has that you have charted, each with its own **Go** to the nearest
+one - even at a zoom where none of them are drawn.
 
 ### Grid References
 
@@ -169,8 +178,8 @@ The search box takes a reference or the name of a place you have charted. For a 
 
 ### Marks, Routes and Preferences
 
-Your marks, your saved routes and how you like the map drawn - which kinds of service the legend hides, and
-whether the grid is shown - are kept on the server, in your **notebook**, one for each master. The game and the
+Your marks, your saved routes and how you like the map drawn - which kinds of service and landmark the legend hides,
+and whether the grid is shown - are kept on the server, in your **notebook**, one for each master. The game and the
 web client read and write the same notebook, so a route saved in one shows up in the other at once, without
 reloading. A master keeps up to 200 marks and 32 routes.
 
