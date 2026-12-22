@@ -157,9 +157,20 @@ and deals. The challenger sits first.
 ## The Board
 
 The match opens on a board over the whole screen, like the [world map](/docs/mechanics/world/world-exploration/). The
-opponent sits at the top, the master at the bottom, and the chain is in the middle. A side panel shows both masters'
-health, mana, deck, hand, grave and clock, the phase tracker (Dawn, First Main, Attack, Guard, Second Main, Dusk) and
-a log of the moves. The chat stays open over the board, so the masters can talk.
+board is a stone table in a meadow, seen from above at an angle. Both Bestia Masters stand at it as miniatures, the
+opponent at the top and the master at the bottom, with their health in front of them and their mana as orbs beside
+them. The chat stays open over the board, so the masters can talk.
+
+The turn, the phase tracker (Dawn, First Main, Attack, Guard, Second Main, Dusk), the log of the moves and the Concede
+button are in the upper right corner.
+
+- **Deck** and **grave** are piles beside the board. A click on a grave shows its cards.
+- **Banished cards** have no pile. A faint violet rift in the board marks the place, and a click on it shows them.
+- **Height** shows what a card does. Flying Bestias hover over the board, attackers are lifted, and cards in the hand
+  and on the chain are close to the viewer.
+- **What happens is played out.** Attackers charge into their guards or into the master, spells fly at their target,
+  dead Bestias burn away and drift to the grave, and banished cards vanish through the rift. When several moves come
+  in quickly, the board plays them faster.
 
 The world goes on behind the board. A master at the table can be attacked, which [ends the match](#how-a-match-ends).
 
@@ -540,7 +551,7 @@ binding to Godot and C# is much harder. For "open, in the browser, usable by oth
 | Decks            | Up to 10 decks per master, drafts included, with the rules and ownership checked       |
 | Deck builder     | A client window to build and save decks                                                |
 | Matches          | Challenge, answer, deal, clock and the early ends, run by the zone with the engine     |
-| Board            | The full-screen board with aiming, guards, prompts and the result screen               |
+| Board            | The 3D board with miniatures, played-out moves, aiming, prompts and the result screen  |
 | Rating           | Elo rating and record per master                                                       |
 
 **In the engine.**
