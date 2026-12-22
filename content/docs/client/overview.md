@@ -66,6 +66,7 @@ To build and run the client against a local server, follow the [Quickstart](/doc
 - [Terrain](/docs/client/world/terrain/): voxel chunk streaming, decoding, meshing and colliders
 - [World Detail](/docs/client/world/world-detail/): ground marks and fire, grass, trees and other props, water and shore, buildings
 - [Entity Effects](/docs/client/world/entity-effects/): the uber material, `EntityFx`, and the health and cast bars
+- [Skill Effects](/docs/client/world/skill-effects/): what a cast looks like, its shapes and palettes, and the harness
 - [Render Budget](/docs/client/world/render-budget/): triangle and draw call budgets for new art, and optimizations for later
 - [Environment](/docs/client/world/environment/): the world clock, sun, moon and sky, weather, precipitation, lightning and cloud shadows
 

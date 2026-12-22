@@ -673,16 +673,16 @@
   name: Fire Ball
   name_de: "Feuerball"
   flavor: |
-    Roaring as it flies, the sphere of flame bursts in a gout of heat and scatters embers across the ground.
+    Roaring as it falls out of the sky, the sphere of flame bursts in a gout of heat and scatters embers across the ground.
   flavor_de: |
-    Brausend fliegt die Feuerkugel heran, birst in einem Hitzeschwall und verstreut glühende Funken über den Boden.
+    Brausend stürzt die Feuerkugel vom Himmel, birst in einem Hitzeschwall und verstreut glühende Funken über den Boden.
   level: 35
   mana: 20
   archetype: aoe
   element: FIRE
   skill: fire_ball
   skillId: 2028
-  mechanics: {igniteChance: 35}
+  mechanics: {igniteChance: 35, hitPerLevel: true}
   description: |
     Magic ×0.7 on every foe within 2 tiles of the aimed spot. 35% chance to set the ground there alight.
 

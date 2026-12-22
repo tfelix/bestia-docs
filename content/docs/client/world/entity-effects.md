@@ -29,6 +29,8 @@ so a dissolve needs the body's own material.
 | Knob | What it does |
 | ---- | ------------ |
 | `fx_tint` | A colour laid over the base look; alpha is how strong. |
+| `fx_tint_reach` | How far down from the head the tint reaches. 1 covers the whole body. |
+| `fx_stone` | Turns the body to plain, rough stone. The edge climbs from the feet, 1 is stone all over. |
 | `fx_rim`, `fx_rim_colour` | A glow around the outline. |
 | `fx_flash` | A white flash, as on a hit. |
 | `fx_silhouette` | 1 replaces the look with a flat body glowing in `fx_glow_colour`. |
@@ -124,16 +126,27 @@ The fly wing and the butterfly wing use four defs in `Game/Entity/Fx/DB/`:
 
 | Def | Look | Default length |
 | --- | ---- | -------------- |
-| `WING_VANISH` | freezes, turns into a blue-white silhouette, dissolves upward with rising streaks | 0.25 s |
+| `WING_VANISH` | freezes, turns white, dissolves upward with rising streaks | 0.35 s |
 | `WING_APPEAR` | the same in reverse | 0.25 s |
-| `HOME_VANISH` | the same in orange-red | 0.9 s |
-| `HOME_APPEAR` | the same in reverse | 0.6 s |
+| `HOME_VANISH` | the same, slower | 0.9 s |
+| `HOME_APPEAR` | the same in reverse | 0.3 s |
 
 The server holds the body still for the vanish, then moves it and sends the appear. It sends the duration with each
 effect, so the lengths are tuned in the zone's `application.yml` (`teleport-items.*`) without a client build.
 
 A jump onto ground the client has already drawn shows no loading screen. A fly wing only lands on such ground, so
 it never shows one. A butterfly wing goes far, so it does.
+
+# Turning to stone
+
+Two status effects share the look. While `Stoning` runs, stone climbs from the feet to the hips and the body can still
+move. `Stone` takes over at that height, covers the rest in under a second and holds the body still.
+
+# Looks a skill uses
+
+`glow_heal`, `glow_holy`, `flash_white` and `sicken` have no `kind` and no status effect. A part of a
+[skill effect]({{< relref "skill-effects.md" >}}) names one in its `look`. `sicken` sinks from the head to the feet, as
+everything that weakens a body goes downwards and everything that helps it rises.
 
 # Tuning: the effect harness
 
