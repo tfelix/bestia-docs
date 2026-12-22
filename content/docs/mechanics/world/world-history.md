@@ -172,7 +172,7 @@ festival whose meaning is forgotten, a few households that still keep the old fa
 
 # World Bosses
 
-{{< alert context="info" text="**Built.** The stories run in the history, a living boss waits in its lair, and a seal can be broken. The two new species have placeholder looks." />}}
+{{< alert context="info" text="**Built.** The stories run in the history, a living boss has a day of its own and raids towns, and a seal can be broken. The two new species have placeholder looks." />}}
 
 A few monsters are older and greater than any den. There are five **world bosses**. They never spawn in a normal den.
 Each world gives its bosses names of their own: "Ysolde, the Bone Wyrm".
@@ -199,16 +199,56 @@ dead of a battlefield), whom it terrorised, and who stood against it. The story 
 While it raged, a world boss fell on the towns around it, and each one remembers. At least one world boss is alive
 in every world.
 
-**In its lair** a living boss waits alone. It wakes when a player comes near, like any den. When **players** kill
-or [catch](/docs/mechanics/bestias/bestia/#catching-a-boss) it, it is gone for the rest of the world. If it dies any
-other way, it comes back after one to two hours.
+When **players** kill or [catch](/docs/mechanics/bestias/bestia/#catching-a-boss) a living boss, it is gone for the
+rest of the world. If it dies any other way, it comes back badly hurt after an hour and a half.
 
 The Leviathan's lair lies far out at sea, but nobody can swim there. So the Leviathan has come ashore: it lives on
 the beach nearest to its lair, a gentle shore before a cliff or a marsh.
 
+## A boss's day
+
+A world boss does not wait for players. It goes through its day whether anybody sees it or not, by the
+[Bestia clock](/docs/mechanics/world/environment/#in-game-time), and a player who comes near finds it where its day has brought it.
+So its lair is sometimes empty, and it has to be looked for.
+
+| Activity | What it does                                                                                          |
+| -------- | ----------------------------------------------------------------------------------------------------- |
+| Patrol   | It walks through its territory, 400 m to 1 km around its lair, and stops here and there               |
+| Hunt     | It goes to a den of wild Bestias in its territory and kills what it finds. Its prey leaves no loot     |
+| Feed     | It stays where it hunted                                                                              |
+| Rest     | It goes home and sleeps in its lair                                                                   |
+
+| World boss      | Active           | What is special                      |
+| --------------- | ---------------- | ------------------------------------ |
+| Behemoth        | All day          | The widest territory                 |
+| Leviathan       | Morning, evening | Patrols its coast                    |
+| Mire Mother     | Morning, evening | Stays close to its lair              |
+| Ossuary Wyrm    | At night         | The dead do not eat: it never feeds  |
+| Ember Sovereign | At night         | Feeds before dawn                    |
+
+**Wounds stay.** A boss that was hurt is still hurt when the players come back. Its wounds close only while it rests in
+its lair, about one Bestia day from nearly dead to unhurt. A badly hurt boss goes home whatever the hour and stays
+there until it has healed. That is the time to follow it.
+
+**A fight** stops its day. It never disappears while it fights. But it does not let itself be led away: more than
+150 m from where the fight found it, it breaks off and walks home. On the way back nothing can harm it.
+
+## Raids
+
+Every 4 to 12 Bestia days a world boss leaves its territory and marches on the nearest town, up to 20 km away. It
+wrecks 3 to 5 houses there, one after the other, and then goes home. It needs about five real minutes for a house.
+
+- The towns around hear of it while it is still on its way, so there is time to come and stop it.
+- Players end a raid when they kill the boss, hurt it badly, or make it break off. The towns tell of that too.
+- The people build the houses up again within three real days. So a raid hurts a town but never ends it.
+- Start towns, sanctuaries and the towns of players are spared.
+
+## Sealed bosses
+
 **A seal** is a ring of masonry with a plinth in its middle, and the crystal stands on the plinth. The crystal is
 hard to break. When it breaks, the boss rises where the crystal stood. This happens only once per world: the crystal
-never comes back, and the boss is not bound again.
+never comes back, and the boss is not bound again. The boss stays at the broken seal for half an hour. After that the
+place is its lair, and it lives like any other world boss.
 
 What players do to a boss enters the history: slain, caught, freed or sealed again. A freed boss counts like one in
 its lair: killing it ends it for good, and a bounty can name it. Towns offer a race to bring down a boss at large and

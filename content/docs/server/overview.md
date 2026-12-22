@@ -141,6 +141,7 @@ Folders are grouped by kind into `servers/`, `libs/` and `clients/`; Gradle proj
 - [Settlement Simulation](/docs/server/simulation/settlement-simulation/): the simulation tiers, the ledger and its invariants
 - [Economy Simulation](/docs/server/simulation/economy/) and [Money Supply](/docs/server/simulation/money-supply/): treasuries, the NPC gold pool and how much gold a world holds
 - [World Events](/docs/server/simulation/world-events/): the living mana field, provinces, the World Event Director and rifts
+- [World Boss Agenda](/docs/server/simulation/world-bosses/): the day of a world boss without a body, raids, the body near players
 - [Doomsday](/docs/server/simulation/doomsday/): the doom clock, the world end and the rebirth
 
 # Known gaps

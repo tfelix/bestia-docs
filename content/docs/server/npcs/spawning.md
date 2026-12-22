@@ -67,16 +67,17 @@ settings, so a change needs only a restart, not a new world.
 # World bosses
 
 The history gives every world its bosses. Each boss species wakes at most once per world (`WorldBossMonsters`), so a
-living boss is known by its species alone. A boss lives in one of two places:
+living boss is known by its species alone. A world boss has no den: it is a stored state that a planner leads through
+its day, and it has a body only near players (see [World Boss Agenda](/docs/server/simulation/world-bosses/)). It
+begins in one of two places:
 
-- **A lair.** `WorldBossLairService` gives it a den of its own, holding the boss alone. Killed or caught by players, it
-  is gone for the rest of the world: `world_boss_slain` records the lair, keyed by its marker id together with the
-  pipeline version and world id. Any other death, a fall or the cold, lets the den bring it back.
+- **A lair.** `WorldBossLairService` finds the lairs in the world's `LAIR` markers, and each boss wakes in its own.
 - **A seal.** Some bosses are bound in a seal crystal (`WorldBossSealService`). When the crystal breaks,
-  `WorldBossSealSystem` wakes the boss where it stood. The crystal is a terminal prop, so it stays broken; the boss is
-  persisted and has no den, so it does not return once it dies. `FreedWorldBosses` keys such a boss by its own id
-  wherever others key one by its lair. Waking makes the whole world feel a tremor with a direction (`WorldTremors`,
-  `TremorLines`).
+  `WorldBossSealSystem` wakes the boss where it stood, and that spot becomes its lair. The crystal is a terminal prop,
+  so it stays broken. Waking makes the whole world feel a tremor with a direction (`WorldTremors`, `TremorLines`).
+
+Killed or caught by players, a boss is gone for the rest of the world (`WorldBossDefeats`). After any other death, a
+fall or the cold, it comes back.
 
 What happens to a boss in play (slain, caught, freed, sealed again) is written into the history by `WorldBossFates`,
 and the living chronicle closes or reopens its story from that. Knowledge matters: a master who knows a boss's bane hits
