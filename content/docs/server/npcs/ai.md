@@ -100,9 +100,28 @@ and advances; on failure it clears the plan so the next think cycle starts over.
 `Animation` component from the current step's posture and whether the entity is moving.
 
 **Fighting** is one action, `attack`, and one behaviour tree that runs until the target is dead. The planner does not
-choose between attacks. The tree does, blow by blow: it goes through the attack skills in turn and uses the next one
-that is in range and that `AiSkillCaster` does not refuse, for example because it is cooling down. After a skill it uses
-no other for 2 s. In between it strikes with its default attack and follows the target.
+choose between attacks. The tree does, blow by blow, and uses the attack skill the creature needs most. After a skill it
+uses no other for 2 s. In between it strikes with its default attack and follows the target.
+
+What a skill is for comes from its `archetype` in `skills.yml`, never from a list of skill ids in the AI:
+
+| Order | Archetype       | Used when                                                                 |
+| :---- | :-------------- | :------------------------------------------------------------------------ |
+| 1     | `HEAL`          | the creature is below 50 % HP                                             |
+| 2     | `BUFF`          | the creature does not have the status                                     |
+| 3     | `DEBUFF`        | the target does not have the status, or has a buff in the case of a dispel |
+| 4     | everything else | always, the hardest-hitting one first                                     |
+
+- **Which status** a skill leaves is known to its script, so the script answers `SkillStrategy.isUseful`. A new script that
+  leaves a status overrides it. The tree asks on every tick, so it may only look at a component or two.
+- **How hard** a skill hits is `SkillStrategy.strengthOf`: the damage of one use before the target's defence and element.
+  It costs as much as a cast, so the tree asks once per fight. A new script that deals damage overrides it, or the skill
+  comes last.
+- **Heals and buffs** are cast on the creature itself, a healing circle at its own feet. How far away the target is does
+  not matter for them.
+- **Refused skills.** The tree tries at most one skill per tick. Which skills are out of range, cooling down or useless
+  is cheap to see before that. A skill `AiSkillCaster` refuses for another reason, such as too little mana or a Control
+  Undead against a living target, is set aside for 1 s, so it does not hold up the others.
 
 **Casting.** The leaf `UseSkill` hands a skill to `AiSkillCaster`. An area attack gets a `Casting` component, the same
 one a player's cast has, and `CastingSystem` lands it when the bar is full. Until the component is gone, think and act

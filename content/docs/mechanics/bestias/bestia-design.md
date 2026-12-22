@@ -209,8 +209,16 @@ A wild bestia does not use all it knows. Its AI profile lists **a few active att
 knows, one per archetype. The tier sets how many. Between them it uses its **default attack**, melee or ranged as the
 role says. These are the attacks the fit and the fight below use.
 
-In a fight it uses its active attacks **in turn**, passing over those that are cooling down, out of range or too
-expensive for its mana. At least 2 s lie between two of them, so a boss does not open with all four at once.
+In a fight it uses the active attack it **needs most**:
+
+1. A heal, but only below 50 % HP.
+2. A buff it does not have.
+3. A debuff its target does not have. A dispel is only used on a target that has a buff.
+4. Otherwise its hardest-hitting attack.
+
+It passes over those that are cooling down, out of range or too expensive for its mana. A heal or a buff goes on the
+bestia itself, so its target may be out of range. At least 2 s lie between two attacks, so a boss does not open with all
+four at once.
 
 ### Area attacks have a cast bar
 
@@ -284,8 +292,9 @@ fight shows that.
 
 **The fight is simulated** in steps of 50 ms, with expected values instead of dice: every swing deals its average
 damage times its hit chance. The bestia heals below 50 % HP, keeps its buff and debuff up, and otherwise casts the
-hardest-hitting attack that is ready. The server is simpler: it uses the attacks in turn, so a bestia may heal
-itself while it is unhurt. Hit chance, crits, attack speed and defence are the server's formulas, see
+hardest-hitting attack that is ready. The server chooses the same way, see [The active attacks](#the-active-attacks),
+with two differences: it leaves 2 s between two attacks, and it compares them by their damage before the target's
+defence and element. Hit chance, crits, attack speed and defence are the server's formulas, see
 [Battle System](/docs/server/gameplay/battle/).
 
 **Threat** compares the result with a normal bestia of the same level, the way the D&D 5e monster rules average a
