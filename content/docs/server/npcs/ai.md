@@ -72,6 +72,11 @@ turn, so the agents are spread over the ticks (see [Detail tiers](#detail-tiers)
 who and where the target is, whether it is night. It may also _clear_ a belief its observations
 contradict, but it never asserts one.
 
+**The target** is the first of these it finds: whoever taunted the creature (`Taunted`), whoever hit it within its aggro
+memory, whoever is hurting an ally of an owned bestia, the nearest hostile in sight. Within one of these groups it stays
+with the target it has until another is more than 2 tiles nearer. So a creature between two players does not turn
+around with every step they take or every blow they land.
+
 **Senses** are the extension point. A sense is a Spring component with its own interval; the sense
 system collects every one, folds their component reads into its own, and runs each on its own
 cadence. Adding one costs no new ECS system and no new scheduler wave. The one that exists today is
@@ -83,8 +88,9 @@ accumulates instead of rounding away to nothing. Tiredness runs _backwards_ whil
 continuously rather than in one jump on waking, which is what makes an interrupted night mean
 something: a creature woken halfway through wakes half-rested.
 
-**Think** selects a goal every run, but only re-plans when the goal changed or the plan is spent. If
-no plan exists for the chosen goal, that goal is set aside for 5 s and the next one is tried, up to
+**Think** selects a goal every run, but only re-plans when the goal changed, the plan is spent, or a fact in the goal's
+`replanOn` changed. The kill goals name the target there, so a creature that is taunted drops its fight and starts one
+with the taunter. If no plan exists for the chosen goal, that goal is set aside for 5 s and the next one is tried, up to
 three per think. So a creature that cannot reach food still wanders or rests instead of standing still.
 All agents that think on one tick share a budget of 5 000 search steps. Whoever is left when it runs
 out thinks on the next tick. A search that has started always runs to its end.
@@ -92,6 +98,11 @@ out thinks on the next tick. A search that has started always runs to its end.
 **Act** ticks the current step's behaviour tree. On success it applies _that one action's_ effects
 and advances; on failure it clears the plan so the next think cycle starts over. It also derives the
 `Animation` component from the current step's posture and whether the entity is moving.
+
+**Fighting** is one action, `attack`, and one behaviour tree that runs until the target is dead. The planner does not
+choose between attacks. The tree does, blow by blow: it goes through the attack skills in turn and uses the next one
+that is in range and that `AiSkillCaster` does not refuse, for example because it is cooling down. After a skill it uses
+no other for 2 s. In between it strikes with its default attack and follows the target.
 
 **Casting.** The leaf `UseSkill` hands a skill to `AiSkillCaster`. An area attack gets a `Casting` component, the same
 one a player's cast has, and `CastingSystem` lands it when the bar is full. Until the component is gone, think and act
@@ -178,8 +189,11 @@ goals:
   - { name: Wander }
 actions: [approachTarget, attack, walkToVegetation, eatVegetation, sleep, wander]
 attacks:
-  - { id: bite, range: 1, cooldown_seconds: 2.0 }
+  - { id: ember, range: 6, skill_id: 2000 }
 ```
+
+`attacks` lists attack skills only, and a wild creature must know them. Most profiles leave it out: the spawner adds the
+skills a species' learnset marks `active`, and the default attack comes from the species.
 
 `sight_radius` is the sight on a clear day. `PerceptionSystem` shrinks it in bad weather through the `WeatherSight`
 port, see [Fog and Sight](/docs/mechanics/world/environment/#fog-and-sight).
@@ -196,8 +210,8 @@ A profile's numbers are written into the agent's memory as permanent facts when 
 goal availability and priority read them exactly the way they read hunger or position. There is one
 place each number lives.
 
-Three archetypes ship today: an aggressive melee hunter that flees when hurt, a passive grazer that
-runs early, and a day-active grazer that never flees but comes after anyone who hits it. The absence
+Three archetypes ship today: an aggressive melee hunter that attacks on sight, a passive grazer that
+only fights back, and a day-active grazer that comes after anyone who hits it. None of them flees. The absence
 of a goal _is_ the temperament — a creature cannot want what its profile does not list.
 
 # Player-owned creatures
