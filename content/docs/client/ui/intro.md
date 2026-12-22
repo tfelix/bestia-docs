@@ -28,8 +28,8 @@ normal game scene, camera, movement, windows and entity drawing run unchanged.
   kills a creature, or falls to low health. Actions are normal server messages: dialog, weather, props, creatures,
   items.
 - **Stage cues.** Some effects have no server message, for example the screen clearing up, a camera shake, a
-  lightning strike at a chosen spot, a sound, the dissolve or a video. The script sends a named cue, and the intro
-  scene plays it.
+  lightning strike at a chosen spot, a sound, the Herald's blade or a video. The script sends a named cue, and the
+  intro scene plays it.
 - **Gates.** The local zone stops a walk at an invisible line while the story is not ready for it, and the
   player thinks a short line about why.
 - **Dialog.** All dialog uses the conversation window: a speaker, a text, and up to three answers. Thoughts of the
@@ -66,16 +66,42 @@ paths are 10 tiles wide.
    from far away. *"Oh damn… what's happening? DÖRTHE?!"* Dörthe is gone. Where she stood lies a note: *"Went to
    the market."* Reading it opens the way north.
 6. **The circle.** Lightning and fireballs strike the arena, and patches of grass burn. At the stone circle the
-   player stops. A rift opens and a boss steps out. It speaks to the player: this world is ending.
+   player stops. A rift opens and the Herald of the Tear steps out. He speaks to the player: this world is ending.
 7. **The fight.** The player asks about Dörthe, and the fight starts. Rift creatures pour out of four rifts. They
-   are weak: three hatchet blows kill one. The boss joins later. It blocks every blow, and its own blows grow
-   stronger. The player always loses. A player who only stands there falls after about a minute; a player who
-   fights lasts longer, but never more than 85 seconds.
-8. **Death.** The screen goes black. When it clears, the player's body lies alone in a small circle of light; the
-   creatures, the boss and the rifts are gone. The body dissolves into mana: *"Am I dead… what is happening…"*
-   The screen goes black again, a video plays, and then the player rebuilds a body in character creation.
+   are weak: three hatchet blows kill one. The Herald joins later. He blocks every blow, and his own blows grow
+   stronger. The player always loses, but none of these blows kills: the fight ends when a single point of health is
+   left. A player who only stands there is beaten after about half a minute; a player who fights lasts longer, but
+   never more than 85 seconds.
+8. **The blade.** The creatures fade away and the player cannot move. The Herald walks up and forms a blade of mana in
+   the air: *"All the others begged for their lives. You ask for hers."* The only answer is her name. He stabs, and the
+   screen goes black.
+9. **The last thoughts.** The player lies alone in a circle of light with the blade in the chest. They refuse to die,
+   because Dörthe is still out there. With every thought the blade sinks deeper, and its mana flows into the body:
+   *"No. Not before I have found you."* A click moves on to the next thought.
+10. **The spark.** The player stands up again in a black world that holds only the rift and the Herald. He is
+    startled: *"That… does not belong to you."* He attacks, and mana lightning leaps from the player and holds him.
+11. **Mana Eruption.** The skill bar appears with one skill on it, *Mana Eruption*, and a hint asks the player to use
+    it. Nothing hurries them. The eruption throws the Herald back into the rift, and the screen goes white.
+12. **The video.** It shows the player as a lone wanderer on the way to the next world, who looks for others like them
+    and always for Dörthe. Whether she still lives stays open. Then the player rebuilds a body in character creation.
+
+This is where a master's magic comes from: they carry a piece of the Herald's mana. Mana Eruption belongs to the intro
+alone and is not a skill of the real game.
 
 The intro lasts about 8 to 12 minutes. It has no checkpoints: a restart begins at the start.
+
+## The Herald
+
+He is drawn as the **Void Sovereign**, the boss of the last days of a world. His blade is not part of his model. The
+intro forms it out of mana, so his looks can change without touching the scene.
+
+## The video
+
+- The file is `Intro/Video/rebirth.ogv` in the client. Godot plays Ogg Theora only, so a finished clip has to be
+  converted first.
+- It is spoken in English. Subtitles in the player's language run below it. Their times are set in the scene
+  `IntroVideo.tscn`, and their texts are the `INTRO_VIDEO_…` lines in the translation tables.
+- The video keeps its shape. On a screen that is wider or taller, black bars fill the rest.
 
 ## Testing
 
@@ -89,8 +115,8 @@ The intro lasts about 8 to 12 minutes. It has no checkpoints: a restart begins a
 ## Not built yet
 
 - A door that opens, a roof that fades when the player is inside, and a desk model.
-- Models for the rift creatures and the boss. They are coloured placeholder shapes.
+- Models for the rift creatures and the Herald. They are coloured placeholder shapes.
 - A fireball model (a glowing sphere for now) and the rift opening effect.
-- Sound: thunder, the scream, fire, and the boss's voice. Missing sounds are skipped.
-- The video. A missing video is skipped.
+- Sound: thunder, the scream, fire, the Herald's voice, the blade, and Mana Eruption. Missing sounds are skipped.
+- The video itself. A missing video is skipped, and its subtitles are a draft.
 - Character creation before sign-in. Until then, the intro ends in the main menu, and creation follows sign-in.
