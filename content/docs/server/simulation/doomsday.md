@@ -288,7 +288,8 @@ So the world end is a controlled restart, not a live swap.
    The top deeds come with the chronicle (step 06), the victorious Order with factions.
 
 4. **Record.** `world.ended_at` is set. A `world_legacy` row is written: name, seed, threat, outcome, days lived, `T`,
-   towns lost, birth and end. `world_legacy` is never wiped. Top contributors who opted in come later.
+   towns lost, birth, end and the world's id. `world_legacy` is never wiped. The id leads to the tallies and
+   highlights the [recap](/docs/server/services/game-log/) is told from.
 5. **State.** The zone sets the Valkey key `world:state` to `REBIRTH` through the `bus` module (step 05).
 6. **Kick.** New logins are refused, and `Disconnected{reason = "WORLD_ENDED"}` goes to every connection.
 7. **Exit.** `PersistOnShutdown` flushes everything, then the zone exits with code 75 (`EX_TEMPFAIL`).

@@ -148,7 +148,24 @@ quick. Meanwhile the web client shows the **Interregnum**: how the last world en
 </figure>
 
 The strongest deeds of the old world can live on: the next world's history may remember the old one as a mythic age,
-with the heroes who opted in, the Order that won and how the world ended.
+with its heroes, the Order that won and how the world ended.
+
+## The Tales of a World
+
+Once a world has ended, the web client tells its tales, one after the other: _"They say that Ayla was the first to
+found a town of their own, Ashfen, on the 21st day of the 3rd month of the 2nd year."_ Each master then reads its own
+tale.
+
+- **Records and firsts.** Who slew the most Bestia, who first beat a world boss, whose guild held a Stronghold the
+  longest, which profession was the rarest, and who was there on the last day.
+- **A new selection every time.** A world has more tales than anybody wants to hear in one go.
+- **Only the world's own calendar.** The tales never say what day it was in the real world, or how long somebody
+  played.
+- **Heroes are named.** Everybody can read the name of a master or a guild that did something great.
+- **No public shaming.** Who died the most, who stole the most and who lost their dearest Bestia is only told to that
+  master itself.
+
+What is counted and how is on the [Game Log and Recap](/docs/server/services/game-log/) page.
 
 ## What Masters Keep
 

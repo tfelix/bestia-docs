@@ -47,6 +47,8 @@ for a liveness probe, and nothing else.
 | `zone_socket_dropped_total`       | counter  | `reason` = `backlog`, `unwritable`         | Clients closed because they stopped reading                   |
 | `zone_chunk_inbox_pending`        | gauge    | `kind` = `requests`, `carves`, `teleports` | Chunk work waiting for the tick                               |
 | `zone_map_renders_queued`         | gauge    |                                            | Map tiles waiting for a render thread                         |
+| `zone_gamelog_waiting`            | gauge    |                                            | Events of the [game log](/docs/server/services/game-log/) not in the database yet |
+| `zone_gamelog_events_total`       | counter  | `result` = `written`, `dropped`            | Events of the game log written, or lost                       |
 
 Spring Boot adds its own meters on top: the JVM (`jvm_gc_pause_seconds` lines up with slow ticks),
 the database pool (`hikaricp_connections_pending`, `hikaricp_connections_acquire_seconds`),
