@@ -106,8 +106,9 @@ no other for 2 s. In between it strikes with its default attack and follows the 
 
 **Casting.** The leaf `UseSkill` hands a skill to `AiSkillCaster`. An area attack gets a `Casting` component, the same
 one a player's cast has, and `CastingSystem` lands it when the bar is full. Until the component is gone, think and act
-both skip the creature, so a new plan cannot walk it out of its own cast. A skill that cannot be used now fails the
-leaf, and the creature fights on with its default attack.
+both skip the creature, so a new plan cannot walk it out of its own cast. The same holds for a `Channel`, a spell that
+goes on after its bar. A hit removes both components, except from a creature whose `Nature` says it is a boss. A skill
+that cannot be used now fails the leaf, and the creature fights on with its default attack.
 
 # Detail tiers
 
