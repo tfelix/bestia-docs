@@ -1428,8 +1428,10 @@
   element: "FIRE"
   mana: 18
   range: 9
-  flavor: "A spark leaps from the fingertips, swells into a spear of flame and bursts against its target in a gout of heat."
-  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+  flavor: "The sky above the target glows, and spears of flame drop out of it one after another, each bursting in a gout of heat."
+  description: |-
+    <p>Drops one bolt per level out of the sky onto a foe. The damage is their total:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8 s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6 s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4 s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2 s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0 s</td></tr></tbody></table>
 - skill: "m_ice_bolt"
   name: "Ice Bolt"
   tree: "Warrior"
@@ -1440,8 +1442,10 @@
   element: "WATER"
   mana: 18
   range: 9
-  flavor: "Frost gathers on the fingertips and leaves them as one shard of ice, whistling as it flies."
-  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+  flavor: "Frost gathers high above the target and comes down as shards of ice, whistling as they fall."
+  description: |-
+    <p>Drops one bolt per level out of the sky onto a foe. The damage is their total:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8 s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6 s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4 s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2 s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0 s</td></tr></tbody></table>
 - skill: "m_thunder_bolt"
   name: "Thunder Bolt"
   tree: "Warrior"
@@ -1452,8 +1456,10 @@
   element: "WIND"
   mana: 18
   range: 9
-  flavor: "The air tightens, every hair stands on end, and a white crack of lightning drops onto the target."
-  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+  flavor: "The air tightens, every hair stands on end, and white cracks of lightning drop onto the target, one on the heels of the other."
+  description: |-
+    <p>Lightning out of the sky strikes a foe once per level. The damage is the total:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8 s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6 s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4 s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2 s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0 s</td></tr></tbody></table>
 - skill: "m_earth_spike"
   name: "Earth Spike"
   tree: "Warrior"
@@ -1464,8 +1470,10 @@
   element: "EARTH"
   mana: 18
   range: 9
-  flavor: "Stone remembers being a mountain. For a heartbeat it rises under the target as a jagged spar."
-  description: "<table class=\"table table-sm\"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8\_s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6\_s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4\_s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2\_s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0\_s</td></tr></tbody></table>"
+  flavor: "Stone remembers being a mountain. For a heartbeat it rises under the target in jagged spars."
+  description: |-
+    <p>Drives one spike per level out of the ground under a foe. The damage is their total:</p>
+    <table class="table table-sm"><thead><tr><th>Lv.</th><th>Damage</th><th>Cast time</th></tr></thead><tbody><tr><td>1</td><td>120% MATK</td><td>1.8 s</td></tr><tr><td>2</td><td>140% MATK</td><td>1.6 s</td></tr><tr><td>3</td><td>160% MATK</td><td>1.4 s</td></tr><tr><td>4</td><td>180% MATK</td><td>1.2 s</td></tr><tr><td>5</td><td>200% MATK</td><td>1.0 s</td></tr></tbody></table>
 - skill: "m_arcane_mastery"
   name: "Arcane Mastery"
   tree: "Warrior"
