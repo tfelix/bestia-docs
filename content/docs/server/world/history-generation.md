@@ -176,16 +176,14 @@ Over 16 genesis seeds a world wakes 2.4 bosses; all four fates occur.
 **World bosses in the zone.** The five species are mob ids 101 to 105 with `world-boss: true`. A
 `WildSpawnerService` den never admits one, and `MobCatalogueTest` checks each `WorldBoss` identifier against them.
 
-- *Lairs.* `WorldBossLairService` puts a dormant den holding the boss alone at every `LAIR` marker, on the cave floor
-  (the marker's `ELEVATION`) or on the ground. Its `DenIdentity` is the marker's. `WorldBossSlainSystem` sees a lair
-  boss die before `DeathSystem` does. When an account dealt damage, it destroys the den and writes a
-  `world_boss_slain` row, so later boots skip that lair. The row carries the world id and pipeline version, and
-  `WorldBossWipe` clears it with the world. A boss that dies without a player's damage comes back like any den's
-  pack.
+- *Lairs.* `WorldBossLairService` finds a boss's lair at every `LAIR` marker, on the cave floor (the marker's
+  `ELEVATION`) or on the ground. The boss itself is a stored state with a [day of its own](/docs/server/simulation/world-bosses/)
+  and has a body only near players.
 - *Seals.* `TownStructures.sealCrystals` stands a `FixtureKind.SEAL_CRYSTAL` on the plinth of every `SEAL`, on the
   bare ground plus the plinth height (`ChunkMaterializer.VERSION` 16). In the zone it is `FIXTURE_SEAL_CRYSTAL`, a
   terminal prop with 5000 HP. `WorldBossSealService` finds the sealed boss by the crystal's prop id, and
-  `WorldBossSealSystem` spawns it, persistent, where the crystal broke. Being terminal, the crystal stays broken.
+  `WorldBossSealSystem` wakes it where the crystal broke, which is its lair from then on. Being terminal, the crystal
+  stays broken.
 
 **Built sites** follow one rule: the terrain decides where a site *may* go (`SpecialSiteCandidates`: ore deposits for
 mines, remote high ground for monasteries, saddles between civs for forts, headlands for lighthouses, deep cave ends
@@ -324,7 +322,7 @@ in the game, and every new feature shows in the tools.
 | Frontiers                  | **Built.** Battles are spread along the shifting border; battles near an older field add to it; battlefields record battles and fallen |
 | Families                   | **Built.** Parents, houses and spouses; succession and its crises; marriage alliances, feuds, betrayals, vengeance; exiled houses found civs |
 | Pantheon and cults         | **Built.** A domain catalogue; 4-5 gods on a small world, about 10 on a large one; patron gods; cults; sanctuaries ([Pantheon](/docs/mechanics/world/pantheon/)) |
-| World bosses               | **Built.** Five world-boss species (ids 101-105), at least two per small world and at least one alive; slain, sealed, withdrawn to a lair, or vanished. A lair boss spawns in its lair and stays dead once players kill it; breaking a seal wakes its boss |
+| World bosses               | **Built.** Five world-boss species (ids 101-105), at least two per small world and at least one alive; slain, sealed, withdrawn to a lair, or vanished. A living boss has a day of its own around its lair and raids towns, and stays dead once players kill it; breaking a seal wakes its boss |
 | Surviving artifacts        | **Built.** Artifacts kept in temples, plundered or sealed in monuments; undead guard artifact tombs and monuments; relics of item level 80-110 |
 | Battlefields in the world  | **Built.** Bones and arms on the surface, a slain boss's skeleton, caches 0.5-1 m deep by the dead and the field's age, the dead rising at night; four battlefield species |
 | Hearsay and legends        | **Built.** Old knowledge told as hearsay; legends about hidden places, true, distorted or myth per town; townsfolk claiming descent from a house ([Dialog](/docs/server/npcs/dialog/#hearsay-legends-and-old-houses)) |

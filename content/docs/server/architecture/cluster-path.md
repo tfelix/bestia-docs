@@ -379,9 +379,10 @@ Each step can ship on its own, and each one also helps a single node.
   (`FOR UPDATE SKIP LOCKED`). A claim that is not finished in 30 minutes waits again. The time spent is added
   in the database, so one budget holds for all nodes. A cluster node writes after its boot, beside the game,
   so it does not hold the boot lock for hours. Each node needs the memory for its model then.
-- Each cell has a move group. Cells under one town, one lair (150 m round it) or the grounds of one Stronghold
-  share a group, and a group changes its node only as a whole. The groups are written at boot; ground that
-  appears later, such as a new player town, joins at the next boot or before the next move.
+- Each cell has a move group. Cells under one town, one world boss (its lair and its territory, each with 150 m
+  round it) or the grounds of one Stronghold share a group, and a group changes its node only as a whole. The
+  groups are written at boot; ground that appears later, such as a new player town, joins at the next boot or
+  before the next move.
 - Zone nodes post a notice to Valkey: address, load, and who plays there. The login server returns the address
   of the account's last node, else of the emptiest one. It is a hint: without it the client uses its own address.
 - The client reconnects by itself when the socket drops without a reason from the zone. It gets a new token

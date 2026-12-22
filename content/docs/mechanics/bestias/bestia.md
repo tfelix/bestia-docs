@@ -16,8 +16,12 @@ A wild Bestia is not born at one fixed level. Each species has a **level range**
 A boss lives alone in a **boss den**. Boss dens appear only in wild country, where the ordinary dens are above level 40, and never near the home towns. They are rare in the open wilds (about one den in a hundred) and more common on corrupted land (about one in forty). A boss den covers the level of the country around it plus up to 20 levels more, so a boss is always harder than the packs nearby. The wilds hold the softer bosses (from about level 42), and only the deepest corruption holds bosses up to level 120. Which boss a den holds is decided by its biome, like any other Bestia; a boss that needs corruption never appears in clean wilds.
 
 When a boss is killed or caught, its den waits 30 to 60 minutes before the next boss appears. A boss that guards a
-tomb or a monument waits the same. A [world boss](/docs/mechanics/world/world-history/#world-bosses) is different:
-killed or caught by players, it is gone for good.
+tomb or a monument waits the same. A [world boss](/docs/mechanics/world/world-history/#world-bosses) is different: it
+has a [day of its own](/docs/mechanics/world/world-history/#a-bosss-day), keeps its wounds and, killed or caught by
+players, is gone for good.
+
+No boss lets itself be led away. More than 150 m from its den it breaks off the fight and walks back, and nothing can
+harm it on the way. A den never disappears while one of its Bestias is still fighting.
 
 <figure class="figure d-block my-4">
   <a href="/images/artwork/dragon-den.jpg"><img class="figure-img img-fluid rounded" src="/images/artwork/dragon-den.jpg" alt="Concept art: a boss in its den" loading="lazy"></a>

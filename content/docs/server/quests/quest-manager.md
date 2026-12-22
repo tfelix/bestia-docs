@@ -264,9 +264,10 @@ town's own people, and his family still lives there.
 ## A world boss at large
 
 - **Cause.** A world boss in its lair, or freed when its seal broke. An open thread `BOSS_AT_LARGE`.
-- **Plan.** Hear in a town where the boss is, read the grave of whoever fought it, and kill it. The grave teaches the
-  boss's **bane**; when no grave names a hero, the tale does. A master who knows the bane deals 15 % more to that boss
-  with every blow, and so do their bestias.
+- **Plan.** Hear in a town where the boss is, read the grave of whoever fought it, and kill it. A boss
+  [roams its territory](/docs/mechanics/world/world-history/#a-bosss-day), so its lair may be empty. The grave teaches
+  the boss's **bane**; when no grave names a hero, the tale does. A master who knows the bane deals 15 % more to that
+  boss with every blow, and so do their bestias.
 - **A race, once per world.** Everybody in on the killing blow finishes. Once the boss is slain or caught, by anybody,
   its story closes and the director ends the race for the rest.
 
