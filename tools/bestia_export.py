@@ -30,8 +30,9 @@ text in data/bestias.yaml and are not exported yet.
 
 `speeds` writes only the `move-speed:` line of every mob YAML, without the calculator.
 
-`gore` writes only the `gore:` and `gore-colour:` lines of every mob YAML, without the calculator. It names the species
-that have no mob YAML yet and leaves them out.
+`gore` writes only the `gore:` and `gore-colour:` lines of every mob YAML, without the calculator.
+
+The commands that write single lines leave out a species that has no mob YAML yet, and name it.
 """
 import csv
 import io
@@ -1352,7 +1353,7 @@ def export_mobs(game):
 
     for s in species:
         ident = s["identifier"]
-        path = game / MOB_DIR / f"{ident.replace('_', '-')}.yml"
+        path = mob_yaml_path(game, s)
         if s.get("handTuned"):
             replace_levels(path, s)
             if not s.get("keepLearnset"):
@@ -1371,39 +1372,45 @@ def export_mobs(game):
     print(f"wrote {len(species)} species")
 
 
-def export_essences(game):
+def mob_yaml_path(game, species):
+    return game / MOB_DIR / f"{species['identifier'].replace('_', '-')}.yml"
+
+
+def species_in(game):
+    """The species that have a mob YAML in the game. Names the others, which only `mobs` can write."""
     species = load("bestias.yaml")
+    missing = [s["identifier"] for s in species if not mob_yaml_path(game, s).exists()]
+    if missing:
+        print(f"  warning: no mob YAML for {', '.join(missing)}")
+    return [s for s in species if s["identifier"] not in missing]
+
+
+def export_essences(game):
+    species = species_in(game)
     for s in species:
-        replace_essence(game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml", s)
+        replace_essence(mob_yaml_path(game, s), s)
     print(f"wrote {sum(1 for s in species if essence_line(s))} essences")
 
 
 def export_comfort(game):
-    species = load("bestias.yaml")
+    species = species_in(game)
     for s in species:
-        replace_comfort(game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml", s)
+        replace_comfort(mob_yaml_path(game, s), s)
     print(f"wrote {sum(1 for s in species if s.get('comfort'))} comfort windows, {sum(1 for s in species if s.get('weather'))} weather likes")
 
 
 def export_speeds(game):
-    species = load("bestias.yaml")
+    species = species_in(game)
     for s in species:
-        replace_speed(game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml", s)
+        replace_speed(mob_yaml_path(game, s), s)
     print(f"wrote {len(species)} move speeds")
 
 
 def export_gore(game):
-    missing = []
-    species = load("bestias.yaml")
+    species = species_in(game)
     for s in species:
-        path = game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml"
-        if path.exists():
-            replace_gore(path, s)
-        else:
-            missing.append(s["identifier"])
-    print(f"wrote {len(species) - len(missing)} gore styles")
-    if missing:
-        print(f"  warning: no mob YAML for {', '.join(missing)}")
+        replace_gore(mob_yaml_path(game, s), s)
+    print(f"wrote {len(species)} gore styles")
 
 
 def main():
