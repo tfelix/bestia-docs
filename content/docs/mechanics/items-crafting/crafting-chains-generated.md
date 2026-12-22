@@ -2027,7 +2027,7 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Mana Essence,Manaessenz | 5 | yes | mobs |
 | Mana Herb,Manakraut | 40 | yes | props |
 | Marsh Rice,Sumpfreis | 9 | yes | no |
-| Medicinal Herb,Heilkraut | 20 | yes | props |
+| Medicinal Herb,Heilkraut | 20 | yes | mobs, props |
 | Mercury Ore,Quecksilbererz | 60 | no | mining |
 | Mirelurk Catfish,Morastlauerer-Wels | 46 | yes | fishing |
 | Mithril Ore,Mithrilerz | 85 | no | mining |
@@ -2062,7 +2062,7 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Rough Opal,Roher Opal | 66 | no | mining |
 | Rough Pyrelith,Roher Pyrelith | 80 | no | mining |
 | Rough Ruby,Roher Rubin | 60 | no | fishing, mining |
-| Rough Sapphire,Roher Saphir | 45 | no | mining |
+| Rough Sapphire,Roher Saphir | 45 | no | mobs, mining |
 | Rough Tiger's Eye,Rohes Tigerauge | 37 | no | mining |
 | Royal Jelly,Gelée Royale | 42 | yes | mobs |
 | Saffron Thread,Safranfaden | 66 | yes | no |
@@ -2090,7 +2090,7 @@ and the ore a pick breaks out for the item, so a `no` is a material nobody can o
 | Sturgeon,Stör | 55 | yes | fishing |
 | Sun Herb,Sonnenkraut | 80 | yes | props |
 | Sunmane Flank,Sonnenmähnenflanke | 44 | yes | mobs |
-| Sweetroot,Süßwurzel | 5 | yes | no |
+| Sweetroot,Süßwurzel | 5 | yes | mobs |
 | Swordfish,Schwertfisch | 68 | yes | fishing |
 | Tangled Net,Verheddertes Netz | 6 | yes | fishing |
 | Tempest Ray,Unwetterrochen | 74 | yes | fishing |
