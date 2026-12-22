@@ -32,6 +32,7 @@ Screenshots need a real window: the headless renderer draws nothing. On Linux th
 | Scene                   | What it stages                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------------ |
 | `ArrowHarness`          | Arrows shot between two placeholder bestias, to judge the tracer's size, arc and speed           |
+| `BoosterOpeningHarness` | Booster packs opened one after another, every second one with an Ultra Rare card                 |
 | `CardBoardHarness`      | The card board with a made-up match; `--pose=guarding` and `--pose=ended` for other moments      |
 | `CardChallengeHarness`  | A card match challenge in the invitation tray and the deck picker                                |
 | `CardFaceHarness`       | Card faces of every kind and element, with a hover preview                                        |
