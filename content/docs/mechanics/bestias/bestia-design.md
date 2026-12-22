@@ -219,6 +219,8 @@ lands at once, and so does an area that heals or strengthens its own side.
   step out.
 - **It stands still.** While the bar runs it neither walks nor attacks.
 - **A hit breaks it off**, like a master's cast. The cooldown and the mana are only spent when the attack lands.
+- **A boss casts on.** No hit breaks off its cast or its channelled spell. What is left is to leave the mark in time, or
+  a skill made for it, such as [Suppress Magic](/docs/mechanics/master/warrior-tree/#skill-suppress-magic).
 - **A pause follows.** For 4 s after the cast time it starts no other area attack, whether the cast landed or not, and
   fights with its default attack.
 - **An area around the caster** is only started when the target stands inside it.

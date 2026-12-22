@@ -61,6 +61,12 @@ the bar flashes when the skill goes off and turns red when it was broken off. A 
 bar down again. A skill pressed up to 0.35 s before it is ready is sent the moment it is
 (`SkillRequests.QUEUE_SECONDS`).
 
+The caster stands still while the bar runs. `SkillRequests` has the pilot end the walk on the tile being stepped onto
+before it sends the skill (`MovementPilot.stand_still`), and walks are not sent until the bar is gone
+(`Entity.is_held_by_cast`). A goal the pilot walks to is kept and walked on to afterwards. With Free Cast the server
+sends a `cast_move_percent` above 0 in the combat stats, and the caster walks on. The server refuses a walk during a cast
+as well, so none of this has to be trusted.
+
 A click on a target turns the body and swings at once. When the target walks off, the pilot follows it and
 attacks again on arrival.
 

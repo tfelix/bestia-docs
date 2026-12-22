@@ -318,6 +318,13 @@ A fifth of the cast always remains. The area attacks of wild bestias ignore Will
 CastTime = BaseCastTime × (1 - WIL ÷ 150) × (1 - CastTimeReduction%)      at least BaseCastTime ÷ 5
 ```
 
+**Whoever casts stands still.** The caster finishes the step it is on and cannot walk until the bar is full or broken off.
+Only [Free Cast](/docs/mechanics/master/scholar-tree/#skill-free-cast) lets a Sage walk on.
+
+**A hit breaks the cast off**, and so do a stun, a freeze, fear and silence. A cast that is broken off costs neither mana
+nor cooldown. Interrupt resistance, a stat only Free Cast gives so far, is the chance to cast on through a hit. No hit
+breaks off the cast of a boss.
+
 # Effort Values
 
 Upon level up of a Bestia or Master it gains **gain points** which the player is free to distribute into the **effort values**
