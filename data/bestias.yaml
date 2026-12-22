@@ -18,6 +18,8 @@
 # see Weather and Bestia. Most species have none.
 # jobs are the orders a tamed one can take, see Bestia Orders. Every species can FOLLOW and REST. Only bodies with
 # hands CRAFT and BUILD, only strong diggers MINE, and fliers, small and water-bound ones do not TRANSPORT.
+# moveSpeed is how fast it walks without buffs, in metres a second. A master walks 4.0. Pick a step from Movement
+# speed on the page Designing a Bestia.
 
 - id: 1
   identifier: blob
@@ -30,6 +32,7 @@
   kind: FORMLESS
   element: NORMAL
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: accessory, effect: tamer}
   habitat:
   - GRASSLAND
@@ -68,6 +71,7 @@
   kind: BEAST
   element: NORMAL
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: accessory, effect: quiet_step}
   habitat:
   - GRASSLAND
@@ -104,6 +108,7 @@
   kind: BEAST
   element: EARTH
   size: MEDIUM
+  moveSpeed: 3.4
   essence: {group: weapon, effect: bane, target: BEAST}
   habitat:
   - GRASSLAND
@@ -140,6 +145,7 @@
   kind: BEAST
   element: NORMAL
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: footgear, effect: long_stride}
   habitat:
   - GRASSLAND
@@ -178,6 +184,7 @@
   kind: PLANT
   element: EARTH
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: headgear, effect: clear_mind, target: STUN}
   habitat:
   - TEMPERATE_FOREST
@@ -214,6 +221,7 @@
   kind: INSECT
   element: EARTH
   size: SMALL
+  moveSpeed: 2.0
   essence: {group: shield, effect: ward, target: INSECT}
   habitat:
   - TEMPERATE_FOREST
@@ -250,6 +258,7 @@
   kind: INSECT
   element: WIND
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: accessory, effect: quick_hands}
   habitat:
   - GRASSLAND
@@ -285,6 +294,7 @@
   kind: BIRD
   element: FIRE
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: accessory, effect: reflex, target: flame_coat}
   habitat:
   - DRYLAND
@@ -324,6 +334,7 @@
   kind: AQUATIC
   element: WATER
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: armor, effect: coated}
   habitat:
   - BEACH
@@ -362,6 +373,7 @@
   kind: AQUATIC
   element: WATER
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: headgear, effect: clear_mind, target: CONFUSED}
   habitat:
   - RIPARIAN
@@ -397,6 +409,7 @@
   kind: AQUATIC
   element: WATER
   size: SMALL
+  moveSpeed: 2.0
   essence: {group: tool, effect: faster_bite}
   habitat:
   - LAKE
@@ -435,6 +448,7 @@
   kind: BEAST
   element: WATER
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: footgear, effect: long_stride}
   habitat:
   - TUNDRA
@@ -474,6 +488,7 @@
   kind: BIRD
   element: WATER
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: shield, effect: ward, target: BIRD}
   habitat:
   - ICE_SHEET
@@ -511,6 +526,7 @@
   kind: INSECT
   element: POISON
   size: SMALL
+  moveSpeed: 4.0
   essence: {group: accessory, effect: reflex, target: acid_skin}
   habitat:
   - DESERT
@@ -543,6 +559,7 @@
   kind: BEAST
   element: NORMAL
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: accessory, effect: quick_hands}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -582,6 +599,7 @@
   kind: AQUATIC
   element: POISON
   size: SMALL
+  moveSpeed: 2.0
   essence: {group: armor, effect: element_skin, target: POISON}
   habitat:
   - BOG
@@ -619,6 +637,7 @@
   kind: INSECT
   element: WIND
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: garment, effect: whisper}
   habitat:
   - TROPICAL_RAINFOREST
@@ -655,6 +674,7 @@
   kind: PLANT
   element: POISON
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: headgear, effect: clear_mind, target: POISON}
   habitat:
   - TEMPERATE_RAINFOREST
@@ -695,6 +715,7 @@
   kind: ELEMENTAL
   element: EARTH
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: tool, effect: rich_seam}
   habitat:
   - ALPINE
@@ -734,6 +755,7 @@
   kind: FORMLESS
   element: GHOST
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: accessory, effect: learned_trick, target: shadow_cloak}
   habitat:
   - BOG
@@ -777,6 +799,7 @@
   kind: BEAST
   element: EARTH
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: shield, effect: steadfast}
   habitat:
   - TEMPERATE_FOREST
@@ -812,6 +835,7 @@
   kind: BEAST
   element: NORMAL
   size: SMALL
+  moveSpeed: 4.0
   essence: {group: accessory, effect: quiet_step}
   habitat:
   - TEMPERATE_FOREST
@@ -850,6 +874,7 @@
   kind: BIRD
   element: WIND
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: footgear, effect: swift}
   habitat:
   - GRASSLAND
@@ -889,6 +914,7 @@
   kind: BEAST
   element: NORMAL
   size: BIG
+  moveSpeed: 4.0
   essence: {group: shield, effect: ward, target: BEAST}
   habitat:
   - GRASSLAND
@@ -926,6 +952,7 @@
   kind: BEAST
   element: NORMAL
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: weapon, effect: rider, target: BLEEDING}
   habitat:
   - TAIGA
@@ -961,6 +988,7 @@
   kind: PLANT
   element: EARTH
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - TAIGA
@@ -989,6 +1017,7 @@
   kind: BEAST
   element: EARTH
   size: BIG
+  moveSpeed: 4.6
   essence: {group: weapon, effect: giant_slayer}
   habitat:
   - TEMPERATE_FOREST
@@ -1025,6 +1054,7 @@
   kind: BEAST
   element: EARTH
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: weapon, effect: rider, target: STUN}
   habitat:
   - ALPINE
@@ -1062,6 +1092,7 @@
   kind: BIRD
   element: WIND
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: footgear, effect: swift}
   habitat:
   - ALPINE
@@ -1097,6 +1128,7 @@
   kind: BEAST
   element: WATER
   size: BIG
+  moveSpeed: 3.4
   essence: {group: footgear, effect: long_stride}
   habitat:
   - COLD_DESERT
@@ -1137,6 +1169,7 @@
   kind: ELEMENTAL
   element: WATER
   size: MEDIUM
+  moveSpeed: 3.4
   essence: {group: armor, effect: element_body, target: WATER}
   habitat:
   - TUNDRA
@@ -1174,6 +1207,7 @@
   kind: AQUATIC
   element: WATER
   size: BIG
+  moveSpeed: 2.0
   essence: {group: armor, effect: hardy}
   habitat:
   - ICE_SHEET
@@ -1214,6 +1248,7 @@
   kind: AQUATIC
   element: WATER
   size: MEDIUM
+  moveSpeed: 2.0
   essence: {group: garment, effect: element_veil, target: WATER}
   habitat:
   - OCEAN
@@ -1254,6 +1289,7 @@
   kind: UNDEAD
   element: GHOST
   size: BIG
+  moveSpeed: 4.0
   essence: {group: garment, effect: element_veil, target: NORMAL, drawback: max_mana}
   habitat: []
   ai: aggressive_melee
@@ -1284,6 +1320,7 @@
   kind: REPTILE
   element: WATER
   size: BIG
+  moveSpeed: 3.4
   essence: {group: tool, effect: tough_grip}
   habitat:
   - RIPARIAN
@@ -1323,6 +1360,7 @@
   kind: AQUATIC
   element: POISON
   size: MEDIUM
+  moveSpeed: 2.8
   essence: {group: headgear, effect: wisdom}
   habitat:
   - SWAMP
@@ -1353,6 +1391,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 2.8
   essence: {group: accessory, effect: attribute_pair}
   habitat:
   - BOG
@@ -1386,6 +1425,7 @@
   kind: INSECT
   element: EARTH
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: tool, effect: digging_speed}
   habitat:
   - DESERT
@@ -1419,6 +1459,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 2.8
   essence: {group: armor, effect: element_body, target: UNDEAD}
   habitat:
   - DESERT
@@ -1451,6 +1492,7 @@
   kind: REPTILE
   element: POISON
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: weapon, effect: rider, target: POISON}
   habitat:
   - DESERT
@@ -1485,6 +1527,7 @@
   kind: BEAST
   element: NORMAL
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: weapon, effect: leech}
   habitat:
   - DRYLAND
@@ -1523,6 +1566,7 @@
   kind: REPTILE
   element: FIRE
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: armor, effect: element_body, target: FIRE}
   habitat:
   - BADLANDS
@@ -1561,6 +1605,7 @@
   kind: ELEMENTAL
   element: EARTH
   size: BIG
+  moveSpeed: 2.8
   essence: {group: shield, effect: steadfast, drawback: move_speed}
   habitat:
   - BADLANDS
@@ -1598,6 +1643,7 @@
   kind: BEAST
   element: FIRE
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: weapon, effect: rider, target: BURNING}
   habitat:
   - VOLCANIC_FIELD
@@ -1637,6 +1683,7 @@
   kind: FORMLESS
   element: FIRE
   size: SMALL
+  moveSpeed: 2.0
   essence: {group: armor, effect: element_skin, target: FIRE}
   habitat:
   - VOLCANIC_FIELD
@@ -1675,6 +1722,7 @@
   kind: REPTILE
   element: WATER
   size: MEDIUM
+  moveSpeed: 2.0
   essence: {group: armor, effect: coated}
   habitat:
   - GEOTHERMAL_BASIN
@@ -1709,6 +1757,7 @@
   kind: DEMON
   element: FIRE
   size: SMALL
+  moveSpeed: 4.0
   essence: {group: headgear, effect: focus}
   habitat:
   - GEOTHERMAL_BASIN
@@ -1748,6 +1797,7 @@
   kind: BEAST
   element: HOLY
   size: BIG
+  moveSpeed: 4.6
   essence: {group: weapon, effect: element_hunter, target: SHADOW}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -1787,6 +1837,7 @@
   kind: INSECT
   element: WIND
   size: MEDIUM
+  moveSpeed: 5.2
   essence: {group: garment, effect: whisper}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -1819,6 +1870,7 @@
   kind: PLANT
   element: EARTH
   size: MEDIUM
+  moveSpeed: 1.0
   essence: {group: weapon, effect: bane, target: INSECT}
   habitat:
   - TROPICAL_RAINFOREST
@@ -1850,6 +1902,7 @@
   kind: BEAST
   element: EARTH
   size: BIG
+  moveSpeed: 4.0
   essence: {group: armor, effect: hardy}
   habitat:
   - TEMPERATE_RAINFOREST
@@ -1888,6 +1941,7 @@
   kind: HUMANOID
   element: NORMAL
   size: SMALL
+  moveSpeed: 4.0
   essence: {group: tool, effect: mining_speed}
   habitat:
   - COLD_DESERT
@@ -1926,6 +1980,7 @@
   kind: BIRD
   element: WIND
   size: BIG
+  moveSpeed: 6.0
   essence: {group: footgear, effect: swift, drawback: def}
   habitat:
   - GRASSLAND
@@ -1965,6 +2020,7 @@
   kind: PLANT
   element: EARTH
   size: BIG
+  moveSpeed: 2.0
   essence: {group: headgear, effect: focus}
   habitat:
   - RIPARIAN
@@ -2007,6 +2063,7 @@
   kind: PLANT
   element: EARTH
   size: MEDIUM
+  moveSpeed: 2.8
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - DESERT
@@ -2043,6 +2100,7 @@
   kind: BEAST
   element: SHADOW
   size: MEDIUM
+  moveSpeed: 5.2
   essence: {group: weapon, effect: precision}
   habitat:
   - TAIGA
@@ -2081,6 +2139,7 @@
   kind: REPTILE
   element: EARTH
   size: BIG
+  moveSpeed: 3.4
   essence: {group: weapon, effect: rider, target: SLOWED}
   habitat:
   - TROPICAL_RAINFOREST
@@ -2113,6 +2172,7 @@
   kind: BEAST
   element: WATER
   size: BIG
+  moveSpeed: 4.0
   essence: {group: weapon, effect: rider, target: FROZEN}
   habitat:
   - TUNDRA
@@ -2152,6 +2212,7 @@
   kind: DRAGON
   element: WATER
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: headgear, effect: focus}
   habitat:
   - GEOTHERMAL_BASIN
@@ -2191,6 +2252,7 @@
   kind: HUMANOID
   element: WATER
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: accessory, effect: attribute_pair}
   habitat:
   - BEACH
@@ -2227,6 +2289,7 @@
   kind: FORMLESS
   element: GHOST
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: garment, effect: mist_veil}
   habitat:
   - COLD_DESERT
@@ -2259,6 +2322,7 @@
   kind: HUMANOID
   element: EARTH
   size: BIG
+  moveSpeed: 3.4
   essence: {group: weapon, effect: giant_slayer, drawback: hit}
   habitat:
   - GRASSLAND
@@ -2297,6 +2361,7 @@
   kind: BEAST
   element: WATER
   size: BIG
+  moveSpeed: 5.2
   essence: {group: footgear, effect: deep_pools}
   habitat:
   - LAKE
@@ -2333,6 +2398,7 @@
   kind: BEAST
   element: HOLY
   size: BIG
+  moveSpeed: 5.2
   essence: {group: accessory, effect: learned_trick, target: benediction}
   habitat:
   - TEMPERATE_RAINFOREST
@@ -2372,6 +2438,7 @@
   kind: BEAST
   element: WIND
   size: BIG
+  moveSpeed: 4.0
   essence: {group: tool, effect: felling_speed}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -2409,6 +2476,7 @@
   kind: AQUATIC
   element: WATER
   size: BIG
+  moveSpeed: 4.0
   essence: {group: weapon, effect: element_hunter, target: FIRE}
   habitat:
   - OCEAN
@@ -2446,6 +2514,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: headgear, effect: clear_mind, target: FEARED}
   habitat:
   - BOG
@@ -2482,6 +2551,7 @@
   kind: REPTILE
   element: POISON
   size: BIG
+  moveSpeed: 3.4
   essence: {group: weapon, effect: leech}
   habitat:
   - SWAMP
@@ -2515,6 +2585,7 @@
   kind: DRAGON
   element: WATER
   size: BIG
+  moveSpeed: 5.2
   essence: {group: garment, effect: element_veil, target: WATER}
   habitat:
   - ICE_SHEET
@@ -2548,6 +2619,7 @@
   kind: ELEMENTAL
   element: FIRE
   size: MEDIUM
+  moveSpeed: 4.6
   essence: {group: headgear, effect: wisdom}
   habitat:
   - VOLCANIC_FIELD
@@ -2585,6 +2657,7 @@
   kind: REPTILE
   element: EARTH
   size: BIG
+  moveSpeed: 4.6
   essence: {group: weapon, effect: element_hunter, target: EARTH}
   habitat:
   - DESERT
@@ -2618,6 +2691,7 @@
   kind: DRAGON
   element: WIND
   size: BIG
+  moveSpeed: 5.2
   essence: {group: footgear, effect: deep_pools}
   habitat:
   - BADLANDS
@@ -2655,6 +2729,7 @@
   kind: FORMLESS
   element: GHOST
   size: BIG
+  moveSpeed: 4.6
   essence: {group: garment, effect: mist_veil, drawback: def}
   habitat: []
   comfort: [-10, 30]
@@ -2691,6 +2766,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: shield, effect: ward, target: UNDEAD}
   habitat: []
   comfort: [-11, 30]
@@ -2722,6 +2798,7 @@
   kind: DEMON
   element: SHADOW
   size: BIG
+  moveSpeed: 4.6
   essence: {group: headgear, effect: wisdom}
   habitat: []
   comfort: [-20, 29]
@@ -2755,6 +2832,7 @@
   kind: FORMLESS
   element: NORMAL
   size: BIG
+  moveSpeed: 2.8
   essence:
     group: armor
     name: "Royal Jelly"
@@ -2798,6 +2876,7 @@
   kind: INSECT
   element: FIRE
   size: MEDIUM
+  moveSpeed: 3.4
   essence:
     group: shield
     name: "Gilded Shell"
@@ -2837,6 +2916,7 @@
   kind: BEAST
   element: FIRE
   size: BIG
+  moveSpeed: 5.2
   essence:
     group: weapon
     name: "Burning Stripes"
@@ -2874,6 +2954,7 @@
   kind: INSECT
   element: WIND
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: accessory
     name: "Royal Swarm"
@@ -2915,6 +2996,7 @@
   kind: HUMANOID
   element: EARTH
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: armor
     name: "Trophy Plate"
@@ -2948,6 +3030,7 @@
   kind: ELEMENTAL
   element: WATER
   size: MEDIUM
+  moveSpeed: 4.0
   essence:
     group: garment
     name: "Still Lake"
@@ -2992,6 +3075,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 4.0
   essence:
     group: headgear
     name: "Captain's Orders"
@@ -3026,6 +3110,7 @@
   kind: BEAST
   element: FIRE
   size: MEDIUM
+  moveSpeed: 5.2
   essence:
     group: headgear
     name: "Nine Tails"
@@ -3065,6 +3150,7 @@
   kind: PLANT
   element: EARTH
   size: BIG
+  moveSpeed: 2.0
   essence:
     group: tool
     name: "Grove Keeper"
@@ -3109,6 +3195,7 @@
   kind: FORMLESS
   element: GHOST
   size: MEDIUM
+  moveSpeed: 3.4
   essence:
     group: armor
     name: "Wisp Flame"
@@ -3147,6 +3234,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: BIG
+  moveSpeed: 3.4
   essence:
     group: headgear
     name: "Pharaoh's Crown"
@@ -3180,6 +3268,7 @@
   kind: PLANT
   element: POISON
   size: BIG
+  moveSpeed: 2.0
   essence:
     group: garment
     name: "Stench"
@@ -3218,6 +3307,7 @@
   kind: DRAGON
   element: POISON
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: weapon
     name: "Sulphur Breath"
@@ -3256,6 +3346,7 @@
   kind: BEAST
   element: HOLY
   size: BIG
+  moveSpeed: 4.6
   essence:
     group: accessory
     name: "Crown of Light"
@@ -3296,6 +3387,7 @@
   kind: BEAST
   element: WATER
   size: BIG
+  moveSpeed: 5.2
   essence:
     group: weapon
     name: "Howl of Garm"
@@ -3337,6 +3429,7 @@
   kind: BIRD
   element: WIND
   size: BIG
+  moveSpeed: 5.2
   essence:
     group: footgear
     name: "Storm Wings"
@@ -3376,6 +3469,7 @@
   kind: BEAST
   element: WATER
   size: BIG
+  moveSpeed: 3.4
   essence:
     group: armor
     name: "Frozen Ages"
@@ -3414,6 +3508,7 @@
   kind: DEMON
   element: SHADOW
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: weapon
     name: "Reaping Scythe"
@@ -3447,6 +3542,7 @@
   kind: ELEMENTAL
   element: FIRE
   size: BIG
+  moveSpeed: 2.8
   essence:
     group: shield
     name: "Fresh Vent"
@@ -3490,6 +3586,7 @@
   kind: DRAGON
   element: WIND
   size: BIG
+  moveSpeed: 5.2
   essence:
     group: garment
     name: "Cloud Veil"
@@ -3528,6 +3625,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: headgear
     name: "Dread Court"
@@ -3562,6 +3660,7 @@
   kind: BIRD
   element: FIRE
   size: BIG
+  moveSpeed: 5.2
   essence:
     group: accessory
     name: "Ashen Rebirth"
@@ -3607,6 +3706,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 2.8
   essence: {group: weapon, effect: precision}
   habitat: []
   ai: aggressive_melee
@@ -3637,6 +3737,7 @@
   kind: FORMLESS
   element: GHOST
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: garment, effect: mist_veil}
   habitat: []
   ai: aggressive_melee
@@ -3671,6 +3772,7 @@
   kind: UNDEAD
   element: UNDEAD
   size: MEDIUM
+  moveSpeed: 3.4
   essence: {group: shield, effect: ward, target: HUMANOID}
   habitat: []
   ai: aggressive_melee
@@ -3703,6 +3805,7 @@
   kind: DRAGON
   element: UNDEAD
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: armor
     name: "Bone Lattice"
@@ -3740,6 +3843,7 @@
   kind: DRAGON
   element: WATER
   size: BIG
+  moveSpeed: 4.6
   essence:
     group: shield
     name: "Tidewall"
@@ -3780,6 +3884,7 @@
   kind: BEAST
   element: EARTH
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: armor
     name: "Titan's Stride"
@@ -3819,6 +3924,7 @@
   kind: ELEMENTAL
   element: FIRE
   size: BIG
+  moveSpeed: 3.4
   essence:
     group: shield
     name: "Slag Shell"
@@ -3859,6 +3965,7 @@
   kind: PLANT
   element: POISON
   size: BIG
+  moveSpeed: 2.8
   essence:
     group: accessory
     name: "Budding Brood"
@@ -3893,6 +4000,7 @@
   kind: DEMON
   element: SHADOW
   size: BIG
+  moveSpeed: 4.0
   essence:
     group: weapon
     name: "Doom"
@@ -3930,6 +4038,7 @@
   kind: PLANT
   element: FIRE
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: headgear, effect: clear_mind, target: BLIND}
   habitat: []
   weather: {likes: [FOG], dislikes: [RAIN, HEAVY_RAIN]}
@@ -3964,6 +4073,7 @@
   kind: FORMLESS
   element: WATER
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: armor, effect: hardy}
   habitat: []
   ai: passive_wanderer
@@ -3994,6 +4104,7 @@
   kind: BEAST
   element: HOLY
   size: SMALL
+  moveSpeed: 4.6
   essence: {group: accessory, effect: tamer}
   habitat: []
   ai: passive_wanderer
@@ -4031,6 +4142,7 @@
   kind: FORMLESS
   element: GHOST
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: garment, effect: element_veil, target: NORMAL}
   habitat: []
   ai: passive_wanderer
@@ -4067,6 +4179,7 @@
   kind: UNDEAD
   element: GHOST
   size: MEDIUM
+  moveSpeed: 4.0
   habitat: []
   ai: aggressive_melee
   jobs: []
@@ -4091,6 +4204,7 @@
   kind: FORMLESS
   element: SHADOW
   size: SMALL
+  moveSpeed: 3.4
   essence: {group: garment, effect: element_veil, target: SHADOW}
   habitat:
   - BOG
@@ -4125,6 +4239,7 @@
   kind: INSECT
   element: EARTH
   size: SMALL
+  moveSpeed: 4.0
   essence: {group: weapon, effect: rider, target: SLOWED}
   habitat:
   - DESERT
@@ -4158,6 +4273,7 @@
   kind: REPTILE
   element: POISON
   size: MEDIUM
+  moveSpeed: 4.0
   essence: {group: weapon, effect: bane, target: REPTILE}
   habitat:
   - SWAMP
@@ -4191,6 +4307,7 @@
   kind: PLANT
   element: EARTH
   size: SMALL
+  moveSpeed: 2.8
   essence: {group: accessory, effect: attribute_pair}
   habitat:
   - TEMPERATE_FOREST
@@ -4229,6 +4346,7 @@
   kind: FORMLESS
   element: NORMAL
   size: MEDIUM
+  moveSpeed: 2.8
   essence: {group: armor, effect: hardy}
   habitat:
   - GRASSLAND

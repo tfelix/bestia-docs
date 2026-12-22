@@ -298,6 +298,30 @@ against a species, not how hard it hits back.
 - **Status immunities** (`status-immunities` in the mob YAML): a boss should resist Stun, Freeze and Petrify, or a
   group can lock it down for the whole fight.
 
+## Movement speed
+
+**Every species has its own walk speed**, `moveSpeed` in `data/bestias.yaml`, in metres a second. It is measured
+against a master, who walks 4.0 without buffs. A tamed bestia walks at the speed of its species too, so a slow one
+falls behind its master on the road and catches up at the next stop.
+
+| Speed | Of a master | For                                                                                        |
+| ----: | ----------: | :----------------------------------------------------------------------------------------- |
+|   1.0 |        25 % | Rooted: it barely creeps                                                                   |
+|   2.0 |        50 % | Crawlers, snails, walking trees, fish and seals on land                                    |
+|   2.8 |        70 % | Hoppers, waddling and clumsy bodies, small starter critters                                |
+|   3.4 |        85 % | Brisk starter species, and heavy or shambling bodies later on                              |
+|   4.0 |       100 % | The usual speed past the starter country, and every person                                 |
+|   4.6 |       115 % | Pack hunters, runners and swift fliers                                                     |
+|   5.2 |       130 % | What the description calls fast: great cats, horses, wyverns                               |
+|   6.0 |       150 % | A legend of speed, such as the Stormstrider                                                |
+
+1. **Level first.** A species of the starter country, with the middle of its range at Lv 9 or below, never gets more
+   than 3.4. A new master has to be able to run down everything it meets.
+2. **Then the description.** Past the starter country most species walk about as fast as a master. The body and what the
+   text says about it move a species a step up or down.
+3. **Nothing as fast as its hunter can be caught while it walks away.** From 4.0 on a master has to wait until the
+   species stops, or trap, shoot or slow it.
+
 # 8. Rewards: EXP and loot
 
 ## EXP
@@ -473,6 +497,7 @@ A starter-ring bestia that a new player should be able to fight alone. Lv 2, nor
 | Fight      | 6.0 swings, 33 % of the master's HP; 0.41 damage per second from melee, 0.62 from Tackle; threat 0.96   |
 | Loot       | {{< item "raw_hide" >}} 60 % (6 coins), {{< item "raw_meat" >}} 30 % (4 coins), {{< item "medicinal_herb" >}} 2 % (5 coins): 4.9 coins against 12    |
 | EXP        | `(4 · 2 + 5) · 0.96 · 1.06` = **13**, and 14 at kill time with the element bonus                        |
+| Speed      | 3.4 m/s, the fastest a starter species gets                                                             |
 | Equipment  | BEAST preset: upper head, armor, garment and both accessories; any armor type                           |
 
 If the boar also dropped a Rough Gemstone (400 coins) 5 % of the time, the loot score would rise to 2.0. With the
@@ -493,6 +518,7 @@ The `bestia/species-data-model` branch of bestia-behemoth gives the mob YAML wha
   once it reaches the level.
 - **`default-attack`**: `MELEE`, `RANGED` or `BOTH`, and **`aspd`**, how fast it is. The AI profile lists attack
   skills only.
+- **`move-speed`**, how fast it walks in metres a second, see [Movement speed](#movement-speed). Required.
 - **`name` and `description`**, the English source of the text, see
   [Where the text lives](#where-the-text-lives).
 - **`armor-types`** next to the older `equip-slots`, see [step 10](#10-equipment). Armor in `items.yml` has an

@@ -5,6 +5,7 @@
     python3 tools/bestia_export.py mobs <bestia-behemoth>
     python3 tools/bestia_export.py essences <bestia-behemoth>
     python3 tools/bestia_export.py comfort <bestia-behemoth>
+    python3 tools/bestia_export.py speeds <bestia-behemoth>
 
 `skills` turns every bestia attack of data/attacks.yaml into a row of zone-server's skills.yml, between the
 generated-block markers. The numbers come from the archetypes in data/bestia_blueprint.yaml, so the server
@@ -25,6 +26,8 @@ bestia .tres. Run `./gradlew :zone-server:syncBestiaDb` before it, so every .tre
 text in data/bestias.yaml and are not exported yet.
 
 `comfort` writes only the `comfort-min`/`comfort-max` and `weather:` lines of every mob YAML, without the calculator.
+
+`speeds` writes only the `move-speed:` line of every mob YAML, without the calculator.
 """
 import csv
 import io
@@ -1116,6 +1119,7 @@ def mob_yaml(species, bp, learned, active):
         *([essence_line(i)] if essence_line(i) else []),
         f"default-attack: {bp['defaultAttack']['kind'].upper()}",
         f"aspd: {bp['defaultAttack']['aspd']}",
+        speed_line(i),
         f"ai: {i['ai']}",
         *([jobs_line(i)] if i.get("jobs") else []),
         f"attack-power: {bp['attackPower']}",
@@ -1216,6 +1220,17 @@ def replace_comfort(path, species):
         anchor = r"(?m)^(temperature-max: .*\n)" if re.search(r"(?m)^temperature-max: ", content) else r"(?m)^(habitat: .*\n)"
         content = re.sub(anchor, lambda m: m.group(1) + lines, content, count=1)
     path.write_text(content)
+
+
+def speed_line(species):
+    return f"move-speed: {species['moveSpeed']}"
+
+
+def replace_speed(path, species):
+    """Writes the speed line after `aspd:`, or after `size:` without one, in place of the old one."""
+    content = re.sub(r"(?m)^move-speed: .*\n", "", path.read_text())
+    anchor = r"(?m)^(aspd: .*\n)" if re.search(r"(?m)^aspd: ", content) else r"(?m)^(size: .*\n)"
+    path.write_text(re.sub(anchor, lambda m: m.group(1) + speed_line(species) + "\n", content, count=1))
 
 
 def jobs_line(species):
@@ -1326,6 +1341,7 @@ def export_mobs(game):
                 replace_learnset(path, learned[ident])
             replace_essence(path, s)
             replace_jobs(path, s)
+            replace_speed(path, s)
         else:
             path.write_text(mob_yaml(s, final[ident], learned[ident], active[ident]))
         for warning in final[ident]["warnings"]:
@@ -1351,14 +1367,23 @@ def export_comfort(game):
     print(f"wrote {sum(1 for s in species if s.get('comfort'))} comfort windows, {sum(1 for s in species if s.get('weather'))} weather likes")
 
 
+def export_speeds(game):
+    species = load("bestias.yaml")
+    for s in species:
+        replace_speed(game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml", s)
+    print(f"wrote {len(species)} move speeds")
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("skills", "mobs", "essences", "comfort"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("skills", "mobs", "essences", "comfort", "speeds"):
         sys.exit(__doc__)
     game = Path(sys.argv[2])
     if sys.argv[1] == "essences":
         export_essences(game)
     elif sys.argv[1] == "comfort":
         export_comfort(game)
+    elif sys.argv[1] == "speeds":
+        export_speeds(game)
     elif sys.argv[1] == "skills":
         export_skills(game)
     else:
