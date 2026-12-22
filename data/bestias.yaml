@@ -4349,7 +4349,7 @@
   eventOnly: true
   handTuned: true
   keepLearnset: true
-- id: 131
+- id: 132
   identifier: lurelight
   name: Lurelight
   levelRange:
@@ -4385,7 +4385,7 @@
     chance: 0.01
   look:
     colour: '#2a2530'
-- id: 132
+- id: 133
   identifier: sand_spiderling
   name: Sand Spiderling
   levelRange:
@@ -4421,7 +4421,7 @@
     chance: 0.01
   look:
     colour: '#c2a06a'
-- id: 133
+- id: 134
   identifier: bog_cobra
   name: Bog Cobra
   levelRange:
@@ -4456,7 +4456,7 @@
     chance: 0.01
   look:
     colour: '#6b4f3a'
-- id: 134
+- id: 135
   identifier: biteleaf
   name: Biteleaf
   levelRange:
@@ -4497,7 +4497,7 @@
       skill: gather_herbs
   look:
     colour: '#5fae3c'
-- id: 135
+- id: 136
   identifier: triblob
   name: Triblob
   levelRange:
