@@ -115,15 +115,20 @@ instead: `wildBossChance` (1 %) outside corruption, `corruptedBossChance` (2.5 %
 end of its country's range and raises the top by `bossLevelBonus` (20), capped at `bossMaxLevel` (120). So the wilds
 hold bosses from about level 33 to 100, and only the deepest corruption reaches 120. A boss den holds one creature.
 The home safety ring caps the ordinary levels first, so no boss den rolls near a home town. On the default world
-(seed 11753242, 128 km) this gives 152 boss dens: 43 in the wilds and 109 in corruption.
+(seed 11753242, 128 km) this gives 160 boss dens: 62 in the wilds and 98 in corruption.
 
 # Living detail
 
 The stages above decide where things are at kilometre scale. A few of the last ones exist only to make the
 ground between settlements look lived in.
 
+- **Brooks join into rivers.** Water rises as small brooks in the high ground, and they meet on the way down: six
+  128 km worlds average 236 confluences each. The valleys themselves wind, because `erosion` bends the ground
+  sideways while it still has a few steps left to cut, so a river winds with its valley and meanders inside it. A
+  stream too small to reach the sea as a river, less than 8 m wide there, is not drawn at all.
 - **Rivers start small and end wide.** A headwater holds the narrowest channel the voxel grid can draw for its
-  first three kilometres, in a tight floodplain. Every river that reaches the sea opens into its own estuary,
+  first three kilometres, in a tight floodplain. A typical river is about 18 m wide when it nears the sea; channels
+  on a world smaller than 512 km are widened for that. Every river that reaches the sea opens into its own estuary,
   drawn per river: most widen modestly, a few become a broad funnel. A steep run to the sea favours a wide
   mouth; a flat one, where a delta forms instead, favours a small one.
   A river runs on until it meets the water the player actually sees, and a delta parts either side of
@@ -264,8 +269,8 @@ runs the full generation-invariant battery against each, specifically to catch a
 an awkward size.
 
 `WorldConfig.detailScale` compensates for genuinely small worlds: most interesting terrain features are
-gated on absolute size (a river needs on the order of a hundred square kilometres of catchment before it
-cuts a channel), so a 128 km world scaled 1:1 against thresholds tuned for a 512 km reference world comes out
+gated on absolute size (a brook needs about thirty square kilometres of catchment before it cuts a
+channel), so a 128 km world scaled 1:1 against thresholds tuned for a 512 km reference world comes out
 as a plain with a stream on it. `detailScale` divides length/area thresholds so a small world earns its
 features anyway — deliberately unphysical, capped at 8, where river networks start looking like a fractal
 mat instead of a landscape. It's computed fresh from the config every time rather than stored, since a stored
