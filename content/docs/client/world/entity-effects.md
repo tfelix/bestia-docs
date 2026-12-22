@@ -1,7 +1,7 @@
 ---
 weight: 230
 title: Entity Effects
-description: The entity uber material and what it draws, the equipment palette, how effects like a teleport's dissolve drive its knobs, how to add a new effect, and the health bars, cast bars and targeting indicators.
+description: The entity uber material and what it draws, the equipment palette, how effects like a teleport's dissolve drive its knobs, how to add a new effect, how a body comes apart at a violent death, and the health bars, cast bars and targeting indicators.
 aliases:
   - /docs/client/entity-effects/
 ---
@@ -34,6 +34,7 @@ so a dissolve needs the body's own material.
 | `fx_silhouette` | 1 replaces the look with a flat body glowing in `fx_glow_colour`. |
 | `fx_glow`, `fx_glow_colour` | How bright the silhouette and the dissolve edge glow. |
 | `fx_dissolve` | 0 is whole, 1 is gone. The edge sweeps along `fx_dissolve_dir` across the body. |
+| `fx_inside` | The colour of the cut faces of a body that came apart, see [Gore](#gore-violent-deaths). |
 
 Instance uniforms belong to one mesh instance and are not shared through the material. So a hundred masters
 still share one material per hair and skin colour, and each can fade on its own.
@@ -159,6 +160,60 @@ With `-- --out=DIR --shots=name:KIND:progress[:weather],...` it renders screensh
      `entity_fx_component_smsg.proto` and to `EntityFx.Kind` on the server;
    - for a status effect's look, set `status_effect_id`;
    - for client-only feedback, call `entity.fx.play(def)`.
+
+# Gore: violent deaths
+
+A [violent death](/docs/mechanics/bestias/bestia/#violent-death) tears the body apart. The server only says that a
+death was violent (`violent` in `vanish_entity_smsg.proto`). Everything you see happens on the client alone.
+
+1. `BestiaVisual.vanish` hands the body to the `GoreLayer` in `Game.tscn` (`Game/Entity/Gore/`).
+2. The layer reads the body's meshes in their current pose and cuts them into pieces on another thread. This works
+   for every body, a placeholder too. No species needs broken models of its own.
+3. The pieces and some extra lumps fly off as rigid bodies, away from whoever struck.
+4. The body leaves a pool, and every piece leaves a stain where it lands.
+5. After about `10 s` the pieces dissolve and the stains fade.
+
+These stains are not the blood that stays on the ground. That blood belongs to the server, everybody sees it, and it
+is only for red blood.
+
+## The setting of a species
+
+Two fields of the species decide how it comes apart. They start in `data/bestias.yaml` of these docs,
+`tools/bestia_export.py gore` writes them into the zone's `mob/*.yml`, and `./gradlew :zone-server:syncBestiaDb` copies
+them into the client's `Game/Bestia/DB/`. A mob YAML without the "Generated from bestia-docs" line is edited by hand.
+
+| `data/bestias.yaml` | `mob/*.yml` | Values |
+| ------------------- | ----------- | ------ |
+| `gore` | `gore` | `FLESH`, `SLIME`, `MACHINE`, `BRITTLE` or `NONE`. Every species needs one. |
+| `goreColour` | `gore-colour` | Optional, `'#rrggbb'`: what comes out of the body. Without it, the style's own colour. |
+
+| Style | The body | What flies off | On the ground | For |
+| ----- | -------- | -------------- | ------------- | --- |
+| `FLESH` | breaks into pieces with ragged, wet cuts | chunks | blood | animals, people, insects, plants |
+| `SLIME` | stays in no piece at all | soft lumps that flatten where they land | slime | blobs, snails, jellyfish |
+| `MACHINE` | breaks into pieces with straight cuts | nuts and plates | black oil | robots, of which there are none yet |
+| `BRITTLE` | breaks into many pieces with straight cuts | rubble and dust | nothing | stone, bone, ice, crystal, wood |
+| `NONE` | dies the usual way | nothing | nothing | ghosts, townsfolk |
+
+Only `FLESH` without a `gore-colour` leaves the server's red blood on the ground, at any death.
+
+## Changing a style
+
+A style is a `GoreStyle` resource in `Game/Entity/Gore/DB/`: number of pieces, roughness of the cuts, lumps, flight,
+stains and spray. Most species need only a colour. Add a style only for a body that none of the four fits, and give
+the name to `GoreStyle` on the server and to the `Styles` of `GoreLayer.tscn`.
+
+Tune it in the harness. A click or the space bar blows up the next body:
+
+```bash
+godot --path clients/godot/src res://Dev/GoreHarness/GoreHarness.tscn -- --ids=1,40,46
+```
+
+## Limits
+
+- At most 90 pieces and 60 stains exist at once. The oldest go first.
+- A body farther than 60 m from the camera dies the usual way. So does one over ground without a collider.
+- The pieces touch only the ground. They stop no player and take no click.
 
 # Bars and indicators
 

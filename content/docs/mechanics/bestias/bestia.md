@@ -588,3 +588,19 @@ This keeps the risk legible: a Bestia is only ever permanently lost to something
 - The [Bestia Diary](/docs/mechanics/bestias/bestia-ai/) records the loss. The web client tells an offline Master.
 
 {{< alert context="warning" text="The overkill threshold is **temporary** and still subject to balancing. It should stay high enough that permanent loss reads as a consequence of being outmatched rather than as bad luck." />}}
+
+### Violent Death
+
+Some killing blows tear the body apart. It flies to pieces, and what was in it stains the ground for a few seconds.
+This is only for show. It changes neither the loot nor the penalty.
+
+| Who dies | The blow is violent when |
+| -------- | ------------------------ |
+| A wild Bestia | it is a critical hit, or its overkill damage is at least half of the Bestia's maximum HP |
+| A Master's Bestia | the Bestia is lost for good, see [Permanent Death](#permanent-death) |
+| A Master | never |
+
+A Master's Bestia that can still be raised keeps its body whole.
+
+What flies off depends on the species. An animal bleeds, a Blob leaves only slime, a stone creature breaks into rubble,
+and a machine leaves oil. Some species, such as ghosts, never come apart.

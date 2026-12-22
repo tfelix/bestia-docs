@@ -6,6 +6,7 @@
     python3 tools/bestia_export.py essences <bestia-behemoth>
     python3 tools/bestia_export.py comfort <bestia-behemoth>
     python3 tools/bestia_export.py speeds <bestia-behemoth>
+    python3 tools/bestia_export.py gore <bestia-behemoth>
 
 `skills` turns every bestia attack of data/attacks.yaml into a row of zone-server's skills.yml, between the
 generated-block markers. The numbers come from the archetypes in data/bestia_blueprint.yaml, so the server
@@ -28,6 +29,9 @@ text in data/bestias.yaml and are not exported yet.
 `comfort` writes only the `comfort-min`/`comfort-max` and `weather:` lines of every mob YAML, without the calculator.
 
 `speeds` writes only the `move-speed:` line of every mob YAML, without the calculator.
+
+`gore` writes only the `gore:` and `gore-colour:` lines of every mob YAML, without the calculator. It names the species
+that have no mob YAML yet and leaves them out.
 """
 import csv
 import io
@@ -1114,6 +1118,7 @@ def mob_yaml(species, bp, learned, active):
         "description: >-",
         *("  " + line for line in wrap(i["description"])),
         f"kind: {i['kind']}",
+        *gore_lines(i),
         f"element: {element_name(i['element'], bp['elementLevel'])}",
         f"size: {i['size']}",
         *([essence_line(i)] if essence_line(i) else []),
@@ -1231,6 +1236,19 @@ def replace_speed(path, species):
     content = re.sub(r"(?m)^move-speed: .*\n", "", path.read_text())
     anchor = r"(?m)^(aspd: .*\n)" if re.search(r"(?m)^aspd: ", content) else r"(?m)^(size: .*\n)"
     path.write_text(re.sub(anchor, lambda m: m.group(1) + speed_line(species) + "\n", content, count=1))
+
+
+def gore_lines(species):
+    """How the body comes apart at a violent death."""
+    colour = species.get("goreColour")
+    return [f"gore: {species['gore']}", *([f'gore-colour: "{colour}"'] if colour else [])]
+
+
+def replace_gore(path, species):
+    """Writes the gore lines after `kind:`, in place of the old ones."""
+    content = re.sub(r"(?m)^gore(-colour)?: .*\n", "", path.read_text())
+    lines = "".join(line + "\n" for line in gore_lines(species))
+    path.write_text(re.sub(r"(?m)^(kind: .*\n)", lambda m: m.group(1) + lines, content, count=1))
 
 
 def jobs_line(species):
@@ -1374,8 +1392,22 @@ def export_speeds(game):
     print(f"wrote {len(species)} move speeds")
 
 
+def export_gore(game):
+    missing = []
+    species = load("bestias.yaml")
+    for s in species:
+        path = game / MOB_DIR / f"{s['identifier'].replace('_', '-')}.yml"
+        if path.exists():
+            replace_gore(path, s)
+        else:
+            missing.append(s["identifier"])
+    print(f"wrote {len(species) - len(missing)} gore styles")
+    if missing:
+        print(f"  warning: no mob YAML for {', '.join(missing)}")
+
+
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in ("skills", "mobs", "essences", "comfort", "speeds"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("skills", "mobs", "essences", "comfort", "speeds", "gore"):
         sys.exit(__doc__)
     game = Path(sys.argv[2])
     if sys.argv[1] == "essences":
@@ -1384,6 +1416,8 @@ def main():
         export_comfort(game)
     elif sys.argv[1] == "speeds":
         export_speeds(game)
+    elif sys.argv[1] == "gore":
+        export_gore(game)
     elif sys.argv[1] == "skills":
         export_skills(game)
     else:

@@ -20,6 +20,8 @@
 # hands CRAFT and BUILD, only strong diggers MINE, and fliers, small and water-bound ones do not TRANSPORT.
 # moveSpeed is how fast it walks without buffs, in metres a second. A master walks 4.0. Pick a step from Movement
 # speed on the page Designing a Bestia.
+# gore is how the body comes apart at a violent death: FLESH, SLIME, MACHINE, BRITTLE or NONE. goreColour is what comes
+# out of it, without one the style's own colour. See Gore on the page Entity Effects.
 
 - id: 1
   identifier: blob
@@ -33,6 +35,8 @@
   element: NORMAL
   size: SMALL
   moveSpeed: 2.8
+  gore: SLIME
+  goreColour: '#e8559a'
   essence: {group: accessory, effect: tamer}
   habitat:
   - GRASSLAND
@@ -72,6 +76,7 @@
   element: NORMAL
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: accessory, effect: quiet_step}
   habitat:
   - GRASSLAND
@@ -109,6 +114,7 @@
   element: EARTH
   size: MEDIUM
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: weapon, effect: bane, target: BEAST}
   habitat:
   - GRASSLAND
@@ -146,6 +152,7 @@
   element: NORMAL
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: footgear, effect: long_stride}
   habitat:
   - GRASSLAND
@@ -185,6 +192,8 @@
   element: EARTH
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#7fb03c'
   essence: {group: headgear, effect: clear_mind, target: STUN}
   habitat:
   - TEMPERATE_FOREST
@@ -222,6 +231,8 @@
   element: EARTH
   size: SMALL
   moveSpeed: 2.0
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence: {group: shield, effect: ward, target: INSECT}
   habitat:
   - TEMPERATE_FOREST
@@ -259,6 +270,8 @@
   element: WIND
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence: {group: accessory, effect: quick_hands}
   habitat:
   - GRASSLAND
@@ -295,6 +308,7 @@
   element: FIRE
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
   essence: {group: accessory, effect: reflex, target: flame_coat}
   habitat:
   - DRYLAND
@@ -335,6 +349,8 @@
   element: WATER
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#4f86b8'
   essence: {group: armor, effect: coated}
   habitat:
   - BEACH
@@ -374,6 +390,7 @@
   element: WATER
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
   essence: {group: headgear, effect: clear_mind, target: CONFUSED}
   habitat:
   - RIPARIAN
@@ -410,6 +427,7 @@
   element: WATER
   size: SMALL
   moveSpeed: 2.0
+  gore: FLESH
   essence: {group: tool, effect: faster_bite}
   habitat:
   - LAKE
@@ -449,6 +467,7 @@
   element: WATER
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: footgear, effect: long_stride}
   habitat:
   - TUNDRA
@@ -489,6 +508,7 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: shield, effect: ward, target: BIRD}
   habitat:
   - ICE_SHEET
@@ -527,6 +547,8 @@
   element: POISON
   size: SMALL
   moveSpeed: 4.0
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence: {group: accessory, effect: reflex, target: acid_skin}
   habitat:
   - DESERT
@@ -560,6 +582,7 @@
   element: NORMAL
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: accessory, effect: quick_hands}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -600,6 +623,8 @@
   element: POISON
   size: SMALL
   moveSpeed: 2.0
+  gore: SLIME
+  goreColour: '#8aa63a'
   essence: {group: armor, effect: element_skin, target: POISON}
   habitat:
   - BOG
@@ -638,6 +663,8 @@
   element: WIND
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#9a7fd6'
   essence: {group: garment, effect: whisper}
   habitat:
   - TROPICAL_RAINFOREST
@@ -675,6 +702,8 @@
   element: POISON
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#b89a6a'
   essence: {group: headgear, effect: clear_mind, target: POISON}
   habitat:
   - TEMPERATE_RAINFOREST
@@ -716,6 +745,7 @@
   element: EARTH
   size: SMALL
   moveSpeed: 3.4
+  gore: BRITTLE
   essence: {group: tool, effect: rich_seam}
   habitat:
   - ALPINE
@@ -756,6 +786,7 @@
   element: GHOST
   size: SMALL
   moveSpeed: 3.4
+  gore: NONE
   essence: {group: accessory, effect: learned_trick, target: shadow_cloak}
   habitat:
   - BOG
@@ -800,6 +831,7 @@
   element: EARTH
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: shield, effect: steadfast}
   habitat:
   - TEMPERATE_FOREST
@@ -836,6 +868,7 @@
   element: NORMAL
   size: SMALL
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: accessory, effect: quiet_step}
   habitat:
   - TEMPERATE_FOREST
@@ -875,6 +908,7 @@
   element: WIND
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: footgear, effect: swift}
   habitat:
   - GRASSLAND
@@ -915,6 +949,7 @@
   element: NORMAL
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: shield, effect: ward, target: BEAST}
   habitat:
   - GRASSLAND
@@ -953,6 +988,7 @@
   element: NORMAL
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: rider, target: BLEEDING}
   habitat:
   - TAIGA
@@ -989,6 +1025,8 @@
   element: EARTH
   size: SMALL
   moveSpeed: 2.8
+  gore: BRITTLE
+  goreColour: '#8a5f3a'
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - TAIGA
@@ -1018,6 +1056,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: giant_slayer}
   habitat:
   - TEMPERATE_FOREST
@@ -1055,6 +1094,7 @@
   element: EARTH
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: rider, target: STUN}
   habitat:
   - ALPINE
@@ -1093,6 +1133,7 @@
   element: WIND
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: footgear, effect: swift}
   habitat:
   - ALPINE
@@ -1129,6 +1170,7 @@
   element: WATER
   size: BIG
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: footgear, effect: long_stride}
   habitat:
   - COLD_DESERT
@@ -1170,6 +1212,8 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 3.4
+  gore: BRITTLE
+  goreColour: '#e4eef6'
   essence: {group: armor, effect: element_body, target: WATER}
   habitat:
   - TUNDRA
@@ -1208,6 +1252,7 @@
   element: WATER
   size: BIG
   moveSpeed: 2.0
+  gore: FLESH
   essence: {group: armor, effect: hardy}
   habitat:
   - ICE_SHEET
@@ -1249,6 +1294,8 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 2.0
+  gore: SLIME
+  goreColour: '#9fc8e6'
   essence: {group: garment, effect: element_veil, target: WATER}
   habitat:
   - OCEAN
@@ -1290,6 +1337,7 @@
   element: GHOST
   size: BIG
   moveSpeed: 4.0
+  gore: NONE
   essence: {group: garment, effect: element_veil, target: NORMAL, drawback: max_mana}
   habitat: []
   ai: aggressive_melee
@@ -1321,6 +1369,7 @@
   element: WATER
   size: BIG
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: tool, effect: tough_grip}
   habitat:
   - RIPARIAN
@@ -1361,6 +1410,7 @@
   element: POISON
   size: MEDIUM
   moveSpeed: 2.8
+  gore: FLESH
   essence: {group: headgear, effect: wisdom}
   habitat:
   - SWAMP
@@ -1392,6 +1442,8 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#46543a'
   essence: {group: accessory, effect: attribute_pair}
   habitat:
   - BOG
@@ -1426,6 +1478,8 @@
   element: EARTH
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence: {group: tool, effect: digging_speed}
   habitat:
   - DESERT
@@ -1460,6 +1514,8 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 2.8
+  gore: BRITTLE
+  goreColour: '#c8b48a'
   essence: {group: armor, effect: element_body, target: UNDEAD}
   habitat:
   - DESERT
@@ -1493,6 +1549,7 @@
   element: POISON
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: rider, target: POISON}
   habitat:
   - DESERT
@@ -1528,6 +1585,7 @@
   element: NORMAL
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: leech}
   habitat:
   - DRYLAND
@@ -1567,6 +1625,7 @@
   element: FIRE
   size: MEDIUM
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: armor, effect: element_body, target: FIRE}
   habitat:
   - BADLANDS
@@ -1606,6 +1665,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 2.8
+  gore: BRITTLE
   essence: {group: shield, effect: steadfast, drawback: move_speed}
   habitat:
   - BADLANDS
@@ -1644,6 +1704,7 @@
   element: FIRE
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: rider, target: BURNING}
   habitat:
   - VOLCANIC_FIELD
@@ -1684,6 +1745,8 @@
   element: FIRE
   size: SMALL
   moveSpeed: 2.0
+  gore: SLIME
+  goreColour: '#ff6a1a'
   essence: {group: armor, effect: element_skin, target: FIRE}
   habitat:
   - VOLCANIC_FIELD
@@ -1723,6 +1786,7 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 2.0
+  gore: FLESH
   essence: {group: armor, effect: coated}
   habitat:
   - GEOTHERMAL_BASIN
@@ -1758,6 +1822,8 @@
   element: FIRE
   size: SMALL
   moveSpeed: 4.0
+  gore: FLESH
+  goreColour: '#c9b52a'
   essence: {group: headgear, effect: focus}
   habitat:
   - GEOTHERMAL_BASIN
@@ -1798,6 +1864,7 @@
   element: HOLY
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: element_hunter, target: SHADOW}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -1838,6 +1905,8 @@
   element: WIND
   size: MEDIUM
   moveSpeed: 5.2
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence: {group: garment, effect: whisper}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -1871,6 +1940,8 @@
   element: EARTH
   size: MEDIUM
   moveSpeed: 1.0
+  gore: FLESH
+  goreColour: '#7fb03c'
   essence: {group: weapon, effect: bane, target: INSECT}
   habitat:
   - TROPICAL_RAINFOREST
@@ -1903,6 +1974,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: armor, effect: hardy}
   habitat:
   - TEMPERATE_RAINFOREST
@@ -1942,6 +2014,7 @@
   element: NORMAL
   size: SMALL
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: tool, effect: mining_speed}
   habitat:
   - COLD_DESERT
@@ -1981,6 +2054,7 @@
   element: WIND
   size: BIG
   moveSpeed: 6.0
+  gore: FLESH
   essence: {group: footgear, effect: swift, drawback: def}
   habitat:
   - GRASSLAND
@@ -2021,6 +2095,8 @@
   element: EARTH
   size: BIG
   moveSpeed: 2.0
+  gore: BRITTLE
+  goreColour: '#8a5f3a'
   essence: {group: headgear, effect: focus}
   habitat:
   - RIPARIAN
@@ -2064,6 +2140,8 @@
   element: EARTH
   size: MEDIUM
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#8fc05a'
   essence: {group: shield, effect: arrow_ward}
   habitat:
   - DESERT
@@ -2101,6 +2179,7 @@
   element: SHADOW
   size: MEDIUM
   moveSpeed: 5.2
+  gore: FLESH
   essence: {group: weapon, effect: precision}
   habitat:
   - TAIGA
@@ -2140,6 +2219,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: weapon, effect: rider, target: SLOWED}
   habitat:
   - TROPICAL_RAINFOREST
@@ -2173,6 +2253,7 @@
   element: WATER
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: weapon, effect: rider, target: FROZEN}
   habitat:
   - TUNDRA
@@ -2213,6 +2294,7 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: headgear, effect: focus}
   habitat:
   - GEOTHERMAL_BASIN
@@ -2253,6 +2335,7 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: accessory, effect: attribute_pair}
   habitat:
   - BEACH
@@ -2290,6 +2373,7 @@
   element: GHOST
   size: MEDIUM
   moveSpeed: 4.0
+  gore: NONE
   essence: {group: garment, effect: mist_veil}
   habitat:
   - COLD_DESERT
@@ -2323,6 +2407,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: weapon, effect: giant_slayer, drawback: hit}
   habitat:
   - GRASSLAND
@@ -2362,6 +2447,7 @@
   element: WATER
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence: {group: footgear, effect: deep_pools}
   habitat:
   - LAKE
@@ -2399,6 +2485,7 @@
   element: HOLY
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence: {group: accessory, effect: learned_trick, target: benediction}
   habitat:
   - TEMPERATE_RAINFOREST
@@ -2439,6 +2526,7 @@
   element: WIND
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: tool, effect: felling_speed}
   habitat:
   - TROPICAL_SEASONAL_FOREST
@@ -2477,6 +2565,7 @@
   element: WATER
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: weapon, effect: element_hunter, target: FIRE}
   habitat:
   - OCEAN
@@ -2515,6 +2604,7 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 4.0
+  gore: NONE
   essence: {group: headgear, effect: clear_mind, target: FEARED}
   habitat:
   - BOG
@@ -2552,6 +2642,7 @@
   element: POISON
   size: BIG
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: weapon, effect: leech}
   habitat:
   - SWAMP
@@ -2586,6 +2677,7 @@
   element: WATER
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence: {group: garment, effect: element_veil, target: WATER}
   habitat:
   - ICE_SHEET
@@ -2620,6 +2712,8 @@
   element: FIRE
   size: MEDIUM
   moveSpeed: 4.6
+  gore: FLESH
+  goreColour: '#ff7a1f'
   essence: {group: headgear, effect: wisdom}
   habitat:
   - VOLCANIC_FIELD
@@ -2658,6 +2752,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: weapon, effect: element_hunter, target: EARTH}
   habitat:
   - DESERT
@@ -2692,6 +2787,7 @@
   element: WIND
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence: {group: footgear, effect: deep_pools}
   habitat:
   - BADLANDS
@@ -2730,6 +2826,8 @@
   element: GHOST
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
+  goreColour: '#7a35c8'
   essence: {group: garment, effect: mist_veil, drawback: def}
   habitat: []
   comfort: [-10, 30]
@@ -2767,6 +2865,8 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 4.0
+  gore: BRITTLE
+  goreColour: '#8a8f98'
   essence: {group: shield, effect: ward, target: UNDEAD}
   habitat: []
   comfort: [-11, 30]
@@ -2799,6 +2899,8 @@
   element: SHADOW
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
+  goreColour: '#2a2230'
   essence: {group: headgear, effect: wisdom}
   habitat: []
   comfort: [-20, 29]
@@ -2833,6 +2935,8 @@
   element: NORMAL
   size: BIG
   moveSpeed: 2.8
+  gore: SLIME
+  goreColour: '#e8559a'
   essence:
     group: armor
     name: "Royal Jelly"
@@ -2877,6 +2981,8 @@
   element: FIRE
   size: MEDIUM
   moveSpeed: 3.4
+  gore: FLESH
+  goreColour: '#d6b63a'
   essence:
     group: shield
     name: "Gilded Shell"
@@ -2917,6 +3023,7 @@
   element: FIRE
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence:
     group: weapon
     name: "Burning Stripes"
@@ -2955,6 +3062,8 @@
   element: WIND
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence:
     group: accessory
     name: "Royal Swarm"
@@ -2997,6 +3106,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence:
     group: armor
     name: "Trophy Plate"
@@ -3031,6 +3141,8 @@
   element: WATER
   size: MEDIUM
   moveSpeed: 4.0
+  gore: SLIME
+  goreColour: '#4fa8d8'
   essence:
     group: garment
     name: "Still Lake"
@@ -3076,6 +3188,7 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 4.0
+  gore: NONE
   essence:
     group: headgear
     name: "Captain's Orders"
@@ -3111,6 +3224,7 @@
   element: FIRE
   size: MEDIUM
   moveSpeed: 5.2
+  gore: FLESH
   essence:
     group: headgear
     name: "Nine Tails"
@@ -3151,6 +3265,8 @@
   element: EARTH
   size: BIG
   moveSpeed: 2.0
+  gore: BRITTLE
+  goreColour: '#8a5f3a'
   essence:
     group: tool
     name: "Grove Keeper"
@@ -3196,6 +3312,7 @@
   element: GHOST
   size: MEDIUM
   moveSpeed: 3.4
+  gore: NONE
   essence:
     group: armor
     name: "Wisp Flame"
@@ -3235,6 +3352,8 @@
   element: UNDEAD
   size: BIG
   moveSpeed: 3.4
+  gore: BRITTLE
+  goreColour: '#c8b48a'
   essence:
     group: headgear
     name: "Pharaoh's Crown"
@@ -3269,6 +3388,8 @@
   element: POISON
   size: BIG
   moveSpeed: 2.0
+  gore: FLESH
+  goreColour: '#8f2f6b'
   essence:
     group: garment
     name: "Stench"
@@ -3308,6 +3429,7 @@
   element: POISON
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence:
     group: weapon
     name: "Sulphur Breath"
@@ -3347,6 +3469,7 @@
   element: HOLY
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
   essence:
     group: accessory
     name: "Crown of Light"
@@ -3388,6 +3511,7 @@
   element: WATER
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence:
     group: weapon
     name: "Howl of Garm"
@@ -3430,6 +3554,7 @@
   element: WIND
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence:
     group: footgear
     name: "Storm Wings"
@@ -3470,6 +3595,7 @@
   element: WATER
   size: BIG
   moveSpeed: 3.4
+  gore: FLESH
   essence:
     group: armor
     name: "Frozen Ages"
@@ -3509,6 +3635,8 @@
   element: SHADOW
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
+  goreColour: '#3a1430'
   essence:
     group: weapon
     name: "Reaping Scythe"
@@ -3543,6 +3671,8 @@
   element: FIRE
   size: BIG
   moveSpeed: 2.8
+  gore: BRITTLE
+  goreColour: '#ff5a14'
   essence:
     group: shield
     name: "Fresh Vent"
@@ -3587,6 +3717,7 @@
   element: WIND
   size: BIG
   moveSpeed: 5.2
+  gore: FLESH
   essence:
     group: garment
     name: "Cloud Veil"
@@ -3626,6 +3757,8 @@
   element: UNDEAD
   size: BIG
   moveSpeed: 4.0
+  gore: BRITTLE
+  goreColour: '#d8d0b8'
   essence:
     group: headgear
     name: "Dread Court"
@@ -3661,6 +3794,7 @@
   element: FIRE
   size: BIG
   moveSpeed: 5.2
+  gore: NONE
   essence:
     group: accessory
     name: "Ashen Rebirth"
@@ -3707,6 +3841,8 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 2.8
+  gore: BRITTLE
+  goreColour: '#d8d0b8'
   essence: {group: weapon, effect: precision}
   habitat: []
   ai: aggressive_melee
@@ -3738,6 +3874,7 @@
   element: GHOST
   size: SMALL
   moveSpeed: 3.4
+  gore: NONE
   essence: {group: garment, effect: mist_veil}
   habitat: []
   ai: aggressive_melee
@@ -3773,6 +3910,8 @@
   element: UNDEAD
   size: MEDIUM
   moveSpeed: 3.4
+  gore: BRITTLE
+  goreColour: '#8a8f98'
   essence: {group: shield, effect: ward, target: HUMANOID}
   habitat: []
   ai: aggressive_melee
@@ -3806,6 +3945,8 @@
   element: UNDEAD
   size: BIG
   moveSpeed: 4.0
+  gore: BRITTLE
+  goreColour: '#d8d0b8'
   essence:
     group: armor
     name: "Bone Lattice"
@@ -3844,6 +3985,7 @@
   element: WATER
   size: BIG
   moveSpeed: 4.6
+  gore: FLESH
   essence:
     group: shield
     name: "Tidewall"
@@ -3885,6 +4027,7 @@
   element: EARTH
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
   essence:
     group: armor
     name: "Titan's Stride"
@@ -3925,6 +4068,8 @@
   element: FIRE
   size: BIG
   moveSpeed: 3.4
+  gore: BRITTLE
+  goreColour: '#ff5a14'
   essence:
     group: shield
     name: "Slag Shell"
@@ -3966,6 +4111,8 @@
   element: POISON
   size: BIG
   moveSpeed: 2.8
+  gore: SLIME
+  goreColour: '#5b6b2a'
   essence:
     group: accessory
     name: "Budding Brood"
@@ -4001,6 +4148,8 @@
   element: SHADOW
   size: BIG
   moveSpeed: 4.0
+  gore: FLESH
+  goreColour: '#6a2fa0'
   essence:
     group: weapon
     name: "Doom"
@@ -4039,6 +4188,8 @@
   element: FIRE
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#e8872a'
   essence: {group: headgear, effect: clear_mind, target: BLIND}
   habitat: []
   weather: {likes: [FOG], dislikes: [RAIN, HEAVY_RAIN]}
@@ -4074,6 +4225,8 @@
   element: WATER
   size: SMALL
   moveSpeed: 3.4
+  gore: BRITTLE
+  goreColour: '#c23a3a'
   essence: {group: armor, effect: hardy}
   habitat: []
   ai: passive_wanderer
@@ -4105,6 +4258,7 @@
   element: HOLY
   size: SMALL
   moveSpeed: 4.6
+  gore: FLESH
   essence: {group: accessory, effect: tamer}
   habitat: []
   ai: passive_wanderer
@@ -4143,6 +4297,7 @@
   element: GHOST
   size: SMALL
   moveSpeed: 2.8
+  gore: NONE
   essence: {group: garment, effect: element_veil, target: NORMAL}
   habitat: []
   ai: passive_wanderer
@@ -4180,6 +4335,7 @@
   element: GHOST
   size: MEDIUM
   moveSpeed: 4.0
+  gore: NONE
   habitat: []
   ai: aggressive_melee
   jobs: []
@@ -4205,6 +4361,7 @@
   element: SHADOW
   size: SMALL
   moveSpeed: 3.4
+  gore: FLESH
   essence: {group: garment, effect: element_veil, target: SHADOW}
   habitat:
   - BOG
@@ -4240,6 +4397,8 @@
   element: EARTH
   size: SMALL
   moveSpeed: 4.0
+  gore: FLESH
+  goreColour: '#a3bf3c'
   essence: {group: weapon, effect: rider, target: SLOWED}
   habitat:
   - DESERT
@@ -4274,6 +4433,7 @@
   element: POISON
   size: MEDIUM
   moveSpeed: 4.0
+  gore: FLESH
   essence: {group: weapon, effect: bane, target: REPTILE}
   habitat:
   - SWAMP
@@ -4308,6 +4468,8 @@
   element: EARTH
   size: SMALL
   moveSpeed: 2.8
+  gore: FLESH
+  goreColour: '#7fb03c'
   essence: {group: accessory, effect: attribute_pair}
   habitat:
   - TEMPERATE_FOREST
@@ -4347,6 +4509,8 @@
   element: NORMAL
   size: MEDIUM
   moveSpeed: 2.8
+  gore: SLIME
+  goreColour: '#7fa3b0'
   essence: {group: armor, effect: hardy}
   habitat:
   - GRASSLAND
