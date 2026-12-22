@@ -76,6 +76,14 @@ docker compose up -d
 to it: changing it later invalidates every passkey. The first zone start generates the world, which
 takes a few minutes.
 
+The game socket is encrypted with the same certificate: the `zone-certificate` container copies it from Caddy to the
+zone and does so again after each renewal. Until Caddy has it, the zone refuses players. A released client insists on
+the encryption, so update the servers before you publish the client. No certificate has
+to be bought or built into the client: it trusts Caddy's as a browser would, and the login server tells it to connect to
+`BESTIA_HOST`, the name in the certificate. The client's own `game_server_host` only counts when the login server names
+no zone. A further cluster host
+(`compose.node.yaml`) brings its own certificate in `NODE_TLS_DIR`.
+
 Update or roll back: unpack the bundle of the wanted version, copy `.env` into it, then
 
 ```sh

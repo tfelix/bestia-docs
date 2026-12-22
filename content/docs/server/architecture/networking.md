@@ -70,7 +70,8 @@ message ComponentDelta {
 ```
 
 The component messages themselves have no `entity_id` any more; `EntityUpdate` names the entity
-once. `server_tick` lets the client order state in time. A component message sent on its own, in
+once. `server_tick` lets the client order state in time, and `server_time_ms` is the simulated time the
+batch describes, which clients play other bodies' walks by. A component message sent on its own, in
 answer to a request (a skill list, say), is a batch of one with tick 0.
 
 On the server, a changed component's update is built once per tick as an `EntityUpdate` and the
@@ -100,6 +101,7 @@ ch.pipeline().addLast(
   SlowConsumerGuard(unwritableTimeoutSeconds, maxWriteBacklogBytes, traffic), // drops a client that stops reading
   IdleStateHandler(readIdleTimeoutSeconds, 0, 0, SECONDS),    // reports a silent client
   connectionLimit,                                            // caps connections per address
+  SslHandler,                                                 // only with a certificate, see below
   EnvelopeFrameDecoder(maxFrameBytesBeforeAuth, maxFrameBytes), // 4-byte length prefix, smaller before login
   ProtobufDecoder(EnvelopeProto.Envelope.getDefaultInstance()),
   BigEndianLengthFieldPrepender(),                            // outbound: length prefix + Envelope
@@ -118,6 +120,11 @@ bytes through the encoder untouched.
 The socket binds to `socket.ip-address`/`socket.port` (`127.0.0.1:8090` in dev,
 `servers/zone-server/src/main/resources/application.yml`), started by `SocketServerBootRunner` as the very
 last boot step (see [Architecture](/docs/server/architecture/code-layout/#boot-sequence)).
+
+**Encryption.** With `socket.tls-certificate` and `socket.tls-key` (PEM files, the key as PKCS#8) the socket
+speaks TLS only. `SocketTls` reads the files again when they change, so a renewed certificate needs no restart. While
+they cannot be read, connections are refused, never served unencrypted. Both are empty in dev. The client's half is
+`game_server_tls` in its settings: on in a release, off for a local server, and it never falls back by itself.
 
 The zone listens on two ports, both on loopback by default. It runs no web server: the map and everything else
 over HTTP is the [API Server](/docs/server/services/api-server/)'s, and the login server reaches the zone over Valkey.
@@ -252,6 +259,7 @@ The entity id grants nothing new: selecting another owned entity and moving it w
 The client still walks a click at once and sends the steps it walks as `first_leg`. `ClientLeg` walks them as
 sent when each step is adjacent and walkable, and cuts them at the first that is not; a leg that starts on the
 walk under way joins it there, so the step under way is kept. Past those steps the journey plans the way.
+`click` numbers the client's requests, and every path that answers one repeats its number.
 
 # Dirty-component sync, not full-state broadcast
 
