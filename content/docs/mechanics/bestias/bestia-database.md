@@ -13,7 +13,7 @@ on each row, so health, attributes, EXP and the learnset follow the method on [D
   The Lv column is that range: each wild bestia is rolled somewhere inside it. Bosses spawn alone in rare
   boss dens at one fixed level. [World bosses](/docs/mechanics/world/world-history/#world-bosses) (ids 101 to 105) live only where a
   world's history put them. Event bestia (ids 106 and up) only appear at events.
-- **Count:** there are exactly 100 regular species. Most have ids 1 to 100. Ids 2 to 4 are an event boss, the GM
+- **Count:** there are exactly 105 regular species. Most have ids 1 to 100. Ids 2 to 4 are an event boss, the GM
   bestia and the townsfolk, so the last regular species have ids 110 and up. A new species replaces an old one.
 - **Battlefield species** rise only on old [battlefields](/docs/mechanics/world/world-history/#the-restless-dead)
   at night.

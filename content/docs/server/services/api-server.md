@@ -180,6 +180,39 @@ Master's charts, with the same rules as the game client's map. A fully charted t
 and immutable; a partly charted one revalidates against an ETag that carries the coverage digest; a 404 is ground
 the Master has not charted.
 
+## Zoom levels and prerendering
+
+A zoom level is a fixed scale: level 0 is 1 m per pixel, and each level up doubles that. The zone serves only the
+levels named in its configuration, and `map/meta` lists them as `levels`, finest first. Both clients zoom between
+these levels and no others. One step of the wheel goes to the next level in the list, also when that is a jump
+from level 3 to level 6.
+
+| Key (`cartography.*`) | Default             | Meaning                                                                  |
+|-----------------------|---------------------|--------------------------------------------------------------------------|
+| `levels`              | `[0, 2, 4, 6]`      | The levels with tiles. Empty serves every level, 0 to 7.                 |
+| `prerender`           | `false`             | Render every tile of every level in the background after boot.           |
+| `prerender-threads`   | `1`                 | Threads of that job. They run at the lowest priority.                    |
+| `cache-dir`           | `./build/map-cache` | Where the tiles are kept, under one folder per world and map style.      |
+
+A tile is stored once, the same for every player. Without `prerender` it is rendered when it is first asked for
+and kept from then on. With `prerender` the zone renders all of them after the world stands, coarsest level first.
+Tiles already on disk are skipped, so a job that was stopped goes on at the next boot. A request for a tile the
+job has not reached yet is rendered at once, as before.
+
+The fog of a Master's charts is not part of the stored tile. It is laid over the stored tile as a mask when the
+tile is sent, so prerendered tiles serve every player.
+
+The tiles lie in a folder named after the world's seed and size, the generator version and the version of the
+code that draws the map. Every boot deletes all other folders in `cache-dir`. So a world born after a
+[doomsday](/docs/server/simulation/doomsday/), a changed generator and a changed map drawing all start with an
+empty folder: the tiles are rendered anew, and the prerender job starts again after that boot.
+
+Both clients draw shops, inns and other services on levels 0 to 3 only, so the list should hold one or two of
+those. Houses and streets are drawn up to level 3; coarser levels show terrain.
+
+Fine levels are large. Level 0 of a 128 km world is about 250,000 tiles; the default four levels are about
+267,000. `prerender` is off by default, so a local run does not write them for every new world.
+
 The api-server keeps tile bytes by ETag. A repeat request goes to the zone as a conditional one, and a 304 from
 the zone is enough to answer from the cache, so a PNG crosses the bus once. A `ChartsChanged` event drops the
 Master's cached ETags.

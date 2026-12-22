@@ -69,8 +69,13 @@ anchors:
 - `anchors` are spots inside: `BED`, `COUNTER`, `WORK`, `HEARTH` for the people, and the temple's furnishings
   (`ALTAR`, `IDOL`, `BRAZIER`, `PEW`, `OFFERING`, `BANNER`).
 
-Eighteen prefabs ship: cottage, house, townhouse, two shops, two workshops, two inns, two warehouses, farmhouse,
-barn, chapel, temple, guildhouse, hall and market hall.
+- `wings` lists the rectangles an L or T shaped house stands on, each as `x`, `y`, `width`, `depth`. Without it
+  the house is its whole `width` by `depth` box. The box is what a plot must hold; the corner the wings leave free
+  is the yard. Each wing gets its own pitched roof.
+
+Twenty-eight prefabs ship. Plain ones: cottage, house, townhouse, two shops, two workshops, two inns, two
+warehouses, farmhouse, barn, chapel, temple, guildhouse, hall, market hall, hut, small house, longhouse, large
+house and manor. L and T shaped ones: L cottage, L house, T house, L workshop and L inn.
 
 ## Boot checks
 

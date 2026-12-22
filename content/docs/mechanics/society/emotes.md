@@ -89,7 +89,7 @@ letter.
 
 * It belongs to the master and is the same whichever entity is controlled. It has no layers and nothing shows
   through it.
-* It is filled in the **emote window** (Alt+E, or the smiley in the profile's menu), which lists every emote:
+* It is filled in the **emote window** (Alt+E, or the smiley beside the skill bar), which lists every emote:
   clicking one plays it, dragging one onto a slot binds it, and dragging a slot off the bar clears it. The ten slots
   sit at the top of the window, like Ragnarok Online's Alt+M macro window. There is no permanent strip on the
   screen; the keys work with the window closed.

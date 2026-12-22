@@ -41,20 +41,20 @@
       <option value="level">Sort by level</option>
       <option value="name">Sort by name</option>
     </select>
-    <div class="form-check mb-0">
-      <input class="form-check-input" type="checkbox" name="learner" value="bestia" id="attack-bestia-only">
-      <label class="form-check-label small" for="attack-bestia-only">Bestias can learn</label>
-    </div>
-    <div class="form-check mb-0">
-      <input class="form-check-input" type="checkbox" name="game" value="yes" id="attack-in-game">
-      <label class="form-check-label small" for="attack-in-game">In game</label>
-    </div>
+    <select class="form-select form-select-sm w-auto" name="learner" aria-label="Learned by">
+      <option value="">Bestias and Masters</option>
+      <option value="bestia">Bestias can learn</option>
+      <option value="master">Masters only</option>
+    </select>
     <div class="ms-auto small text-body-secondary" id="attack-count" role="status"></div>
   </div>
 </form>
 <div class="row row-cols-1 row-cols-lg-2 g-4 mb-4" id="attack-list-container">
   {{- range site.Data.attacks }}
   {{ partial "attack-card.html" . }}
+  {{- end }}
+  {{- range site.Data.master_skills }}
+  {{ partial "master-skill-card.html" . }}
   {{- end }}
 </div>
 <p class="text-body-secondary" id="attack-none" hidden>No attack matches these filters.</p>
@@ -65,7 +65,7 @@
     const cards = [...container.querySelectorAll(':scope > .col')];
     const count = document.getElementById('attack-count');
     const none = document.getElementById('attack-none');
-    const FILTERS = ['q', 'element', 'type', 'min', 'max', 'sort', 'learner', 'game'];
+    const FILTERS = ['q', 'element', 'type', 'min', 'max', 'sort', 'learner'];
 
     function readFilters() {
       const f = Object.fromEntries(new FormData(form));
@@ -77,22 +77,23 @@
         max: Number(f.max) || 100,
         sort: f.sort,
         learner: f.learner,
-        game: f.game,
       };
     }
 
     function matches(card, f) {
       const d = card.dataset;
+      // A Master skill has no level to learn it at, so it only shows while no level range is set.
       const level = Number(d.level);
+      const inRange = d.level ? level >= f.min && level <= f.max : f.min === 1 && f.max === 100;
       return f.words.every((w) => d.search.includes(w)) &&
         (!f.element || d.element === f.element) &&
         (!f.type || d.archetype === f.type) &&
-        level >= f.min && level <= f.max &&
-        (!f.learner || d.learner === f.learner) &&
-        (!f.game || d.inGame === f.game);
+        inRange &&
+        (!f.learner || d.learner === f.learner);
     }
 
-    const byLevel = (a, b) => a.dataset.level - b.dataset.level || a.dataset.name.localeCompare(b.dataset.name);
+    const levelOf = (card) => Number(card.dataset.level || Infinity);
+    const byLevel = (a, b) => levelOf(a) - levelOf(b) || a.dataset.name.localeCompare(b.dataset.name);
     const byName = (a, b) => a.dataset.name.localeCompare(b.dataset.name);
 
     function apply() {

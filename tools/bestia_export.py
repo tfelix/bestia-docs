@@ -39,8 +39,8 @@ from pathlib import Path
 import yaml
 
 DOCS = Path(__file__).resolve().parent.parent
-SKILLS_YML = "zone-server/src/main/resources/skills.yml"
-SKILLS_CSV = "bestia-client/src/Localization/skills.csv"
+SKILLS_YML = "servers/zone-server/src/main/resources/skills.yml"
+SKILLS_CSV = "clients/godot/src/Localization/skills.csv"
 BEGIN = "  # BEGIN generated from bestia-docs data/attacks.yaml by tools/bestia_export.py - do not edit by hand\n"
 END = "  # END generated bestia skills\n"
 
@@ -49,7 +49,7 @@ SCRIPT_BY_ARCHETYPE = {
     "power_strike": "BestiaPhysicalSkill",
     "shot": "BestiaPhysicalSkill",
     "bolt": "BestiaMagicSkill",
-    "ultimate": "BestiaMagicSkill",
+    "ultimate": "BestiaAreaSkill",
     "aoe": "BestiaAreaSkill",
     "dot": "BestiaDotSkill",
     "heal": "BestiaHealSkill",
@@ -57,7 +57,7 @@ SCRIPT_BY_ARCHETYPE = {
     "debuff": "BestiaDebuffSkill",
 }
 TARGET_BY_KIND = {"heal": "FRIENDLY", "buff": "FRIENDLY"}
-AOE_RADIUS = {"aoe": 2.0, "dot": 1.0}
+AOE_RADIUS = {"aoe": 2.0, "dot": 1.0, "ultimate": 2.0}
 # A utility skill aimed at the ground reaches as far as a bolt; one aimed at a friend as far as a heal would.
 UTILITY_RANGE = {"GROUND": 6, "FRIENDLY": 5}
 
@@ -261,8 +261,9 @@ def export_skills(game):
 SKILL_LEVEL = 1
 
 # What each script reads of `mechanics`, beside the channel and the reagents every cast honours.
-AFTER_HIT = {"onHit", "interruptChance", "knockback", "gearWearPercent", "lifesteal"}
-AREA = {"onHit", "zoneStatus", "manaPercentPerTick", "knockback", "affectsKinds", "affectsElements", "drift", "selfCentred"}
+AFTER_HIT = {"onHit", "interruptChance", "knockback", "gearWearPercent", "lifesteal", "manaDrainPercent"}
+AREA = {"onHit", "zoneStatus", "manaPercentPerTick", "knockback", "affectsKinds", "affectsElements", "drift", "selfCentred",
+        "lifesteal"}
 EVERY_CAST = {"channelSeconds", "channelInterval", "reagents"}
 MECHANICS_READ_BY = {
     "BestiaPhysicalSkill": AFTER_HIT | {"hitsMin", "hitsMax", "ignoreDefense", "critBonus", "dash", "dashBonusPerTile",
@@ -536,6 +537,9 @@ def after_hit(row, de, landing=0):
     if m.get("lifesteal"):
         lines.append(say(de, f"Heals itself for {pct(m['lifesteal'] * 100, de)} of the damage dealt.",
                          f"Heilt sich selbst um {pct(m['lifesteal'] * 100, de)} des verursachten Schadens."))
+    if m.get("manaDrainPercent"):
+        lines.append(say(de, f"The hit takes {pct(m['manaDrainPercent'], de)} of the target's current mana.",
+                         f"Der Treffer nimmt dem Ziel {pct(m['manaDrainPercent'], de)} seines aktuellen Manas."))
     return lines
 
 
@@ -645,6 +649,9 @@ def area_lines(row, de, friendly=False, zone_said=False):
     if m.get("drift"):
         lines.append(say(de, f"The area drifts away from it at {tiles(m['drift'], de)} per second.",
                          f"Die Fläche treibt mit {tiles(m['drift'], de)} pro Sekunde von ihm weg."))
+    if m.get("lifesteal"):
+        lines.append(say(de, f"Heals itself for {pct(m['lifesteal'] * 100, de)} of the damage dealt.",
+                         f"Heilt sich selbst um {pct(m['lifesteal'] * 100, de)} des verursachten Schadens."))
     return lines
 
 
@@ -926,8 +933,8 @@ def technical_warnings(row):
     return warnings
 
 
-MOB_DIR = "zone-server/src/main/resources/mob"
-TRES_DIR = "bestia-client/src/Game/Bestia/DB"
+MOB_DIR = "servers/zone-server/src/main/resources/mob"
+TRES_DIR = "clients/godot/src/Game/Bestia/DB"
 CALCULATOR = DOCS / "static" / "js" / "bestia-blueprint-core.js"
 
 # A rough comfort window per biome, in degrees Celsius. A species gets the widest window of its biomes; the
@@ -948,6 +955,8 @@ SHAPE_BY_KIND = {
 SHAPES = ["SPHERE", "CAPSULE", "BOX", "CYLINDER", "PRISM", "TORUS"]
 SCALE_BY_SIZE = {"SMALL": 0.6, "MEDIUM": 1.0, "BIG": 1.6}
 BOSS_SCALE = 1.5
+# Lifts every size tier by the same step, so a small species stays clearly smaller than a medium one at 1.4.
+SCALE_LIFT = 0.4
 BOSS_GLOW = 0.6
 SPAWN_WEIGHT_BY_TIER = {"critter": 100, "normal": 100, "elite": 30, "boss": 100}
 # Body weight in kilograms by size, doubled for a boss; a row's own `weight` wins.
@@ -1276,7 +1285,7 @@ def write_look(game, species):
     look = species["look"]
     boss = species["tier"] == "boss"
     shape = look.get("shape", SHAPE_BY_KIND[species["kind"]])
-    scale = SCALE_BY_SIZE[species["size"]] * (BOSS_SCALE if boss else 1)
+    scale = SCALE_BY_SIZE[species["size"]] * (BOSS_SCALE if boss else 1) + SCALE_LIFT
     glow = look.get("glow", BOSS_GLOW if boss else 0.0)
     r, g, b = (int(look["colour"][k:k + 2], 16) / 255 for k in (1, 3, 5))
     fields = {
@@ -1321,7 +1330,7 @@ def export_mobs(game):
             path.write_text(mob_yaml(s, final[ident], learned[ident], active[ident]))
         for warning in final[ident]["warnings"]:
             print(f"  {ident}: {warning}")
-        if s["identifier"] != "doom_master_of_doom" and "look" in s:
+        if s["identifier"] != "deathbringer_of_doom" and "look" in s:
             write_look(game, s)
 
     write_gm_learnset(game, ["ember"] + [row["identifier"] for row in skill_rows()])

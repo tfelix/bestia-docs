@@ -14,8 +14,8 @@ A ranged weapon goes in the weapon slot. It names two things:
 - **Its range**, in tiles. The player walks only this close to the target before shooting.
 - **The kind of ammunition it fires**, such as arrows. A bow never shoots anything else, even when the quiver holds it.
 
-Bows and crossbows are two-handed. While one is worn, nothing can be worn in the shield slot, and neither can be put on
-while the shield slot holds something. Take that item off first.
+Bows and crossbows are two-handed. While one is worn, nothing can be worn in the shield slot. Putting one on takes off
+what the shield slot holds, and putting something in the shield slot takes the bow or crossbow off.
 
 # The Quiver
 
@@ -29,8 +29,8 @@ itself: it points at the ammunition in the bag.
 - **An empty entry stays.** When an entry runs out, it is kept and drawn dimmed. Buying or crafting more of that
   ammunition fills it again without a click.
 
-In the equipment window the quiver is the row of five slots below the gear. Drop ammunition from the bag into a slot,
-or double click it in the bag while the equipment window is open. Drag an entry to another slot to change the order.
+In the character window (Alt+T) the quiver is the row of five slots below the gear. Drop ammunition from the bag into a slot,
+or double click it in the bag while the character window is open. Drag an entry to another slot to change the order.
 Double click an entry to take it out.
 
 Every master and every player Bestia has a quiver of its own.

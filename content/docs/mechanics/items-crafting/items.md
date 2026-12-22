@@ -80,7 +80,7 @@ its species.
 | Song   | Instrument  | Two      | Lute, harp, flute                             |
 | Work   | Tool        | One      | Pickaxe, hatchet, shovel, fishing rod         |
 
-- A two-handed weapon leaves no room for anything in the shield slot.
+- A two-handed weapon leaves no room for anything in the shield slot. Whichever of the two is put on, the other comes off.
 - The shield slot holds a shield or a tome. A second weapon in the shield slot needs
   [Dual Wield](/docs/mechanics/master/warrior-tree/#skill-dual-wield). Only a one-handed melee weapon or a wand goes
   there.

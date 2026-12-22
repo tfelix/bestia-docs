@@ -31,7 +31,7 @@ tips with an arrow on a button, and the single flashing arrow on Old School Rune
 - **Never in the middle of a fight.** A hint waits 6 s after the last blow. Only hints about surviving the fight
   itself (low health, death, the first enemy) show at once.
 - **Never over a dialog** or the loading screen.
-- **Short.** One to three sentences in simple English. Every key is shown as it is bound, e.g. `[Alt+Q]`.
+- **Short.** One to three sentences in simple English. Every key is shown as it is bound, e.g. `[Alt+T]`.
 - **Done is done.** A hint closes when the player does what it asks. A hint the player closes with `×` never comes
   back.
 - **Not part of the game UI.** Hints look like parchment, so nobody mistakes them for a window to work in.
@@ -42,9 +42,9 @@ tips with an arrow on a button, and the single flashing arrow on Old School Rune
 |---|---|
 | Hint card | A parchment card on the right side of the screen, with an icon, a title, the text, and `Got it` / `×`. A hint with several steps shows "1 / 2". |
 | Pulse ring | A gold ring around the button the hint is about. Rings grow out of it and fade. It takes no clicks, so the button still works. |
-| Callout | A short gold label with an arrow next to the button, e.g. "Equipment [Alt+Q]". It sits below the button, or above it when there is no room. |
+| Callout | A short gold label with an arrow next to the button, e.g. "Character [Alt+T]". It sits below the button, or above it when there is no room. |
 
-Some hints have **steps**. The night hint first rings the Equipment button. Once the Equipment window is open, it
+Some hints have **steps**. The night hint first rings the Character button. Once the character window is open, it
 moves on by itself and rings the light slot inside it.
 
 ## Who Sees Hints
@@ -68,8 +68,8 @@ see the hints again, but the game does not force them on an experienced player:
 |---|---|---|---|---|
 | Your Vitals | first spawn | health, mana, stamina bars | what the three bars are | Got it |
 | Walking | after the vitals hint | – | click to walk, right mouse to turn, scroll to zoom | the master walked a few metres |
-| A Creature! ⚡ | a hostile creature is selected, or attacks | Equipment button | click to attack; sword and bow are in the bag | the master lands a hit |
-| Arrows | a bow or crossbow is put on | Equipment, then the quiver | arrows come from the quiver | Got it |
+| A Creature! ⚡ | a hostile creature is selected, or attacks | Character button | click to attack; sword and bow are in the bag | the master lands a hit |
+| Arrows | a bow or crossbow is put on | Character, then the quiver | arrows come from the quiver | Got it |
 | Loot | a creature the master hit dies | – | click the loot; only the killer may take it for 6 s | first pickup |
 | Your Bag | first item gained | bag button | open the bag; double-click to use | the bag opens |
 | Low Health ⚡ | health below 40 % | shortcut bar | drag a potion to the bar and press its key | a potion is drunk |
@@ -81,9 +81,9 @@ see the hints again, but the game does not force them on an experienced player:
 
 | Hint | When | Points at | Says | Closes when |
 |---|---|---|---|---|
-| Night Is Coming | dusk, and no light is worn | Equipment, then the light slot | put a torch in the light slot; it lights by itself | a light is put on |
+| Night Is Coming | dusk, and no light is worn | Character, then the light slot | put a torch in the light slot; it lights by itself | a light is put on |
 | Out of Torches | the last torch burnt out, none left | – | craft one by hand in Handiwork: 1 stick + 1 resin, no workbench needed | a torch is made |
-| Level Up! | first level up | Status, then Skills | spend status points (Confirm) and the skill point (Apply); Basic Skill ranks 1 to 5 | Got it |
+| Level Up! | first level up | Character, then Skills | spend status points (Confirm) and the skill point (Apply); Basic Skill ranks 1 to 5 | Got it |
 | You Can Chat | Basic Skill reaches Lv 2 | chat input | Enter to talk, `/w Name text` to whisper, `/p` for the party, `/sit` to rest | first message sent |
 | Not Yet | chat or emote refused | Skills button | chat and emotes need Basic Skill Lv 2 | Basic Skill Lv 2 |
 | You Are Tired | [stamina](/docs/mechanics/combat/statusvalues/#stamina---sta) below 30 % | stamina bar | eat, or rest with `/sit` | Got it |
@@ -104,7 +104,7 @@ see the hints again, but the game does not force them on an experienced player:
 | Quests | first tracked quest | quest tracker | the quest log key | Got it |
 | Fishing | a fishing rod is put on | – | click water, click the bobber when it dips | first cast |
 | Compendium | 5 species seen | Compendium button | it lists every species seen and caught | the compendium opens |
-| A Letter | first letter | Letters button | read it there | letters open |
+| A Letter | first letter | Social button | pick Letters there, or press its key | letters open |
 | An Invitation | first invitation | invitation tray | accept or decline; a party shares the fight and loot | Got it |
 | Catching Bestias | Trapping learned | – | craft a bestia trap; weaken the bestia first | Got it |
 | Your First Bestia | first owned bestia | bestia list | it fights beside you; the flag gives orders | orders open |

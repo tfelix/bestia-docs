@@ -9,7 +9,7 @@ description: The reviewed card lists of the First Hunt set. The rules cards for 
 
 This page belongs to [Bestiarium](/docs/mechanics/society/bestiarium/). It holds the card lists the in-game card game needs before it can be built:
 
-1. [New species cards](#new-species-cards): 73 rules cards for species that have a card item but no rules card yet.
+1. [New species cards](#new-species-cards): 78 rules cards for species that have a card item but no rules card yet.
 2. [Species with a rules card](#species-with-a-rules-card): the 37 species whose rules card already exists.
 3. [Booster cards](#booster-cards): the rarity of the other 267 cards, which only come from boosters.
 4. [Boosters](#boosters): what one booster holds, with the odds.
@@ -107,6 +107,11 @@ The rules text is written by the engine (`src/text.rs`), so it is exactly what t
 | 375 | 947 | Restless Levy | Undead, Lv 14 | 1 shadow, 1 any | 2/2 | 1 shadow: Regrow this card. | 4 / 5 | Rare |
 | 376 | 948 | Grave Wisp | Ghost, Lv 31 | 1 shadow, 1 any | 1/1 | Flying. Leech. | 5.5 / 5 | Rare |
 | 377 | 949 | Oathbound Revenant | Undead, Lv 52 | 1 shadow, 3 any | 3/4 | Skyguard. Watchful. | 9 / 9 | Rare |
+| 378 | 1229 | Lurelight | Shadow, Lv 17 | 1 shadow, 1 any | 1/3 | Played: Exhaust an enemy Bestia. | 4 / 5 | Rare |
+| 379 | 1230 | Sand Spiderling | Earth, Lv 12 | 1 earth, 1 any | 2/2 | Ambush. | 5 / 5 | Rare |
+| 380 | 1231 | Bog Cobra | Poison, Lv 26 | 1 shadow, 2 any | 2/3 | Venom. | 7 / 7 | Rare |
+| 381 | 1232 | Biteleaf | Earth, Lv 8 | 1 earth | 2/2 | Rooted. | 3 / 3 | Rare |
+| 382 | 1233 | Triblob | Normal, Lv 18 | 3 any | 2/4 | Pack. | 7 / 7 | Rare |
 
 ## Species with a rules card
 
@@ -149,7 +154,7 @@ These species already have a rules card in First Hunt, found by name. Only their
 | 52 | 896 | Duskstalker | Shadow, Lv 55 | 1 shadow | 2/1 | — | Rare |
 | 53 | 933 | Baphor | Shadow, Lv 88 boss | 1 shadow, 2 any | 4/3 | Played: 2 damage to you. | Ultra Rare |
 | 54 | 915 | Fallen Seraph | Shadow, Lv 92 | 2 shadow, 3 any | 4/4 | Flying. | Rare |
-| 55 | 841 | Doom Master of Doom | Shadow, Lv 100 boss | 2 shadow, 5 any | 7/6 | Played: Destroy an enemy Bestia. | Ultra Rare |
+| 55 | 841 | Deathbringer of Doom | Shadow, Lv 100 boss | 2 shadow, 5 any | 7/6 | Played: Destroy an enemy Bestia. | Ultra Rare |
 | 116 | 906 | Brine Serpent | Water, Lv 67 | 1 water, 3 any | 4/4 | Stride (water). | Rare |
 
 ## Booster cards
@@ -466,21 +471,21 @@ Totals: 127 Common (6 of them Wellsprings), 84 Uncommon, 43 Rare, 13 Ultra Rare.
 
 ## Boosters
 
-A **First Hunt Booster** holds 15 cards:
+A **First Hunt Booster** holds 9 cards:
 
 | Slot | Cards | Drawn from |
 |---|---|---|
 | Wellspring | 1 | the 6 Wellsprings |
-| Common | 10 | the 121 Common cards that are not Wellsprings |
-| Uncommon | 3 | the 84 Uncommon cards |
+| Common | 5 | the 121 Common cards that are not Wellsprings |
+| Uncommon | 2 | the 84 Uncommon cards |
 | Rare | 1 | a Rare card (43); in 1 of 8 boosters an Ultra Rare card (13) instead |
 
 Each card of a slot is equally likely, and a booster can hold the same card twice. The odds for one booster:
 
 | Rarity | Chance to get one given card |
 |---|---|
-| Common | 8 % |
-| Uncommon | 3.5 % |
+| Common | 4 % |
+| Uncommon | 2.4 % |
 | Rare | 2 % |
 | Ultra Rare | 0.96 % |
 | Wellspring | 17 % |

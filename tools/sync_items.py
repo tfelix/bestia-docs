@@ -42,10 +42,10 @@ SLOT_LABELS = {"RIGHT_HAND": "Weapon", "LEFT_HAND": "Shield"}
 
 def main():
     game = Path(sys.argv[1]) if len(sys.argv) > 1 else DOCS.parent / "bestia-behemoth"
-    resources = game / "zone-server" / "src" / "main" / "resources"
+    resources = game / "servers" / "zone-server" / "src" / "main" / "resources"
 
     game_items = yaml.safe_load((resources / "items.yml").read_text())["items"]
-    names = read_names(game / "bestia-client" / "src" / "Localization" / "items.csv")
+    names = read_names(game / "clients" / "godot" / "src" / "Localization" / "items.csv")
     fish = {c["item"] for c in yaml.safe_load((resources / "fishing.yml").read_text())["catches"]}
     drops = read_mob_drops(resources / "mob")
 

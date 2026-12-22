@@ -2407,7 +2407,7 @@
   name: Medicinal Herb
   game_id: 171
   type: Etc
-  categories: [herb]
+  categories: [herb, drop]
   weight: 0.05
   item_level: 20
   material: Plant
@@ -3365,7 +3365,7 @@
   name: Rough Sapphire
   game_id: 251
   type: Etc
-  categories: [gem]
+  categories: [gem, drop]
   weight: 0.2
   item_level: 45
   material: Crystal
@@ -10606,7 +10606,7 @@
   name: Sweetroot
   game_id: 696
   type: Etc
-  categories: [material]
+  categories: [material, drop]
   weight: 0.15
   item_level: 5
   material: Plant
@@ -12479,8 +12479,8 @@
     A Bestiarium card that shows the Blob.
 
     A wild Blob drops it, very rarely.
-- id: doom_master_of_doom_card
-  name: Doommaster of Doom Card
+- id: deathbringer_of_doom_card
+  name: Deathbringer of Doom Card
   game_id: 841
   type: Etc
   categories: [material, drop]
@@ -12489,9 +12489,9 @@
   material: Paper
   value: 3
   description: |
-    A Bestiarium card that shows the Doommaster of Doom.
+    A Bestiarium card that shows the Deathbringer of Doom.
 
-    A wild Doommaster of Doom drops it, very rarely.
+    A wild Deathbringer of Doom drops it, very rarely.
 - id: fieldrat_card
   name: Fieldrat Card
   game_id: 842
@@ -17523,3 +17523,68 @@
     A Bestiarium card of the "First Hunt" set: Rockfall.
 
     It comes from First Hunt boosters.
+- id: lurelight_card
+  name: Lurelight Card
+  game_id: 1229
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Lurelight.
+
+    A wild Lurelight drops it, very rarely.
+  value: 3
+- id: sand_spiderling_card
+  name: Sand Spiderling Card
+  game_id: 1230
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Sand Spiderling.
+
+    A wild Sand Spiderling drops it, very rarely.
+  value: 3
+- id: bog_cobra_card
+  name: Bog Cobra Card
+  game_id: 1231
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Bog Cobra.
+
+    A wild Bog Cobra drops it, very rarely.
+  value: 3
+- id: biteleaf_card
+  name: Biteleaf Card
+  game_id: 1232
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Biteleaf.
+
+    A wild Biteleaf drops it, very rarely.
+  value: 3
+- id: triblob_card
+  name: Triblob Card
+  game_id: 1233
+  type: Etc
+  categories: [material, drop]
+  weight: 0.01
+  item_level: 1
+  material: Paper
+  description: |
+    A Bestiarium card that shows the Triblob.
+
+    A wild Triblob drops it, very rarely.
+  value: 3

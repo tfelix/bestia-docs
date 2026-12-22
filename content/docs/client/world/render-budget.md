@@ -86,7 +86,8 @@ enough.
 | Shield, cape                        | 100-300         |                                     |
 
 A master has 23 bones today. Use **one material** per part where possible. Skin and hair tint already come from
-shader parameters (`Game/Master/master_parts.gd`), so they do not need their own material.
+shader parameters (`Game/Master/master_parts.gd`), so they do not need their own material. New weapons and armor
+use the shared [equipment palette](/docs/client/world/entity-effects/#the-equipment-palette).
 
 ## Bestias
 

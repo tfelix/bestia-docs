@@ -2,10 +2,19 @@
 weight: 190
 title: Spatial Cells
 aliases: ["/docs/server/spatial-cells/"]
-description: How one world could run on several zone-server nodes - the coordinate partition, who owns an entity, the gateway role, ghost entities, routing by account, and the handoff. Design only; none of it is built.
+description: How one world could run on several zone-server nodes - the coordinate partition, who owns an entity, the gateway role, ghost entities, routing by account, and the handoff. The design; what was built differently is listed at the top.
 ---
 
-{{< alert context="warning" text="Nothing on this page is built. zone-server runs as one process today. Where a section says something 'already exists', the single-process version exists and the cluster version extends it." />}}
+{{< alert context="info" text="This design is built. Path to a Cluster lists every built part and its limits. The points below differ from the text of this page." />}}
+
+What was built differently:
+
+- A cell is 2 km (64 chunk columns), not an 8 km region. Small cells make a move of ground small.
+- Hard truth is in MariaDB (node, cell and lease tables), not in etcd. Valkey holds only hints and the bus.
+- Ground does move while the nodes run, one move group at a time, by a GM command or the balancer. It is not
+  a maintenance window. The handoff storm this page warns of is avoided another way: the ground is saved and
+  loaded through the database, and only the players on it are handed over.
+- A node that crashes is not taken over. Docker starts it again and it loads its own ground.
 
 One world, several processes. The world is one 128 km torus. There are no instances, dungeons or maps to split
 along, so the only axis is **coordinates**. Each node simulates a fixed region of the surface. A player
