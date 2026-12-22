@@ -209,6 +209,9 @@ A wild bestia does not use all it knows. Its AI profile lists **a few active att
 knows, one per archetype. The tier sets how many. Between them it uses its **default attack**, melee or ranged as the
 role says. These are the attacks the fit and the fight below use.
 
+In a fight it uses its active attacks **in turn**, passing over those that are cooling down, out of range or too
+expensive for its mana. At least 2 s lie between two of them, so a boss does not open with all four at once.
+
 ### Area attacks have a cast bar
 
 A wild bestia casts its area attacks over the row's cast time, and the ground they will hit is marked in red. The mark
@@ -220,7 +223,7 @@ lands at once, and so does an area that heals or strengthens its own side.
 - **It stands still.** While the bar runs it neither walks nor attacks.
 - **A hit breaks it off**, like a master's cast. The cooldown and the mana are only spent when the attack lands.
 - **A pause follows.** For 4 s after the cast time it starts no other area attack, whether the cast landed or not, and
-  fights with its default attack.
+  fights with its other attacks.
 - **An area around the caster** is only started when the target stands inside it.
 
 The simulated fight below does not know about broken casts or steps to the side, so a bestia that relies on area
@@ -279,7 +282,8 @@ fight shows that.
 
 **The fight is simulated** in steps of 50 ms, with expected values instead of dice: every swing deals its average
 damage times its hit chance. The bestia heals below 50 % HP, keeps its buff and debuff up, and otherwise casts the
-hardest-hitting attack that is ready. Hit chance, crits, attack speed and defence are the server's formulas, see
+hardest-hitting attack that is ready. The server is simpler: it uses the attacks in turn, so a bestia may heal
+itself while it is unhurt. Hit chance, crits, attack speed and defence are the server's formulas, see
 [Battle System](/docs/server/gameplay/battle/).
 
 **Threat** compares the result with a normal bestia of the same level, the way the D&D 5e monster rules average a
