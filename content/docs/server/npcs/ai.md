@@ -93,6 +93,11 @@ out thinks on the next tick. A search that has started always runs to its end.
 and advances; on failure it clears the plan so the next think cycle starts over. It also derives the
 `Animation` component from the current step's posture and whether the entity is moving.
 
+**Casting.** The leaf `UseSkill` hands a skill to `AiSkillCaster`. An area attack gets a `Casting` component, the same
+one a player's cast has, and `CastingSystem` lands it when the bar is full. Until the component is gone, think and act
+both skip the creature, so a new plan cannot walk it out of its own cast. A skill that cannot be used now fails the
+leaf, and the creature fights on with its default attack.
+
 # Detail tiers
 
 Most creatures in a zone are ones no player is looking at. They still live: a creature nobody sees

@@ -311,7 +311,8 @@ MATK = (BaseLevel ÷ 4) + INT + (INT ÷ 7)² + (WIL ÷ 5)
 ## Cast Time
 
 Willpower shortens every cast bar, and gear and buffs (Suffragium, a cast-time stat) take their share off what is left.
-A fifth of the cast always remains.
+A fifth of the cast always remains. The area attacks of wild bestias ignore Willpower, see
+[Designing a Bestia](/docs/mechanics/bestias/bestia-design/#area-attacks-have-a-cast-bar).
 
 ```text
 CastTime = BaseCastTime × (1 - WIL ÷ 150) × (1 - CastTimeReduction%)      at least BaseCastTime ÷ 5

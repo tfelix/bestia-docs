@@ -209,6 +209,25 @@ A wild bestia does not use all it knows. Its AI profile lists **a few active att
 knows, one per archetype. The tier sets how many. Between them it uses its **default attack**, melee or ranged as the
 role says. These are the attacks the fit and the fight below use.
 
+### Area attacks have a cast bar
+
+A wild bestia casts its area attacks over the row's cast time, and the ground they will hit is marked in red. The mark
+lies on the tile its target stood on when the cast began, so whoever steps out in time is not hit. Every other attack
+lands at once, and so does an area that heals or strengthens its own side.
+
+- **The time is fixed.** WIL does not shorten it as it does for a master, so one attack always leaves the same time to
+  step out.
+- **It stands still.** While the bar runs it neither walks nor attacks.
+- **A hit breaks it off**, like a master's cast. The cooldown and the mana are only spent when the attack lands.
+- **A pause follows.** For 4 s after the cast time it starts no other area attack, whether the cast landed or not, and
+  fights with its default attack.
+- **An area around the caster** is only started when the target stands inside it.
+
+The simulated fight below does not know about broken casts or steps to the side, so a bestia that relies on area
+attacks deals less in the game than its numbers say.
+
+### The default attack
+
 The default attack is never in the AI profile. The mob YAML sets it with `default-attack`: `MELEE`, `RANGED` (six
 tiles) or `BOTH`. It needs no skill. A bestia also falls back to it when it cannot use an attack skill.
 

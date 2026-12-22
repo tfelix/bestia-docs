@@ -193,4 +193,5 @@ The server says what to draw. `CastingComponentSMSG` carries a `SkillArea` and t
 `SkillListSMSG` carries the same area for every level, which is what the aiming marker shows as the mouse wheel changes
 the level. A skill script whose reach differs from its `aoeRadius` in `skills.yml` says so in `costOf`.
 
-Wild bestias cast without a cast time so far, so their areas show no marker.
+A wild bestia's area attack is marked in the same way, see
+[Designing a Bestia](/docs/mechanics/bestias/bestia-design/#area-attacks-have-a-cast-bar).
