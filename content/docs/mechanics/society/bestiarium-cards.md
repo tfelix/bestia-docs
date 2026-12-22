@@ -471,21 +471,21 @@ Totals: 127 Common (6 of them Wellsprings), 84 Uncommon, 43 Rare, 13 Ultra Rare.
 
 ## Boosters
 
-A **First Hunt Booster** holds 15 cards:
+A **First Hunt Booster** holds 9 cards:
 
 | Slot | Cards | Drawn from |
 |---|---|---|
 | Wellspring | 1 | the 6 Wellsprings |
-| Common | 10 | the 121 Common cards that are not Wellsprings |
-| Uncommon | 3 | the 84 Uncommon cards |
+| Common | 5 | the 121 Common cards that are not Wellsprings |
+| Uncommon | 2 | the 84 Uncommon cards |
 | Rare | 1 | a Rare card (43); in 1 of 8 boosters an Ultra Rare card (13) instead |
 
 Each card of a slot is equally likely, and a booster can hold the same card twice. The odds for one booster:
 
 | Rarity | Chance to get one given card |
 |---|---|
-| Common | 8 % |
-| Uncommon | 3.5 % |
+| Common | 4 % |
+| Uncommon | 2.4 % |
 | Rare | 2 % |
 | Ultra Rare | 0.96 % |
 | Wellspring | 17 % |
