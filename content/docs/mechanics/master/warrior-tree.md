@@ -146,10 +146,12 @@ graph TD
 
 {{< skill name="Fire Bolt" maxLevel="5"
     type="Active" manaCost="18" castTime="2.0s" cooldown="None" range="9" target="Enemy"
-    description="A quick bolt of flame hurled at a single target. The first spell most Wizards ever learn, and the one they cast the most often." >}}
+    description="Quick bolts of flame that fall out of the sky onto a single target. The first spell most Wizards ever learn, and the one they cast the most often." >}}
 
 A bolt of `MATK * (100% + bonus)` of its element, weighed by the element table and the target's resistance to the
 element, less MDEF. The cast time is 2.0s less the reduction.
+
+It falls out of the sky as one bolt per level, and the damage is split evenly over them. The table gives the total.
 
 | Lv. | MATK  | Cast Time Reduction |
 | --- | ----- | ------------------- |
@@ -163,10 +165,12 @@ element, less MDEF. The cast time is 2.0s less the reduction.
 
 {{< skill name="Ice Bolt" maxLevel="5"
     type="Active" manaCost="18" castTime="2.0s" cooldown="None" range="9" target="Enemy"
-    description="A shard of hardened cold flung at a single target - the water-elemental counterpart to Fire Bolt." >}}
+    description="Shards of hardened cold that fall out of the sky onto a single target - the water-elemental counterpart to Fire Bolt." >}}
 
 A bolt of `MATK * (100% + bonus)` of its element, weighed by the element table and the target's resistance to the
 element, less MDEF. The cast time is 2.0s less the reduction.
+
+It falls out of the sky as one bolt per level, and the damage is split evenly over them. The table gives the total.
 
 | Lv. | MATK  | Cast Time Reduction |
 | --- | ----- | ------------------- |
@@ -180,10 +184,12 @@ element, less MDEF. The cast time is 2.0s less the reduction.
 
 {{< skill name="Thunder Bolt" maxLevel="5"
     type="Active" manaCost="18" castTime="2.0s" cooldown="None" range="9" target="Enemy"
-    description="A crack of lightning called down onto a single target - the wind-elemental counterpart to Fire Bolt." >}}
+    description="Cracks of lightning called down onto a single target - the wind-elemental counterpart to Fire Bolt." >}}
 
 A bolt of `MATK * (100% + bonus)` of its element, weighed by the element table and the target's resistance to the
 element, less MDEF. The cast time is 2.0s less the reduction.
+
+It strikes out of the sky once per level, and the damage is split evenly over them. The table gives the total.
 
 | Lv. | MATK  | Cast Time Reduction |
 | --- | ----- | ------------------- |
@@ -197,10 +203,12 @@ element, less MDEF. The cast time is 2.0s less the reduction.
 
 {{< skill name="Earth Spike" maxLevel="5"
     type="Active" manaCost="18" castTime="2.0s" cooldown="None" range="9" target="Enemy"
-    description="A jagged spar of stone erupts beneath a single target - the earth-elemental counterpart to Fire Bolt." >}}
+    description="Jagged spars of stone erupt beneath a single target - the earth-elemental counterpart to Fire Bolt." >}}
 
 A bolt of `MATK * (100% + bonus)` of its element, weighed by the element table and the target's resistance to the
 element, less MDEF. The cast time is 2.0s less the reduction.
+
+It breaks out of the ground as one spike per level, and the damage is split evenly over them. The table gives the total.
 
 | Lv. | MATK  | Cast Time Reduction |
 | --- | ----- | ------------------- |

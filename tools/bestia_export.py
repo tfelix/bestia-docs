@@ -273,7 +273,7 @@ MECHANICS_READ_BY = {
                                         "leap", "landingRadius", "weightScaling"},
     "BestiaMagicSkill": AFTER_HIT | {"hitsMin", "hitsMax", "ignoreDefense", "chainTargets", "chainHop"},
     "TurnUndead": AFTER_HIT | {"hitsMin", "hitsMax", "ignoreDefense", "chainTargets", "chainHop"},
-    "BestiaAreaSkill": AREA | {"areaSeconds", "igniteChance", "pillars"},
+    "BestiaAreaSkill": AREA | {"areaSeconds", "hitPerLevel", "igniteChance", "pillars"},
     "BestiaDotSkill": AREA,
     "BestiaAreaHealSkill": AREA | {"areaSeconds"},
     "BestiaZoneSkill": AREA | {"areaSeconds"},
