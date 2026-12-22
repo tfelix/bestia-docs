@@ -27,8 +27,9 @@ Defined under `src/Manager/MouseState/`, an abstract base (`mouse_state.gd`) def
 - **`MouseStateDefault`** — the everyday state: click the ground to move, click a `BestiaVisual`
   to attack it, click an `ItemVisual` to loot it.
 - **`MouseStateSkillTargeting`** — entered when the player picks a skill that needs a target.
-  Branches on the skill's `target_type`: `GROUND`/`AOE_GROUND` shows a floor-following indicator
-  sized to the skill's `aoe_radius`; `ENEMY`/`FRIENDLY` snaps to the closest matching `Entity`
+  Branches on the skill's `target_type`: `GROUND`/`AOE_GROUND` shows an
+  [`AreaMarker`](/docs/client/world/entity-effects/#the-marker-of-a-cast-area) on the tiles it will hit at the chosen
+  level; `ENEMY`/`FRIENDLY` snaps to the closest matching `Entity`
   within `SettingsManager.skill_target_snap_distance` (holding Shift inverts the friend/enemy
   filter). Confirming calls `ConnectionManager.activate_skill(skill_id, level, position,
 [entity_id])`.
@@ -80,9 +81,9 @@ default state, ending in `ConnectionManager.activate_skill()` /`ActivateSkillCMS
 
 `src/Game/Mouse/mouse_marker.gd` is the always-visible ground-tile cursor, snapped to the 1m tile under the mouse. Only shown in the
 default mouse state — targeting states replace it with their own indicator
-(`AOECastIndicator`/`EntitySnapIndicator`, see [Terrain](/docs/client/world/terrain) for
-how the underlying floor raycast works and [HUD & Windows](/docs/client/ui/hud-and-windows) for VFX like
-the AOE indicator).
+(`AreaMarker`/`EntitySnapIndicator`, see [Terrain](/docs/client/world/terrain) for
+how the underlying floor raycast works and
+[Entity Effects](/docs/client/world/entity-effects/#bars-and-indicators) for the indicators).
 
 # Camera
 

@@ -172,7 +172,25 @@ directly, not `EntityFx`:
   carries total/remaining seconds; between server re-syncs the bar ticks down locally for
   smoothness. `Removed = true` on the same message type hides it (a normal cast completion looks
   identical to a cancelled one at this layer).
-- **`AOECastIndicator/aoe_cast_indicator.gd`** — a rotating ground decal resized to an attack's
-  `aoe_radius` while in skill-targeting mode (see [Mouse & Camera](/docs/client/ui/mouse-and-camera)).
+- **`AreaMarker/area_marker.gd`** — the ground a skill is about to hit: a magic circle turning inside a square line
+  around the tiles, and a dashed line as far as a stray strike, like a meteor's, may land. It is a mesh with the
+  ground's own heights, so it follows slopes, lies on water and floors, and never paints a body. See below.
 - **`EntitySnapIndicator/`** — a scene-only marker shown over whichever entity a skill-target snap
   has currently picked.
+
+## The marker of a cast area
+
+The marker shows while a skill is aimed (see [Mouse & Camera](/docs/client/ui/mouse-and-camera)) and stays on the
+ground for as long as the cast runs, for everyone in range. It fades out within 0.2 s when the cast ends, whether it
+went off or was broken off.
+
+| Colour | Meaning |
+| --- | --- |
+| White | Your own cast, or one that cannot hurt you. Another player's area spells spare every player. |
+| Red | Step out of it. |
+
+The server says what to draw. `CastingComponentSMSG` carries a `SkillArea` and the tile it is aimed at, and
+`SkillListSMSG` carries the same area for every level, which is what the aiming marker shows as the mouse wheel changes
+the level. A skill script whose reach differs from its `aoeRadius` in `skills.yml` says so in `costOf`.
+
+Wild bestias cast without a cast time so far, so their areas show no marker.
