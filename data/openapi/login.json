@@ -552,6 +552,36 @@
         }
       }
     },
+    "/api/v1/auth/game/check": {
+      "post": {
+        "tags": [
+          "game-login-controller"
+        ],
+        "operationId": "check",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/account/security/recovery/cancel": {
       "post": {
         "tags": [
@@ -751,6 +781,26 @@
           }
         }
       }
+    },
+    "/api/v1/webauthn/challenge": {
+      "get": {
+        "tags": [
+          "proof-of-work-controller"
+        ],
+        "operationId": "challenge",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -785,6 +835,9 @@
           },
           "display_name": {
             "type": "string"
+          },
+          "altcha": {
+            "type": "string"
           }
         }
       },
@@ -803,6 +856,9 @@
             "type": "string"
           },
           "recovery_code": {
+            "type": "string"
+          },
+          "altcha": {
             "type": "string"
           }
         }
@@ -825,6 +881,9 @@
         "type": "object",
         "properties": {
           "session_id": {
+            "type": "string"
+          },
+          "altcha": {
             "type": "string"
           }
         }
@@ -905,21 +964,6 @@
         "type": "object",
         "properties": {
           "refresh_token": {
-            "type": "string"
-          }
-        }
-      },
-      "ExchangeRequest": {
-        "required": [
-          "code",
-          "code_verifier"
-        ],
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "code_verifier": {
             "type": "string"
           }
         }

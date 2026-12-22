@@ -30,7 +30,7 @@ sequenceDiagram
   else stored session
     C->>L: POST /api/v1/auth/game/refresh (refresh token)
   end
-  L-->>C: zone token, refresh token
+  L-->>C: zone token, refresh token, addresses of the zone and the api-server
   C->>Z: TCP connect
   Z-->>C: ConnectionStatusChanged(Connected)
   C->>Z: Authentication(token, clientVersion, protocolVersion)
@@ -46,14 +46,14 @@ sequenceDiagram
      ceremony, and creating an account, happen entirely in the browser; the game has no passkey code of its own.
      The redirect brings back a one-time code, which `AuthApiClient.ExchangeAsync` trades for tokens.
    - **Resume:** one `AuthApiClient.RefreshAsync` call with the refresh token `RefreshTokenStore` keeps in
-     `user://session.dat`. No browser, no listener. If the server refuses the token, the menu falls back to
+     `user://`, one file per login server. No browser, no listener. If the server refuses the token, the menu falls back to
      the passkey path on its own (`session_resume_unavailable`).
 
    Both paths end in `LoginSucceeded(token)`, and **Sign out** (`sign_out()`) revokes the refresh token on the
    server and deletes the file.
 2. **Connecting.** `_accept_login_token()` keeps the JWT, starts a **blocking** scene transition to Master
-   Select (see [App Structure](/docs/client/architecture/app-structure/#scenemanager-scene-transitions)), points `BnetSocket` at the configured host and
-   port and calls `_socket.ConnectToServer()`.
+   Select (see [App Structure](/docs/client/architecture/app-structure/#scenemanager-scene-transitions)), points `BnetSocket` at the zone the
+   login server named and calls `_socket.ConnectToServer()`.
 3. **Socket auth.** Once `BnetSocket` reports `Connected`, `ConnectionManager` sends an
    `Authentication(token, clientVersion)` CMSG as the _first_ message on the socket. The C# wrapper adds the
    protocol version itself (`ProtocolVersion.Current`):
@@ -71,6 +71,25 @@ sequenceDiagram
    the signal `SceneManager` waits for before it finishes swapping into Master Select. The HTTP ticket in that
    reply is what the map and the emblem cache send to the api-server (`ConnectionManager.http_ticket()`); it
    lives exactly as long as the connection.
+
+# Another login server
+
+`login_server_url` in the settings is the one address a player changes to play on another server. There is no menu for
+it yet; it is a line in `user://settings.json`. Everything else follows from it (`LoginServer`,
+`src/Settings/login_server.gd`):
+
+- **Zone and api-server:** each login answer names them (`zone_endpoint`, `api_url`). What it does not name is looked
+  for at the login server's own address. The addresses in the settings only count for the server the client was built
+  for, so a token or ticket of one server never goes to another.
+- **Stored login:** the refresh token is kept per login server and only ever sent to the one that issued it.
+- **Caches:** map tiles and written texts are kept per login server.
+- **Bug and crash reports** exist only on the server the client was built for, because only there do they reach the
+  developers. Anywhere else the button and the setting are gone, and nothing is written down or sent.
+
+The operator sets the api-server's address with `GAME_LOGIN_API_BASE_URL`; the Compose file does so from
+`BESTIA_HOST`.
+
+# What the zone checks
 
 zone-server validates the JWT's signature on its own — see
 [Authentication](/docs/server/services/authentication/). The client never re-derives trust locally; it just
