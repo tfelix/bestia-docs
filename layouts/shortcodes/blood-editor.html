@@ -1,0 +1,136 @@
+<!-- blood-editor.html: the blood stain editor. The mixing is in /js/blood-splat.js, the 3D view in /js/blood-editor-stage.js, the controls in /js/blood-editor-ui.js. -->
+{{- define "blood-editor-slider" -}}
+<div class="be-slider"><label for="be-{{ .look }}">{{ .label }}</label><input class="form-range" type="range" id="be-{{ .look }}" data-look="{{ .look }}" data-unit="{{ .unit | default "share" }}" min="{{ .min | default 0 }}" max="{{ .max | default 1 }}" step="{{ .step | default 0.05 }}"><output for="be-{{ .look }}"></output></div>
+{{- end -}}
+<div id="blood-editor" class="be mb-5" data-assets="{{ "blood-editor/" | relURL }}">
+  <div class="be-layout">
+    <div class="be-view">
+      <canvas data-be="stage" tabindex="0" aria-label="A meadow in 3D. Click to kill something there, drag to turn the camera, plus and minus zoom."></canvas>
+      <p class="be-lost" data-be="lost" hidden>This browser cannot show the 3D view. It needs WebGL 2.</p>
+      <div class="be-tools">
+        <button type="button" class="btn btn-sm" data-be="undo">Undo</button>
+        <button type="button" class="btn btn-sm" data-be="reroll">Reroll</button>
+        <button type="button" class="btn btn-sm" data-be="clear">Clear</button>
+        <span class="be-gap"></span>
+        <button type="button" class="btn btn-sm" data-be="reset-view">Game view</button>
+        <button type="button" class="btn btn-sm" data-be="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" class="btn btn-sm" data-be="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+
+    <div class="be-controls">
+      <fieldset>
+        <legend>Start from</legend>
+        <div class="be-choice" data-be="presets">
+          <button type="button" class="btn btn-sm" value="wet">Wet pool (in the game)</button>
+          <button type="button" class="btn btn-sm" value="comic">Comic splat</button>
+          <button type="button" class="btn btn-sm" value="battlefield">Battlefield</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ground</legend>
+        <div class="be-choice" data-be="grounds">
+          <button type="button" class="btn btn-sm" value="meadow">Meadow</button>
+          <button type="button" class="btn btn-sm" value="soil">Soil</button>
+          <button type="button" class="btn btn-sm" value="path">Path</button>
+          <button type="button" class="btn btn-sm" value="cobblestone">Cobblestone</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Age</legend>
+        <div class="be-slider be-age"><input class="form-range" type="range" data-be="age" min="0" max="32" step="0.5" aria-label="Age in hours"><output data-be="age-shown"></output></div>
+        <button type="button" class="btn btn-sm" data-be="play">Play ageing</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Shape</legend>
+        <div class="be-choice" data-be="masks">
+          <button type="button" class="btn btn-sm" value="splashes">Splashes</button>
+          <button type="button" class="btn btn-sm" value="round">Round</button>
+          <button type="button" class="btn btn-sm" value="shreds">Shreds</button>
+        </div>
+        {{ template "blood-editor-slider" (dict "look" "size" "label" "Size" "unit" "m" "min" 0.8 "max" 5 "step" 0.1) }}
+        {{ template "blood-editor-slider" (dict "look" "spread" "label" "Spread" "max" 1.2) }}
+        {{ template "blood-editor-slider" (dict "look" "spray" "label" "Spray") }}
+        {{ template "blood-editor-slider" (dict "look" "layers" "label" "Layers" "unit" "count" "max" 8 "step" 1) }}
+        {{ template "blood-editor-slider" (dict "look" "drops" "label" "Drops" "unit" "count" "max" 160 "step" 2) }}
+        {{ template "blood-editor-slider" (dict "look" "soft" "label" "Soft") }}
+      </fieldset>
+
+      <fieldset>
+        <legend>Colour</legend>
+        <div class="be-colours">
+          <label><input class="form-control form-control-color" type="color" data-look="fresh">Fresh</label>
+          <label><input class="form-control form-control-color" type="color" data-look="dry">Dry</label>
+        </div>
+        {{ template "blood-editor-slider" (dict "look" "core" "label" "Core") }}
+        {{ template "blood-editor-slider" (dict "look" "rim" "label" "Rim") }}
+        {{ template "blood-editor-slider" (dict "look" "opacity" "label" "Opacity" "min" 0.2 "step" 0.01) }}
+        {{ template "blood-editor-slider" (dict "look" "gloss" "label" "Gloss") }}
+      </fieldset>
+
+      <fieldset>
+        <legend>Grass</legend>
+        {{ template "blood-editor-slider" (dict "look" "blades" "label" "Blades") }}
+        {{ template "blood-editor-slider" (dict "look" "flat" "label" "Flat") }}
+      </fieldset>
+
+      <fieldset>
+        <legend>Values</legend>
+        <button type="button" class="btn btn-sm" data-be="copy">Copy values</button>
+        <div class="be-values" data-be="values" tabindex="0" aria-label="The values as blood_look.tres holds them"></div>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<script src="{{ "js/blood-splat.js" | relURL }}" defer></script>
+<script src="{{ "js/blood-editor-stage.js" | relURL }}" defer></script>
+<script src="{{ "js/blood-editor-ui.js" | relURL }}" defer></script>
+
+<style>
+  .be { container-type: inline-size; --be-line: rgba(127, 127, 127, 0.35); --be-fill: rgba(127, 127, 127, 0.12); }
+  .be [hidden] { display: none; }
+  .be .btn { color: inherit; border: 1px solid var(--be-line); background-color: var(--be-fill); }
+  .be .btn:hover { border-color: currentColor; }
+  .be .btn[aria-pressed="true"] { background-color: #a81f1b; border-color: #a81f1b; color: #fff; }
+  .be-layout { display: grid; gap: 1.25rem; }
+  .be-view { position: sticky; top: 5rem; z-index: 2; height: min(46vh, 26rem); border-radius: 0.5rem; overflow: hidden; background-color: #11201a; color: #eef5e6; }
+  .be-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
+  .be-view canvas:focus-visible { outline: 2px solid #ffd9a0; outline-offset: -2px; }
+  .be-lost { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; margin: 0; }
+  .be-tools { position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.375rem; pointer-events: none; }
+  .be-tools .btn { pointer-events: auto; color: #eef5e6; background-color: #0a1a10d9; }
+  .be-tools .be-gap { flex: 1; }
+  .be-controls { columns: 17rem; column-gap: 2rem; }
+  .be fieldset { min-width: 0; margin: 0 0 1.25rem; padding: 0; border: 0; break-inside: avoid; }
+  .be legend { float: none; width: auto; margin-bottom: 0.375rem; font-size: 1rem; font-weight: 600; }
+  .be-choice { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 0.375rem; }
+  .be-slider { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 3.25rem; align-items: center; gap: 0.625rem; min-height: 2.25rem; font-size: 0.875rem; }
+  .be-slider.be-age { grid-template-columns: minmax(0, 1fr) 3.25rem; }
+  .be-slider output { text-align: end; font-variant-numeric: tabular-nums; }
+  .be .form-range::-webkit-slider-runnable-track { background-color: var(--be-line); }
+  .be .form-range::-moz-range-track { background-color: var(--be-line); }
+  .be .form-range::-webkit-slider-thumb { background-color: #c2211e; }
+  .be .form-range::-moz-range-thumb { background-color: #c2211e; }
+  .be-colours { display: flex; gap: 1.25rem; margin-bottom: 0.25rem; font-size: 0.875rem; }
+  .be-colours label { display: flex; align-items: center; gap: 0.5rem; }
+  .be-values { margin-top: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 0.375rem; background-color: var(--be-fill); font: 0.8125rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; user-select: all; }
+
+  /* Below this width the theme keeps its table of contents stuck to the top, right under the header. */
+  @media (max-width: 1199.98px) {
+    .be-view { top: 7.75rem; }
+  }
+  @container (max-width: 30rem) {
+    .be-view { height: min(38vh, 20rem); }
+    .be-tools .btn { padding-inline: 0.625rem; }
+    .be-tools [data-be^="zoom"] { display: none; }
+  }
+  @container (min-width: 56rem) {
+    .be-layout { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+    .be-view { height: min(78vh, 44rem); }
+    .be-controls { columns: auto; }
+  }
+</style>
