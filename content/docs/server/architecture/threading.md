@@ -103,8 +103,9 @@ Order holds across lanes: an account's `SelectMaster` (IO) finishes before its n
 connection's session is never announced before the old one's teardown. They are the one thing a full inbox still
 takes, so a flooding client is always logged out.
 
-Database jobs are never dropped for being late. Instead `AccountBacklog` counts the jobs an account's messages left
-behind, and an account with 64 unfinished ones starts no further message until some are done.
+A database job a message queues is never refused while the server runs. Instead `AccountBacklog` counts the jobs an
+account's messages left behind, and an account with 64 unfinished ones starts no further message until some are done.
+Only work that comes round again, such as the periodic save, is refused while too many jobs wait (`trySubmit`).
 
 A handler that throws a `BestiaException` refused the request: the client gets an
 `OperationError` with `REQUEST_REFUSED`, the refusal is logged, and the connection stays open. A full

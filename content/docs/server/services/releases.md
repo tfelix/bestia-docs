@@ -78,7 +78,8 @@ takes a few minutes.
 
 The game socket is encrypted with the same certificate: the `zone-certificate` container copies it from Caddy to the
 zone and does so again after each renewal. Until Caddy has it, the zone refuses players. A released client insists on
-the encryption, so update the servers before you publish the client. A further cluster host
+the encryption, so update the servers before you publish the client. The certificate is the one for `BESTIA_HOST`: if
+the client's release settings name another host for the game server, the zone needs a certificate for that name. A further cluster host
 (`compose.node.yaml`) brings its own certificate in `NODE_TLS_DIR`.
 
 Update or roll back: unpack the bundle of the wanted version, copy `.env` into it, then
