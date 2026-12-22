@@ -59,7 +59,9 @@ Prices and stock are server settings (`cards.dealer`). The **weekly booster stoc
 each real week. The limit keeps the sink steady and makes it harder for bots to turn farmed coin into packs. Nobody
 may harm the dealer. A dealer who dies anyway, of the cold for example, comes back after an hour.
 
-A double click opens a pack, and its cards go into the bag. A pack whose cards do not fit stays sealed. A booster
+A double click opens a pack, and its cards go into the bag. A pack whose cards do not fit stays sealed. The game client
+shows a booster being torn open: its cards land face down and the player turns them one by one. They are already in the
+bag by then, so closing the show early loses nothing. A booster
 holds 9 cards: one Wellspring, five Common, two Uncommon and one Rare. In one booster of eight, the Rare is Ultra
 Rare instead. The booster's item text shows the chance to find one given card. A starter deck holds a fixed list of
 60 cards, and opening it also saves the list as a deck.
