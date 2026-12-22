@@ -82,9 +82,12 @@ _Camp chest_, _Mine camp_. Many Bestias can use the same place, and moving a pin
 | **Station** | A crafting station or a Mining Shaft you own, picked in the Workshop                          |
 | **Route**   | Two chests: where a carrier loads and where it unloads. The second can be your guild storage  |
 
-Orders without a named area use the area around the Bestia's home, as wide as its species roams. Orders without a
-named chest use your nearest chest. A master can have up to 30 places. Deleting one sends every Bestia that used it back
-to its home area and the nearest chest.
+Orders without a named area use the area around the Bestia's home, as wide as its species roams. If you lead such a
+Bestia somewhere else and leave it there, that place becomes its home and it works there. While you control a Bestia
+yourself, its orders wait. Orders without a named chest use your nearest chest.
+
+A master can have up to 30 places. Deleting one sends every Bestia that used it back to its home area and the nearest
+chest.
 
 # Courage
 
@@ -238,7 +241,9 @@ All four are ticked by default. You can also name up to 8 items, and it then tak
 reeds and resin.
 
 When its bag is 80% full, it carries everything to its chest. If the chest is full too, it stops, rests, and you get a
-notice. When the area is picked clean, it says so in the Diary and turns to its fallback job.
+notice. Without a chest near its area it still gathers, but stops with a notice once its bag is full. It goes on when you
+empty the bag or build a chest nearby. When the area is picked clean, it says so in the Diary and turns to its fallback
+job.
 
 ## Craft
 
