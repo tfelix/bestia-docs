@@ -115,12 +115,17 @@ from the worker.
 
 Finished items go into the **worker's bag**.
 
+**A master works one station at a time**, like a Bestia. It is the one they queued at last. Once that has nothing left
+to do, or cannot go on, they turn to the nearest of their stations with a queue and no other worker. A second station
+that should run at the same time needs a Bestia worker.
+
 A queue **pauses** when one of these is true, and it picks up again on its own once the cause is gone:
 
 - The worker is farther than about 3 m from the station.
 - The worker's bag is full or too heavy for the next item.
 - The station cannot work right now, for example a campfire that went out.
 - The worker is the master, and the master disconnected. The item in progress stops where it was.
+- The worker is the master, and they work at another station. The item in progress stops where it was.
 - The worker can no longer make the recipe, for example because the item is beyond its skill now.
 
 ## Bestia Workers
