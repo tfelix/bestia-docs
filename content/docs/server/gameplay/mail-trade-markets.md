@@ -92,3 +92,4 @@ player actually stands at.
 - **Trade agreements.** Two house owners can link their houses (`TradeLink`): every house of each shows the listings
   of every house of the other. Goods bought or won from a linked house wait there as an `AuctionPickup`, to be
   collected in person or sent by post. Unclaimed by its expiry, a pickup goes back to the seller, who keeps the payment.
+- **A house that closes** sends its goods to their sellers and running bids to their bidders.

@@ -99,8 +99,9 @@ client which mesh to show.
   many seconds. Kill loot belongs to the killer's side for `world.loot-protection-seconds` (6 s) and cannot be
   damaged meanwhile; a party's take-turns claim or a hand-over follows. When the last claim runs out, anyone may take
   it. Claims are not persisted, so a restart frees a drop early. Everyone nearby is told the holders.
-- **Decay.** A dropped plain item disappears after `world.ground-item-despawn-after` (7 days, real time); unique
-  items stay. The deadline is persisted with the item, so a restart does not reset it.
+- **Decay.** What a player drops disappears after `world.ground-item-despawn-after` (7 days, real time), the loot of a
+  killed wild creature after `world.kill-loot-despawn-after` (2 days). Unique items stay. The deadline is persisted
+  with the item, so a restart does not reset it.
 - **Damage.** Area effects can damage and destroy ground items (`GroundItemDamage`); a destroyed stack of mana crystals
   releases its mana where it lay.
 - **Pickup rules.** A feature above the item tier can veto a pickup through `GroundPickupRule`, as the post does for a
