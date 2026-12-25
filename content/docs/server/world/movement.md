@@ -32,7 +32,7 @@ The components, in `movement/ecs/`:
 | `Path`           | The waypoints still to walk; sent when it changes, and its removal is the stop message        |
 | `Speed`          | How fast it walks                                                                            |
 | `Facing`         | Which way it looks                                                                           |
-| `Grounded`       | Its height has been reconciled with the terrain at least once                               |
+| `Ungrounded`     | Its height is a guess: it is not on the terrain yet. Comes with every new `Position`         |
 | `CoarseMovement` | Moves only every few ticks; for walkers nobody can see                                       |
 | `Teleporting`    | It stands still while it vanishes, then `TeleportSystem` puts it down elsewhere             |
 
@@ -48,7 +48,7 @@ death, a client stop and a GM teleport cut it short, and none of them changes `P
 
 **The ground.** `GroundHeight` asks the chunk service where the ground is, so movement puts an entity on it instead of
 trusting the height it was told. Only the tick thread may ask. A position made off the tick (a new master, a script,
-a row loaded from the database) is a guess until `Grounded` is set; a guess too low puts the entity inside solid rock,
+a row loaded from the database) is a guess as long as `Ungrounded` is set; a guess too low puts the entity inside solid rock,
 which on the client looks exactly like terrain failing to load.
 
 **Forced movement.** A dash, a leap or a knockback (`ForcedMovement`) moves the entity at once in a straight line, tile
