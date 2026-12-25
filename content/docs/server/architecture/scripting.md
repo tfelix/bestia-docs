@@ -51,6 +51,10 @@ only **warns** for a missing skill script rather than failing boot, because most
 43 catalogued skills are profession/crafting passives with no script implementation yet — a hard
 failure there would make the server unbootable against real catalog data.
 
+A cast resolves on the tick, so `skill:` in `application.yml` limits what one script may do. An area skill
+reaches living bodies only, the 128 nearest at most (`max-query-results`). A script that spends more than
+`world-ops-per-cast` has a bug: it breaks off, the cooldown starts, and the player is told.
+
 # Consumable item scripts
 
 ```kotlin

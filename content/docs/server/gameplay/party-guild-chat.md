@@ -60,7 +60,9 @@ committed. As with parties, the handlers hand the change to `GuildInfoPublisher`
 
 - **Ranks.** `GuildRankRules` is pure, so the hierarchy is tested without a database. The leader acts on everyone but
   themself; anyone else only on members and ranks below their own rank, so a rank that may manage ranks cannot
-  promote itself. Up to 10 ranks.
+  promote itself. Nobody gives a rank a permission they lack. Up to 10 ranks.
+- **Disbanding.** Refused while the guild storage holds goods. What a member puts in at the last moment goes to the
+  leader by post.
 - **Levels and seats.** `GuildLevels` uses Ragnarok Online's guild curve scaled by `guild.exp-unit`. A new guild has
   16 seats; each level of Guild Extension adds 4.
 - **The guild tax.** `GuildExpLevy` takes the member's rank percentage (default 5 %, 1 to 50 %) of every kill EXP
@@ -90,6 +92,9 @@ the Basic Skill gate, and routes by `ChatType`:
 | `COMMAND` | Nobody: a [chat command](/docs/server/gameplay/chat-commands/) for `ChatCommandHandler`                  |
 
 `ERROR` and `GM` only go from the server to the client.
+
+An account may send eight lines or invitations at once, then one a second (`world.talk-burst`, `world.talk-per-second`).
+The player is told when one was not sent. Commands are not limited.
 
 The web client is part of the same conversation. `GroupChat` and `WhisperChat` deliver a line typed in either client:
 in the game to members being played, and to the web client of every member, played or not, through the bus. A

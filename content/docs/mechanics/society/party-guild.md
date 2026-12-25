@@ -112,6 +112,7 @@ name, after the guild's, for everyone who points at the master or one of its Bes
 
 The leader's rank holds every permission and only the leader may rename it or change its tax; nobody else can be put
 on it. Everyone else acts only **below their own rank**, so no rank can grant itself more or remove those above it.
+Nobody can give a rank a permission they do not have themselves.
 A rank that still has members cannot be deleted, and neither can the last rank below the leader's.
 
 ## Tax and Guild Experience
