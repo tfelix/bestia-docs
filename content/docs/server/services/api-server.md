@@ -97,7 +97,8 @@ save as `asOf`. Bestia stay in the world when their Master leaves, so they are m
 # Writes
 
 A write carries an `Idempotency-Key`. The zone stores its reply under that key for ten minutes, and a repeat gets
-the same reply without running again, so an app can safely resend after a `504`.
+the same reply without running again, so an app can safely resend after a `504`. The first request claims the key before
+it runs; a repeat that comes while it still runs is answered `BUSY`.
 
 The writes run in the account's inbox, so they are ordered with whatever the game client sends at the same
 moment.
@@ -142,8 +143,8 @@ The api-server reads the stream twice:
 
 - **Every instance follows it** and sends each event to the account's open sockets, and drops the account's
   cached answers, except on `ChatLine`, which changes none. A socket that reconnects sends the last event id it saw
-  and gets what it missed, as far as the stream still holds. That is the only chat history there is: the zone keeps
-  none, and the app keeps what it heard in the browser.
+  and gets what it missed, the newest 500 events at most, as far as the stream still holds. That is the only chat
+  history there is: the zone keeps none, and the app keeps what it heard in the browser.
 - **One consumer group, `webpush`,** turns events into notifications for accounts that are not in the world and
   have no socket open. An event is acknowledged once handled, so each is notified once however many instances
   run. Chat is never a notification, and neither is a journey's end the player saw in the game.
@@ -153,7 +154,10 @@ The api-server reads the stream twice:
 `/v1/web-client/ws`. A browser cannot put a header on a WebSocket handshake, so the first frame authenticates:
 `{"type":"auth","token":...,"lastEventId":...}`. The app never names what it wants to hear; it hears its own
 account's events. A socket lives as long as its token and is then closed with code 4001, and the app reconnects
-with a fresh token.
+with a fresh token. One that does not sign in within ten seconds is closed.
+
+Each socket has its own queue (`SocketOutbox`), so a phone on a bad line delays nobody else. A socket with 1,000 waiting
+events is closed; the app reconnects and asks for what it missed.
 
 While an instance holds a socket of an account, it renews `app:account:{id}` every 10 seconds, and at once when the
 socket opens. The zone reads it to tell whether a whisper to a player away from the game has anywhere to go. A mark
@@ -263,7 +267,7 @@ hold. The api-server therefore cannot mint a zone token.
 
 The api-server and the login server need the zone's Valkey, so in development the zone starts first. The login
 server starts without Valkey: it connects on its first kick, and subscribes to GM commands in the background until
-Valkey answers. Its kicks are lost and GM actions answer 503 until Valkey is up.
+Valkey answers. Its kicks wait and GM actions answer 503 until Valkey is up.
 
 # Availability
 
