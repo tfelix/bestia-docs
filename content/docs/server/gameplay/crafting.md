@@ -51,13 +51,19 @@ A crafting station is a player-built structure. Its owner fills a queue (`Statio
 or from afar, paying from the chest beside it. Queuing pays the ingredients for the whole amount into the station at
 once, so nothing runs short halfway and the worker needs none of it in their own bag.
 
-`StationWorkSystem` works through each queue one item at a time, while its worker is there. The worker is one of the
-owner's bestias, which keeps working while the master is logged out, or the owner while they play. Each item rolls on
-its own. A queue that cannot go on pauses and says why (`StationPause`), and resumes by itself when the cause is gone.
+Whoever works a station carries a `WorkAssignment` component that names it, and `StationWorkSystem` goes over the
+entities with that component. So a station nobody works costs no tick time, however many there are. The worker is one of
+the owner's bestias, which keeps working while the master is logged out, or the owner while they play. Items are made
+one at a time, and each rolls on its own. A queue that cannot go on pauses and says why (`StationPause`), and resumes
+by itself when the cause is gone.
+
+`MasterWorkplaces` gives a master the component: at the station they queued at last, and once a second it looks for the
+next one that waits for them. How far the item in progress is (`StationWork`) is kept by station and not on the
+worker. An item can take hours, and must outlast a change of worker or a logout.
 
 `StationWorkers` ties a bestia to its station: the station becomes its home, it strays no further than a short work
 radius, so its own AI walks it back after a fight or a meal, and its anchor keeps the ground loaded while the master
-is away. A **mining shaft** works the same way: `ShaftWorkSystem` digs the ore below the shaft into the bestia's bag,
+is away. A **mining shaft** binds its bestia with the same component: `ShaftWorkSystem` digs the ore below the shaft into its bag,
 as deep and as fast as the master's Mining allows.
 
 # Discovery, recycling and repair
