@@ -87,7 +87,7 @@ difference to the last (`DeltaPaths` on the server, `DeltaPathConvert` on the cl
 leg is about 85 bytes instead of about 330. `Vec3` uses `sint64`, so a negative coordinate stays
 small too.
 
-These changes made the wire incompatible with older clients, so the protocol version is 2.
+While nothing is released, messages change in place and the protocol version stays 1.
 
 Codegen is two separate pipelines that both have to run after editing a `.proto` file: Kotlin
 classes regenerate automatically on the next Gradle build; the C# classes consumed by the Godot
