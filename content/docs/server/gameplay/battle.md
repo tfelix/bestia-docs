@@ -133,6 +133,10 @@ A script changes status values in `apply()`, which runs on every recalc. For eve
 - **`onActed`** runs when the bearer walks a tile, attacks, casts or uses an item. BLEEDING hurts here, and HIDDEN and
   CLOAKED end.
 
+Death lifts what a cleanse would lift (`PlayerDeathSystem`). Effects that a place renews or that count a rest time stay.
+A login puts stored effects back with their `actionLocks`. Skill cooldowns are stored on the master's row as points in
+time, so a relog does not end them and offline time counts.
+
 Around the scripts:
 
 - **`tryInflict`** in `StatusEffectService` is the entry point for a skill that only sometimes lands an effect. It

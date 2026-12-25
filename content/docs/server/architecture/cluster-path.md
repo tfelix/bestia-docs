@@ -139,8 +139,8 @@ Each step can ship on its own, and each one also helps a single node.
   kept no session, so the client selects its master again and loads the scene anew. A hold ends after
   `zone.cluster.hold-time` (3 minutes) with the connection.
 - A node fences itself. Its heartbeat row is the proof that the node id is still its own. When the last written
-  heartbeat is older than `zone.cluster.fence-after` (4 s), the tick stands still and database writes wait; both
-  go on with the next heartbeat. A new start of the same id watches the row for 6 s before it takes it, so the
+  heartbeat is older than `zone.cluster.fence-after` (4 s), database writes wait. After ten seconds the tick stands
+  still too. Both go on with the next heartbeat. A new start of the same id watches the row for 6 s before it takes it, so the
   old process stands still first. A node whose row was taken drops its writes, does not save the world, and exits.
 - The table `cluster_cell` says which node simulates which cell of 2 km. A booting node claims the cells that
   have no owner: all of them on a new database, none when other nodes hold them. A node with

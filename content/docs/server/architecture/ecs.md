@@ -42,6 +42,9 @@ world.update(entityId, default = { Exp() }) { exp ->
 }
 ```
 
+Use `update` (or `getOrAdd`) for this and not `get` followed by `add`: a component that a system adds is stored at the
+end of the tick, and only these two return the same new one to a second caller in that tick.
+
 # Components, stores, and queries
 
 A component is a plain data class implementing the marker `Component` interface. `EcsWorld`
@@ -57,6 +60,11 @@ world.query(Position::class, Speed::class).each { id ->
   // ...
 }
 ```
+
+So a system should ask for a component that only the entities with work carry. If none fits, add a marker for the work
+and take it off when the work is done: `Ungrounded`, `Emoting`. A component that always causes work on arrival can bring
+its marker itself (`BringsAlong`), as `Position` brings `Ungrounded`. A walk over a registry is for things that are no
+entities, or that must go on while they are not loaded, like a campfire that burns down.
 
 # Systems and the wave scheduler
 
@@ -146,7 +154,8 @@ One broken system must not stop the world, so failures are contained at three le
 
 - **Per system.** The scheduler catches what a system throws, logs it, and goes on with the next
   system. The deferred changes and the client sync still happen on that tick. A system that fails
-  5 ticks in a row (`SystemScheduler.MAX_CONSECUTIVE_FAILURES`) is switched off with an ERROR log.
+  5 ticks in a row (`SystemScheduler.MAX_CONSECUTIVE_FAILURES`) pauses for a minute with an ERROR log, then
+  tries again. The entity that broke it may be gone by then.
 - **Per entity.** Inside a tick, `query(...).each` skips an entity whose action throws. More than 8
   failures in one pass is a bug in the system, not in one entity, so it counts as a system failure.
 - **Per deferred change and posted task.** One that throws is logged; the rest still apply.

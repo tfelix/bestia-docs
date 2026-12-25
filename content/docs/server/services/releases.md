@@ -92,6 +92,12 @@ docker compose pull && docker compose up -d
 
 The compose project is named `bestia`, so the volumes stay the same whatever the folder is called.
 
+A release whose world generator changed refuses to boot on a world of an older one, so an update never deletes a
+world. Go back to the version before it, or start a new world on purpose.
+
+The zone may use half of the host's memory, the login server and the api-server 8 % each; the rest is for the
+databases. A server that runs out of memory ends and is started again. On a stop the zone gets 90 s to save the world.
+
 Caddy serves everything a browser talks to on one origin: the web client, the login server's pages
 and auth API, and the api-server. The web client calls both servers with relative paths and keeps
 its refresh token in a first-party cookie, so it depends on this. Caddy does not route the login

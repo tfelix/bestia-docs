@@ -30,8 +30,9 @@ DB executor (`AsyncJobExecutor`). Every write about one owner uses the same key:
 one shared key for the generic entity rows. So the writes for one owner land in the order they were
 taken, and a delete never overtakes an earlier write.
 
-- A master is written on every exp gain, on every status or skill point spend, on logout (the
-  `PersistAndRemove` component), and by the periodic save. Selecting a master first waits for its
+- A master is written at most every 5 s while it gains exp, at once on a level-up and on every status or skill
+  point spend, on logout (the `PersistAndRemove` component), and by the periodic save. A crash loses at most those
+  5 s of exp. Selecting a master first waits for its
   pending writes, so a quick relog reads what the logout wrote.
 - While a master is online its components are the authority, and `MasterEntityPersister` is the only
   writer of its level, exp, points, effort values and learned skill levels. A spend changes the
@@ -51,9 +52,13 @@ taken, and a delete never overtakes an earlier write.
   once per `persistence.interval-ms` (90 s by default) and spreads them over that time, a slice every
   second. An entity whose snapshot equals the last one queued is skipped. A failed write is retried by
   the next save. A blob row is updated in place, and Hibernate batches the updates.
-- A failed DB job is logged with its owner key and counted (`zone_db_jobs_failed_total`). An item
-  grant goes to the live inventory first, so its write is tried again when it lost a lock race; each
-  such failure rolls back, so a second try cannot grant twice.
+- A DB job that lost a lock race is tried again, up to three times (`zone_db_jobs_retried_total`). One that fails for
+  good is logged with its owner key and counted (`zone_db_jobs_failed_total`).
+- Spent arrows and weapon wear wait as one write per item while the database is behind.
+- A purchase waits for the database before it hands anything over (`CoinPayments.buy`). A shop trade swaps coins and
+  goods in one transaction.
+- Transactions read committed rows (`READ COMMITTED`). Under MariaDB's own default, a transaction that waited for a
+  row lock would still read the bag as it was before the wait, and save that over the newer state.
 - On shutdown, `PersistOnShutdown` stops the tick, saves what changed, flushes the economy ledger,
   the terrain edits and the ground wear and blood levels, and gives the DB executor up to 30 s to
   finish.

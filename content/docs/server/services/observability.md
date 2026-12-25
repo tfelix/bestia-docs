@@ -15,8 +15,14 @@ curl -s 127.0.0.1:8092/metrics | grep ^zone_
 
 The port binds to loopback only (`metrics.address` and `metrics.port` in `application.yml`), apart from the game
 socket (8090). The zone runs no Spring web server, so this is the Prometheus client's own exporter
-(`PrometheusEndpoint`), a small JDK HTTP server over the meter registry. Besides `/metrics` it answers `/-/healthy`
-for a liveness probe, and nothing else.
+(`PrometheusEndpoint`), a small JDK HTTP server over the meter registry. Besides `/metrics` it answers `/-/ticking`
+for a health check, and nothing else.
+
+## When the tick hangs
+
+`/-/ticking` fails when no tick ran for 30 s, and the log then says where the tick hangs. After
+`world.end-after-stuck-for` (2 minutes; never in the `dev` profile, where a breakpoint stops the tick too) the zone ends
+itself. Docker starts a container again that ended, but not one that is only unhealthy.
 
 # What is measured
 
@@ -27,7 +33,7 @@ for a liveness probe, and nothing else.
 | `zone_tick_dropped_steps_total`   | counter  |                                            | Ticks skipped because the loop fell too far behind            |
 | `zone_system_duration_seconds`    | function | `system`, `phase`                          | Time each system spent in its updates, and how often it ran   |
 | `zone_system_failures_total`      | counter  | `system`                                   | Updates of a system that threw                                |
-| `zone_systems_disabled`           | gauge    |                                            | Systems switched off after five failures in a row             |
+| `zone_systems_disabled`           | gauge    |                                            | Systems that pause for a minute after five failures in a row  |
 | `zone_tick_posted_pending`        | gauge    |                                            | Tick-lane messages and leases waiting for the tick thread     |
 | `zone_entities`                   | gauge    |                                            | Entities in the world                                         |
 | `zone_inbox_pending`              | gauge    |                                            | Client messages that arrived and have not started             |
@@ -36,6 +42,7 @@ for a liveness probe, and nothing else.
 | `zone_db_jobs_pending`            | gauge    | `worker`                                   | DB jobs queued on one worker                                  |
 | `zone_db_jobs_rejected_total`     | counter  |                                            | DB jobs dropped because their queue was full                  |
 | `zone_db_jobs_failed_total`       | counter  |                                            | DB jobs that threw                                            |
+| `zone_db_jobs_retried_total`      | counter  |                                            | DB jobs run again after a lost lock race                      |
 | `zone_db_job_duration_seconds`    | function | `stage` = `wait`, `run`                    | How long DB jobs waited in their queue, and how long they ran |
 | `zone_players_connected`          | gauge    |                                            | Accounts with a logged-in connection                          |
 | `zone_players_sessions`           | gauge    |                                            | Accounts holding a session                                    |

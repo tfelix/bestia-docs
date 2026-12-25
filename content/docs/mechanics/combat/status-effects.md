@@ -59,6 +59,11 @@ Without this a group could lock a boss down for the whole fight. See also
 
 An effect never stacks with itself. When it lands again on an entity that already has it, it refreshes the duration.
 
+# Death and logout
+
+Death ends the harmful effects that a cleanse would end, so a burn does not kill a master again at the save point. Logging
+out ends nothing: a stun or a poison goes on after the next login.
+
 # Channeling
 
 A channeled skill runs on after its cast has finished. While it runs, the caster has the effect CHANNELING. The client

@@ -46,7 +46,7 @@ no custom URI scheme, which RFC 8252 advises against and Safari and Firefox refu
 | `POST /api/v1/webauthn/assert/{options,verify}`    | browser   | Signs in with an existing passkey                                         |
 | `POST /api/v1/webauthn/register/{options,verify}`  | browser   | Creates an account and its first passkey; answers its recovery code       |
 | `POST /api/v1/webauthn/credentials/{options,verify}` | browser | Adds another passkey to the account that just signed in (owner passkey)   |
-| `POST /api/v1/webauthn/recover/options`       | browser   | Redeems the recovery code and starts the ceremony for a replacement passkey   |
+| `POST /api/v1/webauthn/recover/options`       | browser   | Checks the recovery code and starts the ceremony for a replacement passkey    |
 | `POST /api/v1/account/security/*`             | browser   | The account security page: passkeys, recovery code, recent activity          |
 | `POST /api/v1/auth/session/complete`          | browser   | Mints the one-time code once the player is ready to return to the game        |
 | `POST /api/v1/auth/game/exchange`             | game      | Trades the code and the PKCE verifier for tokens                              |
@@ -80,9 +80,10 @@ A new account gets **one recovery code**, shown once next to the account name, w
 the page lets the player go on only after they tick that it is saved. The code is six groups of four characters from
 an alphabet without I, L, O and U, 120 bits. A new code replaces the old one.
 
-Spending the code (`/api/v1/webauthn/recover/options`, at most 5 tries per address in 15 minutes) ends every session
-of the account and kicks it from the zones, then opens a ceremony for a replacement passkey. That passkey does not
-sign in yet: `PendingRecoveryService` keeps an `account_recovery` row for `account.recovery-wait` (72 hours; 2 minutes
+A valid code (`/api/v1/webauthn/recover/options`, at most 5 tries per address in 15 minutes) ends every session
+of the account and kicks it from the zones, then opens a ceremony for a replacement passkey. The code is spent only when
+that passkey is stored, so a player who closes the browser's dialog can start again. Of two recoveries begun with one
+code only the first to finish counts. The new passkey does not sign in yet: `PendingRecoveryService` keeps an `account_recovery` row for `account.recovery-wait` (72 hours; 2 minutes
 under the `dev` profile). Whoever recovers is shown the date and a new recovery code, and has nothing to return to.
 
 During the wait the account's other passkeys still sign in. An owner who signs in sees the waiting recovery on the
@@ -105,7 +106,9 @@ sign-in with its client, passkeys added, named and removed, recovery codes issue
 recovery. It keeps `account.security-event-retention-days` (180).
 
 The sign-in endpoints are rate limited per client address (`RateLimiter`), behind the TLS proxy by the forwarded
-address, which Tomcat takes from `X-Forwarded-For` only when the proxy sent it.
+address, which Tomcat takes from `X-Forwarded-For` only when the proxy sent it. An IPv6 caller is counted by the /64
+network, because a provider gives one customer at least that many addresses (`ClientNetwork`). One address may start
+`webauthn.sign-ups-per-address-and-day` (50) sign-ups a day; a dormitory or a mobile network shares one address.
 
 ## Bot check
 
@@ -194,7 +197,7 @@ refresh.
 tokens, a browser login that already passed its ceremony, a code waiting to be exchanged, and an unfinished passkey
 enrolment. It runs on
 
-- an **account recovery** (`KickReason.RECOVERED`), once when the code is spent and again when the recovery
+- an **account recovery** (`KickReason.RECOVERED`), once when the code is accepted and again when the recovery
   completes: the owner lost their passkeys, so whoever is still signed in may hold a stolen one;
 - a **ban** (`BANNED`), by a GM or found on refresh;
 - a **GM kick** (`GM_KICK`): the player may sign in again.
@@ -236,9 +239,9 @@ Once the termination has been committed, `ZoneKickListener` appends a `KickOrder
 the `kicks` stream in the zone's Valkey. After the commit, because a kick the database then rolled back would leave
 the player kicked with their tokens still valid. The login server connects as the Valkey user `login`, which may
 append to that stream and do nothing else (`servers/zone-server/valkey/users.acl`), and waits at most
-`bus.command-timeout-millis` (2 s) inside the request that caused the kick. It is best effort: when Valkey cannot
-take the order, it is logged and lost, and the player keeps playing until they disconnect, but cannot sign in
-again, because their tokens are already gone.
+`bus.command-timeout-millis` (2 s) inside the request that caused the kick. When Valkey cannot take the order, it is
+kept in memory and sent again every 5 s. Until then the player goes on playing, but cannot sign in again, because their
+tokens are already gone. A restart of the login server loses the orders it still keeps.
 
 Every zone node reads the stream in a consumer group of its own, `kicks-<node id>`, because the login server cannot
 see which node a player is on and every node has to see every kick. A node that was down works through the orders

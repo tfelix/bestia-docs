@@ -74,6 +74,9 @@ once. `server_tick` lets the client order state in time, and `server_time_ms` is
 batch describes, which clients play other bodies' walks by. A component message sent on its own, in
 answer to a request (a skill list, say), is a batch of one with tick 0.
 
+Within a batch an entity's position comes first, then the components it lost, then the other changes. So the end of
+one craft cannot close the bar of the next.
+
 On the server, a changed component's update is built once per tick as an `EntityUpdate` and the
 same instance goes into the batch of every client that sees the entity. `StateBatchSMSG` frames a
 batch from each update's cached bytes, so a shared update is serialised once, however many clients
@@ -84,7 +87,7 @@ difference to the last (`DeltaPaths` on the server, `DeltaPathConvert` on the cl
 leg is about 85 bytes instead of about 330. `Vec3` uses `sint64`, so a negative coordinate stays
 small too.
 
-These changes made the wire incompatible with older clients, so the protocol version is 2.
+While nothing is released, messages change in place and the protocol version stays 1.
 
 Codegen is two separate pipelines that both have to run after editing a `.proto` file: Kotlin
 classes regenerate automatically on the next Gradle build; the C# classes consumed by the Godot
@@ -136,6 +139,9 @@ over HTTP is the [API Server](/docs/server/services/api-server/)'s, and the logi
 
 # Liveness and backpressure
 
+An address may hold a limited number of connections and open 60 new ones a minute
+(`socket.new-connections-per-address-per-minute`). An IPv6 customer counts as one address: their whole /64 network.
+
 The server must notice two kinds of broken client: one that is gone, and one that is still there but
 no longer reads. Both are closed through the normal disconnect path, so their master leaves the
 world.
@@ -176,7 +182,8 @@ graph LR
 1. **`ClientMessageHandler.channelRead0`** — if the channel isn't authenticated yet, the first
    message must be an `Authentication` envelope, routed to `authenticateChannel`. Its protocol
    version must match the zone's, or the connection is closed with `PROTOCOL_MISMATCH` (see
-   [Authentication](/docs/server/services/authentication/)). Once authenticated, every further message is
+   [Authentication](/docs/server/services/authentication/)). The token is checked on a thread of its own. A client that
+   sends anything else before the answer is disconnected. Once authenticated, every further message is
    wrapped in a `MessageEnvelopeReceivedEvent` and published as a plain Spring `ApplicationEvent`.
 2. **`BnetMessageProcessorAdapter.handleMessageEnvelopeReceived`** (an `@EventListener`)
    looks up the handler for the envelope's case and reads the raw protobuf into an internal `CMSG`

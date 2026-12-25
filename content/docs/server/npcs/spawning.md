@@ -32,7 +32,8 @@ lattice cell and the world seed (`AmbientSite`), so the same creature stands on 
 the same three phases as `SpawnerSystem` (find the nearby sites, decide which are stocked, add and remove the
 difference) with a delay, so pacing along a boundary does not churn creatures. Ambient creatures are never saved: about a
 hundred and forty per player would not be worth a database row each. The budget is global, under
-`ambient-spawn:` in `application.yml`.
+`ambient-spawn:` in `application.yml`; it grows with the number of player groups, so a full server leaves nobody in
+empty country.
 
 `TownClearance` keeps creatures out of towns. The ring is measured from the outermost building, not from the town
 centre, because towns are not round and differ in size by a factor of ten.

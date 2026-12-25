@@ -37,6 +37,8 @@ The first player who harms another player becomes the **Aggressor** for **180 se
 
 A player who attacks an Aggressor that is fighting somebody else is defending too. They also stay free of penalty.
 
+An Aggressor who closes the game stays in the world for **20 seconds**, like a player who was just hit.
+
 # Negative Honor
 
 Due to the presence of multiple factions with differing interests, defining universally bad behavior can be complex. However, certain core actions are universally considered griefing and will result in honor loss. The following actions lead to a loss of honor (usually an NPC or other player must be present in order for the honor loss to occur):
@@ -109,7 +111,7 @@ A positive honor level leads to very friendly NPCs, which might even give the pl
 
 - Kill a player with negative honor, which is indicated by certain debuffs visible to other players.
 - Help an NPC, for example by healing or resurrecting a dead NPC.
-- Defend an NPC or a low-level player from an [Aggressor](#self-defense).
+- Defend an NPC or a low-level player from an [Aggressor](#self-defense). The same Aggressor counts once a day.
 - Complete an NPC's quest, or fulfil an assigned player [commission](/docs/mechanics/world/questing/). The local honor goes to the town of the board where you signed it.
 - Return a stolen item to its rightful owner (see the **Thief** mechanic below).
 - Donate to a [town work](/docs/mechanics/towns-trade/settlements/#town-works): every 10,000 gold given to one work earns
