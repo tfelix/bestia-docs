@@ -302,11 +302,9 @@ That number matters for a reason beyond curiosity: because `worldgen` is open so
 world — every ore deposit, cave hoard, and ruin included — offline in well under a second, the seed itself is
 the only thing standing between a player and every secret the map holds before they've explored an inch of
 it. The seed is deliberately never transmitted to the client (`WorldInfoSMSG` excludes it by explicit design
-comment on both the Kotlin and `.proto` side), and no admin/REST endpoint or chat command exposes it. The one
-real gap found in this pass: the shipped `application.yml` pins a fixed, public development seed with no
-documented production override path — now documented next to the value itself and on `WorldGenConfig.seed`.
-A real deployment must leave it unset (which draws a fresh one at random on first boot) or supply it from a
-non-committed, environment-specific source, before the world's first boot — the seed is permanent in
+comment on both the Kotlin and `.proto` side), and no admin/REST endpoint or chat command exposes it. The seed in
+`application.yml` is public, so it is for development only. The deploy bundle leaves the seed empty, which draws a
+random one on the first boot, unless `WORLD_SEED` in its `.env` names one. The seed is permanent in
 `PersistedWorld` from that point on.
 
 # Benchmarks

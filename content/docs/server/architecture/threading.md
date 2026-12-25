@@ -55,11 +55,15 @@ while the world was locked.
 | --------------------- | ---------- | ----------------------------------------------------------------- | -------------------- |
 | `zone-tick`           | 1          | systems, client sync, tick-lane messages, posted work             | yes, without a lock  |
 | Netty event loops     | 1 per core | decode frames, put them into the inbox, write bytes               | no                   |
-| `zone-io-lane-N`      | 4          | IO-lane messages                                                  | only through a lease |
+| `zone-io-lane-N`      | 16         | IO-lane messages                                                  | only through a lease |
 | `zone-slow-io-lane-N` | 4          | logins, other rare slow messages, and connection events           | only through a lease |
 | `zone-db-job-N`       | 4          | database writes, ordered per owner                                | only through a lease |
+| `zone-db-job-server`  | 1          | writes for the whole server, such as saving wild creatures        | only through a lease |
+| `zone-handshake-N`    | 4          | checks login tokens, which may wait for the bus                   | no                   |
 | `zone-chunk-worker-N` | 2          | generate, encode and compress terrain; results return on the tick | no                   |
 | `scheduling-N`        | 1          | `@Scheduled` sweeps: periodic persistence, trade request expiry   | only through a lease |
+| `planning-1`          | 1          | sweeps that survey the ground for seconds: bosses and wanderers   | only through a lease |
+| `zone-tick-watch`     | 1          | notices a tick that hangs, see [Metrics and Logs](/docs/server/services/observability/#when-the-tick-hangs) | no |
 | `map-render`          | 1-4        | map tile rendering for the map                                    | no                   |
 | metrics exporter, port 8092 | a few | metrics scrapes                                              | no                   |
 | bus readers and request server | a few, and virtual threads | bus questions, kick orders (`bus` module) | only through a lease |
@@ -102,6 +106,9 @@ Order holds across lanes: an account's `SelectMaster` (IO) finishes before its n
 (tick) starts. Connection and disconnection events go through the same inbox on the slow IO lane, so a new
 connection's session is never announced before the old one's teardown. They are the one thing a full inbox still
 takes, so a flooding client is always logged out.
+
+A database job that lost a lock race or found no connection runs again, up to three times, and so does an IO-lane
+message. Both only while they have neither committed nor changed the world (`RepeatableWork`), so nothing happens twice.
 
 A database job a message queues is never refused while the server runs. Instead `AccountBacklog` counts the jobs an
 account's messages left behind, and an account with 64 unfinished ones starts no further message until some are done.

@@ -62,7 +62,7 @@ last write every `chunk-stream.edit-flush-seconds` (10 s by default) and once mo
 DB job, so the tick never waits for it. At boot, `ChunkEditBootRunner` puts the rows back before any player
 can log in, with their revisions, so a client that cached a chunk is told it is current. A row whose versions
 disagree with the live world is dropped: removals only mean something on the base they were taken from. A
-crash loses at most the last flush interval of digging.
+crash loses at most the last flush interval of digging. A chunk whose write failed goes into the next flush.
 
 **4. The world's identity** — name, seed, dimensions, `wrapX`/`wrapY`, and the three-part version vector below
 — is persisted as a real JPA row (`PersistedWorld`). A hash over every field
@@ -70,6 +70,9 @@ that decides terrain shape (`shapeVersion`) is stored alongside it and recompute
 specifically so a field that matters to generation and was never given a database column shows up as a
 mismatch rather than as a world that silently regenerates slightly wrong forever (this caught a real bug once:
 `wrapX`/`wrapY` decided the coastline and had no column for as long as the row existed).
+
+A build that would make another world than the stored one refuses to boot (`worldgen.on-mismatch: REFUSE`). Only the
+`dev` profile replaces the stored world instead, which deletes it.
 
 Three independent numbers gate whether a client may generate its own chunk bases at all —
 `pipelineVersion` (did the stage graph or its parameters change?), `blockPaletteVersion` (a hash over the

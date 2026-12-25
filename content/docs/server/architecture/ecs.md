@@ -146,7 +146,8 @@ One broken system must not stop the world, so failures are contained at three le
 
 - **Per system.** The scheduler catches what a system throws, logs it, and goes on with the next
   system. The deferred changes and the client sync still happen on that tick. A system that fails
-  5 ticks in a row (`SystemScheduler.MAX_CONSECUTIVE_FAILURES`) is switched off with an ERROR log.
+  5 ticks in a row (`SystemScheduler.MAX_CONSECUTIVE_FAILURES`) pauses for a minute with an ERROR log, then
+  tries again. The entity that broke it may be gone by then.
 - **Per entity.** Inside a tick, `query(...).each` skips an entity whose action throws. More than 8
   failures in one pass is a bug in the system, not in one entity, so it counts as a system failure.
 - **Per deferred change and posted task.** One that throws is logged; the rest still apply.
