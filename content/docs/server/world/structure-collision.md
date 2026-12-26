@@ -56,7 +56,9 @@ doors together. A stays the fallback if we ever accept 1 m thick walls.
 A piece kind lists its **cells** in local coordinates. A cell is one 1 m voxel position and has:
 
 - a **shape**: `SOLID` (fills the cell) or `FLOOR` (filled from the bottom up to a top fraction),
-- **edge walls** on its north, east, south and west border, each with a vertical band.
+- **edge walls** on its north, east, south and west border, each with a vertical band,
+- **edge frames** on the same borders: an open door frame. It is walked and seen through, but it takes the border, so
+  no wall and no second frame can be built there.
 
 A piece kind also has flags: blocks movement, blocks sight, blocks water. And a material and HP.
 
@@ -77,7 +79,7 @@ The pieces, from `structure-pieces.yml`:
 | Wall | 2 m wide, 3 m high, on the x+ border of its cells. |
 | Floor | 2 × 2 m, half a cell thick. On the ground it is a half step up. |
 | Stairs | 1 m wide, 6 tiles long, rising 0.5 m per tile to 3 m. |
-| Doorway | A wall frame 2 m wide with a 1 m gap at y = 0 that runs its full height: a body on a half-metre floor reaches 2.5 m, so a lintel would bar it. |
+| Doorway | An open frame 2 m wide on the x+ border of its cells. Both cells let a body through, so the middle of the door is the middle of the piece. It is open over its full height: a body on a half-metre floor reaches 2.5 m, so a lintel would bar it. |
 | Roof | 2 × 2 m, a quarter of a cell thick: cover overhead, and thin enough to see across. |
 
 A storey is 3 m: a floor stands at 0.5, the next one at 3.5, and six tiles of stairs connect them.
@@ -159,8 +161,7 @@ Each slice is one branch and one pull request, stacked on the previous.
 
 1. **Collision core.** Walls, floors and stairs block movement and lead to an upper floor. Server rules and
    client prediction agree. Pieces need support to be placed, and kits with a snapping build mode put them up.
-   Pieces are drawn as the cells they block until they have models. Still open: re-grounding whoever stood on a
-   piece that is removed.
+   Still open: re-grounding whoever stood on a piece that is removed.
 2. **Line of sight** for attacks and spells, terrain included.
 3. **AI perception** through line of sight, cached per observer and target for a few ticks.
 4. **HP, support, undermining.** Pieces take damage and die. Support is a search down to the ground. A piece

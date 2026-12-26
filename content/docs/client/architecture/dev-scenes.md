@@ -42,6 +42,7 @@ Screenshots need a real window: the headless renderer draws nothing. On Linux th
 | `LightingCompare`       | Every tree model under the game's light, with groups of light settings swapped out               |
 | `PlaceholderHarness`    | One placeholder bestia per shape next to the Deathbringer, to see species without art tell apart |
 | `SkyHarness`            | The sky at fixed hours and weathers, from a sky camera and the game camera's angle               |
+| `StructureHarness`      | Town buildings and loose building pieces, with the cells a door lets a body through marked        |
 | `TerrainTestbed`        | A patch of terrain with every texture slot, meshed in the editor, to tune the terrain shader     |
 | `TreeStageHarness`      | Every tree model at each growth stage: stump, sapling, young, grown                              |
 | `WaterHarness`          | A pond with rocks under fixed weathers, to judge the water shader                                |
