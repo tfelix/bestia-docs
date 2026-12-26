@@ -175,8 +175,8 @@ Buildings are real rooms now, built from prefabs — see
 inside it, and `HouseholdPlacement` puts people on them:
 
 - **Home is a bed.** Each resident has one in their house, shared round when the household outnumbers the beds.
-  They are spawned there, walk there at night, and wander from there by day. A house with no beds sends its
-  people to the doorstep, as before.
+  They are spawned there, walk there at night, and wander from there by day. The bed is a prop that a player can
+  lie down in too. A house with no beds sends its people to the doorstep, as before.
 - **Work is a counter or a workbench** inside the workplace, turned with the building. Shops, inns and post
   offices follow their keeper, so they need nothing of their own.
 - **The doorstep** stays: it is where a townsperson presses in during a fight, and where an inn's guests wake.

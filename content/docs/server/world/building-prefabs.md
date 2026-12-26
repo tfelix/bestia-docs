@@ -4,7 +4,7 @@ title: Building Prefabs & Interiors
 description: "How a town's houses are built from the same wall, doorway, floor, stair and roof pieces players build with: hand-written prefabs, how worldgen sets them down square to the world, how the server walks them and the client draws them, the roof cut-away, and who lives inside."
 ---
 
-{{< alert context="info" text="Built: pieces as chunk data, the doorway and roof pieces, prefabs, solid town buildings, the client drawing them, the roof cut-away, townsfolk in their beds and at their counters. Under review: pitched roofs (bestia-behemoth #864). Still design: everything under Later." />}}
+{{< alert context="info" text="Built: pieces as chunk data, the doorway and roof pieces, prefabs, solid town buildings, the client drawing them, pitched roofs, the roof cut-away, beds one can lie down in, townsfolk in their beds and at their counters. Still design: everything under Later." />}}
 
 A town's houses are not boxes. Every generated building is a **prefab**: a fixed set of the same
 [structure pieces](/docs/server/world/structure-collision/) a player builds with, written by hand in a YAML file.
@@ -38,8 +38,8 @@ all its pieces with it; its walls cannot be broken one at a time yet.
 # Prefab files
 
 One file per prefab in `servers/zone-server/src/main/resources/prefabs/`. The prefab's own grid: x runs along the street
-front, y runs back from it, z is up, in metres from the south-west corner at floor level. The door is the gap in the
-front wall at `door-x`.
+front, y runs back from it, z is up, in metres from the south-west corner at floor level. The door is the
+doorway in the front wall: 2 m wide, over the cells `door-x` and `door-x + 1`.
 
 ```yaml
 id: 2                       # content id: the next one goes on the end
@@ -60,14 +60,15 @@ pieces:
 
 anchors:
   - { kind: HEARTH, x: 5, y: 5 }
-  - { kind: BED, x: 6, y: 1, z: 3 }
+  - { kind: BED, x: 6, y: 1, z: 3, facing: 3 }
 ```
 
 - `kind` is a piece without its `STRUCTURE_` prefix. `turns` are quarter turns; one turn takes x+ to y−.
 - `repeat-x` and `repeat-y` copy a piece along the grid, `step` metres apart (2 by default), so a wall run is one
   line.
 - `anchors` are spots inside: `BED`, `COUNTER`, `WORK`, `HEARTH` for the people, and the temple's furnishings
-  (`ALTAR`, `IDOL`, `BRAZIER`, `PEW`, `OFFERING`, `BANNER`).
+  (`ALTAR`, `IDOL`, `BRAZIER`, `PEW`, `OFFERING`, `BANNER`). `facing` counts quarter turns like `turns`: 0 looks to
+  x+, 1 to y−, 2 to x−, 3 to y+. A bed faces the side one gets in from; its head is a quarter turn on from there.
 
 - `wings` lists the rectangles an L or T shaped house stands on, each as `x`, `y`, `width`, `depth`. Without it
   the house is its whole `width` by `depth` box. The box is what a plot must hold; the corner the wings leave free
@@ -86,7 +87,7 @@ house and manor. L and T shaped ones: L cottage, L house, T house, L workshop an
 - overlaps itself: two filled cells, or two walls on one border,
 - has a piece hanging in the air, by the same stability rule a player's kit is held to,
 - has a ground floor open anywhere but its door, or a door that is walled,
-- has an anchor off its floors, or a temple without exactly one altar and one idol.
+- has an anchor off its floors, a bed with no room beside it, or a temple without exactly one altar and one idol.
 
 ## The outline in worldgen
 
@@ -135,8 +136,19 @@ The client keeps its own copy of the prefabs, `Game/World/Prefabs/prefabs.json`.
 places a prefab with the server's rotation, and its pieces go into the walk cells and the drawing like a
 player's.
 
-All pieces of a column are drawn as **one multimesh** of tinted boxes: one per filled cell and one per wall face.
-The town buildings' old placeholder boxes are not drawn any more; an auction house keeps its click target.
+Every piece has a model, and a player's pieces use the same ones. `tools/client/build_structure_pieces.py` builds them
+from a CC0 kit into `Game/World/Prefabs/Pieces/`. A column draws **one multimesh per model**, and all models share one
+material: their textures are layers of one texture array.
+
+- **The door stands on the grid.** The double door fills its 2 m piece: 1.56 m clear between the posts, 2.5 m high,
+  with both leaves standing open to the inside. It is drawn exactly where the server lets a body through. An unseen
+  wall on the same border draws the door shut, which only the intro uses.
+- **Walls are closed at the top** and on their ends with a plank, for the storey cut open above the player.
+- **Windows** are a variant of the wall model and change no rule. `PrefabCatalogue` puts one in every second wall
+  along a side and never next to a corner. A player's walls have none.
+- **Corner posts** are not pieces. `WallPosts` puts one wherever walls end or turn, which hides the open joint.
+
+An auction house keeps its click target. `Dev/StructureHarness` shows houses and loose pieces without a server.
 
 ## Pitched roofs
 
@@ -151,15 +163,20 @@ of the drawing.
 | `FLAT` | The roof pieces themselves | Market hall |
 
 `PitchedRoof` builds the roof from the footprint the prefab covers once turned, with the eaves on top of the last
-storey. It rises 0.7 m per metre, about 35°, and reaches 0.4 m past the walls, so an eight-metre-wide house carries
-a ridge 2.8 m above its eaves. The roofs of a column are one mesh in the pieces' shared material, drawn from both
-sides: the cut-away opens them like any other piece.
+storey. It rises 0.7 m per metre, about 35°, and reaches 0.4 m past the walls, so an eight-metre-wide house carries a
+ridge 3.1 m above its eaves: 2.8 m of slope on a 0.3 m seat that lifts it clear of the walls. `RoofShell` dresses it
+with rows of tiles, ridge tiles, verge boards and a timbered gable. The roofs of a column are one mesh in the pieces'
+shared material, drawn from both sides.
 
 ## Seeing inside
 
 While the player stands under a roof - a filled cell from head height up to four voxels above the feet, the server's
-shelter rule - the pieces' shared shader leaves out everything higher than 2.8 m above the feet within 14 m. The
-roof and every storey above the player's own disappear; the room they stand in shows.
+shelter rule - the pieces' shared shader leaves out every piece that stands higher than 1.5 m above the feet within
+14 m. The roof and every storey above the player's own disappear; the room they stand in shows. A piece is left out
+whole, so no cut ever looks into a wall. Only the roofs, which are one mesh, are cut pixel by pixel.
+
+Beds and bodies on a storey that is left out are hidden with it. A bed can only be clicked from inside, on its own
+storey.
 
 # Who lives inside
 
@@ -175,6 +192,17 @@ Going to bed costs nothing while nobody is about: the townsperson is taken off t
 `IndoorRegistry`. With a player within 24 m they lie down in the bed and sleep the night through instead, so
 nobody sees a person vanish.
 
+## Beds
+
+`HouseBeds` stands a `BED` prop on every bed anchor, as part of the chunk's static entities. The bed is one of
+Quaternius' models. It goes when its building is destroyed: a site names its building with `buildingId`.
+
+A click on a bed runs its script. A prop kind names one with `script:` in `prop-kinds.yml`, and every prop of that kind
+gets it. `BedScript` lays the player down and a second click gets them up, as does walking off. The pose names the bed
+(`on_entity_id`), so every client draws the body in it. A resident asleep on a bed's tile is drawn on its mattress.
+
+Nothing keeps two bodies out of one bed yet.
+
 # Adding a prefab
 
 1. Add its row at the end of `BuildingPrefabs.ALL` in worldgen, with the next id.
@@ -184,10 +212,10 @@ nobody sees a person vanish.
 
 # Later
 
-- **Materials.** Pieces and roofs take their kind's placeholder colour, not the building's wall and roof materials.
+- **Materials.** Every house is plaster, timber and red tiles, whatever its wall and roof materials say.
 - **Walking on a pitched roof.** The slope is only drawn; anything that walks or lands up there stands on the flat
   roof pieces below it.
-- **Windows, and doors that close.** Both need a wall edge with a third state; see
+- **Windows to look through, and doors that close.** Both need a wall edge with a third state; see
   [Doors, later](/docs/server/world/structure-collision/#doors-later).
 - **Breaking one wall of a town house.** Its pieces are not addressable yet, so the building is destroyed whole.
 - **Player pieces on town walls.** The stability check does not know generated pieces, so nothing a player builds
