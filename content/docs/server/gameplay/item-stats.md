@@ -97,7 +97,9 @@ with labels from `general.csv` (`ITEM_STAT_<NAME>`).
 # Rolls on the Ground
 
 A dropped item has no instance until someone picks it up, so its roll travels on the ground item
-(`GroundItemStack.roll`) and is saved and loaded with it. The copy made on pickup gets that roll.
+(`GroundItemStack.roll`) and is saved and loaded with it. The copy made on pickup gets that roll. The client only gets
+the copy's level, as `item_level` in the `VisualComponent`, and picks the drop's
+[glow](/docs/mechanics/items-crafting/items/#item-level) from it.
 
 - **Mob loot** rolls when the mob dies, capped at the mob's level, so a stronger mob drops a better copy. Only an
   item with `random-stats` rolls; everything else drops as the plain copy.

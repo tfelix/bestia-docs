@@ -22,15 +22,20 @@ is set by hand per item and does not rise with a lucky roll - see
 
 {{< table >}}
 
-| Item Level | Category  |
-| ---------- | --------- |
-| 1 - 20     | Mundane   |
-| 21 - 50    | Superior  |
-| 51 - 80    | Rare      |
-| 81 - 100   | Legendary |
-| 101+       | Epic      |
+| Item Level | Category  | Glow on the ground |
+| ---------- | --------- | ------------------ |
+| 1 - 20     | Mundane   | White              |
+| 21 - 50    | Superior  | Green              |
+| 51 - 80    | Rare      | Cyan               |
+| 81 - 100   | Legendary | Gold               |
+| 101+       | Epic      | Red                |
 
 {{< /table >}}
+
+An item on the ground glows in the color of its category, and a higher category glows stronger. The level of the copy
+counts, not the base level of its item, so a well rolled sword stands out before anybody picks it up. An
+[enchanted](#enchantments) item glows purple instead. A drop that only
+[others may pick up](/docs/mechanics/society/party-guild/) does not glow.
 
 # Armor Type
 
