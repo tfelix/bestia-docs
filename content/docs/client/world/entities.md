@@ -96,7 +96,8 @@ of waiting on the next server push.
 - `BestiaVisual` (`Visual/BestiaVisual/bestia_visual.gd`) — creatures/mobs; owns a name tag,
   health bar and cast bar, and is the actual `Area3D` click/hover target (reports clicks to
   `MouseManager`, see [Mouse & Camera](/docs/client/ui/mouse-and-camera)).
-- `ItemVisual` (`Visual/ItemVisual/item_visual.gd`) — dropped-item pickups.
+- `ItemVisual` (`Visual/ItemVisual/item_visual.gd`) — dropped-item pickups. Their glow
+  (`src/Game/VFX/LootGlow/`) follows the [item level](/docs/mechanics/items-crafting/items/#item-level) in the message.
 
 as a child node named `"Visual"`, and delegates through `_get_visual_for_method` — so it's fine
 for a given visual to only implement the subset of methods relevant to its kind.
