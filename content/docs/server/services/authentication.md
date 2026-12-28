@@ -43,6 +43,7 @@ no custom URI scheme, which RFC 8252 advises against and Safari and Firefox refu
 | --------------------------------------------- | --------- | ----------------------------------------------------------------------------- |
 | `POST /api/v1/auth/game/start`                | game      | Opens a login session: loopback `redirect_uri`, PKCE challenge, state nonce    |
 | `GET /game-login`                             | browser   | The login page the game opens                                                  |
+| `GET /terms`                                  | browser   | The code of conduct and terms, readable without a login session               |
 | `POST /api/v1/webauthn/assert/{options,verify}`    | browser   | Signs in with an existing passkey                                         |
 | `POST /api/v1/webauthn/register/{options,verify}`  | browser   | Creates an account and its first passkey; answers its recovery code       |
 | `POST /api/v1/webauthn/credentials/{options,verify}` | browser | Adds another passkey to the account that just signed in (owner passkey)   |
@@ -73,6 +74,12 @@ no idea of a device. Every passkey has a role: an `OWNER` passkey signs in and m
 only signs in, until its `expires_at`. Nothing creates a guest passkey yet; sharing an account with a friend is meant
 to work that way. The login session records which passkey signed it in (`login_session.credential_id`), and only an
 owner's may add a passkey or use the security page.
+
+**Code of conduct and terms.** Nobody gets an account without agreeing to them. Every client signs up on the login
+page, so that page has the checkbox and no client needs its own. `register/options` must carry the version the
+player agreed to, and any other than `TermsOfUse.VERSION` is refused with `terms_not_accepted`. The account keeps the
+version (`account.accepted_terms_version`). The text is served at `/terms`, without a login session. Changing its
+meaning means raising the version. Accounts that agreed to an older version are not asked again.
 
 ## Recovery
 
