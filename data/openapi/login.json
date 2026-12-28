@@ -836,6 +836,9 @@
           "display_name": {
             "type": "string"
           },
+          "accepted_terms_version": {
+            "type": "string"
+          },
           "altcha": {
             "type": "string"
           }
