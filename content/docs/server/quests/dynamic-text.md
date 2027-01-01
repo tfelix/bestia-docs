@@ -140,7 +140,8 @@ beside the game.
   it only the calls about containers and images. The zone finds its own Docker network and puts the model beside
   itself, so the model has no port on the host.
 
-In the release bundle, `PROSE_ENABLED=true` in `.env` is the only setting.
+In the release bundle it takes two settings in `.env`: `PROSE_ENABLED=true`, and `COMPOSE_PROFILES=prose` for the
+proxy that lets the zone start the model's container. Without the second one, the texts stay templates.
 
 ## A reduced boot phase
 
@@ -233,7 +234,7 @@ PROSE_REAL_HOST=true ./gradlew :zone-server:cleanTest :zone-server:test --tests 
 PROSE_REAL=true ./gradlew :zone-server:cleanTest :zone-server:test --tests '*RealModelManualTest' -i
 ```
 
-In a release, set `PROSE_ENABLED=true` in `.env` before the first start. The zone then shows as "starting" for as
+In a release, set `PROSE_ENABLED=true` and `COMPOSE_PROFILES=prose` in `.env` before the first start. The zone then shows as "starting" for as
 long as the texts take.
 
 ## Later: more than one node
