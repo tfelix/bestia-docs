@@ -33,8 +33,10 @@ of the changelog. The repo rebase-merges, so this holds for every commit, not ju
 1. Every push to `main` updates an open PR **"chore: release X.Y.Z"**. It holds the version bump and
    the changelog. It opens once `main` has a `feat:`, `fix:` or `perf:` commit since the last release.
 2. Before merging it, run the tests locally (`./gradlew check`). The PR CI workflow is manual for now.
-3. Merge the release PR. That tags `vX.Y.Z`, creates the GitHub release, and the same workflow run
-   builds and attaches everything below.
+3. Merge the release PR. That tags `vX.Y.Z` and creates the GitHub release. The same workflow run then
+   builds everything below and runs the whole CI and worldgen suites. Only when every test is green does it
+   push the images and attach the downloads; until then the release page is empty. After a flaky test,
+   "Re-run failed jobs" goes on from there.
 
 Before 1.0, `feat:` and breaking changes bump the minor version, `fix:` the patch version.
 
@@ -61,8 +63,9 @@ connects to the public servers without setup. A player's own `settings.json` sti
 
 # Running it on one host
 
-The deploy bundle holds `compose.yaml`, `Caddyfile`, `.env.example` and the web client in
-`web-client/`. It runs every server, a MariaDB per server, Valkey and Caddy.
+The deploy bundle holds `compose.yaml`, `Caddyfile`, `.env.example`, a `README.md` and the web client in
+`web-client/`. It runs every server, a MariaDB per server, Valkey, Caddy and a nightly backup. It needs Docker
+Compose 2.20.2 or newer.
 
 First time:
 
@@ -97,6 +100,10 @@ world. Go back to the version before it, or start a new world on purpose.
 
 The zone may use half of the host's memory, the login server and the api-server 8 % each; the rest is for the
 databases. A server that runs out of memory ends and is started again. On a stop the zone gets 90 s to save the world.
+
+The `backup` service dumps the three databases every night into `bestia-backups/` beside the bundle's folder and
+keeps the last 14 nights. Copy them to another machine: a dump on the same disk is lost with the host. The bundle's
+`README.md` says how, and how to restore one.
 
 Caddy serves everything a browser talks to on one origin: the web client, the login server's pages
 and auth API, and the api-server. The web client calls both servers with relative paths and keeps
