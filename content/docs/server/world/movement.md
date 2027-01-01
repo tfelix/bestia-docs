@@ -81,8 +81,9 @@ the long way round.
 Two budgets keep it affordable:
 
 - Ground that is not resident counts as impassable, instead of decoding half a megabyte to find out.
-- `navigation.local-pathfinds-per-tick` (8) caps searches per tick for all NPCs together. A refused search costs
-  nothing: the NPC keeps walking what it had and asks again next tick.
+- `navigation.local-expansions-per-tick` (4096) caps how many columns the searches of one tick expand, for all NPCs
+  together. Columns rather than searches, because a walk over open ground needs a dozen and an unreachable goal two
+  thousand. A refused search costs nothing: the NPC keeps walking what it had and asks again next tick.
 
 ## The macro tier
 
