@@ -170,13 +170,20 @@ shared material, drawn from both sides.
 
 ## Seeing inside
 
-While the player stands under a roof - a filled cell from head height up to four voxels above the feet, the server's
-shelter rule - the pieces' shared shader leaves out every piece that stands higher than 1.5 m above the feet within
-14 m. The roof and every storey above the player's own disappear; the room they stand in shows. A piece is left out
-whole, so no cut ever looks into a wall. Only the roofs, which are one mesh, are cut pixel by pixel.
+The client opens the building the player is in, and only that one. They go in under a roof - a filled cell from head
+height up to four voxels above the feet, the server's shelter rule - and stay in until they leave the building's ground.
+A town house's ground is its prefab's wings (`BuildingFootprint`). A player's building is everything under the roofs
+and floors that join on to the one overhead, up to a town house it touches.
+
+What stands over the player's storey dissolves from the ridge down in 0.8 s and comes back from the walls up when they
+leave (`BuildingCutaway`). The roofs go pixel by pixel, a wall or floor piece all at once. Two buildings can be on the
+move at a time, so one house closes while the next one opens. Rain, snow and sand are left out of the open room and keep
+falling around it: `building_cutaway.gdshaderinc` gives the pieces' and the precipitation's shaders the same footprint.
 
 Beds and bodies on a storey that is left out are hidden with it. A bed can only be clicked from inside, on its own
 storey.
+
+The camera also leans in, see [Mouse & Camera](/docs/client/ui/mouse-and-camera/#camera).
 
 # Who lives inside
 
@@ -220,5 +227,5 @@ Nothing keeps two bodies out of one bed yet.
 - **Breaking one wall of a town house.** Its pieces are not addressable yet, so the building is destroyed whole.
 - **Player pieces on town walls.** The stability check does not know generated pieces, so nothing a player builds
   can rest on one.
-- **Interior light at night**, and a softer change when the roof opens.
+- **Interior light at night**.
 - **Randomised buildings** that emit what a prefab file does.

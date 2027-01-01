@@ -98,3 +98,8 @@ spring_length` for zoom.
   position every frame — decoupling render-smoothing from the arm's own collision-driven length
   changes (the spring arm itself can snap shorter instantly when it hits geometry; the camera node
   smooths that out visually).
+
+When the player enters a building, the camera leans in over the room: 9 m away, steep enough to look over the walls. It
+goes back to the view from outside when they leave. Turning or zooming takes over at any time, and indoors the wheel
+goes down to 5 m instead of 10. "Zoom in indoors" in the video settings (`ClientSettings.indoor_zoom`) turns all of
+this off. The view that is saved is always the one from outside.
