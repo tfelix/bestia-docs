@@ -136,9 +136,28 @@ Option(topicId: Int, line: TextRef, kind: TALK | ACTION | BACK | END)
 Depth comes from topics that offer sub-topics rather than from a stored cursor. Two levels covers
 everything here: a root of a handful of options, and a leaf that says one thing and offers _back_.
 
-The only per-conversation state is a component on the **player** entity, and it exists for one
-reason: walking away ends the conversation. It is not on the NPC, because an NPC may be talking to
-several people at once and has no business tracking any of them.
+What was said is stored nowhere. The one thing the server remembers about a running talk is who the
+speaker stands still for, see below.
+
+## Standing still for the player
+
+Somebody who is talked to stops, turns to the player and stays until the talk is over. Every greeting and
+every answer puts the player into the `Listening` component on the NPC, with one entry per player,
+because an NPC may be talking to several people at once. While the component is there, the AI neither
+thinks nor acts; the plan is kept and carried on afterwards.
+
+An entry goes away when
+
+- the player says goodbye or closes the window (✕ or Escape), which sends `ConversationEndCMSG`,
+- the player is more than 12 tiles away, dead or gone,
+- the player says nothing for 120 seconds.
+
+The NPC walks on once the last entry is gone. Danger (a fight, a thief to catch) ends the talk for
+everybody at once.
+
+The client closes the window by itself at the same 12 tiles, or when the speaker leaves the view. It
+also turns the speaker to the player on its own screen; other players do not see that turn. The lines
+of the intro belong to its story: they stay open at any distance and have no ✕.
 
 # Where the options come from
 
