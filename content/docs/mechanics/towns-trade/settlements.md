@@ -286,7 +286,7 @@ market, and the town grew up along it.
 
 Every house, shop, inn and temple in a town is a real building you can walk into. You go in through its door, and
 its walls stop you, a thrown stone and a spell alike. Step under its roof and the roof opens, with the storeys
-above you, so you see the room you are standing in.
+above you, so you see the room you are standing in. Click the stairs to go up, and click them again to come back down.
 
 The people who live there sleep in their own beds upstairs. The baker works the counter inside the bakery, the
 smith the bench inside the smithy, and you trade with them there. At night a town's houses fill up and its streets

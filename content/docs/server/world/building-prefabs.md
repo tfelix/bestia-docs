@@ -56,6 +56,7 @@ pieces:
   - { kind: DOORWAY, x: 2, y: 0, z: 0, turns: 1 }
   - { kind: FLOOR, x: 0, y: 0, z: 3, repeat-x: 4, repeat-y: 5 }
   - { kind: STAIRS, x: 0, y: 10, z: 0 }
+  - { kind: STAIRS, x: 0, y: 11, z: 0 }
   - { kind: ROOF, x: 0, y: 0, z: 6, repeat-x: 4, repeat-y: 6 }
 
 anchors:
@@ -66,6 +67,7 @@ anchors:
 - `kind` is a piece without its `STRUCTURE_` prefix. `turns` are quarter turns; one turn takes x+ to y−.
 - `repeat-x` and `repeat-y` copy a piece along the grid, `step` metres apart (2 by default), so a wall run is one
   line.
+- A stairwell is two metres wide and a flight one, so two flights lie side by side in it.
 - `anchors` are spots inside: `BED`, `COUNTER`, `WORK`, `HEARTH` for the people, and the temple's furnishings
   (`ALTAR`, `IDOL`, `BRAZIER`, `PEW`, `OFFERING`, `BANNER`). `facing` counts quarter turns like `turns`: 0 looks to
   x+, 1 to y−, 2 to x−, 3 to y+. A bed faces the side one gets in from; its head is a quarter turn on from there.
@@ -171,9 +173,10 @@ shared material, drawn from both sides.
 ## Seeing inside
 
 The client opens the building the player is in, and only that one. They go in under a roof - a filled cell from head
-height up to four voxels above the feet, the server's shelter rule - and stay in until they leave the building's ground.
-A town house's ground is its prefab's wings (`BuildingFootprint`). A player's building is everything under the roofs
-and floors that join on to the one overhead, up to a town house it touches.
+height up to seven voxels above the feet, the server's shelter rule, which reaches the roof of a two-storey house from
+the foot of its stairs - and stay in until they leave the building's ground. A town house's ground is its prefab's
+wings (`BuildingFootprint`). A player's building is everything under the roofs and floors that join on to the one
+overhead, up to a town house it touches.
 
 What stands over the player's storey dissolves from the ridge down in 0.8 s and comes back from the walls up when they
 leave (`BuildingCutaway`). The roofs go pixel by pixel, a wall or floor piece all at once. Two buildings can be on the
@@ -184,6 +187,19 @@ Beds and bodies on a storey that is left out are hidden with it. A bed can only 
 storey.
 
 The camera also leans in, see [Mouse & Camera](/docs/client/ui/mouse-and-camera/#camera).
+
+## Walking between storeys
+
+Pieces have no collider, so `StructurePointer` follows the click's ray through the cells instead and passes the
+pieces that are cut away. What it meets decides the walk:
+
+- **A floor** is the goal itself, on its own storey.
+- **The stairs** lead to their other end: up for a player below, down for one above, whichever step was clicked.
+
+The click sends the goal with its height. The server walks to that storey when somebody can stand within a voxel of
+the height, and keeps the walker's own storey otherwise, as for a click on the map. A walk to another storey searches
+18 voxels around both ends, because the stairs may be at the far end of the house. The client does not predict a
+way that its own straight line would end on the wrong storey; it waits for the server's.
 
 # Who lives inside
 
