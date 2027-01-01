@@ -114,7 +114,7 @@ intro forms it out of mana, so his looks can change without touching the scene.
 
 ## Not built yet
 
-- A door that opens, a roof that fades when the player is inside, and a desk model.
+- A door that opens, and a desk model.
 - Models for the rift creatures and the Herald. They are coloured placeholder shapes.
 - A fireball model (a glowing sphere for now) and the rift opening effect.
 - Sound: thunder, the scream, fire, the Herald's voice, the blade, and Mana Eruption. Missing sounds are skipped.
